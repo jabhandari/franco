@@ -5,9 +5,9 @@ subtopic and suggested source mapping from the Learning curriculum document.
 Run `npm run seed:concepts` after deployment. The seed is transactional and
 repeatable: it retires old roadmap entries without deleting their IDs or attempts,
 upserts the 90 concepts and their ordered prerequisite links, and imports new
-`content/curriculum/*.lessons.json` files as generated drafts. It never resets
-existing lesson approvals or publishes content. Changed packs need a deliberate
-new version and renewed review; do not overwrite reviewed database content.
+`content/curriculum/*.lessons.json` files as generated drafts. It never publishes content on its own. A deliberate new version supersedes
+any existing row — including a published one — and re-enters it as a generated
+draft for renewed review; same-or-lower versions never touch existing rows.
 
 ```mermaid
 flowchart LR

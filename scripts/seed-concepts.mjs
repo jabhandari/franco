@@ -27,7 +27,8 @@ try {
     await client.query('DELETE FROM concept_prerequisites WHERE concept_id=(SELECT id FROM concepts WHERE slug=$1)', [topic.topic_id]);
   }
   for (const topic of topics) for (const prereq of topic.prerequisite_concept_ids) await client.query(`INSERT INTO concept_prerequisites(concept_id,prerequisite_concept_id) SELECT c.id,p.id FROM concepts c,concepts p WHERE c.slug=$1 AND p.slug=$2 ON CONFLICT DO NOTHING`, [topic.topic_id,prereq]);
-  // Re-running the seed never resets reviewed content or bypasses editorial review.
+  // Re-running the seed never publishes content or bypasses editorial review:
+  // a higher file version re-enters superseded rows as generated drafts.
   // A pack still at 'generated' may be replaced by a newer file version, so a
   // corrected pack can re-enter editorial review; reviewed packs never change.
   const directory = new URL('../content/curriculum/', import.meta.url);
@@ -42,7 +43,11 @@ try {
       const inserted = await client.query(`INSERT INTO curriculum_lessons(topic_id,review_status,version,pack_json) VALUES($1,'generated',$2,$3) ON CONFLICT(topic_id) DO NOTHING RETURNING topic_id`, [pack.topic_id,pack.version,JSON.stringify(pack)]);
       let replaced = inserted.rowCount > 0;
       if (!replaced) {
-        const updated = await client.query(`UPDATE curriculum_lessons SET pack_json=$3,version=$2,updated_at=NOW() WHERE topic_id=$1 AND review_status='generated' AND version<$2 RETURNING topic_id`, [pack.topic_id,pack.version,JSON.stringify(pack)]);
+        // A higher file version deliberately supersedes any existing row —
+        // generated, revision_needed, or published — and re-enters the queue
+        // as generated for re-review. Same-or-lower versions never touch
+        // existing rows, so routine re-seeds stay no-ops.
+        const updated = await client.query(`UPDATE curriculum_lessons SET pack_json=$3,version=$2,review_status='generated',updated_at=NOW() WHERE topic_id=$1 AND version<$2 RETURNING topic_id`, [pack.topic_id,pack.version,JSON.stringify(pack)]);
         replaced = updated.rowCount > 0;
         if (replaced) await client.query('DELETE FROM curriculum_questions WHERE topic_id=$1', [pack.topic_id]);
       }
