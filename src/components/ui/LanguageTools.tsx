@@ -1,6 +1,7 @@
 import React from 'react';
 import { Languages, Check, Circle, ArrowRightLeft, Volume2, X, Trash2 } from 'lucide-react';
 import type { TranslationResult, DiaryEntry } from '../../types';
+import { frenchText } from '../../presenters/language-tools.presenter';
 
 type SelectionResult = {result:TranslationResult|null;x:number;y:number;loading:boolean;error:string;saved:boolean};
 type LanguageToolsProps = {
@@ -41,13 +42,6 @@ export function LanguageTools(props:LanguageToolsProps) {
   },[props.panel]);
   const selection=props.selection;
   const check=(on:boolean)=>on ? <span className="language-check"><Check size={13} aria-hidden="true"/></span> : <Circle size={19} aria-hidden="true"/>;
-  function frenchText(result:TranslationResult) {
-    // FRA-200: the learner is learning French, so Pronounce always speaks
-    // the French side — the original for fr→en, the translation for en→fr.
-    // It used to speak result.translation in the target language, which
-    // played English for every French lookup.
-    return result.source==='fr' ? result.text : result.translation;
-  }
   function resultBlock(result:TranslationResult) {
     return <div className="language-result"><p>{result.translation}</p><div><button type="button" onClick={()=>props.onSpeak(frenchText(result),'fr')}><Volume2 size={15} aria-hidden="true"/> Pronounce</button><button type="button" onClick={()=>props.onSave(result)}>+ Add to diary</button></div></div>;
   }
