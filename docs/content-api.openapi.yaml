@@ -101,7 +101,7 @@ paths:
   /api/races:
     post:
       security: [{ LearnerSession: [] }]
-      description: Create an empty two-seat race lobby. Only signed-in learners may create; the host configures the room before Start. Creation is rate-limited per account.
+      description: Create an empty race lobby for 2–5 players. Only signed-in learners may create; each host rule selection is saved through PATCH before Start. Creation is rate-limited per account.
       requestBody:
         content:
           application/json:
@@ -124,8 +124,8 @@ paths:
         '404': { description: Room not found or removed after expiry }
   /api/races/{code}/join:
     post:
-      description: Claim the second seat. A signed-in learner uses their account name; a guest supplies a display name and receives a one-time player token to store for rejoin.
-      security: [{}, { LearnerSession: [] }]
+      description: Claim the next available seat, up to five players total. A signed-in learner uses their account name; a guest supplies a display name and receives a player token for rejoining the same seat.
+      security: [{}, { LearnerSession: [] }, { RacePlayerToken: [] }]
       parameters:
         - { $ref: '#/components/parameters/RaceCode' }
       requestBody:
@@ -141,7 +141,7 @@ paths:
   /api/races/{code}/config:
     patch:
       security: [{ LearnerSession: [] }]
-      description: Host-only room settings while the room is in lobby status.
+      description: Host-only room settings while the room is in lobby status. The UI PATCHes each selection immediately; rapid changes must be serialized client-side.
       parameters:
         - { $ref: '#/components/parameters/RaceCode' }
       requestBody:
@@ -156,16 +156,16 @@ paths:
   /api/races/{code}/start:
     post:
       security: [{ LearnerSession: [] }]
-      description: Host-only start. Freezes one ordered question set for both seats and starts the server clock.
+      description: Host-only start with 2–5 players. Freezes one ordered question set for everyone and starts the server clock.
       parameters:
         - { $ref: '#/components/parameters/RaceCode' }
       responses:
         '200': { description: Started race and host's first question }
-        '409': { description: Challenger missing or not enough objective questions at the configured level }
+        '409': { description: Fewer than two players or not enough objective questions at the configured level }
   /api/races/{code}/answer:
     post:
       security: [{ LearnerSession: [] }, { RacePlayerToken: [] }]
-      description: Grade the seat holder's current question on the server, save score and lives, and return their next question. Other player's answers remain private during the race.
+      description: Grade the seat holder's current question on the server, save score and lives, and return their next question. Other players' answers remain private during the race.
       parameters:
         - { $ref: '#/components/parameters/RaceCode' }
       requestBody:
@@ -188,7 +188,7 @@ paths:
   /api/races/{code}/finish:
     post:
       security: [{ LearnerSession: [] }, { RacePlayerToken: [] }]
-      description: End the player's remaining questions early. Once both players finish, the higher correct-answer score wins; equal scores are a tie.
+      description: End the player's remaining questions early. Once all participants finish, the highest correct-answer score wins; shared highest scores tie for first.
       parameters:
         - { $ref: '#/components/parameters/RaceCode' }
       responses:

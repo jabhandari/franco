@@ -506,7 +506,7 @@ CREATE TABLE IF NOT EXISTS public.race_players (
   user_id TEXT REFERENCES public.users(id) ON DELETE SET NULL,
   display_name TEXT NOT NULL CHECK (length(btrim(display_name)) BETWEEN 1 AND 40),
   player_token_hash TEXT UNIQUE,
-  seat SMALLINT NOT NULL CHECK (seat IN (1,2)),
+  seat SMALLINT NOT NULL CHECK (seat BETWEEN 1 AND 5),
   current_index INTEGER NOT NULL DEFAULT 0 CHECK (current_index >= 0),
   correct_count INTEGER NOT NULL DEFAULT 0 CHECK (correct_count >= 0),
   lives_left SMALLINT NOT NULL CHECK (lives_left = -1 OR lives_left BETWEEN 0 AND 5),

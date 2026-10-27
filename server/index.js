@@ -753,7 +753,7 @@ async function main() {
                 if (req.method === 'GET' && !action) return json(res, 200, await getRoom(code, viewer?.id ?? null, playerToken));
                 if (req.method === 'POST' && action === 'join') {
                   const payload = await body(req);
-                  return json(res, 200, await joinRoom(code, viewer?.id ?? null, payload.display_name ?? viewer?.name ?? null));
+                  return json(res, 200, await joinRoom(code, viewer?.id ?? null, payload.display_name ?? viewer?.name ?? null, playerToken));
                 }
                 if (req.method === 'PATCH' && action === 'config') {
                   if (!viewer) return json(res, 401, { error: 'Host sign-in required.' });

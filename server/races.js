@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypt
 import { pool } from './database.js';
 import { raceTransaction } from './race-transaction.js';
 import { evaluate, gradeExamQuestion } from './evaluate.js';
-import { abandonedRacePlayer, publicRaceQuestion, raceChoices, raceWinner, resolveRaceChoice, validRaceConfig } from './race-rules.js';
+import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceChoices, raceWinner, raceWinningSeats, resolveRaceChoice, validRaceConfig } from './race-rules.js';
 import { originalChoiceId, puzzleReveal, usesWordBank } from './puzzle-rules.js';
 import { localDateString, normalizeTimeZone } from './streak.js';
 
@@ -113,7 +113,8 @@ function publicPlayer(player, includeHistory = false) {
 function publicRoom(room, players) {
   return { code: room.code, status: room.status, config: room.config_json,
     started_at: room.started_at, ends_at: room.ends_at, expires_at: room.expires_at,
-    server_now: new Date().toISOString(), winner_seat: room.status === 'finished' ? raceWinner(players) : null };
+    server_now: new Date().toISOString(), winner_seat: room.status === 'finished' ? raceWinner(players) : null,
+    winner_seats: room.status === 'finished' ? raceWinningSeats(players) : [] };
 }
 
 async function lockRoom(client, roomCode) {
@@ -136,9 +137,13 @@ async function lockRoom(client, roomCode) {
     // not wait forever for a disconnected opponent. Reads from each active
     // player refresh their heartbeat; allow ten minutes to reconnect.
     const players = (await client.query('SELECT id,finished_at,last_seen_at FROM race_players WHERE room_id=$1 FOR UPDATE', [room.id])).rows;
-    const abandoned = abandonedRacePlayer(players);
-    if (abandoned) {
+    let abandoned = abandonedRacePlayer(players);
+    while (abandoned) {
       await client.query('UPDATE race_players SET finished_at=NOW(),forfeited_at=NOW(),final_score=correct_count WHERE id=$1', [abandoned.id]);
+      abandoned.finished_at = new Date().toISOString();
+      abandoned = abandonedRacePlayer(players);
+    }
+    if (players.length && players.every((player) => player.finished_at)) {
       room = (await client.query("UPDATE race_rooms SET status='finished',question_ids='[]'::jsonb WHERE id=$1 RETURNING *", [room.id])).rows[0];
     }
   }
@@ -224,7 +229,7 @@ async function selectQuestions(client, config) {
   if (eligible.length < config.question_count) throw new RaceError(409,
     `Only ${eligible.length} race-ready ${config.source === 'past_questions' ? 'past questions' : 'lesson exercises'} are available at ${config.level}. Choose fewer questions or another level.`);
   // Snapshot the full server-only source row. Reimports or edits cannot give
-  // the two players different choices or answers halfway through a race.
+  // participants different choices or answers halfway through a race.
   return eligible.slice(0, config.question_count).map((row) => ({ kind: isExam ? 'exam_question' : 'content_item',
     id: row.id, revision: isExam ? null : row.current_revision,
     row: isExam ? { id: row.id, cefr_section: row.cefr_section, prompt: row.prompt,
@@ -283,7 +288,7 @@ export async function getRoom(roomCode, userId = null, playerToken = null) {
   });
 }
 
-export async function joinRoom(roomCode, userId, displayName) {
+export async function joinRoom(roomCode, userId, displayName, playerToken = null) {
   return transaction(async (client) => {
     const room = await lockRoom(client, roomCode);
     if (room.status !== 'lobby') throw new RaceError(409, room.status === 'live' ? 'This race has already started.' : 'This race is no longer available.');
@@ -292,7 +297,10 @@ export async function joinRoom(roomCode, userId, displayName) {
       const existing = players.find((player) => player.user_id === userId);
       if (existing) return state(client, room, players, existing);
     }
-    if (players.length >= 2) throw new RaceError(409, 'This race is full.');
+    const returningGuest = identify(players, null, playerToken);
+    if (returningGuest) return state(client, room, players, returningGuest);
+    const seat = nextRaceSeat(players);
+    if (seat === null) throw new RaceError(409, 'This race is full.');
     const account = userId ? (await client.query('SELECT name FROM users WHERE id=$1', [userId])).rows[0] : null;
     if (userId && !account) throw new RaceError(401, 'Log in again to join.');
     // Guests have no account row: never read account.name for them. cleanName
@@ -302,8 +310,10 @@ export async function joinRoom(roomCode, userId, displayName) {
     const guestToken = userId ? null : randomBytes(32).toString('hex');
     const player = (await client.query(`INSERT INTO race_players
       (id,room_id,user_id,display_name,player_token_hash,seat,lives_left)
-      VALUES($1,$2,$3,$4,$5,2,$6) RETURNING *`,
-    [randomUUID(), room.id, userId || null, name, guestToken ? hashToken(guestToken) : null, room.config_json.lives ?? -1])).rows[0];
+      VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
+    [randomUUID(), room.id, userId || null, name, guestToken ? hashToken(guestToken) : null,
+      seat,
+      room.config_json.lives ?? -1])).rows[0];
     return state(client, room, [...players, player], player, guestToken ? { player_token: guestToken } : {});
   });
 }
@@ -327,7 +337,7 @@ export async function startRoom(roomCode, userId) {
     const players = await playersFor(client, room);
     const host = requireHost(room, players, userId);
     if (room.status !== 'lobby') throw new RaceError(409, 'This race cannot be started again.');
-    if (players.length !== 2) throw new RaceError(409, 'Wait for a friend to join.');
+    if (!canStartRace(players)) throw new RaceError(409, 'Wait for at least one friend to join.');
     const questions = await selectQuestions(client, room.config_json);
     const readyPlayers = (await client.query('UPDATE race_players SET last_seen_at=NOW() WHERE room_id=$1 RETURNING *', [room.id])).rows;
     room = (await client.query(`UPDATE race_rooms SET status='live',question_ids=$2::jsonb,started_at=NOW(),
@@ -418,7 +428,7 @@ export async function answerRoom(roomCode, userId, playerToken, questionId, resp
     [player.id, nextIndex, Number(correct), livesLeft, JSON.stringify(history), finished])).rows[0];
     await recordAttempt(client, room, player, ref, gradedResponse, correct, timeZone);
     players = players.map((entry) => entry.id === player.id ? updated : entry);
-    if (players.length === 2 && players.every((entry) => entry.finished_at)) {
+    if (players.every((entry) => entry.finished_at)) {
       room = (await client.query("UPDATE race_rooms SET status='finished',question_ids='[]'::jsonb WHERE id=$1 RETURNING *", [room.id])).rows[0];
     }
     return state(client, room, players, updated, { correct, reveal, duplicate: false });
@@ -435,7 +445,7 @@ export async function finishRoom(roomCode, userId, playerToken) {
     if (room.status !== 'live' || player.finished_at) return state(client, room, players, player);
     const updated = (await client.query('UPDATE race_players SET finished_at=NOW(),forfeited_at=NOW(),final_score=correct_count WHERE id=$1 RETURNING *', [player.id])).rows[0];
     players = players.map((entry) => entry.id === player.id ? updated : entry);
-    if (players.length === 2 && players.every((entry) => entry.finished_at)) {
+    if (players.every((entry) => entry.finished_at)) {
       room = (await client.query("UPDATE race_rooms SET status='finished',question_ids='[]'::jsonb WHERE id=$1 RETURNING *", [room.id])).rows[0];
     }
     return state(client, room, players, updated);
@@ -447,7 +457,7 @@ export async function listHostedRooms(userId) {
   // The same predicate as the creation cap: only rooms that actually block
   // a new invite are listed, so closing everything here always unblocks.
   const { rows } = await pool.query(`SELECT r.code, r.status, r.created_at, r.expires_at, r.config_json AS config,
-      EXISTS (SELECT 1 FROM race_players g WHERE g.room_id=r.id AND g.seat=2) AS guest_joined
+      (SELECT COUNT(*)::int FROM race_players g WHERE g.room_id=r.id) AS player_count
     FROM race_rooms r JOIN race_players p ON p.id=r.host_player_id
     WHERE p.user_id=$1 AND p.finished_at IS NULL AND r.status IN ('lobby','live') AND r.expires_at>NOW()
       AND (r.ends_at IS NULL OR r.ends_at>NOW())

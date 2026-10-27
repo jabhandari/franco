@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { abandonedRacePlayer, publicRaceQuestion, raceChoices, raceWinner, resolveRaceChoice, validRaceConfig } from '../server/race-rules.js';
+import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceChoices, raceWinner, raceWinningSeats, resolveRaceChoice, validRaceConfig } from '../server/race-rules.js';
 import { evaluate, gradeExamQuestion } from '../server/evaluate.js';
 import { originalChoiceId, usesWordBank } from '../server/puzzle-rules.js';
 
@@ -43,6 +43,11 @@ assert.equal(raceChoices({ id: 'legacy', choices_json: ['verb', 'verb'], answer:
 assert.equal(raceChoices({ ...exam, answer: 'nonexistent' }), null);
 
 const finished = '2026-10-16T10:00:00Z';
+assert.equal(canStartRace([{ seat: 1 }]), false);
+for (let size = 2; size <= 5; size += 1) assert.equal(canStartRace(Array.from({ length: size }, (_, index) => ({ seat: index + 1 }))), true);
+assert.equal(nextRaceSeat([{ seat: 1 }]), 2);
+assert.equal(nextRaceSeat([{ seat: 1 }, { seat: 2 }, { seat: 4 }]), 3);
+assert.equal(nextRaceSeat([1, 2, 3, 4, 5].map((seat) => ({ seat }))), null);
 assert.equal(raceWinner([{ seat: 1, correct_count: 8, finished_at: finished },
   { seat: 2, correct_count: 6, finished_at: finished }]), 1);
 assert.equal(raceWinner([{ seat: 1, correct_count: 8, finished_at: finished },
@@ -63,6 +68,18 @@ assert.equal(raceWinner([{ seat: 1, correct_count: 0, final_score: 1, finished_a
   { seat: 2, correct_count: 2, final_score: 0, finished_at: finished }]), 1);
 assert.equal(raceWinner([{ seat: 1, correct_count: 8, finished_at: null },
   { seat: 2, correct_count: 6, finished_at: finished }]), null);
+assert.equal(raceWinner([{ seat: 1, correct_count: 4, finished_at: finished },
+  { seat: 2, correct_count: 7, finished_at: finished },
+  { seat: 3, correct_count: 6, finished_at: finished }]), 2);
+assert.deepEqual(raceWinningSeats([{ seat: 1, correct_count: 7, finished_at: finished },
+  { seat: 2, correct_count: 7, finished_at: finished },
+  { seat: 3, correct_count: 2, finished_at: finished }]), [1, 2]);
+assert.equal(raceWinner([{ seat: 1, correct_count: 7, finished_at: finished },
+  { seat: 2, correct_count: 7, finished_at: finished },
+  { seat: 3, correct_count: 2, finished_at: finished }]), 'tie');
+assert.deepEqual(raceWinningSeats([{ seat: 1, correct_count: 7, finished_at: finished },
+  { seat: 2, correct_count: 3, finished_at: null },
+  { seat: 3, correct_count: 2, finished_at: finished }]), []);
 assert.equal(abandonedRacePlayer([{ finished_at: finished, last_seen_at: finished },
   { finished_at: null, last_seen_at: '2026-10-16T10:01:00Z' }], Date.parse('2026-10-16T10:12:00Z'))?.last_seen_at, '2026-10-16T10:01:00Z');
 assert.equal(abandonedRacePlayer([{ finished_at: finished, last_seen_at: finished },
@@ -71,6 +88,9 @@ assert.equal(abandonedRacePlayer([{ finished_at: '2026-10-16T10:09:00Z', last_se
   { finished_at: null, last_seen_at: finished }], Date.parse('2026-10-16T10:12:00Z')), null);
 assert.equal(abandonedRacePlayer([{ finished_at: null, last_seen_at: finished },
   { finished_at: null, last_seen_at: finished }], Date.parse('2026-10-16T10:12:00Z')), null);
+assert.equal(abandonedRacePlayer([{ seat: 1, finished_at: finished, last_seen_at: finished },
+  { seat: 2, finished_at: null, last_seen_at: finished },
+  { seat: 3, finished_at: null, last_seen_at: '2026-10-16T10:11:00Z' }], Date.parse('2026-10-16T10:12:00Z'))?.seat, 2);
 console.log('race rules checks passed');
 
 // Real transaction boundary behavior: rollback before retry, no duplicate commit,

@@ -6,7 +6,7 @@ if (!databaseUrl || process.env.DATABASE_URL !== databaseUrl
   throw new Error('DATABASE_URL and TEST_DATABASE_URL must match and point to local PostgreSQL.');
 }
 const { pool, migrate } = await import('../server/database.js');
-const { createRoom, closeRoom, listHostedRooms, finishRoom, getRoom, pruneRaceRooms, RaceError } = await import('../server/races.js');
+const { createRoom, closeRoom, configureRoom, finishRoom, getRoom, joinRoom, listHostedRooms, pruneRaceRooms, startRoom, RaceError } = await import('../server/races.js');
 const userId = `race-test-${randomUUID()}`;
 const otherUserId = `race-test-${randomUUID()}`;
 const roomIds = [];
@@ -82,7 +82,37 @@ try {
   assert.equal(timed.status, 'finished', 'elapsed clock settles without another room visit');
   assert.deepEqual(timed.question_ids, []);
   assert.equal((await listHostedRooms(userId)).length, 2, 'only the remaining open lobbies count');
-  await closeRoom(reopened.room.code, userId);
+  await assert.rejects(startRoom(reopened.room.code, userId), (error) => error instanceof RaceError
+    && error.status === 409 && /at least one friend/.test(error.message), 'host cannot start alone');
+  const guestTokens = [];
+  for (let seat = 2; seat <= 5; seat += 1) {
+    const joined = await joinRoom(reopened.room.code, null, `Guest ${seat}`);
+    assert.equal(joined.me.seat, seat);
+    assert.equal(joined.players.length, seat);
+    guestTokens.push(joined.player_token);
+  }
+  assert.equal((await listHostedRooms(userId)).find((room) => room.code === reopened.room.code).player_count, 5);
+  assert.equal((await joinRoom(reopened.room.code, null, 'Returning guest', guestTokens[0])).me.seat, 2,
+    'a guest token rejoins its existing seat even when the room is full');
+  await assert.rejects(joinRoom(reopened.room.code, null, 'Sixth player'), (error) => error instanceof RaceError
+    && error.status === 409 && /full/.test(error.message));
+  const newConfig = { ...reopened.room.config, level: 'A2' };
+  assert.equal((await configureRoom(reopened.room.code, userId, newConfig)).room.config.level, 'A2');
+  await pool.query("UPDATE race_rooms SET status='live',started_at=NOW(),question_ids='[]'::jsonb WHERE id=$1", [roomIds[3]]);
+  await pool.query(`UPDATE race_players SET correct_count=CASE seat WHEN 1 THEN 2 WHEN 2 THEN 4
+    WHEN 3 THEN 4 WHEN 4 THEN 1 ELSE 0 END WHERE room_id=$1`, [roomIds[3]]);
+  await finishRoom(reopened.room.code, userId);
+  for (let index = 0; index < guestTokens.length; index += 1) {
+    assert.equal((await getRoom(reopened.room.code, userId)).room.status, 'live',
+      'room stays live until every participant finishes');
+    await finishRoom(reopened.room.code, null, guestTokens[index]);
+  }
+  const groupResult = await getRoom(reopened.room.code, userId);
+  assert.equal(groupResult.room.status, 'finished');
+  assert.deepEqual(groupResult.room.winner_seats, [2, 3]);
+  assert.equal(groupResult.room.winner_seat, 'tie');
+  assert.equal(groupResult.players.length, 5);
+  assert.equal((await getRoom(reopened.room.code, null, guestTokens[0])).me.seat, 2);
   await closeRoom(next.room.code, userId);
   for (let index = roomIds.length; index < 10; index += 1) {
     const created = await createRoom(userId);
@@ -91,7 +121,7 @@ try {
   }
   await assert.rejects(createRoom(userId), (error) => error instanceof RaceError
     && error.status === 429 && /10 race links/.test(error.message));
-  console.log('Race lifecycle integration passed: hosted dashboard, closure, hourly and active caps, abandonment and timer cleanup.');
+  console.log('Race lifecycle integration passed: five-player joins, group finish/tie, hosted dashboard, closure, caps and cleanup.');
 } finally {
   await pool.query('DELETE FROM race_rooms WHERE id=ANY($1)', [roomIds]);
   await pool.query('DELETE FROM users WHERE id=$1', [userId]);
