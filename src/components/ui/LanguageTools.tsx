@@ -41,8 +41,15 @@ export function LanguageTools(props:LanguageToolsProps) {
   },[props.panel]);
   const selection=props.selection;
   const check=(on:boolean)=>on ? <span className="language-check"><Check size={13} aria-hidden="true"/></span> : <Circle size={19} aria-hidden="true"/>;
+  function frenchText(result:TranslationResult) {
+    // FRA-200: the learner is learning French, so Pronounce always speaks
+    // the French side — the original for fr→en, the translation for en→fr.
+    // It used to speak result.translation in the target language, which
+    // played English for every French lookup.
+    return result.source==='fr' ? result.text : result.translation;
+  }
   function resultBlock(result:TranslationResult) {
-    return <div className="language-result"><p>{result.translation}</p><div><button type="button" onClick={()=>props.onSpeak(result.translation,result.target)}><Volume2 size={15} aria-hidden="true"/> Pronounce</button><button type="button" onClick={()=>props.onSave(result)}>+ Add to diary</button></div></div>;
+    return <div className="language-result"><p>{result.translation}</p><div><button type="button" onClick={()=>props.onSpeak(frenchText(result),'fr')}><Volume2 size={15} aria-hidden="true"/> Pronounce</button><button type="button" onClick={()=>props.onSave(result)}>+ Add to diary</button></div></div>;
   }
   return <div className="language-tools" ref={root}>
     <button type="button" ref={opener} className="language-tools-button" aria-label="Toggle language tools menu" aria-expanded={props.menu || Boolean(props.panel)} onClick={props.onMenu}><Languages size={22} aria-hidden="true"/>{props.mode && <span className="language-mode-dot"/>}</button>
@@ -62,7 +69,7 @@ export function LanguageTools(props:LanguageToolsProps) {
         <div className="language-directions"><span>{props.source==='fr' ? 'Français' : 'English'}</span><button type="button" aria-label="Swap translation direction" onClick={props.onSwap}><ArrowRightLeft size={17}/></button><span>{props.source==='fr' ? 'English' : 'Français'}</span></div>
         <form onSubmit={event=>{event.preventDefault();props.onTranslate();}}><label>Word or short phrase<textarea rows={3} value={props.input} maxLength={240} onChange={event=>props.onInput(event.target.value)} placeholder="je suis allée"/></label><button className="primary-button" type="submit" disabled={props.loading || !props.input.trim()}>{props.loading ? 'Translating…' : 'Translate'}</button></form>
         {props.result && resultBlock(props.result)}<h3>Recent</h3><div className="language-recents">{props.recents.length ? props.recents.map((row,index)=><button type="button" key={index} onClick={()=>props.onRecent(row)}><span>{row.text}</span><span>{row.translation}</span></button>) : <p>Your recent lookups will appear here.</p>}</div>
-      </> : <><p className="language-note">A notebook of words and meanings. Saved in this browser for your account.</p><div className="language-diary">{props.diary.length ? props.diary.map(row=><article key={row.id}><strong>{row.text}</strong><p>{row.translation}</p><div><button type="button" onClick={()=>props.onSpeak(row.text,row.source)} aria-label={`Pronounce ${row.text}`}><Volume2 size={16}/></button><button type="button" onClick={()=>props.onRemove(row.id)} aria-label={`Remove ${row.text}`}><Trash2 size={16}/></button></div></article>) : <p>Your diary is empty. Save a translation to begin.</p>}</div></>}
+      </> : <><p className="language-note">A notebook of words and meanings. Saved in this browser for your account.</p><div className="language-diary">{props.diary.length ? props.diary.map(row=><article key={row.id}><strong>{row.text}</strong><p>{row.translation}</p><div><button type="button" onClick={()=>props.onSpeak(frenchText(row),'fr')} aria-label={`Pronounce ${frenchText(row)}`}><Volume2 size={16}/></button><button type="button" onClick={()=>props.onRemove(row.id)} aria-label={`Remove ${row.text}`}><Trash2 size={16}/></button></div></article>) : <p>Your diary is empty. Save a translation to begin.</p>}</div></>}
       {(props.error || props.status) && <p role="status" className="language-status">{props.error || props.status}</p>}
     </div>}
   </div>;
