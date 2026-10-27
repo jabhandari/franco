@@ -22,19 +22,25 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
     return()=>{active=false;};
   },[id,token]);
   const question=story?.questions.find(q=>!answered.includes(q.id));
+  // While graded feedback is up, keep showing the graded question — not
+  // the next unanswered one — so Correct! + Next (or Finish) stays visible
+  // until clearGraded runs. Without this, a correct answer advanced
+  // `question` immediately and the feedback panel never rendered.
+  const gradedQuestion=graded ? story?.questions.find(q=>q.id===graded.questionId) : undefined;
+  const visibleQuestion=gradedQuestion ?? question;
   // FRA-202: tapping an option grades it instantly — there is no Check
   // answer step anymore — and, like the Practice page, the question
   // stays on screen with a big Feedback panel: Correct! + Next question
   // on a right answer, Not quite. + Retry on a wrong one. Options stay
   // disabled while the panel is up, so Retry/Next is the way forward.
   async function answerOption(optionId:string) {
-    if(!story || busy || !question) return;
-    if(graded && graded.questionId===question.id && graded.optionId===optionId && !graded.correct) return;
+    if(!story || busy || !visibleQuestion) return;
+    if(graded && graded.questionId===visibleQuestion.id && graded.optionId===optionId && !graded.correct) return;
     setBusy(true);setError('');
     try {
-      const result=await apiPost<StoryActionResult>(`/api/me/stories/${id}/answer`,{version:story.version,question_id:question.id,option_id:optionId},token);
+      const result=await apiPost<StoryActionResult>(`/api/me/stories/${id}/answer`,{version:story.version,question_id:visibleQuestion.id,option_id:optionId},token);
       setFeedback(result);setAnswered(result.answered_question_ids);setState(result.state);
-      setGraded({questionId:question.id,optionId,correct:result.correct ?? false});
+      setGraded({questionId:visibleQuestion.id,optionId,correct:result.correct ?? false});
       setSelection(optionId);
       await onProgress();
     } catch(error) {setError(getErrorMessage(error));} finally {setBusy(false);}
@@ -90,10 +96,10 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
       {questionsOpen && <Panel>
         <Text as="h2">Questions · {answered.length}/6 answered</Text>
         <Text>Take as many tries as you need. You can reread the story at any time.</Text>
-        {question ? <Box>
-          <Text as="h3">{question.prompt}</Text>
-          <StoryAnswerOptions options={question.options} selected={selection} disabled={busy || (graded?.questionId===question.id)} onSelect={answerOption} gradedId={graded && graded.questionId===question.id ? graded.optionId : null} gradedCorrect={graded?.correct ?? false}/>
-          {graded && graded.questionId===question.id && (graded.correct
+        {visibleQuestion ? <Box>
+          <Text as="h3">{visibleQuestion.prompt}</Text>
+          <StoryAnswerOptions options={visibleQuestion.options} selected={selection} disabled={busy || (graded?.questionId===visibleQuestion.id)} onSelect={answerOption} gradedId={graded && graded.questionId===visibleQuestion.id ? graded.optionId : null} gradedCorrect={graded?.correct ?? false}/>
+          {graded && graded.questionId===visibleQuestion.id && (graded.correct
             ? <><Feedback tone="correct" title="Correct!" message={feedback?.explanation} /><Box className="story-reader-actions"><Button variant="primary" onClick={clearGraded}>{answered.length>=6 ? 'Finish' : 'Next question'}</Button></Box></>
             : <Feedback tone="incorrect" title="Not quite." message={feedback?.explanation} onRetry={clearGraded} retryLabel="Retry" />)}
         </Box> : <><Text as="strong">All six questions answered. Well done!</Text><Box className="story-reader-actions"><Button variant="primary" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button></Box></>}
