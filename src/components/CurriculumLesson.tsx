@@ -21,7 +21,12 @@ function SectionHeading({ icon: Icon, title }: { icon: LucideIcon; title: string
 }
 
 function AnswerFeedback({ question, correct, onRetry }: { question: CurriculumQuestion; correct: boolean; onRetry: () => void }) {
-  if (correct) return null;
+  if (correct) {
+    // Same panel as the Practice page on a right answer: green Correct!
+    // panel, no Retry. Previously this returned null, so a correct Learn
+    // answer left a blank space with no confirmation at all (FRA-197).
+    return <Feedback tone="correct" title="Correct!" />;
+  }
   return <Feedback
     tone="incorrect"
     title="Not quite."
