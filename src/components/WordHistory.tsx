@@ -3,7 +3,7 @@ import { useApiResource } from '../hooks/useApi.js';
 import type { WordHistoryResponse } from '../api/client.js';
 import { browserTimeZone } from '../presenters/streak.presenter.js';
 import { historyDayLabel, wordsHistoryPath } from '../presenters/daily-words.presenter.js';
-import { Box, Text } from './ui';
+import { Box, Text, SpeakButton } from './ui';
 
 // FRA-155: review table at the bottom of the words page — the sets from
 // the last 7 days before today as one plain two-column table (French word
@@ -32,7 +32,7 @@ export function WordHistory({ token }: { token?: string | null }) {
             </Box>
             {day.words.map((word) => (
               <Box as="tr" key={word.id}>
-                <Box as="td" className="wh-cell-fr">{word.word}</Box>
+                <Box as="td" className="wh-cell-fr">{word.word}<SpeakButton text={word.word} /></Box>
                 <Box as="td" className="wh-cell-en">{word.gloss}</Box>
               </Box>
             ))}
