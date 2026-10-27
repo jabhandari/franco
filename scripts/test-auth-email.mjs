@@ -21,7 +21,7 @@ await new Promise(resolve=>mailServer.listen(0,'127.0.0.1',resolve));
 const mailPort=mailServer.address().port;
 const apiPort=30000+Math.floor(Math.random()*20000);
 const api=spawn(process.execPath,['server/index.js'],{
-  env:{...process.env,DATABASE_URL:databaseUrl,PORT:String(apiPort),HOST:'127.0.0.1',RESEND_API_KEY:'re_test',RESEND_BASE_URL:`http://127.0.0.1:${mailPort}`,EMAIL_FROM:'test@example.com',FRONTEND_URL:'http://localhost:5173'},
+  env:{...process.env,EMAIL_PROVIDER:'resend',ENFORCE_EMAIL_VERIFICATION:'true',DATABASE_URL:databaseUrl,PORT:String(apiPort),HOST:'127.0.0.1',RESEND_API_KEY:'re_test',RESEND_BASE_URL:`http://127.0.0.1:${mailPort}`,EMAIL_FROM:'test@example.com',FRONTEND_URL:'http://localhost:5173'},
   stdio:['ignore','pipe','pipe'],
 });
 let apiErrors=''; api.stderr.on('data',chunk=>apiErrors+=chunk);
@@ -83,7 +83,7 @@ try {
   for(let i=0;i<25;i++) assert.equal((await post(i%2?'/api/auth/forgot-password':'/api/auth/resend-verification',{email:`unique-${randomUUID()}@example.com`})).status,200);
   assert.equal((await db.query('SELECT COUNT(*)::int AS count FROM auth_email_requests WHERE ip_hash=$1',[ipKey])).rows[0].count,20);
   const noMailPort=apiPort+1;
-  const noMailApi=spawn(process.execPath,['server/index.js'],{env:{...process.env,DATABASE_URL:databaseUrl,PORT:String(noMailPort),HOST:'127.0.0.1',RESEND_API_KEY:'',FRONTEND_URL:'http://localhost:5173'},stdio:'ignore'});
+  const noMailApi=spawn(process.execPath,['server/index.js'],{env:{...process.env,EMAIL_PROVIDER:'resend',ENFORCE_EMAIL_VERIFICATION:'true',DATABASE_URL:databaseUrl,PORT:String(noMailPort),HOST:'127.0.0.1',RESEND_API_KEY:'',FRONTEND_URL:'http://localhost:5173'},stdio:'ignore'});
   try {
     let ready=false;
     for(let i=0;i<100;i++){try{if((await fetch(`http://127.0.0.1:${noMailPort}/api/health`)).ok){ready=true;break;}}catch{}await new Promise(resolve=>setTimeout(resolve,100));}

@@ -26,7 +26,40 @@ npm install
 npm run dev
 ```
 
-The API requires `DATABASE_URL` (your Supabase PostgreSQL connection string) in `.env`. Email signup verification and password reset require `RESEND_API_KEY` on the **Render API service**. The PR Render preview is a separate service and also needs the key. When the key is absent, signup and email-request endpoints return `503 email_unavailable` rather than implying a message was sent. `EMAIL_FROM` defaults to `onboarding@resend.dev`, which can only send to the Resend account owner; use a verified-domain sender for other recipients. `FRONTEND_URL` defaults to `https://franco-dsh.pages.dev` and should be `http://localhost:5173` locally. Email requests made from Franco's own Pages preview link back to that preview. Keep `RESEND_API_KEY` server-side; the web app only receives email links. Existing users are backfilled as verified when the database migration runs; new email/password signups must verify before login. Google sign-in uses Google's verified email claim.
+The API requires `DATABASE_URL` in `.env`. Transactional email uses the existing custom authentication implementation and the provider selected by `EMAIL_PROVIDER` on the **Render API service** (configure preview services separately):
+
+| Variable | `gmail-api` (Render Free compatible) | `gmail-smtp` | `resend` (default) |
+| --- | --- | --- | --- |
+| `EMAIL_PROVIDER` | `gmail-api` | `gmail-smtp` | `resend` or unset |
+| `EMAIL_FROM` | Required authorized sender: `Franco <frentinilearning@gmail.com>` | Same requirement | Defaults to `Franco <onboarding@resend.dev>`; verify a sender domain for external recipients |
+| `GMAIL_CLIENT_ID` | OAuth client ID | Unused | Unused |
+| `GMAIL_CLIENT_SECRET` | OAuth client secret | Unused | Unused |
+| `GMAIL_REFRESH_TOKEN` | Sender's OAuth refresh token with `gmail.send` scope | Unused | Unused |
+| `SMTP_HOST` | Unused | `smtp.gmail.com` | Unused |
+| `SMTP_PORT` | Unused | `465` (implicit TLS) or `587` (required STARTTLS) | Unused |
+| `SMTP_USER` | Unused | `frentinilearning@gmail.com` | Unused |
+| `SMTP_APP_PASSWORD` | Unused | Google App Password stored securely | Unused |
+| `RESEND_API_KEY` | Unused | Unused | Required |
+
+**Use `EMAIL_PROVIDER=gmail-api` for Gmail delivery on Render Free.** The backend refreshes an OAuth access token and sends the existing email through Gmail's HTTPS API. Gmail must authorize the From address; entering an unrelated custom domain does not authorize it. The existing Gmail account and 2-Step Verification remain in use; its SMTP App Password is not an OAuth credential.
+
+To configure Gmail API sending:
+
+1. Enable Gmail API in a separate Google Cloud project for email, keeping the existing Google sign-in project/client separate. Configure the OAuth consent screen and request only `https://www.googleapis.com/auth/gmail.send`; while testing, add `frentinilearning@gmail.com` as a test user.
+2. Create a **Web application** OAuth client with `https://developers.google.com/oauthplayground` as an authorized redirect URI. Client creation produces a client ID and client secret, **not a refresh token**.
+3. In [Google OAuth Playground](https://developers.google.com/oauthplayground/), open settings, enable **Use your own OAuth credentials**, enter that client's ID/secret, and select **Offline** access. Authorize the `gmail.send` scope while signed in as `frentinilearning@gmail.com`, then exchange the authorization code for tokens. Store the resulting **refresh token**, not the short-lived access token, in `GMAIL_REFRESH_TOKEN`.
+4. Add `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `EMAIL_PROVIDER=gmail-api`, and `EMAIL_FROM=Franco <frentinilearning@gmail.com>` to the target Render backend service's **Environment** settings. PR previews are separate services and need their own configuration. Save and redeploy code containing the `gmail-api` provider before testing it. Recipients do not authorize OAuth or become test users; only the sender authorizes mailbox access.
+5. Resolve the OAuth publishing status before relying on unattended sending. Google's **Testing** status expires Gmail authorization/refresh tokens after seven days. Use an appropriate production configuration and complete verification if required for the use case; publishing and verification are separate, and refresh tokens can still be revoked or invalidated. See [Google's audience rules](https://support.google.com/cloud/answer/15549945?hl=en) and [OAuth token rules](https://developers.google.com/identity/protocols/oauth2).
+
+After Gmail API delivery is verified, remove unused `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_APP_PASSWORD` from that service if SMTP fallback is not needed; revoke the unused App Password in Google if no other application uses it. Keep `EMAIL_PROVIDER`, `EMAIL_FROM`, and `FRONTEND_URL`. Keep existing **`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, and `GOOGLE_FRONTEND_URL`**: these enable Google sign-in and are independent of the new `GMAIL_*` sending credentials. Keep `RESEND_API_KEY` if retaining an operational Resend option, or remove it only when it is unused.
+
+**`gmail-smtp` does not work on Render Free.** [Render blocks outbound ports 25, 465, and 587 on free web services](https://render.com/docs/free). SMTP remains available for hosts that permit it, including paid Render compute instances. Its host must be `smtp.gmail.com`, and `EMAIL_FROM` must contain exactly one mailbox matching `SMTP_USER` (bare or with a display name); the account stays environment-configured, not hardcoded. Resend remains available through HTTPS by selecting `resend` with its API key and authorized sender. No automatic fallback or retry is introduced: a send can fail after provider acceptance, so blind retries could duplicate mail. If Gmail throttles or suspends sending, reduce traffic and retry later; switch to Resend with a verified domain when quotas or deliverability make it necessary. Provider limits can change; check current account limits before expanding the beta. This is transactional delivery, not bulk mailing.
+
+Keep Gmail OAuth credentials, SMTP credentials, and Resend keys exclusively in backend secrets, never `VITE_` variables or client code. Provider errors are sanitized before reaching logs; SMTP debug logging is disabled. Missing/invalid selected-provider configuration causes signup and email-request endpoints to return `503 email_unavailable`. SMTP connections and sends have bounded timeouts; Gmail API OAuth/send requests each time out after 15 seconds. Gmail API failures expose only a safe stage/status, such as `oauth_http_400` (check sender authorization/credentials), `send_http_403` (check Gmail API/scope/permissions), or `send_http_429` (throttling); provider response bodies and tokens are never logged. Send failures delete newly issued tokens; signup retains its existing enforcement-dependent behavior, while resend/reset keep generic responses to prevent account enumeration. A generic response does not confirm delivery. Watch sanitized server failure logs and provider dashboards; do not log email bodies or token links.
+
+`FRONTEND_URL` defaults to `https://franco-dsh.pages.dev`; use `http://localhost:5173` locally. Franco Pages previews link back to their trusted preview origin. Verification tokens expire after 24 hours, reset tokens after one hour; both are single use. Reset invalidates existing sessions. Existing per-address/IP limits apply to all providers (5 per address/IP/scope per hour, 5 signup or 10 reset/verification requests per IP/scope, 20 total per IP). `ENFORCE_EMAIL_VERIFICATION=true` requires verification before login; changing providers does not change this flag. Google sign-in continues using Google's verified email claim.
+
+After deployment, manually test signup, resend-verification, and forgot-password with at least two external recipients on different mailbox providers. Check displayed sender, inbox/spam receipt, frontend link origin, token reuse/expiration, password change, and old-session revocation. Real Gmail delivery remains a deployment verification step; local tests send no external mail. Use `gmail-api` or `resend` on Render Free; test SMTP only on a host that permits its ports.
 
 Friend Race (`/race`) uses the same `DATABASE_URL`; the API applies its race-table migration at startup. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the web app's local or Cloudflare Pages environment to enable Supabase Realtime room notifications. These are the public project URL and anon key, never the service-role key. Without them, the race still works through API polling. The host signs in, creates an invite, saves the rules in the lobby, and starts once a friend joins. Guests can join by name without an account. Signed-in race answers count toward attempts and streaks; guest answers stay within the race. Unlimited-clock races give a disconnected opponent 10 minutes to return after one player finishes, then end as a forfeit. Rooms expire after 24 hours and expired player data is removed by the API cleanup.
 
@@ -45,15 +78,21 @@ flowchart LR
 flowchart LR
   Browser[Franco web app] -->|signup / resend / forgot| API[Render API]
   API -->|hash and store one-use token| DB[(Supabase PostgreSQL)]
-  API -->|RESEND_API_KEY: send link| Resend[Resend]
-  Resend -->|verification or reset email| Inbox[User inbox]
+  API -->|EMAIL_PROVIDER| Mail[server/email.js]
+  Mail -->|gmail-api: OAuth refresh over HTTPS| OAuth[Google OAuth token endpoint]
+  Mail -->|gmail-api: send over HTTPS| GmailAPI[Gmail API]
+  Mail -->|gmail-smtp: TLS and App Password| Gmail[Gmail SMTP]
+  Mail -->|resend: API key| Resend[Resend]
+  GmailAPI -->|verification or reset email| Inbox[User inbox]
+  Gmail -->|verification or reset email| Inbox
+  Resend -->|verification or reset email| Inbox
   Inbox -->|open link| Browser
   Browser -->|redeem token| API
   API -->|mark used / verify email or reset password and revoke sessions| DB
 ```
 
 
-To run the email flow integration test against a **local** PostgreSQL database, set `TEST_DATABASE_URL` to its connection string and run `node scripts/test-auth-email.mjs`. The test uses a local fake Resend endpoint and never sends mail externally.
+`npm test` includes provider tests using mocked Gmail API/SMTP calls and a local fake Resend endpoint (success, configuration, provider selection, and sanitized failures). To run the email flow integration test against a **local** PostgreSQL database, set `TEST_DATABASE_URL` to its connection string and run `node scripts/test-auth-email.mjs`. The test uses a local fake Resend endpoint and never sends mail externally.
 
 To load the founding content dataset, run:
 
