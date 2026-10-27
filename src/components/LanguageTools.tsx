@@ -29,9 +29,31 @@ export function LanguageTools({userId,token,page}:LanguageToolsProps) {
     const saved=notebook.save(value);setStatus(saved ? 'Saved to diary' : 'Your diary could not be saved.');
     if(saved) setSelection(current=>current && current.result===value ? {...current,saved:true} : current);
   }
+  function translateAt(text:string,x:number,y:number) {
+    if(!text || text.length>240 || text===lastSelection.current) return;
+    lastSelection.current=text;const request=++generation.current;
+    setMenu(false);setSelection({result:null,x,y:y+8,loading:true,error:'',saved:false});
+    apiPost<TranslationResult>('/api/me/translate',{text,source:'auto'},token).then(value=>{
+      if(request!==generation.current) return;
+      const saved=mode==='diary' ? notebook.save(value) : false;
+      remember(value);setSelection({result:value,x,y:y+8,loading:false,error:'',saved});
+    }).catch(error=>{if(request===generation.current) setSelection({result:null,x,y:y+8,loading:false,error:error instanceof Error ? error.message : 'Could not translate this selection.',saved:false});});
+  }
+  function wordAt(x:number,y:number) {
+    if (typeof document.caretRangeFromPoint !== 'function') return null;
+    const caret=document.caretRangeFromPoint(x,y);
+    if(!caret || caret.startContainer.nodeType!==Node.TEXT_NODE || !caret.startContainer.textContent) return null;
+    const text=caret.startContainer.textContent;let start=caret.startOffset;let end=caret.startOffset;
+    const isWord=(char:string)=>/[\p{L}\p{M}'’]/u.test(char);
+    while(start>0 && isWord(text[start-1]||'')) start--;
+    while(end<text.length && isWord(text[end]||'')) end++;
+    if(start===end) return null;
+    const range=document.createRange();range.setStart(caret.startContainer,start);range.setEnd(caret.startContainer,end);
+    return {word:text.slice(start,end),rect:range.getBoundingClientRect()};
+  }
   React.useEffect(()=>{
     if(!mode) return;
-    function selected(event:MouseEvent|KeyboardEvent) {
+    function selected(event:MouseEvent|KeyboardEvent|Event) {
       if(event instanceof KeyboardEvent && !['Shift','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
       if(event.target instanceof Element && event.target.closest('button,input,textarea,select,a,audio,video,.language-tools,[contenteditable="true"]')) return;
       const chosen=window.getSelection();const text=chosen?.toString().trim() || '';
@@ -39,16 +61,26 @@ export function LanguageTools({userId,token,page}:LanguageToolsProps) {
       const container=chosen.getRangeAt(0).commonAncestorContainer;
       const element=container instanceof Element ? container : container.parentElement;
       if(element?.closest('button,input,textarea,select,a,audio,video,.language-tools,[contenteditable="true"]')) return;
-      lastSelection.current=text;const rect=chosen.getRangeAt(0).getBoundingClientRect();const request=++generation.current;
-      setMenu(false);setSelection({result:null,x:rect.left,y:rect.bottom+8,loading:true,error:'',saved:false});
-      apiPost<TranslationResult>('/api/me/translate',{text,source:'auto'},token).then(value=>{
-        if(request!==generation.current) return;
-        const saved=mode==='diary' ? notebook.save(value) : false;
-        remember(value);setSelection({result:value,x:rect.left,y:rect.bottom+8,loading:false,error:'',saved});
-      }).catch(error=>{if(request===generation.current) setSelection({result:null,x:rect.left,y:rect.bottom+8,loading:false,error:error instanceof Error ? error.message : 'Could not translate this selection.',saved:false});});
+      const rect=chosen.getRangeAt(0).getBoundingClientRect();
+      translateAt(text,rect.left,rect.bottom);
+    }
+    // FRA-196: a tap creates no selection on touch, and iOS long-press
+    // selection fires selectionchange/touchend, not mouseup — so the old
+    // mouseup+keyup pair left iPad with nothing. A tap on a word in mode
+    // now translates that word (caretRangeFromPoint, WebKit/Blink); a
+    // drag/long-press selection still goes through the selection path,
+    // and a tap never overrides an existing selection.
+    function tapped(event:MouseEvent) {
+      if(event.target instanceof Element && event.target.closest('button,input,textarea,select,a,audio,video,.language-tools,[contenteditable="true"]')) return;
+      const chosen=window.getSelection();if(chosen && chosen.toString().trim()) return;
+      const found=wordAt(event.clientX,event.clientY);
+      if(!found) return;
+      translateAt(found.word,found.rect.left,found.rect.bottom);
     }
     document.addEventListener('mouseup',selected);document.addEventListener('keyup',selected);
-    return()=>{document.removeEventListener('mouseup',selected);document.removeEventListener('keyup',selected);};
+    document.addEventListener('touchend',selected);document.addEventListener('selectionchange',selected);
+    document.addEventListener('click',tapped);
+    return()=>{document.removeEventListener('mouseup',selected);document.removeEventListener('keyup',selected);document.removeEventListener('touchend',selected);document.removeEventListener('selectionchange',selected);document.removeEventListener('click',tapped);};
   },[mode,token]);
   async function translate() {
     if(loading || !input.trim()) return;
