@@ -73,6 +73,8 @@ export { CollapsibleSection } from './CollapsibleSection';
 export type { CollapsibleSectionProps } from './CollapsibleSection';
 export { AudioPlayer, ClipPlayer } from './AudioPlayer';
 export type { AudioPlayerProps } from './AudioPlayer';
+export { SpeakButton } from './SpeakButton';
+export type { SpeakButtonProps } from './SpeakButton';
 export { ReadingPassage } from './ReadingPassage';
 export type { ReadingPassageProps } from './ReadingPassage';
 export { QuestionSourceImage } from './QuestionSourceImage';
