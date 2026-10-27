@@ -5,7 +5,7 @@ import type { DailyWordsResponse, WordAnswerResponse, WordQuestion } from '../ap
 import { useApiResource } from '../hooks/useApi.js';
 import { browserTimeZone } from '../presenters/streak.presenter.js';
 import { dailyWordsPath, practiceProgress, questionHeading, wordMeta, nextQuestion } from '../presenters/daily-words.presenter.js';
-import { Box, Text, Button, OptionList, Feedback, ErrorMessage } from './ui';
+import { Box, Text, Button, OptionList, Feedback, ErrorMessage, SpeakButton } from './ui';
 
 type DailyWordsSectionProps = {
   token?: string | null;
@@ -84,7 +84,7 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
       <Box className="daily-words-grid">
         {data.words.map((word) => (
           <Box className="daily-word" key={word.id}>
-            <Text className="daily-word-fr">{word.word}</Text>
+            <Text className="daily-word-fr">{word.word}<SpeakButton text={word.word} /></Text>
             <Text as="small" className="daily-word-meta">{wordMeta(word)}</Text>
             <Text className="daily-word-gloss">{word.gloss}</Text>
             <Text as="small" className="daily-word-example">{word.example_fr}</Text>
