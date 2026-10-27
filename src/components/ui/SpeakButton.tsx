@@ -43,10 +43,15 @@ export function SpeakButton({ text, language = 'fr' }: SpeakButtonProps) {
       if (request === generation.current) setPlaying(false);
     };
     utterance.onerror = (event) => {
-      // A cancelled utterance fires an error too; only a real failure for
-      // the latest request counts, and only while it was the one playing.
-      if (request === generation.current && event.error !== 'canceled' && event.error !== 'interrupted') {
-        setPlaying(false);
+      // Ignore stale requests (e.g. an utterance superseded by a re-tap
+      // on this same button). For the current request, always clear the
+      // playing state — a cancelled/interrupted utterance never fires
+      // onend, so without this the button would stay stuck playing when
+      // another word's speak() cancels it — but only show the failure
+      // text for genuine errors, not for cancellation.
+      if (request !== generation.current) return;
+      setPlaying(false);
+      if (event.error !== 'canceled' && event.error !== 'interrupted') {
         setError(true);
       }
     };
