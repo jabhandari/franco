@@ -4,12 +4,13 @@ import {apiGet,apiPost,getErrorMessage} from '../api/client';
 import type {ReadingStory,StoryActionResult,StoryState,StoryStop} from '../types';
 import {nextStory,storyCtaLabel} from '../presenters/stories.presenter';
 import {splitParagraphs} from '../presenters/read-aloud.presenter';
-import {Box,Button,EmptyState,ErrorMessage,LoadingSpinner,Page,Panel,ReadAloud,StoryAnswerOptions,StoryCoverImage,StoryPath,StoryTrophyShelf,Text} from '../components/ui';
+import {Box,Button,EmptyState,ErrorMessage,Feedback,LoadingSpinner,Page,Panel,ReadAloud,StoryAnswerOptions,StoryCoverImage,StoryPath,StoryTrophyShelf,Text} from '../components/ui';
 
 function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;token:string;onBack:()=>void;onProgress:()=>Promise<void>}) {
   const [story,setStory]=React.useState<ReadingStory|null>(null),[state,setState]=React.useState<StoryState>('current');
   const [answered,setAnswered]=React.useState<string[]>([]),[questionsOpen,setQuestionsOpen]=React.useState(false);
   const [selection,setSelection]=React.useState(''),[feedback,setFeedback]=React.useState<StoryActionResult|null>(null),[error,setError]=React.useState(''),[busy,setBusy]=React.useState(false);
+  const [graded,setGraded]=React.useState<{questionId:string;optionId:string;correct:boolean}|null>(null);
   const [skipConfirm,setSkipConfirm]=React.useState(false),[skipDone,setSkipDone]=React.useState(false);
   const [resetConfirm,setResetConfirm]=React.useState(false);
   function openResetConfirm() {setSkipConfirm(false);setSkipDone(false);setResetConfirm(true);}
@@ -21,15 +22,25 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
     return()=>{active=false;};
   },[id,token]);
   const question=story?.questions.find(q=>!answered.includes(q.id));
-  async function answer() {
-    if(!story || busy) return;
+  // FRA-202: tapping an option grades it instantly — there is no Check
+  // answer step anymore — and, like the Practice page, the question
+  // stays on screen with a big Feedback panel: Correct! + Next question
+  // on a right answer, Not quite. + Retry on a wrong one. Options stay
+  // disabled while the panel is up, so Retry/Next is the way forward.
+  async function answerOption(optionId:string) {
+    if(!story || busy || !question) return;
+    if(graded && graded.questionId===question.id && graded.optionId===optionId && !graded.correct) return;
     setBusy(true);setError('');
     try {
-      const result=await apiPost<StoryActionResult>(`/api/me/stories/${id}/answer`,{version:story.version,question_id:question?.id ?? null,option_id:selection || null},token);
+      const result=await apiPost<StoryActionResult>(`/api/me/stories/${id}/answer`,{version:story.version,question_id:question.id,option_id:optionId},token);
       setFeedback(result);setAnswered(result.answered_question_ids);setState(result.state);
-      if(result.correct) setSelection('');
+      setGraded({questionId:question.id,optionId,correct:result.correct ?? false});
+      setSelection(optionId);
       await onProgress();
     } catch(error) {setError(getErrorMessage(error));} finally {setBusy(false);}
+  }
+  function clearGraded() {
+    setGraded(null);setSelection('');setFeedback(null);
   }
   async function skip() {
     if(!story || busy) return;
@@ -79,11 +90,12 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
       {questionsOpen && <Panel>
         <Text as="h2">Questions · {answered.length}/6 answered</Text>
         <Text>Take as many tries as you need. You can reread the story at any time.</Text>
-        {feedback?.explanation && <Box role="status"><Text>{feedback.explanation}</Text></Box>}
         {question ? <Box>
           <Text as="h3">{question.prompt}</Text>
-          <StoryAnswerOptions options={question.options} selected={selection} disabled={busy} onSelect={setSelection}/>
-          <Button variant="primary" disabled={busy || !selection} onClick={answer}>{busy?'Checking…':'Check answer'}</Button>
+          <StoryAnswerOptions options={question.options} selected={selection} disabled={busy || (graded?.questionId===question.id)} onSelect={answerOption} gradedId={graded && graded.questionId===question.id ? graded.optionId : null} gradedCorrect={graded?.correct ?? false}/>
+          {graded && graded.questionId===question.id && (graded.correct
+            ? <><Feedback tone="correct" title="Correct!" message={feedback?.explanation} /><Box className="story-reader-actions"><Button variant="primary" onClick={clearGraded}>{answered.length>=6 ? 'Finish' : 'Next question'}</Button></Box></>
+            : <Feedback tone="incorrect" title="Not quite." message={feedback?.explanation} onRetry={clearGraded} retryLabel="Retry" />)}
         </Box> : <><Text as="strong">All six questions answered. Well done!</Text><Box className="story-reader-actions"><Button variant="primary" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button></Box></>}
         {state!=='completed' && <Box className="story-reader-actions"><Button variant="text" icon={SkipForward} onClick={()=>setSkipConfirm(true)}>Skip questions</Button>{answered.length>0 && <Button variant="text" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button>}</Box>}
       </Panel>}
