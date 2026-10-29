@@ -53,7 +53,6 @@ A learner places themselves with a short quiz, works through structured lessons,
 
 ![A lesson page](docs/screenshots/learn-redesign/lesson-light.png)
 
-![A lesson on mobile](docs/screenshots/learn-redesign/lesson-phone-light.png)
 
 #### Practice
 
@@ -63,7 +62,6 @@ Multiple choice, word order, spelling/dictation, listening, writing, speaking, a
 
 ![Practice instant feedback](docs/screenshots/fra-164/after/light-mcq-feedback.png)
 
-![Practice on mobile](docs/screenshots/fra-164/after/light-mcq-feedback-mobile.png)
 
 ![Speaking practice](docs/screenshots/fra-164/after/light-speaking.png)
 
@@ -148,7 +146,8 @@ npm run build
 
 Made with ❤️ by:
 
-- **Juhi Bhandari** ([@jabhandari](https://github.com/jabhandari)) — creator, built Franco as part of her own French learning for TCF Canada
-- **Samyak** ([@Samyakk123](https://github.com/Samyakk123)) — collaborator and reviewer, UI-boundary check, redesign foundation, shared agent workflow
+- **Samyak** ([@Samyakk123](https://github.com/Samyakk123))
+- **Juhi Bhandari** ([@jabhandari](https://github.com/jabhandari))
+
 
 *Bonne chance — et bon apprentissage !* 🇫🇷
