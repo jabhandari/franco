@@ -881,8 +881,11 @@ html[data-theme="light"] .sidebar:hover { box-shadow:14px 0 36px color-mix(in sr
 .mcq-feedback { display:grid; gap:3px; margin-top:3px; padding:11px 13px; border-radius:10px; font-size: var(--text-13); }
 .mcq-feedback.correct { background:color-mix(in srgb, var(--palette-teal) 16%, transparent); color:var(--palette-teal-soft); }
 .mcq-feedback.incorrect { background:color-mix(in srgb, var(--palette-red) 16%, transparent); color:var(--palette-sand); }
-.retry-button { width:max-content; margin-top:5px; padding:7px 11px; border:1px solid currentColor; border-radius:8px; background:transparent; color:inherit; font-size: var(--text-12); font-weight:800; cursor:pointer; }
+.retry-button { display:inline-flex; align-items:center; gap:6px; width:max-content; margin-top:5px; padding:7px 11px; border:1px solid currentColor; border-radius:8px; background:transparent; color:inherit; font-size: var(--text-12); font-weight:800; cursor:pointer; }
 .retry-button:hover { background:color-mix(in srgb, var(--palette-white) 10%, transparent); }
+/* Wrong-answer retry: own row, centered — same treatment in every
+   context (practice page used to be the only one that centered it). */
+.mcq-feedback .retry-button { grid-column:1/-1; justify-self:center; margin:0; padding:10px 13px; border-radius:10px; }
 html[data-theme="light"] .mcq-options button { background:var(--palette-white); border-color:var(--palette-teal-soft); color:var(--palette-navy-soft); }
 html[data-theme="light"] .session-toolbar { color:var(--palette-slate); }
 html[data-theme="light"] .reset-button { border-color:var(--palette-teal-soft); color:var(--palette-teal-deep); }
@@ -3170,7 +3173,6 @@ html[data-theme] .practice-page .mcq-options button.incorrect, html[data-theme] 
 .mcq-feedback-copy > strong { font-size:var(--text-16); }
 .mcq-feedback-copy > span { color:inherit; font-size:var(--text-14); font-weight:500; text-transform:none; }
 .mcq-feedback-copy > span strong { color:inherit; }
-.practice-page .mcq-feedback .retry-button, .learn-lesson-page .mcq-feedback .retry-button { grid-column:1/-1; justify-self:center; margin:0; padding:10px 13px; border-radius:10px; }
 .practice-page .mcq-feedback .retry-button:hover, .learn-lesson-page .mcq-feedback .retry-button:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
 .practice-page .practice-response-panel { display:grid; gap:18px; width:100%; padding:clamp(17px,2vw,26px); border:1px solid var(--color-border); border-radius:20px; background:var(--practice-choice); }
 .practice-page .practice-response-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 16px; }
@@ -3263,7 +3265,7 @@ html:not([data-theme="light"]) .practice-hero-tile.tile-three { background:#276d
 @media(max-width:900px) { .practice-hero { grid-template-columns:1fr 180px; } .practice-hero-art { transform:scale(.78); transform-origin:center; } .practice-level-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:680px) {
   .mcq-feedback { grid-template-columns:42px minmax(0,1fr); }
-  .mcq-feedback .retry-button { grid-column:2; justify-self:start; }
+  .mcq-feedback .retry-button { grid-column:1/-1; justify-self:center; }
   .practice-hero { grid-template-columns:1fr; min-height:0; padding:32px 24px; }
   .practice-hero-art { position:absolute; right:-48px; bottom:-77px; opacity:.18; }
   .practice-hero-copy { padding-right:35px; }
@@ -3274,7 +3276,6 @@ html:not([data-theme="light"]) .practice-hero-tile.tile-three { background:#276d
   .practice-skill-grid,.practice-level-grid,html[data-theme] .practice-page .mcq-options, html[data-theme] .learn-lesson-page .mcq-options { grid-template-columns:1fr; }
   .practice-page .skill-card { min-height:205px; }
   .practice-page .mcq-feedback, .learn-lesson-page .mcq-feedback { grid-template-columns:42px minmax(0,1fr); }
-  .practice-page .mcq-feedback .retry-button, .learn-lesson-page .mcq-feedback .retry-button { grid-column:1/-1; justify-self:center; }
   .practice-page .answer-recording-row { align-items:stretch; flex-direction:column; }
   .practice-page .answer-recording-row > .text-button { align-self:flex-start; }
   .practice-recording-live { align-items:stretch; flex-direction:column; }
