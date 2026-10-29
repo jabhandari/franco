@@ -43,6 +43,18 @@ Local preview does not run Cloudflare's routing engine. Verify the deployed
 `/welcome`, `/welcome/`, and an app deep link after deployment; the checked-in
 `_redirects` explicitly preserves the SPA catch-all.
 
+## Production routing lesson (2026-10-28 hotfix)
+
+Do NOT add `/welcome /welcome.html 200` rewrites to `_redirects`. On
+Cloudflare Pages that loops: Pages redirects `/welcome.html` to the clean
+`/welcome`, and the rewrite sends `/welcome` back to `/welcome.html`
+(50-redirect loop, verified live). Pages already serves `welcome.html`
+for the clean `/welcome` URL natively — the same behaviour the Google
+verification file showed (`/google….html` redirects to its clean URL and
+serves the file). The vite-preview middleware for `/welcome/` stays:
+local preview does not do Pages' native `.html` serving, so preview
+still needs its rewrite.
+
 ## Google Search Console verification (do not remove)
 
 The `https://franco-dsh.pages.dev/` URL-prefix property is verified two ways,
