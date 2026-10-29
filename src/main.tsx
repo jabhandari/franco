@@ -62,7 +62,7 @@ declare module 'next-themes' {
 // auth gate, router, and nav all speak it, so a bad view id is a type
 // error, not a silent blank page.
 type ViewId = 'practice' | 'home' | 'learn' | 'placement' | 'session' | 'past' | 'progress' | 'conversation' | 'review' | 'profile' | 'question-types' | 'puzzles' | 'stories' | 'race' | 'pronunciation-spike' | 'words';
-const authViewFromPath = (): AuthMode => window.location.pathname === '/reset-password' ? 'reset' : window.location.pathname === '/verify-email' ? 'verify' : window.location.pathname === '/forgot-password' ? 'forgot' : 'login';
+const authViewFromPath = (): AuthMode => window.location.pathname === '/signup' ? 'signup' : window.location.pathname === '/reset-password' ? 'reset' : window.location.pathname === '/verify-email' ? 'verify' : window.location.pathname === '/forgot-password' ? 'forgot' : 'login';
 
 type NavItem = {
   id: ViewId;
@@ -341,7 +341,7 @@ function App(): React.JSX.Element {
   }
 
   if (!session || ['forgot','reset','verify'].includes(authView)) {
-    return <AuthScreen mode={authView} onModeChange={(mode) => {setAuthMode(mode);setError(''); const path = mode === 'forgot' ? '/forgot-password' : mode === 'reset' ? '/reset-password' : mode === 'verify' ? '/verify-email' : '/'; window.history.pushState({},'',path); }} onSubmit={handleAuthSubmit} loading={loading} error={error} onPasswordReset={handlePasswordReset} />;
+    return <AuthScreen mode={authView} onModeChange={(mode) => {setAuthMode(mode);setError(''); const path = mode === 'forgot' ? '/forgot-password' : mode === 'reset' ? '/reset-password' : mode === 'verify' ? '/verify-email' : mode === 'signup' ? '/signup' : '/'; window.history.pushState({},'',path); }} onSubmit={handleAuthSubmit} loading={loading} error={error} onPasswordReset={handlePasswordReset} />;
   }
 
   return (

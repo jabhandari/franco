@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /
+Allow: /welcome$
+Allow: /welcome/$
+Allow: /favicon.svg$
+Allow: /og-image.png$
+Allow: /google40822604564e2892.html$
+Allow: /sitemap.xml$
+Allow: /robots.txt$
+
+Sitemap: https://franco-dsh.pages.dev/sitemap.xml
