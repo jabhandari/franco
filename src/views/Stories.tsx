@@ -1,5 +1,5 @@
 import React from 'react';
-import {ArrowLeft,BookOpen,Compass,SkipForward,Sparkles,ArrowRight,BookMarked} from 'lucide-react';
+import {ArrowLeft,BookOpen,Compass,RotateCcw,SkipForward,Sparkles,ArrowRight,BookMarked} from 'lucide-react';
 import {apiGet,apiPost,getErrorMessage} from '../api/client';
 import type {ReadingStory,StoryActionResult,StoryState,StoryStop} from '../types';
 import {nextStory,storyCtaLabel} from '../presenters/stories.presenter';
@@ -10,6 +10,8 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
   const [answered,setAnswered]=React.useState<string[]>([]),[questionsOpen,setQuestionsOpen]=React.useState(false);
   const [selection,setSelection]=React.useState(''),[feedback,setFeedback]=React.useState<StoryActionResult|null>(null),[error,setError]=React.useState(''),[busy,setBusy]=React.useState(false);
   const [skipConfirm,setSkipConfirm]=React.useState(false),[skipDone,setSkipDone]=React.useState(false);
+  const [resetConfirm,setResetConfirm]=React.useState(false);
+  function openResetConfirm() {setSkipConfirm(false);setSkipDone(false);setResetConfirm(true);}
   React.useEffect(()=>{
     let active=true;
     apiGet<{story:ReadingStory;state:StoryState}>(`/api/me/stories/${id}`,token).then(data=>{if(active){setStory(data.story);setAnswered(data.story.answered_question_ids);setState(data.state);}}).catch(error=>{if(active) setError(getErrorMessage(error));});
@@ -32,6 +34,15 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
     try {
       const result=await apiPost<StoryActionResult>(`/api/me/stories/${id}/skip`,{version:story.version},token);
       setState(result.state);setAnswered(result.answered_question_ids);setSkipConfirm(false);setSkipDone(true);
+      await onProgress();
+    } catch(error) {setError(getErrorMessage(error));} finally {setBusy(false);}
+  }
+  async function reset() {
+    if(!story || busy) return;
+    setBusy(true);setError('');
+    try {
+      const result=await apiPost<StoryActionResult>(`/api/me/stories/${id}/reset`,{version:story.version},token);
+      setAnswered(result.answered_question_ids);setState(result.state);setSelection('');setFeedback(null);setSkipDone(false);setResetConfirm(false);setQuestionsOpen(true);
       await onProgress();
     } catch(error) {setError(getErrorMessage(error));} finally {setBusy(false);}
   }
@@ -58,6 +69,7 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
       </Box>
       {skipDone ? <Panel><Text as="h2">Questions skipped</Text><Text>No problem — this story stays on your path. Open it again whenever you want the questions.</Text><Button variant="primary" icon={Compass} onClick={onBack}>Explore the path</Button></Panel>
       : skipConfirm ? <Panel><Text as="h2">Skip the questions for this story?</Text><Text>The story stays on your path and you can answer the questions any time. Any answers you have already given are kept.</Text><Box className="story-reader-actions"><Button variant="primary" icon={SkipForward} disabled={busy} onClick={skip}>{busy?'Skipping…':'Skip questions'}</Button><Button variant="text" disabled={busy} onClick={()=>setSkipConfirm(false)}>Keep answering</Button></Box></Panel>
+      : resetConfirm ? <Panel><Text as="h2">Retry the questions for this story?</Text><Text>Your answers and the completed status will be cleared, and you can answer all six questions again from the start.</Text><Box className="story-reader-actions"><Button variant="primary" icon={RotateCcw} disabled={busy} onClick={reset}>{busy?'Resetting…':'Reset questions'}</Button><Button variant="text" disabled={busy} onClick={()=>setResetConfirm(false)}>Keep my answers</Button></Box></Panel>
       : <>
       {!questionsOpen && <Box className="story-reader-actions"><Button variant="primary" icon={BookOpen} onClick={()=>setQuestionsOpen(true)}>Continue to 6 questions</Button>{state!=='completed' && <Button variant="text" icon={SkipForward} onClick={()=>setSkipConfirm(true)}>Skip questions</Button>}</Box>}
       {questionsOpen && <Panel>
@@ -68,11 +80,11 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
           <Text as="h3">{question.prompt}</Text>
           <StoryAnswerOptions options={question.options} selected={selection} disabled={busy} onSelect={setSelection}/>
           <Button variant="primary" disabled={busy || !selection} onClick={answer}>{busy?'Checking…':'Check answer'}</Button>
-        </Box> : <Text as="strong">All six questions answered. Well done!</Text>}
-        {state!=='completed' && <Button variant="text" icon={SkipForward} onClick={()=>setSkipConfirm(true)}>Skip questions</Button>}
+        </Box> : <><Text as="strong">All six questions answered. Well done!</Text><Box className="story-reader-actions"><Button variant="primary" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button></Box></>}
+        {state!=='completed' && <Box className="story-reader-actions"><Button variant="text" icon={SkipForward} onClick={()=>setSkipConfirm(true)}>Skip questions</Button>{answered.length>0 && <Button variant="text" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button>}</Box>}
       </Panel>}
       </>}
-      {state==='completed' && <Panel><Text as="h2">Story completed</Text><Text>Your progress is saved to your account. Choose any story to read next.</Text><Button variant="primary" icon={Compass} onClick={onBack}>Explore the path</Button></Panel>}
+      {state==='completed' && !resetConfirm && <Panel><Text as="h2">Story completed</Text><Text>Your progress is saved to your account. Choose any story to read next.</Text><Box className="story-reader-actions"><Button variant="primary" icon={Compass} onClick={onBack}>Explore the path</Button><Button variant="text" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button></Box></Panel>}
     </>}
   </Box>;
 }

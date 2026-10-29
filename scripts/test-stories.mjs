@@ -62,5 +62,24 @@ assert.equal((await service.act('fresh',mid.id,'skip',{version:mid.version+1})).
 assert.equal((await service.act('fresh',last.id,'answer',{version:last.version+1})).status,409);
 assert.equal((await service.act('fresh',last.id,'answer',{version:last.version,question_id:'absent',option_id:'a'})).status,400);
 assert.equal((await answer('missing',last,q)).status,401);
+// FRA-199: resetting a completed story clears its answers and completion,
+// so the learner can answer all six questions again.
+const resetDone=await service.act('fresh',last.id,'reset',{version:last.version});
+assert.equal(resetDone.status,200);assert.equal(resetDone.body.state,'current');assert.deepEqual(resetDone.body.answered_question_ids,[]);
+path=(await service.list('fresh')).body.stories;assert.equal(path[49].state,'current');assert.equal(path[49].answered,0);
+assert.equal((await service.detail('fresh',last.id)).body.state,'current');
+for(const question of last.questions) await answer('fresh',last,question);
+assert.equal((await service.list('fresh')).body.stories[49].state,'completed');
+// Resetting a partially answered, skipped story clears its answers too.
+assert.equal((await answer('fresh',mid,mid.questions[0])).body.answered_question_ids.length,1);
+const resetMid=await service.act('fresh',mid.id,'reset',{version:mid.version});
+assert.equal(resetMid.status,200);assert.equal(resetMid.body.state,'current');assert.deepEqual(resetMid.body.answered_question_ids,[]);
+assert.equal((await service.detail('fresh',mid.id)).body.state,'current');
+assert.equal((await service.act('fresh','story-99','reset',{version:1})).status,404);
+assert.equal((await service.act('fresh',last.id,'reset',{version:last.version+1})).status,409);
+// Another learner resetting the same story does not touch fresh's progress.
+const resetOther=await service.act('other',last.id,'reset',{version:last.version});
+assert.equal(resetOther.status,200);assert.deepEqual(resetOther.body.answered_question_ids,[]);
+assert.equal((await service.list('fresh')).body.stories[49].state,'completed');
 assert.ok(commits>0 && rollbacks>0);
-console.log('Stories: story 50 first, out-of-order completion, retries, idempotence, saved legacy progress, question skips, user isolation, private keys, shuffled options and input guards passed.');
+console.log('Stories: story 50 first, out-of-order completion, retries, idempotence, saved legacy progress, question skips, question resets, user isolation, private keys, shuffled options and input guards passed.');

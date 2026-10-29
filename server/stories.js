@@ -35,7 +35,7 @@ export function createStoryService(pool,loadCatalog=loadStoryCatalog) {
       return {status:200,body:{story:safeStory(catalog.find(s=>s.id===id),progress.find(p=>p.story_id===id)),state:node.state}};
     },
     async act(userId,id,action,input) {
-      if(!input || !Number.isInteger(input.version)) return failure(400,'A story version is required.');
+      if(!input || !Number.isInteger(input.version) || input.version<1) return failure(400,'A story version is required.');
       const client=await pool.connect();
       try {
         await client.query('BEGIN');
@@ -59,6 +59,11 @@ export function createStoryService(pool,loadCatalog=loadStoryCatalog) {
           // Skipping the questions is a reading-session exit, not progress:
           // saved answers are kept and a completed story stays completed.
           if(state!=='completed') state='skipped';
+        } else if(action==='reset') {
+          // FRA-199: the learner starts the questions over. Clears every
+          // saved answer and returns the story to 'current' — including a
+          // completed story, which is exactly the point of retrying.
+          answered.clear();state='current';
         } else return await stop(400,'Unsupported story action.');
         await client.query(`INSERT INTO learner_story_progress(user_id,story_id,version,state,answered_question_ids) VALUES($1,$2,$3,$4,$5)
           ON CONFLICT(user_id,story_id) DO UPDATE SET version=EXCLUDED.version,state=EXCLUDED.state,answered_question_ids=EXCLUDED.answered_question_ids,updated_at=NOW()`,[userId,id,story.version,state,[...answered]]);
