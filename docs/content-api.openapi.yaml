@@ -6,6 +6,78 @@ info:
 servers:
   - url: https://franco.example.com
 paths:
+  /api/me/session-plan:
+    get:
+      summary: Read the adaptive session queue, optionally varying its exam-practice stage
+      description: >-
+        examVariant changes accent/context selection only in the exam-practice
+        stage. It does not create a timed mock exam or change exam identity.
+        Missing regional content yields an empty exam-practice stage.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - in: query
+          name: section
+          schema: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        - in: query
+          name: examVariant
+          schema: { type: string, enum: [france, quebec, mixed] }
+      responses:
+        '200':
+          description: Adaptive queue; variant fields appear only when explicitly requested
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  section: { type: string }
+                  queue: { type: array, items: { type: object } }
+                  reviewsDue: { type: integer }
+                  estimatedMinutes: { type: integer }
+                  message: { type: string }
+                  examVariant: { type: string, enum: [france, quebec, mixed] }
+                  examVariantScope: { type: string, const: exam-practice }
+                  examPracticeCount: { type: integer }
+                  scoreDisclaimer: { type: string }
+        '400': { description: Invalid examVariant }
+        '401': { description: Authentication required }
+  /api/me/session-plan/{level}:
+    get:
+      summary: Read the adaptive session queue for one level, optionally varying its exam-practice stage
+      description: >-
+        Same operation as /api/me/session-plan, with the level in the path
+        instead of the section query parameter. The path level takes
+        precedence over any section query parameter. examVariant changes
+        accent/context selection only in the exam-practice stage. It does
+        not create a timed mock exam or change exam identity. Missing
+        regional content yields an empty exam-practice stage.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - in: path
+          name: level
+          required: true
+          schema: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        - in: query
+          name: examVariant
+          schema: { type: string, enum: [france, quebec, mixed] }
+      responses:
+        '200':
+          description: Adaptive queue; variant fields appear only when explicitly requested
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  section: { type: string }
+                  queue: { type: array, items: { type: object } }
+                  reviewsDue: { type: integer }
+                  estimatedMinutes: { type: integer }
+                  message: { type: string }
+                  examVariant: { type: string, enum: [france, quebec, mixed] }
+                  examVariantScope: { type: string, const: exam-practice }
+                  examPracticeCount: { type: integer }
+                  scoreDisclaimer: { type: string }
+        '400': { description: Invalid examVariant }
+        '401': { description: Authentication required }
   /api/me/learn/progress:
     get:
       summary: Read this learner's subtopic progress for one level

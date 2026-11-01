@@ -1,5 +1,6 @@
 import { DIALECT_VARIANTS, learnerVariant, dialectPredicate, variantExposure, attachContentTags } from './dialects.js';
 import { reviewContentItem } from './linked-audio-editorial.js';
+import { validExamVariant, examRegionWhere, loadExamVariant } from './exam-variant.js';
 import { getLearnProgress, saveLearnProgress } from './learn-progress.js';
 import { createStoryService } from './stories.js';
 import { createWordsOfDayService } from './words-of-day.js';
@@ -132,7 +133,7 @@ async function attachDrillChoices(drills, level) {
   }
 }
 
-async function buildSessionPlan(userId, level) {
+async function buildSessionPlan(userId, level, examVariant = null) {
   const dialect = dialectPredicate(await learnerVariant(query, userId));
   const queue = [];
   // 1. Due SM-2 reviews.
@@ -182,20 +183,30 @@ async function buildSessionPlan(userId, level) {
   for (const row of weak) { if (!seen.has(row.id)) { seen.add(row.id); queue.push(shapeContentItem(row, 'weak', weakMedia)); } }
 
   // 4. Exam practice (authored QCMs at level, not yet attempted).
-  const exam = await query(
-    `SELECT id, exam_name, cefr_section, skill, prompt, context, choices_json
-     FROM exam_questions
-     WHERE cefr_section = ?
-       AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_kind = 'exam_question' AND a.legacy_ref = exam_questions.id)
-     ORDER BY skill, external_id LIMIT 6`,
-    [level, userId]
-  );
-  for (const q of exam) {
-    queue.push({
-      queue_kind: 'exam', item_kind: 'exam_question', id: q.id, level: q.cefr_section,
-      type: 'multiple_choice', skill: q.skill, title: q.exam_name, prompt: q.prompt, context: q.context,
-      choices: normalizeChoices(q.choices_json), media: [],
-    });
+  if (examVariant) {
+    const regional = await loadExamVariant(examVariant, (region, limit) => sessionContentItems(
+      `i.cefr_level = ? AND i.status IN ${USABLE_STATUSES} AND ${examRegionWhere()}
+       AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_id = i.id)
+       AND NOT (i.id = ANY(?))`,
+      [level, region, region, userId, queue.filter((entry) => entry.item_kind === 'content_item').map((entry) => entry.id)], 'i.external_id, i.id', limit
+    ));
+    for (const row of regional.items) queue.push(shapeContentItem(row, 'exam', regional.mediaByItem));
+  } else {
+    const exam = await query(
+      `SELECT id, exam_name, cefr_section, skill, prompt, context, choices_json
+       FROM exam_questions
+       WHERE cefr_section = ?
+         AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_kind = 'exam_question' AND a.legacy_ref = exam_questions.id)
+       ORDER BY skill, external_id LIMIT 6`,
+      [level, userId]
+    );
+    for (const q of exam) {
+      queue.push({
+        queue_kind: 'exam', item_kind: 'exam_question', id: q.id, level: q.cefr_section,
+        type: 'multiple_choice', skill: q.skill, title: q.exam_name, prompt: q.prompt, context: q.context,
+        choices: normalizeChoices(q.choices_json), media: [],
+      });
+    }
   }
 
   // 5. Extra legacy drills (UD-generated; deprecated track, kept for practice volume).
@@ -223,7 +234,9 @@ async function buildSessionPlan(userId, level) {
 
   return {
     section: level,
-    reviewsDue: Number((await query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id WHERE s.user_id=? AND s.due_at<=NOW() AND i.status='published' AND ${dialect}`,[userId]))[0].count),
+    ...(examVariant ? { examVariant, examPracticeCount: queue.filter((entry) => entry.queue_kind === 'exam').length,
+      examVariantScope: 'exam-practice', scoreDisclaimer: 'Practice-grade only; not an official exam score.' } : {}),
+    reviewsDue: Number((await query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id WHERE s.user_id=? AND s.due_at<=NOW() AND i.status='published'`,[userId]))[0].count),
     queue,
     estimatedMinutes: Math.max(2, Math.round(queue.length * 1.2)),
     message: 'Adaptive queue: due reviews, then new items at your level, then weak concepts, exam practice, and drills.',
@@ -806,7 +819,7 @@ async function main() {
               const concepts = weak.length ? weak : await query("SELECT id,slug,title,description,level_code,metadata_json FROM concepts WHERE level_code=? AND status='active' ORDER BY list_order NULLS LAST,title,id LIMIT 8", [level]);
               return json(res, 200, conversationScenario(concepts,pick,weak.length > 0));
             }
-            if (req.method === 'GET' && (u.pathname === '/api/me/session-plan' || /^\/api\/me\/session-plan\/(A1|A2|B1|B2|C1|C2)$/i.test(u.pathname))) { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const pathSection = u.pathname.match(/session-plan\/(A1|A2|B1|B2|C1|C2)$/i)?.[1]; const profile = (await query('SELECT current_level FROM learner_profiles WHERE user_id=?', [x.id]))[0]; const level = (pathSection || u.searchParams.get('section') || profile?.current_level || 'A1').toUpperCase(); return json(res, 200, await buildSessionPlan(x.id, level)); }
+            if (req.method === 'GET' && (u.pathname === '/api/me/session-plan' || /^\/api\/me\/session-plan\/(A1|A2|B1|B2|C1|C2)$/i.test(u.pathname))) { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const pathSection = u.pathname.match(/session-plan\/(A1|A2|B1|B2|C1|C2)$/i)?.[1]; const profile = (await query('SELECT current_level FROM learner_profiles WHERE user_id=?', [x.id]))[0]; const level = (pathSection || u.searchParams.get('section') || profile?.current_level || 'A1').toUpperCase(); const examVariant = u.searchParams.get('examVariant'); if (examVariant !== null && !validExamVariant(examVariant)) return json(res, 400, { error: 'examVariant must be france, quebec, or mixed.' }); return json(res, 200, await buildSessionPlan(x.id, level, examVariant)); }
             return json(res, 404, { error: 'Not found.' });
         } catch (e) { console.error(e); return json(res, 500, { error: e.message }); }
     }).listen(PORT, HOST, () => console.log(`Franco API listening on http://${HOST}:${PORT}`));
