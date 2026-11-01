@@ -1,4 +1,5 @@
 import { DIALECT_VARIANTS, learnerVariant, dialectPredicate, variantExposure, attachContentTags } from './dialects.js';
+import { reviewContentItem } from './linked-audio-editorial.js';
 import { getLearnProgress, saveLearnProgress } from './learn-progress.js';
 import { createStoryService } from './stories.js';
 import { createWordsOfDayService } from './words-of-day.js';
@@ -427,7 +428,7 @@ async function main() {
             if (req.method === 'POST' && u.pathname === '/api/content/v1/batches') { const b = await body(req); if (b && b.auto_publish === true && !(await apiKey(req, 'content:review'))) return json(res, 403, { error: 'auto_publish requires the content:review scope.' }); const result = await ingestBatch(b); return json(res, result.status, result.body); }
             const itemMatch = u.pathname.match(/^\/api\/content\/v1\/items\/([^/]+)(?:\/(approve|reject|publish))?$/);
             if (req.method === 'GET' && itemMatch) { const rows = await query('SELECT i.*,r.revision,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=?', [itemMatch[1]]); return rows[0] ? json(res, 200, rows[0]) : json(res, 404, { error: 'Content item not found.' }); }
-            if (req.method === 'POST' && itemMatch?.[2]) { const action = itemMatch[2]; const status = action === 'approve' ? 'approved' : action === 'publish' ? 'published' : 'rejected'; const rows = await query('UPDATE content_items SET status=?,updated_at=NOW() WHERE id=? RETURNING id,status', [status, itemMatch[1]]); if (!rows[0]) return json(res, 404, { error: 'Content item not found.' }); await query('INSERT INTO content_reviews(id,item_id,action,reviewer,note) VALUES(?,?,?,?,?)', [randomUUID(), itemMatch[1], action, 'content-api-key', (await body(req)).note ?? null]); return json(res, 200, rows[0]); }
+            if (req.method === 'POST' && itemMatch?.[2]) { const result = await reviewContentItem(query, itemMatch[1], itemMatch[2], (await body(req)).note); return json(res, result.status, result.body); }
             const reportMatch = u.pathname.match(/^\/api\/content\/v1\/items\/([^/]+)\/report$/);
             if (req.method === 'POST' && reportMatch) {
               const viewer = await user(req);

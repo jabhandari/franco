@@ -1,3 +1,4 @@
+import { linkedAudioErrors } from './linked-audio-editorial.js';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -78,6 +79,7 @@ function validateItem(item, index, errors) {
     if (item.prompt !== item.response.expected) errors.push(issue(`${p}.prompt`, 'Read aloud prompt must be the exact text to speak'));
   }
   if (['listening', 'speaking', 'listen_repeat'].includes(item.type) && (!Array.isArray(item.media) || !item.media.some(media => media.kind === 'audio'))) errors.push(issue(`${p}.media`, `${item.type} requires an audio media reference`));
+  if (Array.isArray(item.tags) && Array.isArray(item.media)) for (const message of linkedAudioErrors(item)) errors.push(issue(`${p}.metadata.linked_audio`, message));
   for (const field of ['concepts', 'tags']) if (item[field] !== undefined && (!Array.isArray(item[field]) || item[field].some(x => typeof x !== 'string' || !x.trim()))) errors.push(issue(`${p}.${field}`, 'must be an array of non-empty strings'));
   if (item.media !== undefined && (!Array.isArray(item.media) || item.media.some(m => !isObject(m) || typeof m.url !== 'string' || !['audio', 'image', 'video', 'document'].includes(m.kind)))) errors.push(issue(`${p}.media`, 'contains invalid media reference'));
 }

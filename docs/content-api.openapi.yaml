@@ -698,11 +698,15 @@ paths:
       responses: { '200': { description: Matching items and the total across all pages } }
   /api/content/v1/items/{id}/{action}:
     post:
+      description: Requires content:review. Approve and publish revalidate individual linked Québec audio licences against the stored current revision and media URLs; unverified licences return 422 without changing status. Reject remains available.
       security: [{ ContentApiKey: [] }]
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
         - { name: action, in: path, required: true, schema: { type: string, enum: [approve, reject, publish] } }
-      responses: { '200': { description: Updated content status } }
+      responses:
+        '200': { description: Updated content status }
+        '404': { description: Content item not found }
+        '422': { description: Linked audio editorial validation failed; status unchanged }
 components:
   securitySchemes:
     LearnerSession:
