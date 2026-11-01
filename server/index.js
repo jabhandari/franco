@@ -1,3 +1,4 @@
+import { DIALECT_VARIANTS, learnerVariant, dialectPredicate, variantExposure, attachContentTags } from './dialects.js';
 import { getLearnProgress, saveLearnProgress } from './learn-progress.js';
 import { createStoryService } from './stories.js';
 import { createWordsOfDayService } from './words-of-day.js';
@@ -99,6 +100,7 @@ function shapeContentItem(row, queueKind, mediaByItem) {
   const entry = {
     external_id: row.external_id, queue_kind: queueKind, item_kind: 'content_item', id: row.id,
     level: row.cefr_level, type: row.item_type,
+    tags: row.tags || [],
     title: row.title, prompt: row.prompt, instructions: row.instructions, context: row.context,
     media: mediaByItem[row.id] || [],
     evaluation_mode: ev.mode || null,
@@ -130,6 +132,7 @@ async function attachDrillChoices(drills, level) {
 }
 
 async function buildSessionPlan(userId, level) {
+  const dialect = dialectPredicate(await learnerVariant(query, userId));
   const queue = [];
   // 1. Due SM-2 reviews.
   const mediaByItem = {};
@@ -139,7 +142,7 @@ async function buildSessionPlan(userId, level) {
      FROM learner_item_state s
      JOIN content_items i ON i.id = s.item_id
      JOIN content_revisions r ON r.item_id = i.id AND r.revision = i.current_revision
-     WHERE s.user_id = ? AND s.due_at <= NOW() AND i.status IN ${USABLE_STATUSES}
+     WHERE s.user_id = ? AND s.due_at <= NOW() AND i.status IN ${USABLE_STATUSES} AND ${dialect}
      ORDER BY s.due_at LIMIT 10`,
     [userId]
   );
@@ -151,7 +154,7 @@ async function buildSessionPlan(userId, level) {
 
   // 2. New items at the learner's level (never attempted).
   const fresh = await sessionContentItems(
-    `i.cefr_level = ? AND i.status IN ${USABLE_STATUSES} AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_id = i.id)`,
+    `i.cefr_level = ? AND i.status IN ${USABLE_STATUSES} AND ${dialect} AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_id = i.id)`,
     [level, userId], `${STATUS_ORDER}, i.difficulty_score NULLS LAST, i.created_at`, 12
   );
   for (const row of fresh.items) queue.push(shapeContentItem(row, 'new', fresh.mediaByItem));
@@ -164,7 +167,7 @@ async function buildSessionPlan(userId, level) {
      JOIN content_concepts cc ON cc.concept_id = m.concept_id
      JOIN content_items i ON i.id = cc.item_id
      JOIN content_revisions r ON r.item_id = i.id AND r.revision = i.current_revision
-     WHERE m.user_id = ? AND m.mastery < 0.4 AND i.cefr_level = ? AND i.status IN ${USABLE_STATUSES}
+     WHERE m.user_id = ? AND m.mastery < 0.4 AND i.cefr_level = ? AND i.status IN ${USABLE_STATUSES} AND ${dialect}
        AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_id = i.id)
      ORDER BY m.mastery ASC, ${STATUS_ORDER} LIMIT 6`,
     [userId, level, userId]
@@ -219,7 +222,7 @@ async function buildSessionPlan(userId, level) {
 
   return {
     section: level,
-    reviewsDue: Number((await query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id WHERE s.user_id=? AND s.due_at<=NOW() AND i.status='published'`,[userId]))[0].count),
+    reviewsDue: Number((await query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id WHERE s.user_id=? AND s.due_at<=NOW() AND i.status='published' AND ${dialect}`,[userId]))[0].count),
     queue,
     estimatedMinutes: Math.max(2, Math.round(queue.length * 1.2)),
     message: 'Adaptive queue: due reviews, then new items at your level, then weak concepts, exam practice, and drills.',
@@ -254,7 +257,7 @@ async function ingestBatch(batch) {
     await query('INSERT INTO content_revisions(item_id,revision,batch_id,title,prompt,instructions,context,response_json,evaluation_json,metadata_json) VALUES(?,?,?,?,?,?,?,?,?,?)', [itemId, 1, batchId, item.title ?? null, item.prompt, item.instructions ?? null, item.context ?? null, JSON.stringify(item.response), JSON.stringify(item.evaluation), JSON.stringify(item.metadata ?? {})]);
     if (itemStatus === 'published') await query('INSERT INTO content_reviews(id,item_id,action,reviewer,note) VALUES(?,?,?,?,?)', [randomUUID(), itemId, 'publish', 'auto-publish', 'Auto-published trusted batch']);
     for (const [index, slug] of (item.concepts ?? []).entries()) { const conceptId = (await query('SELECT id FROM concepts WHERE slug=?', [slug]))[0].id; await query('INSERT INTO content_concepts(item_id,concept_id,is_primary,weight) VALUES(?,?,?,?) ON CONFLICT(item_id,concept_id) DO UPDATE SET is_primary=EXCLUDED.is_primary,weight=EXCLUDED.weight', [itemId, conceptId, index === 0, index === 0 ? 1 : 0.5]); }
-    for (const label of item.tags ?? []) { const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); const tagId = createHash('sha256').update(`tag:${slug}`).digest('hex'); await query('INSERT INTO tags(id,slug,label) VALUES(?,?,?) ON CONFLICT(slug) DO NOTHING', [tagId, slug, label]); await query('INSERT INTO content_tags(item_id,tag_id) VALUES(?,?) ON CONFLICT DO NOTHING', [itemId, tagId]); }
+    await attachContentTags(query, itemId, item.tags);
     for (const media of item.media ?? []) await query('INSERT INTO media_assets(id,item_id,kind,url,duration_seconds,transcript,checksum) VALUES(?,?,?,?,?,?,?)', [randomUUID(), itemId, media.kind, media.url, media.duration_seconds ?? null, media.transcript ?? null, media.checksum ?? null]);
     if (candidate && candidate.score >= 0.85) { const pair = [itemId, candidate.id].sort(); await query('INSERT INTO content_duplicates(id,item_id,candidate_item_id,similarity) VALUES(?,?,?,?) ON CONFLICT(item_id,candidate_item_id) DO NOTHING', [randomUUID(), pair[0], pair[1], candidate.score]); duplicates.push({ external_id: item.external_id, item_id: itemId, candidate_item_id: candidate.id, kind: 'near', similarity: candidate.score }); }
     created.push({ external_id: item.external_id, item_id: itemId, status: itemStatus });
@@ -308,7 +311,8 @@ async function main() {
             }
             if (req.method === 'POST' && u.pathname === '/api/auth/google/exchange') {
               const b = await body(req) || {};
-              const userId = await consumeAuthCode(query,b.code);
+              if (b.dialect_variant !== undefined && !DIALECT_VARIANTS.has(b.dialect_variant)) return json(res,400,{error:'Choose France, Québec, or Both.'});
+              const userId = await consumeAuthCode(query,b.code,b.dialect_variant);
               if (!userId) return json(res,400,{error:'Google sign-in could not be completed. Please try again.'});
               const token=randomBytes(32).toString('hex');
               await query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,NOW()+INTERVAL '14 days')",[randomUUID(),userId,hashToken(token)]);
@@ -453,6 +457,8 @@ async function main() {
                 // unreviewed content, so they require a content:review key.
                 if (status !== 'published' && !(await apiKey(req, 'content:review'))) return json(res, 401, { error: 'A scoped content API key is required.' });
                 const params = []; const where = [];
+                if (status === 'published' && !(await apiKey(req, 'content:review'))) where.push(dialectPredicate(await learnerVariant(query, (await user(req))?.id)));
+                if (u.searchParams.get('concept')) { params.push(u.searchParams.get('concept')); where.push(`EXISTS (SELECT 1 FROM content_concepts cc JOIN concepts c ON c.id=cc.concept_id WHERE cc.item_id=i.id AND c.slug=$${params.length})`); }
                 params.push(status); where.push(`i.status=$${params.length}`);
                 if (u.searchParams.get('level')) { params.push(u.searchParams.get('level').toUpperCase()); where.push(`i.cefr_level=$${params.length}`); }
                 if (u.searchParams.get('type')) { params.push(u.searchParams.get('type')); where.push(`i.item_type=$${params.length}`); }
@@ -464,7 +470,7 @@ async function main() {
                 const offset = Number(offsetText);
                 const [{ total }] = await query(`SELECT COUNT(*)::int AS total FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE ${where.join(' AND ')}`, params);
                 params.push(limit, offset);
-                const rows = await query(`SELECT i.id,i.external_id,i.item_type,i.cefr_level,i.difficulty_score,i.status,i.created_at,i.source_id,s.name AS source_name,r.batch_id,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json,(SELECT COUNT(*)::int FROM content_reports cr WHERE cr.item_id=i.id) AS report_count FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision LEFT JOIN content_sources s ON s.id=i.source_id WHERE ${where.join(' AND ')} ORDER BY i.updated_at DESC,i.id DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
+                const rows = await query(`SELECT (SELECT COALESCE(json_agg(t.slug),'[]'::json) FROM content_tags ct JOIN tags t ON t.id=ct.tag_id WHERE ct.item_id=i.id) AS tags,i.id,i.external_id,i.item_type,i.cefr_level,i.difficulty_score,i.status,i.created_at,i.source_id,s.name AS source_name,r.batch_id,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json,(SELECT COUNT(*)::int FROM content_reports cr WHERE cr.item_id=i.id) AS report_count FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision LEFT JOIN content_sources s ON s.id=i.source_id WHERE ${where.join(' AND ')} ORDER BY i.updated_at DESC,i.id DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
                 const mediaByItem = {};
                 if (rows.length) { const media = await query('SELECT item_id,kind,url,duration_seconds,transcript FROM media_assets WHERE item_id=ANY(?)', [rows.map((r) => r.id)]); for (const m of media) { (mediaByItem[m.item_id] = mediaByItem[m.item_id] || []).push({ kind: m.kind, url: m.url, duration_seconds: m.duration_seconds, transcript: m.transcript }); } }
                 return json(res, 200, { total, items: rows.map((r) => ({ ...shapeContentItem(r, null, mediaByItem), status: r.status, external_id: r.external_id, source: r.source_name || null, batch_id: r.batch_id || null, report_count: r.report_count || 0 })) });
@@ -474,7 +480,7 @@ async function main() {
                 // powering the Learn view's level cards and skill-tab badges.
                 const levelParam = (u.searchParams.get('level') || '').toUpperCase();
                 const params = [];
-                const where = ["i.status='published'"];
+                const where = ["i.status='published'", dialectPredicate(await learnerVariant(query, (await user(req))?.id))];
                 if (levelParam) { params.push(levelParam); where.push(`i.cefr_level=$${params.length}`); }
                 const rows = await query(`SELECT i.cefr_level AS level, i.item_type AS type, COUNT(*) AS n FROM content_items i WHERE ${where.join(' AND ')} GROUP BY i.cefr_level, i.item_type`, params);
                 if (levelParam) {
@@ -510,7 +516,7 @@ async function main() {
               const result=await saveLessonPosition(query,x.id,b?.concept_slug,b?.section);
               return json(res,result.status,result.error ? {error:result.error} : {saved:true});
             }
-            if (req.method === 'GET' && u.pathname === '/api/me/progress') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); return json(res, 200, { items: await query('SELECT * FROM learner_item_state WHERE user_id=? ORDER BY due_at', [x.id]), concepts: await query('SELECT * FROM learner_concept_mastery WHERE user_id=? ORDER BY mastery', [x.id]), attempts: await query('SELECT * FROM learning_attempts WHERE user_id=? ORDER BY created_at DESC LIMIT 100', [x.id]) }); }
+            if (req.method === 'GET' && u.pathname === '/api/me/progress') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); return json(res, 200, { variant_exposure: await variantExposure(query, x.id), items: await query('SELECT * FROM learner_item_state WHERE user_id=? ORDER BY due_at', [x.id]), concepts: await query('SELECT * FROM learner_concept_mastery WHERE user_id=? ORDER BY mastery', [x.id]), attempts: await query('SELECT * FROM learning_attempts WHERE user_id=? ORDER BY created_at DESC LIMIT 100', [x.id]) }); }
             if (req.method === 'GET' && u.pathname === '/api/me/streak') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const timeZone = normalizeTimeZone(u.searchParams.get('tz')); const today = localDateString(new Date(), timeZone); const rows = await query('SELECT activity_date, attempts_count FROM learner_activity_days WHERE user_id=? ORDER BY activity_date', [x.id]); const summary = summarizeActivity(rows, today); const windowStart = shiftDate(today, -370); return json(res, 200, { currentStreak: summary.currentStreak, longestStreak: summary.longestStreak, studiedToday: summary.studiedToday, activeDays: summary.activeDays, totalAttempts: summary.totalAttempts, today, days: summary.days.filter((day) => day.date >= windowStart) }); }
             if (u.pathname === '/api/me/puzzles' || u.pathname === '/api/me/puzzles/runs' || u.pathname.startsWith('/api/me/puzzles/runs/') || u.pathname.startsWith('/api/me/puzzles/verb-sprint/runs')) {
               const x = await user(req);
@@ -642,6 +648,7 @@ async function main() {
               if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || typeof b.password !== 'string' || b.password.length < 8) return json(res,400,{error:'Email and an 8 character password are required.'});
               const firstName = String(b.first_name ?? '').trim(), lastName = String(b.last_name ?? '').trim();
               if (!isNonEmptyName(firstName) || !isNonEmptyName(lastName)) return json(res,400,{error:'First name and last name are required.'});
+              if (b.dialect_variant !== undefined && !DIALECT_VARIANTS.has(b.dialect_variant)) return json(res,400,{error:'Choose France, Québec, or Both.'});
               const existing = (await query('SELECT google_sub FROM users WHERE email=?',[email]))[0];
               if (existing) {
                 // FRA-57: point Google-linked accounts at the Google button —
@@ -654,6 +661,7 @@ async function main() {
               const id = randomUUID(), p = password(b.password), name = displayName(firstName,lastName);
               await query('INSERT INTO users(id,email,name,first_name,last_name,password_hash,password_salt,email_verified) VALUES(?,?,?,?,?,?,?,FALSE)',[id,email,name,firstName,lastName,p.hash,p.salt]);
               await createProfileForUser(id);
+              await query('UPDATE learner_profiles SET dialect_variant=? WHERE user_id=?', [b.dialect_variant || 'both', id]);
               try { await sendAuthEmail(id,email,'verify',req.headers.origin); }
               catch (error) {
                 console.error('Signup verification email failed:',error);
@@ -715,7 +723,7 @@ async function main() {
             }
             // FRA-56: update the signed-in user's first/last name. The display
             // name is derived ("First Last") so the sidebar never drifts.
-            if (req.method === 'POST' && u.pathname === '/api/me/profile') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const b = await body(req); const firstName = String(b.first_name ?? '').trim(), lastName = String(b.last_name ?? '').trim(); if (!isNonEmptyName(firstName) || !isNonEmptyName(lastName)) return json(res, 400, { error: 'First name and last name are required.' }); const name = displayName(firstName, lastName); await query('UPDATE users SET first_name=?,last_name=?,name=? WHERE id=?', [firstName, lastName, name, x.id]); return json(res, 200, { user: userPayload({ ...x, name, first_name: firstName, last_name: lastName }) }); }
+            if (req.method === 'POST' && u.pathname === '/api/me/profile') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const b = await body(req); if (b.dialect_variant !== undefined && !DIALECT_VARIANTS.has(b.dialect_variant)) return json(res,400,{error:'Choose France, Québec, or Both.'}); const firstName = String(b.first_name ?? '').trim(), lastName = String(b.last_name ?? '').trim(); if (!isNonEmptyName(firstName) || !isNonEmptyName(lastName)) return json(res, 400, { error: 'First name and last name are required.' }); const name = displayName(firstName, lastName); await query('UPDATE users SET first_name=?,last_name=?,name=? WHERE id=?', [firstName, lastName, name, x.id]); if (b.dialect_variant !== undefined) await query('UPDATE learner_profiles SET dialect_variant=?,updated_at=NOW() WHERE user_id=?', [b.dialect_variant, x.id]); return json(res, 200, { user: userPayload({ ...x, name, first_name: firstName, last_name: lastName }) }); }
             // DEPRECATED (legacy track): UD example/exercise browsing. See sections().
             if (req.method === 'GET' && u.pathname === '/api/content/sections') return json(res, 200, await sections());
             if (req.method === 'GET' && u.pathname.startsWith('/api/content/sections/')) return json(res, 200, await section(decodeURIComponent(u.pathname.split('/').pop())));

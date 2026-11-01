@@ -444,6 +444,7 @@ paths:
                 password: { type: string, minLength: 8 }
                 first_name: { type: string, minLength: 1 }
                 last_name: { type: string, minLength: 1 }
+                dialect_variant: { type: string, enum: [france, quebec, both], default: both }
       responses:
         '201': { description: Verification email sent; message returned, no session token }
         '400': { description: Invalid email, password or names }
@@ -546,6 +547,23 @@ paths:
         '302': { description: Return to Franco; fragment is consumed and immediately removed by the app }
         '503': { description: OAuth not configured }
 
+  /api/auth/google/exchange:
+    post:
+      description: Exchanges the single-use, tab-bound handoff code for a session. Signup may supply a French variant; ordinary login preserves the saved preference.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string }
+                dialect_variant: { type: string, enum: [france, quebec, both] }
+      responses:
+        '200': { description: Session token; supplied variant persisted }
+        '400': { description: Invalid variant or invalid, expired or used handoff code }
+
   /api/me/translate:
     post:
       security: [{ LearnerSession: [] }]
@@ -605,6 +623,32 @@ paths:
       responses:
         '200': { description: Learner snapshot; empty inventories have zero counts and percent }
         '401': { description: Missing or expired learner session }
+  /api/me/profile:
+    post:
+      security: [{ LearnerSession: [] }]
+      description: Updates names and optional saved French variant. Omission preserves the existing preference.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [first_name, last_name]
+              properties:
+                first_name: { type: string, minLength: 1 }
+                last_name: { type: string, minLength: 1 }
+                dialect_variant: { type: string, enum: [france, quebec, both] }
+      responses:
+        '200': { description: Updated public user payload }
+        '400': { description: Invalid names or dialect variant }
+        '401': { description: Missing or expired learner session }
+  /api/me/progress:
+    get:
+      security: [{ LearnerSession: [] }]
+      description: Concept mastery, item states, recent attempts and variant_exposure (counts of attempts per dialect tag; multi-tagged attempts count toward each tag).
+      responses:
+        '200': { description: Progress snapshot; mastery remains concept-based }
+        '401': { description: Missing or expired learner session }
   /api/me/attempts:
     post:
       security: [{ LearnerSession: [] }]
@@ -642,8 +686,10 @@ paths:
       responses: { '200': { description: Batch status }, '404': { description: Not found } }
   /api/content/v1/items:
     get:
-      security: [{ ContentApiKey: [] }]
+      security: [{}, { LearnerSession: [] }, { ContentApiKey: [] }]
+      description: Published learner reads filter by the saved dialect preference (anonymous reads default to Both); review keys see all variants. Untagged content is shared.
       parameters:
+        - { name: concept, in: query, description: Existing concept slug for Learn supplements, schema: { type: string } }
         - { name: level, in: query, schema: { type: string, enum: [A1, A2, B1, B2, C1, C2] } }
         - { name: type, in: query, schema: { type: string } }
         - { name: types, in: query, schema: { type: string }, description: Comma-separated item types }

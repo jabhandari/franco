@@ -1,3 +1,5 @@
+import { ExerciseCard } from '../components/exercises/ExerciseCard';
+import type { ContentItemsResponse } from '../api/client';
 import React from 'react';
 import { ArrowLeft, Check, CheckCircle2 } from 'lucide-react';
 import { useApiResource } from '../hooks/useApi';
@@ -66,6 +68,7 @@ export function Learn({token,currentLevel='A1',onPractice}:Props) {
  </Box>;
 }
 function LearnLesson({token,card,concept,subtopicId,rows,toneIndex,onBack,onPractice,onSaved,onSelectSubtopic}:{key?:React.Key;token:string|null;card:LearnTopicCard;concept:ContentConcept;subtopicId:string;rows:LearnProgressRow[];toneIndex:number;onBack:()=>void;onPractice:(level:string)=>void;onSaved:()=>void;onSelectSubtopic:(subtopicId:string)=>void}) {
+ const supplement=useApiResource<ContentItemsResponse>(`/api/content/v1/items?concept=${encodeURIComponent(concept.slug)}&limit=25`,token);
  const lesson=concept.metadata.lesson?.subtopic_lessons?.[subtopicId];
  const published=!concept.metadata.stub && concept.metadata.review_status==='published' && lesson?.review_status==='published';
  const subtopic=card.subtopics.find(s=>s.subtopicId===subtopicId);
@@ -94,5 +97,7 @@ function LearnLesson({token,card,concept,subtopicId,rows,toneIndex,onBack,onPrac
   <Box className="learn-lesson-stepper" role="group" aria-label="Lessons in this topic">{card.subtopics.map(s=><Box as="button" type="button" key={s.subtopicId} className={`learn-step-pill${s.subtopicId===subtopicId?' is-current':s.state==='completed'?' is-done':''}`} aria-current={s.subtopicId===subtopicId?'step':undefined} onClick={()=>onSelectSubtopic(s.subtopicId)}>{s.state==='completed' && s.subtopicId!==subtopicId && <Check size={14}/>}{s.title}</Box>)}</Box>
   <LearnLessonBand colour={card.colour} crumb={`${level} · ${clb} · Lesson ${card.subtopics.findIndex(s=>s.subtopicId===subtopicId)+1} of ${card.subtopicCount}`} title={subtopic?.title ?? card.title} topic={card.title}/>
   {published && lesson?<><Box className="learn-lesson-progress"><ProgressBar label="Lesson progress" percent={progress.total?progress.done/progress.total*100:0}/></Box><CurriculumLesson lesson={lesson} onComplete={complete} onProgress={reportProgress}/><Box className="learn-lesson-footer">{completed && <Box className="learn-lesson-complete"><Text as="strong"><CheckCircle2 size={18}/> Lesson complete</Text><Text>This one counts toward your {level} progress.</Text><Box as="span" className="learn-lesson-chip">We’ll bring this back in {lesson.review_due_policy.initial_days} {lesson.review_due_policy.initial_days===1?'day':'days'} to keep it fresh.</Box></Box>}<Button variant="primary" onClick={()=>onPractice(level)}>{completed?'Practice again':'Practice this concept'}</Button></Box></>:<Text>In preparation. This lesson is being reviewed; explore any other topic freely.</Text>}
+  {supplement.error && <ErrorMessage message={supplement.error}/>}
+  {Boolean(supplement.data?.items.length) && <Box className="practice-exercises"><Text as="h2">Practice this topic · your French variant</Text>{supplement.data?.items.map(item=><ExerciseCard key={item.id} entry={item} token={token}/>)}</Box>}
  </Box>;
 }

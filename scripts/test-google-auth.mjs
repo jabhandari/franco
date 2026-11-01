@@ -158,3 +158,27 @@ assert.match(stateCookie(login.state,true),/^__Host-franco_google_state=/);
 assert.match(stateCookie(login.state,true),/Path=\/;/);
 
 const returnState='a'.repeat(64);const bound=beginGoogle(config,1000,returnState);assert.equal(consumeGoogleState(bound.state,bound.state,1001).returnState,returnState);assert.equal(new URL(googleReturn(config,'token',false,returnState)).hash,'#auth_code=token&auth_state='+returnState);
+
+// Signup preference is saved only after a valid, single-use exchange.
+{
+  let variant='both';
+  const used=new Set();
+  const code='a'.repeat(64);
+  const query=async(sql,params)=>{
+    if(sql.startsWith('UPDATE oauth_codes')) {
+      if(used.has(params[0])) return [];
+      used.add(params[0]); return [{user_id:'signup-user'}];
+    }
+    assert.match(sql,/^UPDATE learner_profiles SET dialect_variant=/);
+    assert.equal(params[1],'signup-user'); variant=params[0]; return [];
+  };
+  assert.equal(await consumeAuthCode(query,code,'invalid'),null);
+  assert.equal(used.size,0);
+  assert.equal(await consumeAuthCode(query,code,'quebec'),'signup-user');
+  assert.equal(variant,'quebec');
+  assert.equal(await consumeAuthCode(query,code,'france'),null);
+  assert.equal(variant,'quebec');
+  assert.equal(await consumeAuthCode(query,'b'.repeat(64)),'signup-user');
+  assert.equal(variant,'quebec'); // Ordinary login preserves the saved preference.
+}
+console.log('Google signup dialect persistence and login preservation checks passed');

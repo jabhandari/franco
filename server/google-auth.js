@@ -1,3 +1,4 @@
+import { DIALECT_VARIANTS } from './dialects.js';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { OAuth2Client } from 'google-auth-library';
 
@@ -61,10 +62,13 @@ export async function issueAuthCode(query,userId) {
     [randomBytes(16).toString('hex'),userId,hashAuthCode(code)]);
   return code;
 }
-export async function consumeAuthCode(query,code) {
+export async function consumeAuthCode(query,code,dialectVariant) {
+  if(dialectVariant !== undefined && !DIALECT_VARIANTS.has(dialectVariant)) return null;
   if(typeof code!=='string' || !/^[a-f0-9]{64}$/.test(code)) return null;
   const rows=await query('UPDATE oauth_codes SET used_at=NOW() WHERE code_hash=? AND used_at IS NULL AND expires_at>NOW() RETURNING user_id',[hashAuthCode(code)]);
-  return rows.length ? rows[0].user_id : null;
+  const userId=rows.length ? rows[0].user_id : null;
+  if(userId && dialectVariant !== undefined) await query('UPDATE learner_profiles SET dialect_variant=?,updated_at=NOW() WHERE user_id=?', [dialectVariant,userId]);
+  return userId;
 }
 
 export async function googleAccount(identity,{query,createProfileForUser,password}) {

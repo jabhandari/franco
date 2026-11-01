@@ -62,6 +62,7 @@ CREATE TABLE public.sessions (
   CONSTRAINT sessions_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id)
 );
 CREATE TABLE public.learner_profiles (
+  dialect_variant text NOT NULL DEFAULT 'both' CHECK (dialect_variant IN ('france', 'quebec', 'both')),
   user_id text NOT NULL,
   current_level text,
   learning_goal text,

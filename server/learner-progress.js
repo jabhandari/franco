@@ -1,4 +1,5 @@
 import { LEARNING_SKILL_ITEM_TYPES, EXAM_SKILLS } from '../shared/learning-skills.js';
+import { dialectPredicate, learnerVariant } from './dialects.js';
 
 // Only these source-controlled taxonomy values are interpolated. Learner
 // identities are always bound parameters, never part of the SQL string.
@@ -10,23 +11,34 @@ const examCases = Object.entries(EXAM_SKILLS).map(([type, skill]) =>
 // Matches the Practice inventory: published, renderable content with a
 // current revision, plus the legacy exam archive. Rejected/unpublished items
 // and old UD drills duplicated in the content bank are not counted.
-export const PRACTICE_CATALOG_SQL = `
+// The dialect predicate applies to the published-content branches only:
+// legacy exam questions carry no dialect tags and stay shared for everyone.
+// The 'both' predicate is a tautology, so PRACTICE_CATALOG_SQL (the
+// unfiltered default) is unchanged in meaning.
+export function practiceCatalogSql(variant) {
+  const dialect = dialectPredicate(variant);
+  return `
   SELECT 'content_item'::text AS item_kind, i.id, i.cefr_level AS level,
          CASE ${itemCases} END AS skill
   FROM content_items i
   JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
-  WHERE i.status='published'
+  WHERE i.status='published' AND ${dialect}
   UNION ALL
   SELECT 'exam_question', q.id, UPPER(q.cefr_section), CASE ${examCases} END
   FROM exam_questions q`;
+}
 
-export const SKILL_AGGREGATES_SQL = `
+export const PRACTICE_CATALOG_SQL = practiceCatalogSql('both');
+
+export function skillAggregatesSql(variant) {
+  const dialect = dialectPredicate(variant);
+  return `
   WITH catalog AS (
-    ${PRACTICE_CATALOG_SQL}
+    ${practiceCatalogSql(variant)}
     UNION ALL
     SELECT 'content_item'::text, i.id, i.cefr_level, 'parler'::text
     FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
-    WHERE i.status='published' AND i.item_type IN ('listen_repeat','free_text')),
+    WHERE i.status='published' AND i.item_type IN ('listen_repeat','free_text') AND ${dialect}),
   answered AS (
     SELECT item_kind, COALESCE(item_id,legacy_ref) AS target_id, skill_id, BOOL_OR(correct) AS correct
     FROM learning_attempts WHERE user_id=$1
@@ -39,6 +51,9 @@ export const SKILL_AGGREGATES_SQL = `
   LEFT JOIN answered a ON a.item_kind=c.item_kind AND a.target_id=c.id AND (a.skill_id IS NULL OR a.skill_id=c.skill)
   WHERE c.skill IS NOT NULL AND c.level IN ('A1','A2','B1','B2','C1','C2')
   GROUP BY c.skill,c.level`;
+}
+
+export const SKILL_AGGREGATES_SQL = skillAggregatesSql('both');
 
 export const CONCEPT_PROGRESS_SQL = `
   SELECT c.id AS concept_id,c.slug,c.title,c.level_code,
@@ -75,11 +90,15 @@ export function completeSkillAggregates(rows) {
 }
 
 export async function getLearnerProgress(query, userId) {
+  // Skill totals must match the filtered Practice inventory the learner
+  // actually sees, not all published content: resolve the saved variant
+  // first, then aggregate with its dialect predicate.
+  const variant = await learnerVariant(query, userId);
   const [progress,mistakes,attempts,aggregateRows] = await Promise.all([
     query(CONCEPT_PROGRESS_SQL,[userId]),
     query(RECENT_MISTAKES_SQL,[userId]),
     query('SELECT * FROM learning_attempts WHERE user_id=$1 ORDER BY created_at DESC,id DESC LIMIT 100',[userId]),
-    query(SKILL_AGGREGATES_SQL,[userId]),
+    query(skillAggregatesSql(variant),[userId]),
   ]);
   return { progress,mistakes,attempts,skill_progress:completeSkillAggregates(aggregateRows) };
 }

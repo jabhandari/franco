@@ -3430,3 +3430,10 @@ html .landing h1, html .landing h2, html .landing h3 { color: var(--color-text);
   .auth-only .auth-b-form h2 { font-size: 28px; }
   .auth-b-art { display: none; }
 }
+/* FRA-203: semantic variant control; geometry is shared by both themes. */
+.dialect-picker { border: 0; margin: 16px 0; padding: 0; min-width: 0; }
+.dialect-picker legend { font-weight: 600; margin-bottom: 8px; }
+.dialect-options { display: flex; flex-wrap: wrap; gap: 16px; }
+.dialect-options label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.dialect-options input { width: auto; margin: 0; accent-color: var(--palette-teal); }
+.dialect-picker p { font-size: 0.85rem; margin: 8px 0 0; }

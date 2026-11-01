@@ -1,4 +1,4 @@
-import type { CurriculumLesson } from '../types';
+import type { DialectVariant, CurriculumLesson } from '../types';
 // Canonical API boundary types for the franco backend (server/index.js).
 // FRA-61 owns these: every view consumes the API through the helpers at the
 // bottom of this file. Other wave-2 tickets may define local copies of these
@@ -75,6 +75,7 @@ export type HealthResponse = {
 /** Learner profile row (learner_profiles, SELECT *). Timestamps arrive as
  *  ISO strings after JSON serialization. */
 export type LearnerProfile = {
+  dialect_variant: DialectVariant;
   user_id: string;
   current_level: string | null;
   learning_goal: string | null;
@@ -89,6 +90,7 @@ export type LoginRequest = {
 };
 
 export type SignupRequest = {
+  dialect_variant?: DialectVariant;
   email: string;
   password: string;
   first_name: string;
@@ -124,6 +126,7 @@ export type RecentMistake = LearningAttempt & { prompt: string | null; level: st
 export type LessonPositionResponse = { lesson: LessonPosition | null };
 
 export type UpdateProfileRequest = {
+  dialect_variant?: DialectVariant;
   first_name: string;
   last_name: string;
 };
@@ -223,10 +226,9 @@ export type ContentQueueKind = 'review' | 'new' | 'weak' | 'exam' | 'drill';
 export type AttemptItemKind = 'content_item' | 'exam_question' | 'exercise';
 
 /** A media_assets row attached to a queue entry. kind is free text in the
- *  DB (the ingest schema restricts authored media to audio/image/video/
- *  document, but stored rows are not re-validated). */
+ *  DB; kind follows the audio/image/video/document ingest contract. */
 export type ContentMediaAsset = {
-  kind: string;
+  kind: 'audio' | 'image' | 'video' | 'document';
   url: string;
   duration_seconds: number | null;
   transcript: string | null;
@@ -330,6 +332,7 @@ export type LearnerConceptMastery = {
 
 /** GET /api/me/progress. */
 export type ProgressResponse = {
+  variant_exposure: { variant: 'shared' | 'france' | 'quebec'; attempts: number }[];
   items: LearnerItemState[];
   concepts: LearnerConceptMastery[];
   attempts: LearningAttempt[];
@@ -449,6 +452,7 @@ export type ReviewAction = 'approve' | 'reject' | 'publish';
 
 /** Queue row: a shaped item plus review metadata (GET /api/content/v1/items). */
 export type ContentReviewQueueItem = ContentItemEntry & {
+  tags?: string[];
   status: ContentItemStatus;
   external_id: string;
   source: string | null;
@@ -971,9 +975,11 @@ async function parseApiResponse<T = ApiResponse>(response: Response): Promise<T>
 // Falls back to same-origin relative URLs, which is what local dev uses.
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
-export function startGoogleSignIn(): void {
+export function startGoogleSignIn(dialectVariant?: DialectVariant): void {
   const state=Array.from(crypto.getRandomValues(new Uint8Array(32)),value=>value.toString(16).padStart(2,'0')).join('');
   sessionStorage.setItem('franco_oauth_return_state',state);
+  sessionStorage.removeItem('franco_oauth_dialect_variant');
+  if (dialectVariant) sessionStorage.setItem('franco_oauth_dialect_variant',dialectVariant);
   window.location.assign(`${apiUrl('/api/auth/google')}?return_state=${state}`);
 }
 

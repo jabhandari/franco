@@ -116,3 +116,4 @@ export { PronunciationSpikePanel } from './PronunciationSpikePanel';
 export { PronunciationComparison } from './PronunciationComparison';
 export { GameArtImage } from './GameArtImage';
 export type { GameArtImageProps, GameArtKind } from './GameArtImage';
+export { DialectPicker } from './DialectPicker';

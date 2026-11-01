@@ -215,3 +215,4 @@ export type LearnJump = { topicTitle:string; subtopicTitle:string; slug:string; 
 export type LearnRoute = { level:CefrLevel; topic?:string; subtopic?:string };
 
 export type ViewId = 'practice' | 'home' | 'learn' | 'placement' | 'session' | 'past' | 'progress' | 'conversation' | 'review' | 'profile' | 'question-types' | 'puzzles' | 'stories' | 'race' | 'pronunciation-spike' | 'words';
+export type DialectVariant = 'france' | 'quebec' | 'both';

@@ -1,3 +1,5 @@
+import { DialectPicker } from '../components/ui';
+import type { DialectVariant } from '../types';
 import React from 'react';
 import { Flame, LogOut, ArrowRight } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -26,6 +28,8 @@ export type ProfileProps = {
 export function Profile({ token, user, userData, streak, onSaved, onLogout, onRoadmap }: ProfileProps) {
   const [firstName, setFirstName] = React.useState(user?.first_name || '');
   const [lastName, setLastName] = React.useState(user?.last_name || '');
+  const [variant, setVariant] = React.useState<DialectVariant>('both');
+  React.useEffect(() => { if (userData?.profile) setVariant(userData.profile.dialect_variant || 'both'); }, [userData?.profile?.dialect_variant]);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState('');
   const [saved, setSaved] = React.useState(false);
@@ -56,7 +60,7 @@ export function Profile({ token, user, userData, streak, onSaved, onLogout, onRo
     try {
       const payload = await apiPost<UpdateProfileResponse>(
         '/api/me/profile',
-        { first_name: first, last_name: last },
+        { first_name: first, last_name: last, dialect_variant: variant },
         token,
       );
       setFirstName(payload.user.first_name || '');
@@ -88,8 +92,9 @@ export function Profile({ token, user, userData, streak, onSaved, onLogout, onRo
                 <Field label="First name"><TextInput name="first_name" value={firstName} onChange={event => {setFirstName(event.target.value);setSaved(false);}} autoComplete="given-name" required /></Field>
                 <Field label="Last name"><TextInput name="last_name" value={lastName} onChange={event => {setLastName(event.target.value);setSaved(false);}} autoComplete="family-name" required /></Field>
               </Box>
+              <DialectPicker value={variant} onChange={value => { setVariant(value); setSaved(false); }} disabled={saving || !learner}/>
               {error && <ErrorMessage message={error} />}
-              <Box className="profile-save"><Button variant="primary" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save changes'}</Button><Box as="span" role="status">{saved && !error ? 'Saved' : ''}</Box></Box>
+              <Box className="profile-save"><Button variant="primary" type="submit" disabled={saving || !learner}>{saving ? 'Saving…' : 'Save changes'}</Button><Box as="span" role="status">{saved && !error ? 'Saved' : ''}</Box></Box>
             </Box>
           </Box>
           <Box as="section" aria-label="Settings" className="profile-settings">

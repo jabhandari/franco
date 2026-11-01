@@ -1,8 +1,9 @@
+import { DialectPicker } from '../components/ui';
 import React from 'react';
 import { Check, Circle } from 'lucide-react';
 import { apiGet, apiPost, getErrorMessage, startGoogleSignIn } from '../api/client';
 import { Box, Text, Field, TextInput, Button, ErrorMessage, SuccessMessage } from '../components/ui';
-import type { AuthMode } from '../types';
+import type { AuthMode, DialectVariant } from '../types';
 
 type AuthScreenProps = {mode:AuthMode;onModeChange:(mode:AuthMode)=>void;onSubmit:(event:React.FormEvent<HTMLFormElement>)=>void;loading:boolean;error:string;onPasswordReset:()=>void};
 const linkToken = new URLSearchParams(window.location.search).get('token');
@@ -10,6 +11,7 @@ if (linkToken && ['/app/verify-email','/app/reset-password'].includes(window.loc
 
 export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordReset}:AuthScreenProps) {
   const signup=mode==='signup';
+  const [dialectVariant,setDialectVariant]=React.useState<DialectVariant>('both');
   const [email,setEmail]=React.useState('');
   const [password,setPassword]=React.useState('');
   const [confirm,setConfirm]=React.useState('');
@@ -56,7 +58,7 @@ export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordR
     setLocalError('');setGoogleLoading(true);
     try {
       const status=await apiGet<{available:boolean}>('/api/auth/google/status');
-      if(status.available) startGoogleSignIn();
+      if(status.available) startGoogleSignIn(signup ? dialectVariant : undefined);
       else setLocalError('Google sign-in is not available yet. Please use email and password.');
     } catch {setLocalError('Google sign-in is not available yet. Please use email and password.');}
     finally {setGoogleLoading(false);}
@@ -70,9 +72,11 @@ export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordR
         <Text as="h2">{mode==='verify' && notice ? 'Email verified' : title[mode]}</Text>
         <Text className="auth-b-subtitle">{signup?'Save your level, your lessons and your progress.':mode==='login'?'Pick up where you left off.':mode==='verify' ? notice ? 'Your address is confirmed. You can now log in.' : working ? 'Confirming your email address.' : localError ? 'We could not confirm your email address.' : 'Confirming your email address.':mode==='reset'?'Enter a new password for your account.':'We will email you a secure link if the address is eligible.'}</Text>
         {mode==='login' && notice && <SuccessMessage message={notice}/>}
+        {signup && <DialectPicker value={dialectVariant} onChange={setDialectVariant} disabled={loading || googleLoading}/>}
         {(mode==='login'||signup) && <><Box as="button" type="button" className="auth-b-google" disabled={loading || googleLoading} onClick={google}><Text as="span" aria-hidden="true">G</Text>{googleLoading ? 'Connecting…' : 'Continue with Google'}</Box><Box className="auth-b-divider">or continue with email</Box></>}
         {(mode==='login'||signup) && <Box as="form" onSubmit={submit}>
           {signup && <Box className="auth-b-name-row"><Field label="First name" name="first_name" autoComplete="given-name" required/><Field label="Last name" name="last_name" autoComplete="family-name" required/></Box>}
+          {signup && <TextInput type="hidden" name="dialect_variant" value={dialectVariant}/>}
           <Field label="Email"><TextInput name="email" type="email" value={email} onChange={event=>setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" required/></Field>
           <Field label="Password"><TextInput name="password" type="password" value={password} onChange={event=>setPassword(event.target.value)} placeholder={signup ? 'Choose a password' : 'Your password'} autoComplete={signup ? 'new-password' : 'current-password'} required/></Field>
           {signup ? <><Box as="ul" className="auth-b-checklist" aria-label="Password requirements">{rules.map(rule=><Box as="li" key={rule.label} className={rule.met ? 'met' : ''}>{rule.met ? <Check size={12} aria-hidden="true"/> : <Circle size={10} aria-hidden="true"/>}<Text as="span">{rule.label}{rule.met ? ' · met' : ''}</Text></Box>)}</Box><Field label="Confirm password"><TextInput name="confirm_password" type="password" value={confirm} onChange={event=>setConfirm(event.target.value)} placeholder="Type it again" autoComplete="new-password" required/></Field>{confirm && <Text className={`auth-b-confirm${password===confirm ? ' matched' : ''}`} role="status">{password===confirm ? 'Passwords match' : 'Passwords do not match yet'}</Text>}</> : <Box as="button" type="button" className="auth-b-forgot" onClick={()=>switchMode('forgot')}>Forgot password?</Box>}

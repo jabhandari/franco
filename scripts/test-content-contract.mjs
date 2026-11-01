@@ -25,3 +25,8 @@ const trusted = validateBatch({ ...base, auto_publish: true, items });
 if (!trusted.valid) throw new Error(`Expected auto_publish:true to validate: ${JSON.stringify(trusted.errors)}`);
 if (validateBatch({ ...base, auto_publish: 'yes', items }).valid) throw new Error('Expected non-boolean auto_publish to be rejected');
 console.log('content.v1 contract checks passed');
+
+for (const tag of ['shared', 'france', 'quebec']) {
+  const tagged = validateBatch({ ...base, items: [item('cloze', undefined, undefined, { tags: [tag] })] });
+  if (!tagged.valid) throw new Error(`Dialect tag ${tag} must use content.v1: ${JSON.stringify(tagged.errors)}`);
+}

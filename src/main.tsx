@@ -73,6 +73,8 @@ const matchesCallback=Boolean(expectedState && returnedState===expectedState);
 // Single-use 60s handoff code: only accepted when this tab initiated the
 // flow. The URL is scrubbed immediately so the code never lingers in the
 // address bar or history; the session token itself never appears in a URL.
+const pendingGoogleDialect=matchesCallback ? sessionStorage.getItem('franco_oauth_dialect_variant') : null;
+if(matchesCallback) sessionStorage.removeItem('franco_oauth_dialect_variant');
 const pendingGoogleCode=matchesCallback && !googleCallback.get('auth_error') ? returnedCode : null;
 const googleError=googleCallback.get('auth_error') || (returnedCode && !matchesCallback ? 'google_failed' : null);
 if(matchesCallback) sessionStorage.removeItem('franco_oauth_return_state');
@@ -125,7 +127,7 @@ function App(): React.JSX.Element {
     if (!pendingGoogleCode) return;
     let active = true;
     setLoading(true);
-    apiPost<{token: string}>('/api/auth/google/exchange', { code: pendingGoogleCode })
+    apiPost<{token: string}>('/api/auth/google/exchange', { code: pendingGoogleCode, ...(pendingGoogleDialect ? {dialect_variant: pendingGoogleDialect} : {}) })
       .then(({ token }) => {
         if (!active) return;
         sessionStorage.setItem(TOKEN_KEY, token);
@@ -246,7 +248,7 @@ function App(): React.JSX.Element {
 
     try {
       if (authView === 'signup') {
-        await apiPost<{message:string}>('/api/auth/signup', { email, first_name: firstName, last_name: lastName, password });
+        await apiPost<{message:string}>('/api/auth/signup', { email, first_name: firstName, last_name: lastName, password, dialect_variant: formData.get('dialect_variant')?.toString() || 'both' });
         setAuthMode('check-email');
         return;
       }
@@ -286,6 +288,10 @@ function App(): React.JSX.Element {
     latestSavedProfile.current=user;profileRevision.current++;
     setSession(user);
     setUserData((prev) => (prev ? { ...prev, user } : prev));
+    const request=++latestMeRequest.current, revision=profileRevision.current;
+    apiGet<MeResponse>('/api/me', authToken)
+      .then(payload => applyUserSnapshot(payload,request,revision,authToken))
+      .catch(() => {});
   }
 
   function handlePasswordReset(): void {
