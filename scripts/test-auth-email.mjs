@@ -44,7 +44,7 @@ try {
   createdEmails.push(email);
   let r=await post('/api/auth/signup',{email,password,first_name:'Email',last_name:'Test'},'https://23b89305.franco-dsh.pages.dev');
   assert.equal(r.status,201,JSON.stringify(r));assert.equal(mail.length,1);
-  assert.match(mail[0].text,/https:\/\/23b89305\.franco-dsh\.pages\.dev\/verify-email\?token=/);
+  assert.match(mail[0].text,/https:\/\/23b89305\.franco-dsh\.pages\.dev\/app\/verify-email\?token=/);
   r=await post('/api/auth/login',{email,password});assert.equal(r.status,403);assert.equal(r.data.code,'email_not_verified');
   const verifyToken=tokenFromLastMail();
   const verifyRows=await db.query("SELECT token_hash,expires_at FROM email_tokens WHERE type='verify' AND user_id=(SELECT id FROM users WHERE email=$1)",[email]);

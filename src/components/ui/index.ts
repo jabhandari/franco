@@ -102,8 +102,6 @@ export { CheckRow } from './CheckRow';
 
 export { ActionTile } from './ActionTile';
 export type { ActionTileProps } from './ActionTile';
-export { ProductTour } from './ProductTour';
-export { WelcomeHighlights } from './WelcomeHighlights';
 
 export { StoryCoverImage } from './StoryCoverImage';
 export type { StoryCoverImageProps } from './StoryCoverImage';
@@ -118,5 +116,3 @@ export { PronunciationSpikePanel } from './PronunciationSpikePanel';
 export { PronunciationComparison } from './PronunciationComparison';
 export { GameArtImage } from './GameArtImage';
 export type { GameArtImageProps, GameArtKind } from './GameArtImage';
-export { TypewriterText } from './TypewriterText';
-export type { TypewriterTextProps } from './TypewriterText';

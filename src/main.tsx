@@ -17,16 +17,16 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import './styles.css';
+import { authViewFromPath, authPaths, viewFromPath, navigateView } from './routing';
 import { ApiError, apiGet, apiPost, getErrorMessage } from './api/client.js';
 import type { AuthResponse, MeResponse, StreakResponse } from './api/client.js';
-import type { AuthMode, UserPayload } from './types';
+import type { AuthMode, UserPayload, ViewId } from './types';
 import { ThemeProvider, useTheme } from 'next-themes';
 import { LoadingScreen, NavButton, Brand, Button, Field, ErrorMessage, Box, Text, TextInput, UserMenu, PronunciationSpikePanel } from './components/ui';
 import { streakPath } from './presenters/streak.presenter.js';
 import { Home } from './views/Home.js';
 import { Session } from './views/Session.js';
 import { Learn } from './views/Learn';
-import { legacyLearnUrl } from './presenters/learn-route.presenter';
 import { PastQuestions } from './views/PastQuestions.js';
 import { Practice } from './views/Practice';
 import { Progress } from './views/Progress.js';
@@ -58,12 +58,6 @@ declare module 'next-themes' {
   }
 }
 
-// FRA-67: app-shell types. ViewId is the sidebar's view vocabulary — the
-// auth gate, router, and nav all speak it, so a bad view id is a type
-// error, not a silent blank page.
-type ViewId = 'practice' | 'home' | 'learn' | 'placement' | 'session' | 'past' | 'progress' | 'conversation' | 'review' | 'profile' | 'question-types' | 'puzzles' | 'stories' | 'race' | 'pronunciation-spike' | 'words';
-const authViewFromPath = (): AuthMode => window.location.pathname === '/signup' ? 'signup' : window.location.pathname === '/reset-password' ? 'reset' : window.location.pathname === '/verify-email' ? 'verify' : window.location.pathname === '/forgot-password' ? 'forgot' : 'login';
-
 type NavItem = {
   id: ViewId;
   label: string;
@@ -94,35 +88,6 @@ const navItems: NavItem[] = [
   { id: 'stories', label: 'Stories', icon: BookOpenText },
 ];
 
-const viewPaths: Record<ViewId, string> = {
-  home: '/',
-  practice: '/practice',
-  learn: '/learn',
-  placement: '/placement',
-  session: '/session',
-  past: '/past-questions',
-  progress: '/progress',
-  conversation: '/conversation',
-  review: '/review',
-  profile: '/profile',
-  'question-types': '/question-types',
-  puzzles: '/puzzles',
-  stories: '/stories',
-  race: '/race',
-  'pronunciation-spike': '/pronunciation-spike',
-  words: '/words',
-};
-const VIEW_IDS: ViewId[] = ['practice', 'home', 'learn', 'placement', 'session', 'past', 'progress', 'conversation', 'review', 'profile', 'question-types', 'puzzles', 'stories', 'race', 'pronunciation-spike', 'words'];
-
-function viewFromPath(pathname: string): ViewId {
-  if(pathname==='/content'){window.history.replaceState({},'',legacyLearnUrl(window.location.search));return 'learn';}
-  for (const id of VIEW_IDS) {
-    const path = viewPaths[id];
-    if (path === pathname || (path !== '/' && pathname.startsWith(`${path}/`))) return id;
-  }
-  return 'home';
-}
-
 function App(): React.JSX.Element {
   const [authView, setAuthMode] = React.useState<AuthMode>(authViewFromPath);
   const [session, setSession] = React.useState<UserPayload | null>(null);
@@ -141,8 +106,7 @@ function App(): React.JSX.Element {
   const { resolvedTheme: theme, setTheme } = useTheme();
   function navigate(nextView: ViewId, replace = false, params?: URLSearchParams): void {
     setView(nextView);
-    window.history[replace ? 'replaceState' : 'pushState']({}, '', `${viewPaths[nextView] || '/'}${params ? `?${params}` : ''}`);
-    window.dispatchEvent(new PopStateEvent('popstate'));
+    navigateView(nextView, replace, params);
   }
 
   React.useEffect(() => {
@@ -150,6 +114,10 @@ function App(): React.JSX.Element {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  React.useEffect(() => {
+    if (session && [authPaths.login, authPaths.signup].includes(window.location.pathname.replace(/\/$/, ''))) navigate('home', true);
+  }, [session, authView]);
 
   // FRA-57: exchange the single-use Google handoff code for a session token.
   // The session is fetched by the existing [authToken] effect once set.
@@ -328,11 +296,11 @@ function App(): React.JSX.Element {
     setSession(null);setAuthToken(null);setUserData(null);
     sessionStorage.removeItem(TOKEN_KEY);
     setAuthMode('login');setError('');
-    window.history.replaceState({},'','/');
+    window.history.replaceState({},'','/app');
   }
 
   if (view === 'race') {
-    const code = window.location.pathname.match(/^\/race\/([A-Za-z0-9]{8})\/?$/)?.[1] ?? null;
+    const code = window.location.pathname.match(/^\/app\/race\/([A-Za-z0-9]{8})\/?$/)?.[1] ?? null;
     return <React.Suspense fallback={<LoadingScreen />}><Race code={code} token={authToken} onExit={() => navigate('puzzles')} /></React.Suspense>;
   }
 
@@ -341,7 +309,7 @@ function App(): React.JSX.Element {
   }
 
   if (!session || ['forgot','reset','verify'].includes(authView)) {
-    return <AuthScreen mode={authView} onModeChange={(mode) => {setAuthMode(mode);setError(''); const path = mode === 'forgot' ? '/forgot-password' : mode === 'reset' ? '/reset-password' : mode === 'verify' ? '/verify-email' : mode === 'signup' ? '/signup' : '/'; window.history.pushState({},'',path); }} onSubmit={handleAuthSubmit} loading={loading} error={error} onPasswordReset={handlePasswordReset} />;
+    return <AuthScreen mode={authView} onModeChange={(mode) => {setAuthMode(mode);setError(''); const path = authPaths[mode]; window.history.pushState({},'',path); }} onSubmit={handleAuthSubmit} loading={loading} error={error} onPasswordReset={handlePasswordReset} />;
   }
 
   return (

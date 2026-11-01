@@ -3,12 +3,8 @@ import { readdir, readFile, realpath } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-// Public documents are standalone HTML entries. index.html is the auth-gated
-// SPA, never a public SEO page. Google Search Console verification files are
-// also not pages: they carry a .html suffix but contain only a plain-text
-// token (e.g. public/google40822604564e2892.html), so they are excluded by
-// name. Discover files rather than hard-code /welcome; rewrites such as
-// /welcome and /welcome/ share one file and are checked once.
+// Public HTML entries include index.html. app.html is the private SPA.
+// Google verification files are plain token documents, never SEO pages.
 export async function checkPublicMeta(root) {
   const files = new Set();
   async function discover(directory) {
@@ -16,7 +12,7 @@ export async function checkPublicMeta(root) {
       if (['node_modules', '.git', 'dist', 'coverage', '.agents', '.codex'].includes(entry.name)) continue;
       const file = resolve(directory, entry.name);
       if (entry.isDirectory()) await discover(file);
-      else if (entry.name.endsWith('.html') && file !== resolve(root, 'index.html') && !/^google[0-9a-f]+\.html$/.test(entry.name)) files.add(await realpath(file));
+      else if (entry.name.endsWith('.html') && file !== resolve(root, 'app.html') && !/^google[0-9a-f]+\.html$/.test(entry.name)) files.add(await realpath(file));
     }
   }
   await discover(resolve(root));

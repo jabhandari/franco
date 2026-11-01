@@ -49,7 +49,7 @@ export function googleReturn(config,value,error=false,returnState='') {
   // The fragment carries a short-lived single-use exchange code (or an error
   // code), never the session token: bearer tokens must not appear in URLs,
   // where they leak into history, server access logs, and telemetry.
-  const url=new URL(config.frontendUrl);url.hash=new URLSearchParams({[error?'auth_error':'auth_code']:value,...(returnState?{auth_state:returnState}:{})}).toString();return url.href;
+  const url=new URL('/app/login',config.frontendUrl);url.hash=new URLSearchParams({[error?'auth_error':'auth_code']:value,...(returnState?{auth_state:returnState}:{})}).toString();return url.href;
 }
 
 // SHA-256 hex of a handoff code. Codes are bearer-equivalent until consumed,

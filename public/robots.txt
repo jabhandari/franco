@@ -1,7 +1,7 @@
 User-agent: *
 Disallow: /
-Allow: /welcome$
-Allow: /welcome/$
+Disallow: /app
+Allow: /$
 Allow: /favicon.svg$
 Allow: /og-image.png$
 Allow: /google40822604564e2892.html$

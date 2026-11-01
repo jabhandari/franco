@@ -4,10 +4,10 @@ import { resolve } from 'node:path';
 import { checkPublicMeta } from './check-public-meta.mjs';
 
 const root = resolve(process.argv[2] || '.');
-const canonical = 'https://franco-dsh.pages.dev/welcome';
+const canonical = 'https://franco-dsh.pages.dev/';
 const pages = await checkPublicMeta(root);
-assert.deepEqual(pages.map(page => page.file), ['welcome.html'], 'audit new public pages before extending this contract');
-const html = await readFile(resolve(root, 'welcome.html'), 'utf8');
+assert.deepEqual(pages.map(page => page.file), ['index.html'], 'audit new public pages before extending this contract');
+const html = await readFile(resolve(root, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.equal(scripts.length, 1);
 const data = JSON.parse(scripts[0][1]);
@@ -53,7 +53,7 @@ const visible = root === process.cwd()
 for (const sentence of course.description.split(/(?<=\.) /)) assert.ok(visible.includes(sentence), `claim missing from visible page: ${sentence}`);
 assert.ok(visible.includes('CEFR'));
 assert.ok(visible.includes('franco'));
-assert.doesNotMatch(await readFile(resolve(root, 'index.html'), 'utf8'), /application\/ld\+json/i);
+assert.doesNotMatch(await readFile(resolve(root, 'app.html'), 'utf8'), /application\/ld\+json/i);
 console.log('PASS: JSON.parse + focused schema.org type/property/range contract; 3 entities, zero errors; visible claims, canonical, metadata guard, SPA exclusion');
 
 // Optional independent audit against the official downloaded vocabulary.

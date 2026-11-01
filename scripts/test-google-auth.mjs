@@ -14,7 +14,19 @@ assert.deepEqual(await googleIdentity(config,'code',record,client),{email:'marie
 await assert.rejects(googleIdentity(config,'code',record,{...client,async verifyIdToken(){return {getPayload:()=>({nonce:'wrong',email_verified:true,email:'x@example.com',sub:'x'})};}}));
 await assert.rejects(googleIdentity(config,'code',record,{...client,async verifyIdToken(){return {getPayload:()=>({nonce:record.nonce,email_verified:false,email:'x@example.com',sub:'x'})};}}));
 assert.equal(new URL(googleReturn(config,'session')).hash,'#auth_code=session');
-console.log('Google OAuth checks passed');
+for (const frontendUrl of ['http://localhost:5173/', 'http://localhost:5173/app/login', 'https://franco-dsh.pages.dev/']) {
+  const config = googleConfig({...env, GOOGLE_FRONTEND_URL:frontendUrl});
+  for (const error of [false, true]) {
+    const returned = new URL(googleReturn(config, 'handoff', error, 'tab-state'));
+    assert.equal(returned.pathname, '/app/login');
+    assert.equal(returned.search, '');
+    assert.equal(returned.origin, new URL(frontendUrl).origin);
+    assert.equal(new URLSearchParams(returned.hash.slice(1)).get(error ? 'auth_error' : 'auth_code'), 'handoff');
+    assert.equal(new URLSearchParams(returned.hash.slice(1)).get('auth_state'), 'tab-state');
+  }
+  assert.equal(config.redirectUri, env.GOOGLE_REDIRECT_URI);
+}
+console.log('Google OAuth checks passed, including /app/login handoff with legacy frontend configuration');
 
 // --- FRA-57: separate silos — a Google identity resolves by sub only,
 // never merges into a password row; email collisions point at the method ---

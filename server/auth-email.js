@@ -21,15 +21,15 @@ export function frontendOrigin(origin) {
   } catch { /* Fall back to configured frontend URL. */ }
   return null;
 }
-function frontendLink(path, token, origin) {
+export function frontendLink(path, token, origin) {
   const url = new URL(path, frontendOrigin(origin) || process.env.FRONTEND_URL || 'https://franco-dsh.pages.dev');
   url.searchParams.set('token', token);
   return url.href;
 }
 // Login-page URL for the Google-aware reset email's primary CTA. The login
-// view is the default route, so the frontend origin root renders it.
-function frontendLoginUrl(origin) {
-  return frontendOrigin(origin) || process.env.FRONTEND_URL || 'https://franco-dsh.pages.dev';
+// view lives under /app; the origin root is public marketing.
+export function frontendLoginUrl(origin) {
+  return new URL('/app/login', frontendOrigin(origin) || process.env.FRONTEND_URL || 'https://franco-dsh.pages.dev').href;
 }
 export async function sendAuthEmail(userId, email, type, origin, opts = {}) {
   if (type === 'reset' && opts.googleLinked) {
@@ -44,7 +44,7 @@ export async function sendAuthEmail(userId, email, type, origin, opts = {}) {
   const minutes = type === 'verify' ? 24 * 60 : 60;
   await query("INSERT INTO email_tokens(id,user_id,token_hash,type,expires_at) VALUES(?,?,?,?,NOW()+(? * INTERVAL '1 minute'))",
     [randomUUID(), userId, hashEmailToken(token), type, minutes]);
-  const link = frontendLink(type === 'verify' ? '/verify-email' : '/reset-password', token, origin);
+  const link = frontendLink(type === 'verify' ? '/app/verify-email' : '/app/reset-password', token, origin);
   const { subject, text, html } = type === 'verify' ? buildVerifyEmail(link, email) : buildResetEmail(link, email);
   try {
     await sendMail({ to: email, subject, text, html });

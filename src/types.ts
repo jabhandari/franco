@@ -213,3 +213,5 @@ export type LearnSubtopic = { subtopicId:string; title:string; state:LearnStatus
 export type LearnTopicCard = { slug:string; topicId:string; title:string; description:string; subtopicCount:number; doneCount:number; state:LearnStatus; colour:string; icon:string; subtopics:LearnSubtopic[] };
 export type LearnJump = { topicTitle:string; subtopicTitle:string; slug:string; subtopicId:string };
 export type LearnRoute = { level:CefrLevel; topic?:string; subtopic?:string };
+
+export type ViewId = 'practice' | 'home' | 'learn' | 'placement' | 'session' | 'past' | 'progress' | 'conversation' | 'review' | 'profile' | 'question-types' | 'puzzles' | 'stories' | 'race' | 'pronunciation-spike' | 'words';

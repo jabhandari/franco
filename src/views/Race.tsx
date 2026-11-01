@@ -152,7 +152,7 @@ export function Race({ code, token, onExit }: Props) {
   }, [code]);
   React.useEffect(() => {
     const syncPath = () => {
-      const nextCode = window.location.pathname.match(/^\/race\/([A-Za-z0-9]{8})\/?$/)?.[1] ?? null;
+      const nextCode = window.location.pathname.match(/^\/app\/race\/([A-Za-z0-9]{8})\/?$/)?.[1] ?? null;
       setRoomCode(nextCode);
       setPlayerToken(nextCode ? localStorage.getItem(tokenKey(nextCode)) : null);
       setState(null); setFeedback(null); setError(''); setRulesError(''); setSavingRules(false); configLoaded.current = null; configSaver.current = null;
@@ -161,7 +161,7 @@ export function Race({ code, token, onExit }: Props) {
     return () => window.removeEventListener('popstate', syncPath);
   }, []);
 
-  const inviteUrl = roomCode ? `${window.location.origin}/race/${encodeURIComponent(roomCode)}` : '';
+  const inviteUrl = roomCode ? `${window.location.origin}/app/race/${encodeURIComponent(roomCode)}` : '';
   React.useEffect(() => {
     if (!inviteUrl) { setQrImage(null); return; }
     let active = true;
@@ -261,7 +261,7 @@ export function Race({ code, token, onExit }: Props) {
       mutationVersion.current += 1;
       setState(next); setRoomCode(next.room.code); setConfig(next.room.config); setClockOffset(Date.parse(next.room.server_now) - Date.now());
       configLoaded.current = next.room.code;
-      window.history.pushState({}, '', `/race/${encodeURIComponent(next.room.code)}`);
+      window.history.pushState({}, '', `/app/race/${encodeURIComponent(next.room.code)}`);
       void refreshHosted();
     } catch (caught) { if (mounted.current) setError(errorText(caught instanceof Error ? caught : 'Could not create the race.')); }
     finally { if (mounted.current) setBusy(false); }
@@ -293,7 +293,7 @@ export function Race({ code, token, onExit }: Props) {
     setRoomCode(targetCode);
     setPlayerToken(localStorage.getItem(tokenKey(targetCode)));
     setState(null); setFeedback(null); setError(''); setRulesError(''); setSavingRules(false); configLoaded.current = null; configSaver.current = null;
-    window.history.pushState({}, '', `/race/${encodeURIComponent(targetCode)}`);
+    window.history.pushState({}, '', `/app/race/${encodeURIComponent(targetCode)}`);
   }
 
   async function join() {

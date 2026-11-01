@@ -1,16 +1,15 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Check, Circle, Gamepad2, Sparkles } from 'lucide-react';
+import { Check, Circle } from 'lucide-react';
 import { apiGet, apiPost, getErrorMessage, startGoogleSignIn } from '../api/client';
-import { Box, Text, Field, TextInput, Button, ErrorMessage, SuccessMessage, ProductTour, WelcomeHighlights, TypewriterText } from '../components/ui';
+import { Box, Text, Field, TextInput, Button, ErrorMessage, SuccessMessage } from '../components/ui';
 import type { AuthMode } from '../types';
 
 type AuthScreenProps = {mode:AuthMode;onModeChange:(mode:AuthMode)=>void;onSubmit:(event:React.FormEvent<HTMLFormElement>)=>void;loading:boolean;error:string;onPasswordReset:()=>void};
 const linkToken = new URLSearchParams(window.location.search).get('token');
-if (linkToken && ['/verify-email','/reset-password'].includes(window.location.pathname)) window.history.replaceState({},'',window.location.pathname);
+if (linkToken && ['/app/verify-email','/app/reset-password'].includes(window.location.pathname.replace(/\/$/, ''))) window.history.replaceState({},'',window.location.pathname);
 
 export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordReset}:AuthScreenProps) {
   const signup=mode==='signup';
-  const marketing=mode==='login'||signup;
   const [email,setEmail]=React.useState('');
   const [password,setPassword]=React.useState('');
   const [confirm,setConfirm]=React.useState('');
@@ -63,22 +62,9 @@ export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordR
     finally {setGoogleLoading(false);}
   }
   const title:Record<AuthMode,string>={login:'Welcome back',signup:'Create your account',forgot:'Reset your password',reset:'Choose a new password',verify:'Verify your email','check-email':'Check your email',unverified:'Verify your email to continue'};
-  return <Box as="main" className={`${marketing ? 'auth-direction-b auth-landing' : 'auth-direction-b'} auth-enter`}>
-    {marketing && <Box as="header" className="auth-landing-header">
-      <Box className="auth-b-brand"><Text as="span">fr</Text><Box><Text as="strong">Franco</Text><Text as="small">French, made a little brighter</Text></Box></Box>
-      <Box as="nav" className="auth-landing-nav" aria-label="Welcome page"><Box as="a" href="#discover">Explore Franco</Box><Box as="a" href="#how-it-works">How it works</Box></Box>
-      <Box as="button" type="button" className="auth-landing-header-cta" onClick={()=>{switchMode(signup ? 'login' : 'signup');document.getElementById('auth-form')?.scrollIntoView();}}>{signup ? 'Log in' : 'Get started'} <ArrowRight size={16} aria-hidden="true" /></Box>
-    </Box>}
+  return <Box as="main" className="auth-direction-b auth-only auth-enter">
+    <Box as="a" href="/" className="auth-b-brand" aria-label="Franco home"><Text as="span">fr</Text><Text as="strong">Franco</Text></Box>
     <Box className="auth-b-card">
-      <Box as="aside" className="auth-b-rail">
-        {marketing ? <>
-          <Text className="auth-hero-kicker">FRENCH THAT GOES PLACES <Text as="span">✳</Text></Text>
-          <Text as="h1" className="auth-hero-title">A little French can take you <TypewriterText text="a long way..." className="auth-hero-title-tail" startDelayMs={650} charMs={115} /></Text>
-          <Text className="auth-hero-lede">A lively place to learn, practice and play — one small win at a time.</Text>
-          <Box className="auth-hero-pills" aria-label="Ways to learn"><Text as="span"><BookOpen size={15} aria-hidden="true"/> Learn</Text><Text as="span"><Sparkles size={15} aria-hidden="true"/> Practice</Text><Text as="span"><Gamepad2 size={15} aria-hidden="true"/> Play</Text></Box>
-          <ProductTour />
-        </> : <><Box className="auth-b-brand"><Text as="span">fr</Text><Box><Text as="strong">Franco</Text><Text as="small">French learning platform</Text></Box></Box><Box className="auth-b-simple"><Text as="h1">Your French, kept in one place.</Text><Text>One step closer to your next lesson.</Text></Box></>}
-      </Box>
       <Box as="section" className="auth-b-form" id="auth-form">
         {(mode==='login'||signup) && <Box className="auth-b-segments" role="group" aria-label="Account mode"><Box as="button" type="button" disabled={loading} aria-pressed={!signup} onClick={()=>switchMode('login')}>Log in</Box><Box as="button" type="button" disabled={loading} aria-pressed={signup} onClick={()=>switchMode('signup')}>Create account</Box></Box>}
         <Text as="h2">{mode==='verify' && notice ? 'Email verified' : title[mode]}</Text>
@@ -106,13 +92,33 @@ export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordR
         {mode==='verify' && localError && <ErrorMessage message={localError}/>}
         {mode!=='login' && <Box as="button" type="button" className="auth-b-back" onClick={()=>switchMode('login')}>Back to login</Box>}
       </Box>
-    </Box>
-    {marketing && <><WelcomeHighlights />
-      <Box as="section" className="auth-landing-closer" id="how-it-works">
-        <Box><Text className="welcome-section-kicker">YOUR NEXT CHAPTER STARTS HERE</Text><Text as="h2">Start small. Keep going. Enjoy the journey.</Text><Text>Make room for a little French today. Franco will help you find the next step.</Text></Box>
-        <Box as="button" type="button" onClick={()=>{switchMode('signup');document.getElementById('auth-form')?.scrollIntoView();}}>Create your account <ArrowRight size={18} aria-hidden="true" /></Box>
+      <Box className="auth-b-art" aria-hidden="true">
+        <Box className="auth-art-masthead"><Text className="auth-art-edition">FR / FRANCO</Text><Text className="auth-art-edition">LE PETIT CARNET / Nº 01</Text></Box>
+        <Box className="auth-art-composition">
+          <Text className="auth-art-margin">NOTES DE FRANÇAIS — À GARDER</Text>
+          <Box className="auth-art-vocab">
+            <Text className="auth-art-caption">01 / AU QUOTIDIEN</Text>
+            <Text className="auth-art-title">Les petits mots</Text>
+            <Box className="auth-art-vocab-row"><Text as="span">un carnet</Text><Text as="span">a notebook</Text></Box>
+            <Box className="auth-art-vocab-row"><Text as="span">une idée</Text><Text as="span">an idea</Text></Box>
+            <Box className="auth-art-vocab-row"><Text as="span">un voyage</Text><Text as="span">a journey</Text></Box>
+            <Text className="auth-art-pencil">à noter, à retenir ↗</Text>
+          </Box>
+          <Box className="auth-art-verb">
+            <Text className="auth-art-caption">02 / LE PRÉSENT</Text>
+            <Text className="auth-art-title">aller <Text as="span">/ to go</Text></Text>
+            <Box className="auth-art-verb-grid"><Text>je <Text as="span">vais</Text></Text><Text>nous <Text as="span">allons</Text></Text><Text>tu <Text as="span">vas</Text></Text><Text>vous <Text as="span">allez</Text></Text><Text>on <Text as="span">va</Text></Text><Text>ils <Text as="span">vont</Text></Text></Box>
+          </Box>
+          <Box className="auth-art-note">
+            <Text className="auth-art-caption">03 / UNE EXPRESSION</Text>
+            <Text className="auth-art-phrase">Et si on essayait ?</Text>
+            <Text className="auth-art-translation">What if we gave it a try?</Text>
+            <Text className="auth-art-note-end">Un mot, puis un autre. ↗</Text>
+          </Box>
+          <Box className="auth-art-seal">FR<Text as="span">NOTES & IDÉES</Text></Box>
+        </Box>
+        <Box className="auth-art-footer"><Text className="auth-art-levels">A1 · A2 · B1 · B2 · C1 · C2</Text><Text className="auth-art-signature">la langue française</Text></Box>
       </Box>
-      <Box as="footer" className="auth-landing-footer"><Text>Franco · French learning, one day at a time.</Text></Box>
-    </>}
+    </Box>
   </Box>;
 }
