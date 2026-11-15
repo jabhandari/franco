@@ -1,18 +1,8 @@
-// One-time publish of the founding content dataset.
-//
-// The 242 content_items in normalized-content.json were curated together from
-// openly licensed sources, so they skip per-item review and go straight to
-// published. Future batches from new/outside sources still land in
-// pending_review (unless ingested with auto_publish + a content:review key).
-//
-// Scoped strictly to the IDs in normalized-content.json: any other
-// pending_review rows (e.g. from newer batches) are reported and left alone.
+// Read-only audit of founding content that remains pending review.
 //
 // Usage (reads DATABASE_URL from .env via the npm script):
 //   npm run publish:founding           # dry run
-//   npm run publish:founding -- --yes  # apply
-//
-// Safe to re-run: only touches founding rows still in pending_review.
+// Direct publication was retired when the staged review pipeline was added.
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import pg from 'pg';
@@ -23,6 +13,7 @@ if (!databaseUrl || databaseUrl.includes('[YOUR-PASSWORD]')) {
   throw new Error('Set DATABASE_URL (reads .env via npm script) before publishing.');
 }
 const apply = process.argv.includes('--yes');
+if (apply) throw new Error('Direct founding-content publication is retired. Use /review for AI and final human approval.');
 
 const dataset = JSON.parse(await readFile(resolve('normalized-content.json'), 'utf8'));
 const foundingIds = [...new Set((dataset.content_items || []).map((i) => i.id))];
@@ -58,16 +49,7 @@ try {
 
     if (!pending.length) {
       console.log('\nNothing to publish.');
-    } else if (!apply) {
-      console.log(`\nDry run — ${pending.length} founding items would be published. Re-run with --yes to apply.`);
-    } else {
-      const { rowCount } = await client.query(
-        `UPDATE public.content_items SET status='published', updated_at=NOW()
-         WHERE id = ANY($1) AND status='pending_review'`,
-        [foundingIds],
-      );
-      console.log(`\nPublished ${rowCount} founding items.`);
-    }
+    } else console.log(`\n${pending.length} founding items remain pending. Review them in /review.`);
   } finally {
     client.release();
   }

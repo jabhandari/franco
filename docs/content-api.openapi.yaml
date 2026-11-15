@@ -144,7 +144,25 @@ paths:
         '401': { description: Missing or insufficiently scoped key }
   /api/content/v1/curriculum/review/publish:
     post:
-      description: Explicitly publishes selected unpublished lesson packs after structural and provenance validation. This records a published event per lesson and does not create staged factual, language, or license approvals. The whole selection is atomic. Requires content:review.
+      description: Retired direct-publish route. Returns 409; use the final review endpoint after both AI approvals.
+      security: [{ ContentApiKey: [] }]
+      responses:
+        '409': { description: Direct publication is disabled }
+        '401': { description: Missing or insufficiently scoped key }
+  /api/content/v1/review/queue:
+    get:
+      description: Scoped review queue for Practice, Learn, exam and drill questions. All stages are paginated and return a total; no fixed queue-size cap.
+      security: [{ ContentApiKey: [] }]
+      parameters:
+        - { in: query, name: stage, schema: { type: string, enum: [incoming, ai_1, ai_2, final, needs_fixes, published] } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0 } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        '200': { description: Page of review items with AI findings and duplicate candidates }
+        '401': { description: Missing content:review key }
+  /api/content/v1/review/finalize:
+    post:
+      description: Atomically publishes 1–500 version-bound items after both independent AI approvals, lesson validation and duplicate checks against the indexed corpus. Clients may submit successive batches.
       security: [{ ContentApiKey: [] }]
       requestBody:
         required: true
@@ -152,24 +170,45 @@ paths:
           application/json:
             schema:
               type: object
-              required: [lessons, reviewer, note]
+              required: [items, reviewer, note]
               properties:
-                lessons:
+                items:
                   type: array
                   minItems: 1
                   maxItems: 500
                   items:
                     type: object
-                    required: [topic_id, version]
+                    required: [kind, id, version]
                     properties:
-                      topic_id: { type: string }
-                      version: { type: integer, minimum: 1 }
-                reviewer: { type: string, minLength: 1 }
-                note: { type: string, minLength: 1 }
+                      kind: { type: string, enum: [content, lesson, exam, drill] }
+                      id: { type: string }
+                      version: { type: string }
+                reviewer: { type: string, minLength: 1, maxLength: 100 }
+                note: { type: string, minLength: 1, maxLength: 1000 }
       responses:
-        '200': { description: All selected packs published; returns their topic IDs }
-        '401': { description: Missing or insufficiently scoped key }
-        '422': { description: No packs published; request invalid or one or more packs failed validation }
+        '200': { description: Published target IDs }
+        '409': { description: An item changed since it was selected }
+        '422': { description: Review, content validation or duplicate gate failed }
+  /api/content/v1/review/return:
+    post:
+      description: Returns a version-bound item for revision, recording reviewer and reason.
+      security: [{ ContentApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, id, version, reviewer, note]
+              properties:
+                kind: { type: string, enum: [content, lesson, exam, drill] }
+                id: { type: string }
+                version: { type: string }
+                reviewer: { type: string, minLength: 1, maxLength: 100 }
+                note: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        '200': { description: Item returned for revision }
+        '409': { description: Item changed since it was selected }
   /api/races:
     post:
       security: [{ LearnerSession: [] }]

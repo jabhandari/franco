@@ -3,6 +3,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { migrate, pool } from '../server/database.js';
 import { validateCurriculumTopic } from '../server/curriculum-contract.js';
 import { lessonErrors } from '../server/curriculum-editorial.js';
+import { learnQuestions } from '../server/question-corpus.js';
+import { indexQuestions } from '../server/question-search.js';
 
 const topics = JSON.parse(await readFile(new URL('../content/curriculum/topics.json', import.meta.url), 'utf8'));
 if (topics.length !== 90 || new Set(topics.map(t => t.topic_id)).size !== 90) throw new Error('Curriculum must contain exactly 90 distinct topics.');
@@ -55,6 +57,9 @@ try {
       for (const section of ['recognition','guided_production','mastery']) for (const [position,question] of (pack[section] || []).entries()) await client.query('INSERT INTO curriculum_questions(id,topic_id,section,position,question_json) VALUES($1,$2,$3,$4,$5)', [`${pack.topic_id}:${section}:${position}`,pack.topic_id,section,position,JSON.stringify(question)]);
     }
   }
+  const lessons = (await client.query('SELECT topic_id,review_status,pack_json FROM curriculum_lessons')).rows;
+  await client.query("DELETE FROM question_search_index WHERE kind='learn'");
+  await indexQuestions(client, learnQuestions(lessons));
   await client.query('COMMIT');
   console.log(`Seeded ${topics.length} curriculum topics; authored packs require editorial review.`);
 } catch (error) { await client.query('ROLLBACK'); throw error; }

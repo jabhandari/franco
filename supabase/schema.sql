@@ -142,6 +142,7 @@ CREATE TABLE public.exercise_items (
   choices_json jsonb,
   explanation text,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  review_status text NOT NULL DEFAULT 'pending_review',
   CONSTRAINT exercise_items_pkey PRIMARY KEY (id),
   CONSTRAINT exercise_items_example_id_fkey FOREIGN KEY (example_id) REFERENCES public.example_sentences(id)
 );
@@ -160,6 +161,7 @@ CREATE TABLE public.exam_questions (
   source_url text NOT NULL,
   metadata_json jsonb NOT NULL,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  review_status text NOT NULL DEFAULT 'pending_review',
   CONSTRAINT exam_questions_pkey PRIMARY KEY (id),
   CONSTRAINT exam_questions_source_id_fkey FOREIGN KEY (source_id) REFERENCES public.content_sources(id)
 );
@@ -633,3 +635,80 @@ DO $$ BEGIN
  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN REVOKE ALL ON public.learner_subtopic_progress FROM anon; END IF;
  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN REVOKE ALL ON public.learner_subtopic_progress FROM authenticated; END IF;
 END $$;
+
+-- AI-assisted content review and indexed duplicate candidate search.
+ALTER TABLE public.content_items ADD COLUMN IF NOT EXISTS review_cycle INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE public.content_reports ADD COLUMN IF NOT EXISTS review_cycle INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE public.content_reports DROP CONSTRAINT IF EXISTS content_reports_item_id_user_id_key;
+CREATE UNIQUE INDEX IF NOT EXISTS content_reports_cycle_user_idx ON public.content_reports(item_id,review_cycle,user_id);
+CREATE TABLE IF NOT EXISTS public.content_ai_reviews (
+  id TEXT PRIMARY KEY,
+  target_kind TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  version TEXT NOT NULL,
+  stage SMALLINT NOT NULL,
+  verdict TEXT NOT NULL,
+  model TEXT NOT NULL,
+  findings JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE(target_kind,target_id,version,stage)
+);
+CREATE TABLE IF NOT EXISTS public.content_ai_review_errors (
+  target_kind TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  version TEXT NOT NULL,
+  stage SMALLINT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  retry_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY(target_kind,target_id,version,stage)
+);
+CREATE TABLE IF NOT EXISTS public.content_final_reviews (
+  id TEXT PRIMARY KEY,
+  target_kind TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  version TEXT NOT NULL,
+  reviewer TEXT NOT NULL,
+  note TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS public.question_search_index (
+  kind TEXT NOT NULL,
+  question_id TEXT NOT NULL,
+  owner_id TEXT NOT NULL,
+  level TEXT,
+  status TEXT NOT NULL,
+  prompt TEXT NOT NULL,
+  context TEXT NOT NULL DEFAULT '',
+  answer TEXT NOT NULL DEFAULT '',
+  choices JSONB NOT NULL DEFAULT '[]'::jsonb,
+  normalized_task TEXT NOT NULL,
+  exact_hash TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY(kind,question_id)
+);
+CREATE TABLE IF NOT EXISTS public.question_index_state (
+  id SMALLINT PRIMARY KEY CHECK(id=1),
+  completed_at TIMESTAMPTZ NOT NULL,
+  question_count INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS question_search_exact_idx ON public.question_search_index(exact_hash);
+CREATE INDEX IF NOT EXISTS question_search_trgm_idx ON public.question_search_index USING GIN(normalized_task gin_trgm_ops);
+ALTER TABLE public.content_ai_reviews ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.content_ai_review_errors ENABLE ROW LEVEL SECURITY;
+CREATE TABLE IF NOT EXISTS public.content_ai_review_chunks (
+  target_kind TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  version TEXT NOT NULL,
+  stage SMALLINT NOT NULL,
+  chunk_index INTEGER NOT NULL,
+  verdict TEXT NOT NULL,
+  model TEXT NOT NULL,
+  findings JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY(target_kind,target_id,version,stage,chunk_index)
+);
+ALTER TABLE public.content_ai_review_chunks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.content_final_reviews ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.question_search_index ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.question_index_state ENABLE ROW LEVEL SECURITY;

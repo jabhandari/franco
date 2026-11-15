@@ -178,7 +178,7 @@ async function fetchQuestion(client, item) {
   if (!item || !['exam_question', 'content_item'].includes(item.kind)) return null;
   if (item.row) return item.row;
   const query = item.kind === 'exam_question'
-    ? 'SELECT id,cefr_section,prompt,context,choices_json,answer,explanation FROM exam_questions WHERE id=$1'
+    ? "SELECT id,cefr_section,prompt,context,choices_json,answer,explanation FROM exam_questions WHERE id=$1 AND review_status='published'"
     : `SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,
       r.response_json,r.evaluation_json,
       (SELECT m.url FROM media_assets m WHERE m.item_id=i.id AND m.kind='audio' LIMIT 1) AS audio_url
@@ -219,7 +219,7 @@ async function selectQuestions(client, config) {
   const isExam = config.source === 'past_questions';
   const result = isExam
     ? await client.query(`SELECT id,cefr_section,prompt,context,choices_json,answer FROM exam_questions
-      WHERE cefr_section=$1 AND choices_json IS NOT NULL AND answer IS NOT NULL ORDER BY random() LIMIT 1500`, [config.level])
+      WHERE cefr_section=$1 AND review_status='published' AND choices_json IS NOT NULL AND answer IS NOT NULL ORDER BY random() LIMIT 1500`, [config.level])
     : await client.query(`SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,
       r.response_json,r.evaluation_json,
       (SELECT m.url FROM media_assets m WHERE m.item_id=i.id AND m.kind='audio' LIMIT 1) AS audio_url

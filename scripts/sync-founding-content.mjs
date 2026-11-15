@@ -1,18 +1,12 @@
-// One-time sync: push corrected founding-dataset content from
-// normalized-content.json into Supabase (content_revisions + media_assets).
-//
-// The original import used ON CONFLICT DO NOTHING, so re-importing never
-// picks up typo corrections. This updates the revision rows and media
-// transcripts in place instead.
-//
-// Dry-run by default. Apply with:
-//   npm run sync:founding -- --yes
+// Read-only audit of founding-dataset corrections. In-place updates are
+// retired because they could change published questions without review.
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import pg from 'pg';
 
 const { Pool } = pg;
 const apply = process.argv.includes('--yes');
+if (apply) throw new Error('In-place founding-content sync is retired. Stage a new revision and use /review.');
 const datasetPath = resolve('normalized-content.json');
 const dataset = JSON.parse(await readFile(datasetPath, 'utf8'));
 const databaseUrl = process.env.DATABASE_URL;

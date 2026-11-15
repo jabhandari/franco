@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import pg from 'pg';
 import { cleanExamPassage } from '../server/exam-text.js';
+import { rebuildQuestionIndex } from '../server/question-search.js';
 
 const { Pool } = pg;
 const datasetPath = resolve(process.argv[2] || 'normalized-content.json');
@@ -38,7 +39,9 @@ async function insertRows(client, table, rows) {
         const { prompt, passage } = cleanExamPassage(row.prompt, row.context);
         return { ...row, prompt, context: passage || null };
       })
-    : rows;
+    : table === 'content_items'
+      ? rows.map(row => ({ ...row, status: 'pending_review' }))
+      : rows;
 
   const columns = Object.keys(cleaned[0]);
   let inserted = 0;
@@ -68,6 +71,7 @@ try {
     for (const table of tables) {
       totals[table] = await insertRows(client, table, dataset[table] || []);
     }
+    await rebuildQuestionIndex(client);
     await client.query('COMMIT');
     for (const [table, count] of Object.entries(totals)) {
       console.log(`${table}: inserted ${count} rows`);

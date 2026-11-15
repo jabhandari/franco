@@ -3701,3 +3701,27 @@ html .landing h1, html .landing h2, html .landing h3 { color: var(--color-text);
   .expedition-result-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(prefers-reduced-motion:reduce) { .expedition-board-mobile-wrap { transition:none; } }
+.review-pipeline-steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:18px 0 24px; }
+.review-pipeline-steps p { display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; margin:0; padding:10px; border:1px solid var(--color-border); border-radius:14px; background:var(--color-surface); font-size:var(--text-14); font-weight:700; text-align:center; }
+.review-stage-list { display:grid; gap:16px; margin-top:18px; }
+.review-stage-card { display:grid; gap:18px; }
+.review-stage-heading { display:flex; align-items:start; justify-content:space-between; gap:24px; }
+.review-stage-heading h2 { margin:5px 0 0; font-size:var(--text-22); }
+.review-stage-heading .text-button { flex:none; width:auto; }
+.review-question-details { border-top:1px solid var(--color-border); padding-top:16px; }
+.review-question-details summary { cursor:pointer; font-weight:700; }
+.review-question-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:12px; margin-top:14px; }
+.review-question-card,.review-ai-report { display:grid; gap:8px; align-content:start; padding:12px 0; border-top:1px solid var(--color-border); overflow-wrap:anywhere; }
+.review-question-card p,.review-ai-report p { margin:0; }
+.review-ai-reports { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.review-duplicates { display:grid; gap:8px; padding:16px; border-radius:12px; background:color-mix(in srgb,var(--palette-red) 13%,transparent); overflow-wrap:anywhere; }
+.review-duplicates strong { display:flex; align-items:center; gap:8px; }
+.review-duplicates p { margin:0; }
+.review-batch-panel { display:grid; gap:12px; }
+.review-batch-panel h2 { margin:0; }
+.review-batch-fields,.review-batch-actions,.review-pagination { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.review-batch-fields > * { flex:1 1 240px; }
+.review-pagination { justify-content:center; margin-top:18px; }
+.review-stage-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.review-batch-actions .text-button,.review-pagination .text-button,.review-stage-footer .text-button { width:auto; margin-top:0; }
+@media (max-width:700px) { .review-pipeline-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } .review-ai-reports { grid-template-columns:1fr; } .review-stage-heading { flex-direction:column; } }

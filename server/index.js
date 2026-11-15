@@ -6,7 +6,7 @@ import { createStoryService } from './stories.js';
 import { createWordsOfDayService } from './words-of-day.js';
 import { curriculumConcepts } from './curriculum-contract.js';
 import { createHash, pbkdf2Sync, randomBytes, randomUUID } from 'node:crypto';
-import { reviewCurriculum, publishCurriculumBatch } from './curriculum-editorial.js';
+import { reviewCurriculum } from './curriculum-editorial.js';
 import { createServer } from 'node:http';
 import { query, pool, migrate, createProfileForUser } from './database.js';
 import { CONTENT_SCHEMA_VERSION, normalizeItem, schemaDocument, validateBatch } from './content-contract.js';
@@ -16,6 +16,9 @@ import { evaluate, gradeExamQuestion, gradeExerciseItem, normalizeText } from '.
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationScenario } from './conversation.js';
 import { contentFeedback, ContentFeedbackError } from './content-feedback.js';
+import { reviewQueue, finalizeContentReview, returnContentReview, runOneContentReview } from './ai-content-review.js';
+import { ensureQuestionIndex, indexQuestions } from './question-search.js';
+import { contentQuestions } from './question-corpus.js';
 
 import { googleConfig,beginGoogle,consumeGoogleState,googleStateCookie,stateCookie,googleIdentity,googleReturn,googleAccount,issueAuthCode,consumeAuthCode } from './google-auth.js';
 
@@ -41,11 +44,11 @@ async function source(id) { const r = await query('SELECT name,url,license,attri
 // DEPRECATED (legacy track): served the UD-generated example_sentences /
 // exercise_items content. New UI reads the canonical content_items track via
 // /api/content/v1/items and /api/me/session-plan. Kept working for old clients.
-async function sections() { return { source: await source('ud-fr-gsd'), sections: await query('SELECT cefr_section AS section,COUNT(*) AS example_count,(SELECT COUNT(*) FROM exercise_items e WHERE e.cefr_section=example_sentences.cefr_section) AS exercise_count,ROUND(AVG(token_count),1) AS average_tokens FROM example_sentences GROUP BY cefr_section ORDER BY cefr_section'), note: 'CEFR sections are local difficulty heuristics.' }; }
+async function sections() { return { source: await source('ud-fr-gsd'), sections: await query('SELECT cefr_section AS section,COUNT(*) AS example_count,(SELECT COUNT(*) FROM exercise_items e WHERE e.cefr_section=example_sentences.cefr_section AND e.review_status=$$published$$) AS exercise_count,ROUND(AVG(token_count),1) AS average_tokens FROM example_sentences GROUP BY cefr_section ORDER BY cefr_section'), note: 'CEFR sections are local difficulty heuristics.' }; }
 // DEPRECATED (legacy track): see sections(). When a limit is used (session
 // plans), ordering is deterministic by difficulty instead of ORDER BY RANDOM()
 // so queues are reproducible and review scheduling stays meaningful.
-async function section(s, exerciseLimit = null) { s = s.toUpperCase(); const examples = await query('SELECT * FROM example_sentences WHERE cefr_section=? ORDER BY difficulty_score,token_count,text', [s]); const exerciseSql = exerciseLimit ? `SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? ORDER BY x.difficulty_score,e.id LIMIT ${Math.max(1, Math.min(50, Number(exerciseLimit)))}` : 'SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? ORDER BY x.difficulty_score,e.exercise_type'; const exercises = await query(exerciseSql, [s]); return { section: s, examples, exercises: exercises.map(x => ({ ...x, choices: x.choices_json, choices_json: undefined })) }; }
+async function section(s, exerciseLimit = null) { s = s.toUpperCase(); const examples = await query('SELECT * FROM example_sentences WHERE cefr_section=? ORDER BY difficulty_score,token_count,text', [s]); const exerciseSql = exerciseLimit ? `SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? AND e.review_status=$$published$$ ORDER BY x.difficulty_score,e.id LIMIT ${Math.max(1, Math.min(50, Number(exerciseLimit)))}` : 'SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? AND e.review_status=$$published$$ ORDER BY x.difficulty_score,e.exercise_type'; const exercises = await query(exerciseSql, [s]); return { section: s, examples, exercises: exercises.map(x => ({ ...x, choices: x.choices_json, choices_json: undefined })) }; }
 const apiKey = async (req, scope) => { const supplied = req.headers['x-api-key']; if (!supplied) return false; const hash = createHash('sha256').update(supplied).digest('hex'); const rows = await query('SELECT scopes FROM content_api_keys WHERE key_hash=? AND revoked_at IS NULL', [hash]); return Boolean(rows[0]?.scopes?.includes(scope)); };
 // Explicit scope routing for the content API (no substring matching).
 // Returns the required scope, or null when the route is public.
@@ -125,7 +128,7 @@ async function attachDrillChoices(drills, level) {
   if (!needy.length) return;
   const pool = {};
   for (const t of [...new Set(needy.map((d) => d.exercise_type))]) {
-    pool[t] = (await query('SELECT answer FROM exercise_items WHERE exercise_type=? AND cefr_section=? LIMIT 200', [t, level])).map((r) => r.answer);
+    pool[t] = (await query('SELECT answer FROM exercise_items WHERE exercise_type=? AND cefr_section=? AND review_status=$$published$$ LIMIT 200', [t, level])).map((r) => r.answer);
   }
   for (const d of needy) {
     const distractors = [...new Set((pool[d.exercise_type] || []).filter((a) => a && normalizeText(a) !== normalizeText(d.answer)))].slice(0, 3);
@@ -195,7 +198,7 @@ async function buildSessionPlan(userId, level, examVariant = null) {
     const exam = await query(
       `SELECT id, exam_name, cefr_section, skill, prompt, context, choices_json
        FROM exam_questions
-       WHERE cefr_section = ?
+       WHERE cefr_section = ? AND review_status='published'
          AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_kind = 'exam_question' AND a.legacy_ref = exam_questions.id)
        ORDER BY skill, external_id LIMIT 6`,
       [level, userId]
@@ -213,7 +216,7 @@ async function buildSessionPlan(userId, level, examVariant = null) {
   const drills = await query(
     `SELECT id, exercise_type, cefr_section, prompt, answer, choices_json
      FROM exercise_items
-     WHERE cefr_section = ?
+     WHERE cefr_section = ? AND review_status='published'
        AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_kind = 'exercise' AND a.legacy_ref = exercise_items.id)
      ORDER BY exercise_type, created_at LIMIT 6`,
     [level, userId]
@@ -255,9 +258,7 @@ async function ingestBatch(batch) {
     if (unknown.length) return { status: 422, body: { error: 'Content references unknown concepts.', schema_version: CONTENT_SCHEMA_VERSION, errors: unknown.map(slug => ({ path: '$.items[].concepts', message: `Unknown concept slug: ${slug}` })), available_concepts: '/api/content/v1/concepts' } };
   }
   const source = batch.source;
-  // Trusted batches (ingested with a content:review-scoped key) may skip the
-  // review queue entirely. Untrusted batches always land in pending_review.
-  const itemStatus = batch.auto_publish === true ? 'published' : 'pending_review';
+  const itemStatus = 'pending_review';
   await query('INSERT INTO content_sources(id,name,url,license,attribution) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,url=EXCLUDED.url,license=EXCLUDED.license,attribution=EXCLUDED.attribution', [source.id, source.name, source.url, source.license, source.attribution]);
   const batchId = batch.batch_id; await query('INSERT INTO content_batches(id,source_id,idempotency_key,schema_version,item_count) VALUES(?,?,?,?,?)', [batchId, source.id, batch.idempotency_key, batch.schema_version, batch.items.length]);
   const created = []; const duplicates = [];
@@ -269,7 +270,7 @@ async function ingestBatch(batch) {
     const candidate = near.map(row => ({ ...row, score: similarity(item.prompt, row.prompt) })).sort((a,b) => b.score-a.score)[0];
     await query('INSERT INTO content_items(id,source_id,external_id,item_type,cefr_level,cefr_method,cefr_confidence,difficulty_band,difficulty_score,exact_hash,status) VALUES(?,?,?,?,?,?,?,?,?,?,?)', [itemId, source.id, item.external_id, item.type, item.cefr.level, item.cefr.method, item.cefr.confidence ?? null, item.difficulty?.band ?? null, item.difficulty?.score ?? null, hash, itemStatus]);
     await query('INSERT INTO content_revisions(item_id,revision,batch_id,title,prompt,instructions,context,response_json,evaluation_json,metadata_json) VALUES(?,?,?,?,?,?,?,?,?,?)', [itemId, 1, batchId, item.title ?? null, item.prompt, item.instructions ?? null, item.context ?? null, JSON.stringify(item.response), JSON.stringify(item.evaluation), JSON.stringify(item.metadata ?? {})]);
-    if (itemStatus === 'published') await query('INSERT INTO content_reviews(id,item_id,action,reviewer,note) VALUES(?,?,?,?,?)', [randomUUID(), itemId, 'publish', 'auto-publish', 'Auto-published trusted batch']);
+    await indexQuestions(pool, contentQuestions([{ id:itemId, cefr_level:item.cefr.level, status:itemStatus, prompt:item.prompt, context:item.context, response_json:item.response }]));
     for (const [index, slug] of (item.concepts ?? []).entries()) { const conceptId = (await query('SELECT id FROM concepts WHERE slug=?', [slug]))[0].id; await query('INSERT INTO content_concepts(item_id,concept_id,is_primary,weight) VALUES(?,?,?,?) ON CONFLICT(item_id,concept_id) DO UPDATE SET is_primary=EXCLUDED.is_primary,weight=EXCLUDED.weight', [itemId, conceptId, index === 0, index === 0 ? 1 : 0.5]); }
     await attachContentTags(query, itemId, item.tags);
     for (const media of item.media ?? []) await query('INSERT INTO media_assets(id,item_id,kind,url,duration_seconds,transcript,checksum) VALUES(?,?,?,?,?,?,?)', [randomUUID(), itemId, media.kind, media.url, media.duration_seconds ?? null, media.transcript ?? null, media.checksum ?? null]);
@@ -283,6 +284,11 @@ const storyService=createStoryService(pool);
 const wordsOfDayService=createWordsOfDayService(pool);
 async function main() {
     await migrate();
+    void ensureQuestionIndex(pool).catch(error => console.error('Question index build failed:', error));
+    const runReview = () => { void runOneContentReview(pool).catch(error => console.error('AI content review failed:', error)); };
+    runReview();
+    const reviewTimer = setInterval(runReview, 60 * 1000);
+    reviewTimer.unref();
     const cleanExpiredRaces = () => { void pruneRaceRooms().catch((error) => console.error('Race cleanup failed:', error)); };
     cleanExpiredRaces();
     const raceCleanupTimer = setInterval(cleanExpiredRaces, 60 * 60 * 1000);
@@ -348,21 +354,38 @@ async function main() {
                 throw error;
               }
             }
+            if (u.pathname === '/api/content/v1/review/queue' && req.method === 'GET') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              await ensureQuestionIndex(pool);
+              const offset = Number(u.searchParams.get('offset') || 0);
+              const limit = Number(u.searchParams.get('limit') || 50);
+              if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) return json(res,400,{error:'Invalid pagination.'});
+              try { return json(res,200,await reviewQueue(pool,u.searchParams.get('stage') || 'final',offset,limit)); }
+              catch (error) { if (error.message === 'Unknown review stage.') return json(res,400,{error:error.message}); throw error; }
+            }
+            if (u.pathname === '/api/content/v1/review/finalize' && req.method === 'POST') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              const result = await finalizeContentReview(pool,await body(req));
+              return json(res,result.status,result.body);
+            }
+            if (u.pathname === '/api/content/v1/review/return' && req.method === 'POST') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              const result = await returnContentReview(pool,await body(req));
+              return json(res,result.status,result.body);
+            }
             if (u.pathname === '/api/content/v1/curriculum/review' && req.method === 'GET') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
               return json(res,200,{lessons:await query('SELECT topic_id,review_status,version,pack_json FROM curriculum_lessons ORDER BY topic_id')});
             }
             if (u.pathname === '/api/content/v1/curriculum/review/publish' && req.method === 'POST') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
-              const input=await body(req);
-              const keyId=createHash('sha256').update(req.headers['x-api-key']).digest('hex');
-              const result=await publishCurriculumBatch(pool,input,keyId);
-              return json(res,result.status,result.body);
+              return json(res,409,{error:'Publish lessons through the final review queue after both AI reviews.'});
             }
             const curriculumReview=u.pathname.match(/^\/api\/content\/v1\/curriculum\/([^/]+)\/review$/);
             if (curriculumReview && req.method === 'POST') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
               const input=await body(req);
+              if (input?.state === 'published') return json(res,409,{error:'Publish lessons through the final review queue after both AI reviews.'});
               const keyId=createHash('sha256').update(req.headers['x-api-key']).digest('hex');
               const result=await reviewCurriculum(pool,decodeURIComponent(curriculumReview[1]),input,keyId);
               return json(res,result.status,result.body);
@@ -438,10 +461,15 @@ async function main() {
             }
             if (req.method === 'GET' && u.pathname === '/api/content/v1/schema') return json(res, 200, await schemaDocument());
             if (u.pathname.startsWith('/api/content/v1/')) { const scope = u.pathname === '/api/content/v1/schema' ? null : contentApiScope(req.method, u.pathname); if (scope && !(await apiKey(req, scope))) return json(res, 401, { error: 'A scoped content API key is required.' }); }
-            if (req.method === 'POST' && u.pathname === '/api/content/v1/batches') { const b = await body(req); if (b && b.auto_publish === true && !(await apiKey(req, 'content:review'))) return json(res, 403, { error: 'auto_publish requires the content:review scope.' }); const result = await ingestBatch(b); return json(res, result.status, result.body); }
+            if (req.method === 'POST' && u.pathname === '/api/content/v1/batches') { const b = await body(req); if (b?.auto_publish === true) return json(res, 409, { error: 'auto_publish is unavailable; content must complete both AI reviews and final verification.' }); const result = await ingestBatch(b); return json(res, result.status, result.body); }
             const itemMatch = u.pathname.match(/^\/api\/content\/v1\/items\/([^/]+)(?:\/(approve|reject|publish))?$/);
-            if (req.method === 'GET' && itemMatch) { const rows = await query('SELECT i.*,r.revision,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=?', [itemMatch[1]]); return rows[0] ? json(res, 200, rows[0]) : json(res, 404, { error: 'Content item not found.' }); }
-            if (req.method === 'POST' && itemMatch?.[2]) { const result = await reviewContentItem(query, itemMatch[1], itemMatch[2], (await body(req)).note); return json(res, result.status, result.body); }
+            if (req.method === 'GET' && itemMatch) { const rows = await query('SELECT i.*,r.revision,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=?', [itemMatch[1]]); if (!rows[0]) return json(res,404,{error:'Content item not found.'}); if (rows[0].status !== 'published' && !(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'}); return json(res,200,rows[0]); }
+            if (req.method === 'POST' && itemMatch?.[2]) {
+              if (itemMatch[2] !== 'reject') return json(res,409,{error:'Publish through the final review queue after both AI reviews.'});
+              const result = await reviewContentItem(query, itemMatch[1], itemMatch[2], (await body(req)).note);
+              if (result.status === 200) await query("UPDATE question_search_index SET status='rejected',updated_at=NOW() WHERE kind='content' AND owner_id=?", [itemMatch[1]]);
+              return json(res, result.status, result.body);
+            }
             const reportMatch = u.pathname.match(/^\/api\/content\/v1\/items\/([^/]+)\/report$/);
             if (req.method === 'POST' && reportMatch) {
               const viewer = await user(req);
@@ -449,17 +477,29 @@ async function main() {
               const payload = await body(req);
               const reason = REPORT_REASONS.has(payload?.reason) ? payload.reason : 'other';
               const note = typeof payload?.note === 'string' && payload.note.trim() ? payload.note.trim().slice(0, 500) : null;
-              const item = (await query('SELECT id,status FROM content_items WHERE id=?', [reportMatch[1]]))[0];
-              if (!item) return json(res, 404, { error: 'Content item not found.' });
-              await query('INSERT INTO content_reports(id,item_id,user_id,reason,note) VALUES(?,?,?,?,?) ON CONFLICT(item_id,user_id) DO NOTHING', [randomUUID(), item.id, viewer.id, reason, note]);
-              const [{ count }] = await query('SELECT COUNT(*)::int AS count FROM content_reports WHERE item_id=?', [item.id]);
-              let demoted = false;
-              if (count >= REPORT_THRESHOLD && item.status !== 'pending_review' && item.status !== 'rejected') {
-                await query("UPDATE content_items SET status='pending_review',updated_at=NOW() WHERE id=?", [item.id]);
-                await query('INSERT INTO content_reviews(id,item_id,action,reviewer,note) VALUES(?,?,?,?,?)', [randomUUID(), item.id, 'demote', 'learner-reports', `Auto-demoted after ${count} learner reports`]);
-                demoted = true;
-              }
-              return json(res, 200, { reported: true, reports: count, demoted });
+              const client = await pool.connect();
+              try {
+                await client.query('BEGIN');
+                const item = (await client.query('SELECT id,status,review_cycle FROM content_items WHERE id=$1 FOR UPDATE', [reportMatch[1]])).rows[0];
+                if (!item) { await client.query('ROLLBACK'); return json(res, 404, { error: 'Content item not found.' }); }
+                if (!['published','approved'].includes(item.status)) { await client.query('ROLLBACK'); return json(res, 409, { error: 'This question is already under review.' }); }
+                const inserted = (await client.query(`INSERT INTO content_reports(id,item_id,user_id,reason,note,review_cycle)
+                  VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(item_id,review_cycle,user_id) DO NOTHING RETURNING id`,
+                [randomUUID(), item.id, viewer.id, reason, note, item.review_cycle])).rowCount > 0;
+                const count = (await client.query('SELECT COUNT(*)::int AS count FROM content_reports WHERE item_id=$1 AND review_cycle=$2',
+                  [item.id,item.review_cycle])).rows[0].count;
+                let demoted = false;
+                if (inserted && count >= REPORT_THRESHOLD && item.status !== 'pending_review' && item.status !== 'rejected') {
+                  await client.query("UPDATE content_items SET status='pending_review',review_cycle=review_cycle+1,updated_at=NOW() WHERE id=$1", [item.id]);
+                  await client.query("UPDATE question_search_index SET status='pending_review',updated_at=NOW() WHERE kind='content' AND owner_id=$1", [item.id]);
+                  await client.query('INSERT INTO content_reviews(id,item_id,action,reviewer,note) VALUES($1,$2,$3,$4,$5)',
+                    [randomUUID(), item.id, 'demote', 'learner-reports', `Auto-demoted after ${count} learner reports`]);
+                  demoted = true;
+                }
+                await client.query('COMMIT');
+                return json(res, 200, { reported: true, reports: count, demoted });
+              } catch (error) { await client.query('ROLLBACK'); throw error; }
+              finally { client.release(); }
             }
             const batchMatch = u.pathname.match(/^\/api\/content\/v1\/batches\/([^/]+)$/);
             if (req.method === 'GET' && batchMatch) { const batch = (await query('SELECT * FROM content_batches WHERE id=?', [batchMatch[1]]))[0]; return batch ? json(res, 200, { ...batch, items: await query('SELECT i.id,i.external_id,i.item_type,i.status,i.cefr_level FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=1 WHERE r.batch_id=? ORDER BY i.created_at', [batch.id]) }) : json(res, 404, { error: 'Batch not found.' }); }
@@ -484,7 +524,7 @@ async function main() {
                 const offset = Number(offsetText);
                 const [{ total }] = await query(`SELECT COUNT(*)::int AS total FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE ${where.join(' AND ')}`, params);
                 params.push(limit, offset);
-                const rows = await query(`SELECT (SELECT COALESCE(json_agg(t.slug),'[]'::json) FROM content_tags ct JOIN tags t ON t.id=ct.tag_id WHERE ct.item_id=i.id) AS tags,i.id,i.external_id,i.item_type,i.cefr_level,i.difficulty_score,i.status,i.created_at,i.source_id,s.name AS source_name,r.batch_id,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json,(SELECT COUNT(*)::int FROM content_reports cr WHERE cr.item_id=i.id) AS report_count FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision LEFT JOIN content_sources s ON s.id=i.source_id WHERE ${where.join(' AND ')} ORDER BY i.updated_at DESC,i.id DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
+                const rows = await query(`SELECT (SELECT COALESCE(json_agg(t.slug),'[]'::json) FROM content_tags ct JOIN tags t ON t.id=ct.tag_id WHERE ct.item_id=i.id) AS tags,i.id,i.external_id,i.item_type,i.cefr_level,i.difficulty_score,i.status,i.created_at,i.source_id,s.name AS source_name,r.batch_id,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json,(SELECT COUNT(*)::int FROM content_reports cr WHERE cr.item_id=i.id AND cr.review_cycle=i.review_cycle) AS report_count FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision LEFT JOIN content_sources s ON s.id=i.source_id WHERE ${where.join(' AND ')} ORDER BY i.updated_at DESC,i.id DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
                 const mediaByItem = {};
                 if (rows.length) { const media = await query('SELECT item_id,kind,url,duration_seconds,transcript FROM media_assets WHERE item_id=ANY(?)', [rows.map((r) => r.id)]); for (const m of media) { (mediaByItem[m.item_id] = mediaByItem[m.item_id] || []).push({ kind: m.kind, url: m.url, duration_seconds: m.duration_seconds, transcript: m.transcript }); } }
                 return json(res, 200, { total, items: rows.map((r) => ({ ...shapeContentItem(r, null, mediaByItem), status: r.status, external_id: r.external_id, source: r.source_name || null, batch_id: r.batch_id || null, report_count: r.report_count || 0 })) });
@@ -590,7 +630,7 @@ async function main() {
                 if (!target) return json(res, 404, { error: 'Content item not found.' });
               } else if (itemKind === 'exam_question' || itemKind === 'exercise') {
                 if (!b.legacy_ref) return json(res, 400, { error: 'legacy_ref is required for legacy items.' });
-                legacyRow = (await query(`SELECT * FROM ${itemKind === 'exam_question' ? 'exam_questions' : 'exercise_items'} WHERE id=?`, [b.legacy_ref]))[0];
+                legacyRow = (await query(`SELECT * FROM ${itemKind === 'exam_question' ? 'exam_questions' : 'exercise_items'} WHERE id=? AND review_status='published'`, [b.legacy_ref]))[0];
                 if (!legacyRow) return json(res, 404, { error: 'Legacy item not found.' });
               } else return json(res, 400, { error: 'Unknown item_kind.' });
               if (target?.item_type === 'speaking_prompt' || (target?.item_type === 'listen_repeat' && typeof b.response === 'object' && b.response !== null && (b.response.transcription_id || b.response.completed === true))) {
@@ -760,8 +800,8 @@ async function main() {
             if (req.method === 'GET' && u.pathname.startsWith('/api/content/sections/')) return json(res, 200, await section(decodeURIComponent(u.pathname.split('/').pop())));
             if (req.method === 'GET' && u.pathname === '/api/content/topics') { const t = (u.searchParams.get('section') || 'A1').toUpperCase(); return json(res, 200, { section: t, topics: await query('SELECT * FROM learning_topics WHERE cefr_section=? ORDER BY category,title', [t]) }); }
             if (req.method === 'GET' && u.pathname === '/api/content/tv5-exercises') return json(res, 200, { section: u.searchParams.get('section') || 'all', exercises: await query('SELECT * FROM tv5_exercises WHERE ($1 IS NULL OR cefr_section=$1) ORDER BY cefr_section,title', [u.searchParams.get('section')?.toUpperCase() || null]) });
-            if (req.method === 'GET' && u.pathname === '/api/exam/questions') return json(res, 200, { section: u.searchParams.get('section') || 'A1', questions: await query('SELECT *,choices_json AS choices FROM exam_questions WHERE cefr_section=? ORDER BY external_id', [u.searchParams.get('section')?.toUpperCase() || 'A1']), sources: [] });
-            if (req.method === 'GET' && u.pathname === '/api/exam/past-questions') return json(res, 200, { questions: await query('SELECT *,choices_json AS choices FROM exam_questions ORDER BY cefr_section,external_id'), sources: [] });
+            if (req.method === 'GET' && u.pathname === '/api/exam/questions') return json(res, 200, { section: u.searchParams.get('section') || 'A1', questions: await query("SELECT *,choices_json AS choices FROM exam_questions WHERE cefr_section=? AND review_status='published' ORDER BY external_id", [u.searchParams.get('section')?.toUpperCase() || 'A1']), sources: [] });
+            if (req.method === 'GET' && u.pathname === '/api/exam/past-questions') return json(res, 200, { questions: await query("SELECT *,choices_json AS choices FROM exam_questions WHERE review_status='published' ORDER BY cefr_section,external_id"), sources: [] });
             if (u.pathname === '/api/races' && req.method === 'POST') {
               const viewer = await user(req);
               if (!viewer) return json(res, 401, { error: 'Sign in to create a race.' });
