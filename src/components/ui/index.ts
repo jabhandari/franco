@@ -97,6 +97,7 @@ export { TimerRing } from './TimerRing';
 export { LanguageTools } from './LanguageTools';
 
 export { LearnTopic, LearnLevelPills, LearnJumpBack, LearnLessonBand } from './LearnTopics';
+export { ExpeditionMap } from './ExpeditionMap';
 export { CheckRow } from './CheckRow';
 
 
