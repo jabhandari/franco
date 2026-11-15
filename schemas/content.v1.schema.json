@@ -6,6 +6,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "batch_id", "idempotency_key", "source", "items"],
   "properties": {
+    "creator": { "enum": ["human", "muse", "codex"] },
     "schema_version": { "const": "content.v1" },
     "batch_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$" },
     "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 256 },

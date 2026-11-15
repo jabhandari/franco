@@ -1,3 +1,4 @@
+import { authenticateContentKey } from './content-key.js';
 import { DIALECT_VARIANTS, learnerVariant, dialectPredicate, variantExposure, attachContentTags } from './dialects.js';
 import { reviewContentItem } from './linked-audio-editorial.js';
 import { validExamVariant, examRegionWhere, loadExamVariant } from './exam-variant.js';
@@ -16,7 +17,7 @@ import { evaluate, gradeExamQuestion, gradeExerciseItem, normalizeText } from '.
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationScenario } from './conversation.js';
 import { contentFeedback, ContentFeedbackError } from './content-feedback.js';
-import { reviewQueue, finalizeContentReview, returnContentReview, runOneContentReview } from './ai-content-review.js';
+import { reviewQueue, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
 import { ensureQuestionIndex, indexQuestions } from './question-search.js';
 import { contentQuestions } from './question-corpus.js';
 
@@ -49,7 +50,7 @@ async function sections() { return { source: await source('ud-fr-gsd'), sections
 // plans), ordering is deterministic by difficulty instead of ORDER BY RANDOM()
 // so queues are reproducible and review scheduling stays meaningful.
 async function section(s, exerciseLimit = null) { s = s.toUpperCase(); const examples = await query('SELECT * FROM example_sentences WHERE cefr_section=? ORDER BY difficulty_score,token_count,text', [s]); const exerciseSql = exerciseLimit ? `SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? AND e.review_status=$$published$$ ORDER BY x.difficulty_score,e.id LIMIT ${Math.max(1, Math.min(50, Number(exerciseLimit)))}` : 'SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? AND e.review_status=$$published$$ ORDER BY x.difficulty_score,e.exercise_type'; const exercises = await query(exerciseSql, [s]); return { section: s, examples, exercises: exercises.map(x => ({ ...x, choices: x.choices_json, choices_json: undefined })) }; }
-const apiKey = async (req, scope) => { const supplied = req.headers['x-api-key']; if (!supplied) return false; const hash = createHash('sha256').update(supplied).digest('hex'); const rows = await query('SELECT scopes FROM content_api_keys WHERE key_hash=? AND revoked_at IS NULL', [hash]); return Boolean(rows[0]?.scopes?.includes(scope)); };
+const apiKey = (req, scope) => authenticateContentKey(query, req.headers['x-api-key'], scope);
 // Explicit scope routing for the content API (no substring matching).
 // Returns the required scope, or null when the route is public.
 function contentApiScope(method, pathname) {
@@ -260,7 +261,7 @@ async function ingestBatch(batch) {
   const source = batch.source;
   const itemStatus = 'pending_review';
   await query('INSERT INTO content_sources(id,name,url,license,attribution) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,url=EXCLUDED.url,license=EXCLUDED.license,attribution=EXCLUDED.attribution', [source.id, source.name, source.url, source.license, source.attribution]);
-  const batchId = batch.batch_id; await query('INSERT INTO content_batches(id,source_id,idempotency_key,schema_version,item_count) VALUES(?,?,?,?,?)', [batchId, source.id, batch.idempotency_key, batch.schema_version, batch.items.length]);
+  const batchId = batch.batch_id; await query('INSERT INTO content_batches(id,source_id,idempotency_key,schema_version,item_count,creator) VALUES(?,?,?,?,?,?)', [batchId, source.id, batch.idempotency_key, batch.schema_version, batch.items.length, batch.creator ?? 'human']);
   const created = []; const duplicates = [];
   for (const raw of batch.items) {
     const item = normalizeItem(raw); const itemId = createHash('sha256').update(`${source.id}:${item.external_id}`).digest('hex'); const hash = createHash('sha256').update(canonical(item)).digest('hex');
@@ -353,6 +354,24 @@ async function main() {
                 if (error instanceof ContentFeedbackError) return json(res, error.status, { code: error.code, error: error.message });
                 throw error;
               }
+            }
+            if (['/api/content/v1/review/ai-queue','/api/content/v1/review/claim','/api/content/v1/review/ai-verdict'].includes(u.pathname)) {
+              const identity = await apiKey(req, 'content:ai-review');
+              if (!identity) return json(res,401,{error:'A content:ai-review API key is required.'});
+              if (u.pathname.endsWith('/ai-queue') && req.method === 'GET') {
+                const stage = u.searchParams.get('stage');
+                const offset = Number(u.searchParams.get('offset') || 0);
+                const limit = Number(u.searchParams.get('limit') || 50);
+                if (!['ai_1','ai_2'].includes(stage) || !Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) return json(res,400,{error:'Invalid stage or pagination.'});
+                await ensureQuestionIndex(pool);
+                return json(res,200,await aiReviewQueue(pool,stage,offset,limit));
+              }
+              if (req.method === 'POST' && !u.pathname.endsWith('/ai-queue')) {
+                const handler = u.pathname.endsWith('/claim') ? claimAiReview : submitAiReview;
+                const result = await handler(pool,await body(req),identity);
+                return json(res,result.status,result.body);
+              }
+              return json(res,405,{error:'Method not allowed.'});
             }
             if (u.pathname === '/api/content/v1/review/queue' && req.method === 'GET') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});

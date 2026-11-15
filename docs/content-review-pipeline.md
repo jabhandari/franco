@@ -2,7 +2,7 @@
 
 New Practice items, Learn lesson packs, exam questions and legacy drills are
 private until they pass two independent AI reviews and a final review by a
-person holding `content:review`. The two AI calls use different Groq models;
+person holding `content:review`. The AI checks can use external reviewer keys or different Groq models;
 reviewer 2 receives the original question and duplicate candidates, not
 reviewer 1's judgment. Every review is tied to a version or content hash.
 Editing a question invalidates its previous results. Final publication checks
@@ -76,3 +76,29 @@ Provider failures back off and retry without opening the publication gate.
 `CONTENT_API_KEY` belongs only in the API environment and the reviewer's
 browser, never Vite build variables or URLs. Render preview services have
 separate environment settings.
+
+## External AI reviewers
+
+`CONTENT_AI_REVIEW_KEY_MUSE` and `CONTENT_AI_REVIEW_KEY_CODEX` bootstrap
+hashed keys named `muse-ai-review` and `codex-ai-review`, with only
+`content:ai-review`. These keys cannot publish; the human finalize scope and
+exactly two approvals are unchanged. Human `content:review` alone cannot write
+an AI verdict.
+
+The `/api/content/v1/review/ai-queue` endpoint supplies blind `ai_1` / `ai_2`
+pages. Stage 2 requires a first review and no second review, but receives no
+first-stage verdict or findings. Duplicates include their status and exclude
+rejected candidates. `/review/claim` reserves a version and stage for 60 minutes;
+Groq skips live claims and completed reviews. `/review/ai-verdict` validates
+findings, records the authenticated key name as the model, and clears the claim
+without changing status. Identical retries are idempotent; conflicting writes
+never overwrite the audit record.
+
+Content creator tags come from the current revision's batch (`human`, `muse`,
+`codex`); a matching AI creator cannot review its own content. Lesson, exam and
+drill creators are unknown in v1, so self-review prevention is **not enforced**
+for those kinds. Content revisions without a batch also have unknown creators.
+
+Codex uses a courier: Muse fetches blind item JSON, briefs Codex without keys,
+then submits Codex's returned verdict JSON using the Codex key. Codex does not
+call the live API. See [operator setup and rotation](ai-reviewer-loop.md).

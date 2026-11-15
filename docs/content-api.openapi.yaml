@@ -149,6 +149,64 @@ paths:
       responses:
         '409': { description: Direct publication is disabled }
         '401': { description: Missing or insufficiently scoped key }
+  /api/content/v1/review/ai-queue:
+    get:
+      description: Requires content:ai-review. Blind items with kind, id, version, level, status, questions, creator (nullable), duplicates (including other_status), optional lesson context and live claimed_by/expires_at. No prior verdicts or findings. Rejected duplicate candidates are excluded.
+      security: [{ ContentApiKey: [] }]
+      parameters:
+        - { in: query, name: stage, required: true, schema: { type: string, enum: [ai_1, ai_2] } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, default: 0 } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+      responses:
+        '200': { description: Object with total and blind items; ai_2 has stage 1 and no stage 2 }
+        '400': { description: Invalid stage or pagination }
+        '401': { description: Missing content:ai-review scope }
+  /api/content/v1/review/claim:
+    post:
+      description: Requires content:ai-review. Claims a current review stage for 60 minutes; same key refreshes, expired claims can be replaced.
+      security: [{ ContentApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AiReviewTarget' }
+      responses:
+        '200': { description: claimed_by and expires_at }
+        '401': { description: Missing content:ai-review scope }
+        '404': { description: Target missing }
+        '409': { description: Version changed, stage completed, another live claim or Groq worker busy }
+        '422': { description: Invalid request or target outside review }
+  /api/content/v1/review/ai-verdict:
+    post:
+      description: Requires content:ai-review; content:review alone is insufficient. Identity is derived from the key. Stores a versioned AI check without publishing. Rejects known matching creators; lesson/exam/drill creators are unknown in v1. Clears the claim on success.
+      security: [{ ContentApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - { $ref: '#/components/schemas/AiReviewTarget' }
+                - type: object
+                  required: [verdict, findings]
+                  properties:
+                    verdict: { type: string, enum: [approve, reject] }
+                    findings:
+                      type: array
+                      description: Reject requires at least one finding. Strings are trimmed and capped at 120/1000 characters.
+                      items:
+                        type: object
+                        required: [question_id, issue, reason]
+                        properties:
+                          question_id: { type: string, description: Must belong to the current target }
+                          issue: { type: string, minLength: 1 }
+                          reason: { type: string, minLength: 1 }
+      responses:
+        '200': { description: Recorded review; identical replay returns existing review }
+        '401': { description: Missing content:ai-review scope }
+        '404': { description: Target missing }
+        '409': { description: Version changed, conflicting review or live claim, or Groq worker busy }
+        '422': { description: Invalid input, supplied identity, self-review or target outside review }
   /api/content/v1/review/queue:
     get:
       description: Scoped review queue for Practice, Learn, exam and drill questions. All stages are paginated and return a total; no fixed queue-size cap.
@@ -946,5 +1004,14 @@ components:
         question_count: { type: integer, minimum: 1, maximum: 30 }
         lives: { type: [integer, 'null'], enum: [1, 3, 5, null] }
         timer_seconds: { type: [integer, 'null'], minimum: 60, maximum: 1800 }
+    AiReviewTarget:
+      type: object
+      required: [kind, id, version, stage]
+      description: Only these fields (plus verdict/findings for ai-verdict) are accepted. Reviewer identity fields are forbidden.
+      properties:
+        kind: { type: string, enum: [content, lesson, exam, drill] }
+        id: { type: string, minLength: 1 }
+        version: { type: string }
+        stage: { type: integer, enum: [1, 2] }
     ContentBatch:
       $ref: https://franco.app/schemas/content.v1.schema.json

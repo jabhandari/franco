@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { createHash, randomUUID } from 'node:crypto';
 import { contentQuestions, drillQuestions, examQuestions, learnQuestions } from './question-corpus.js';
 import { ensureQuestionIndex, replaceOwnerQuestions, searchQuestionDuplicates } from './question-search.js';
@@ -25,8 +26,9 @@ export async function duplicatesForTarget(client, target, options) {
 }
 
 export async function listReviewTargets(client) {
-  const content = await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,r.prompt,r.context,r.response_json,r.evaluation_json
+  const content = await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.prompt,r.context,r.response_json,r.evaluation_json
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
+      LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.status IN ('pending_review','approved') ORDER BY i.created_at`);
   const lessons = await client.query("SELECT topic_id AS id,version,review_status AS status,pack_json FROM curriculum_lessons WHERE review_status IN ('generated','factual_review','language_review','license_check','approved') ORDER BY updated_at");
   const exams = await client.query("SELECT id,1 AS version,cefr_section,prompt,context,answer,choices_json,review_status AS status FROM exam_questions WHERE review_status='pending_review' ORDER BY created_at");
@@ -110,17 +112,8 @@ export async function auditWithModel(target, stage, duplicates, fetchImpl = fetc
     if (!response.ok) { response.body?.cancel().catch(() => {}); throw new Error(`Content review provider HTTP ${response.status}`); }
     const result = await response.json();
     const parsed = JSON.parse(result?.choices?.[0]?.message?.content ?? 'null');
-    if (!['approve','reject'].includes(parsed?.verdict) || !Array.isArray(parsed.findings)) throw new Error('Invalid AI review response.');
-    const ids = new Set(chunk.map(question => question.id));
-    const chunkFindings = [];
-    for (const finding of parsed.findings) {
-      if (!ids.has(finding?.question_id) || typeof finding.issue !== 'string' || typeof finding.reason !== 'string') throw new Error('Invalid AI review finding.');
-      chunkFindings.push({ question_id: finding.question_id, issue: finding.issue.slice(0, 120), reason: finding.reason.slice(0, 1000) });
-    }
-    if (parsed.verdict === 'reject') {
-      if (!parsed.findings.length) throw new Error('AI rejected content without evidence.');
-      verdict = 'reject';
-    }
+    const { findings: chunkFindings } = validateAiVerdict(parsed, chunk);
+    if (parsed.verdict === 'reject') verdict = 'reject';
     await onChunk({ chunk_index: chunkIndex, verdict: parsed.verdict, findings: chunkFindings, model: models[stage - 1] });
     findings.push(...chunkFindings);
   }
@@ -140,6 +133,8 @@ export async function runOneContentReview(pool, fetchImpl = fetch) {
     const histories = await reviewHistories(client, targets);
     const retries = (await client.query('SELECT target_kind,target_id,version,stage,retry_at FROM content_ai_review_errors WHERE retry_at>NOW()')).rows;
     const retryKeys = new Set(retries.map(row => `${row.target_kind}:${row.target_id}:${row.version}:${row.stage}`));
+    const claims = (await client.query('SELECT target_kind,target_id,version,stage FROM content_ai_review_claims WHERE expires_at>NOW()')).rows;
+    for (const claim of claims) retryKeys.add(`${claim.target_kind}:${claim.target_id}:${claim.version}:${claim.stage}`);
     let target;
     let stage;
     for (const candidate of targets) {
@@ -242,8 +237,9 @@ async function publishedQueue(client, offset, limit) {
 
 async function lockedTarget(client, kind, id, lock = true) {
   if (kind === 'content') {
-    const row = (await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,r.prompt,r.context,r.response_json,r.evaluation_json
+    const row = (await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.prompt,r.context,r.response_json,r.evaluation_json
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
+      LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.id=$1 ${lock ? 'FOR UPDATE OF i' : ''}`, [id])).rows[0];
     return row && { ...row, kind };
   }
@@ -385,4 +381,92 @@ export async function returnContentReview(pool, input) {
     return { status: 200, body: { kind, id, status: nextStatus } };
   } catch (error) { await client.query('ROLLBACK'); throw error; }
   finally { client.release(); }
+}
+
+export function validateAiVerdict(input, questions) {
+  if (!['approve','reject'].includes(input?.verdict) || !Array.isArray(input.findings)) throw new Error('Invalid AI review response.');
+  const ids = new Set(questions.map(question => question.id));
+  const findings = input.findings.map(finding => {
+    if (!ids.has(finding?.question_id) || typeof finding.issue !== 'string' || !finding.issue.trim() ||
+        typeof finding.reason !== 'string' || !finding.reason.trim()) throw new Error('Invalid AI review finding.');
+    return { question_id: finding.question_id, issue: finding.issue.trim().slice(0,120), reason: finding.reason.trim().slice(0,1000) };
+  });
+  if (input.verdict === 'reject' && !findings.length) throw new Error('AI rejected content without evidence.');
+  return { verdict: input.verdict, findings };
+}
+
+function isReviewTarget(target) {
+  if (target.kind === 'content') return ['pending_review','approved'].includes(target.status);
+  if (target.kind === 'lesson') return ['generated','factual_review','language_review','license_check','approved'].includes(target.status);
+  return target.status === 'pending_review';
+}
+const failure = (status, error) => ({ status, body: { error } });
+
+async function externalReview(pool, input, identity, claimOnly) {
+  const allowed = claimOnly ? ['kind','id','version','stage'] : ['kind','id','version','stage','verdict','findings'];
+  if (!input || Object.keys(input).some(key => !allowed.includes(key)) || !validReviewKind(input.kind) ||
+      typeof input.id !== 'string' || !input.id || typeof input.version !== 'string' || ![1,2].includes(input.stage)) return failure(422,'Invalid review request; reviewer identity comes from the key.');
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const finish = async result => { await client.query('COMMIT'); return result; };
+    // Same lock as the Groq worker: a claim cannot start midway through its review.
+    if (!(await client.query('SELECT pg_try_advisory_xact_lock(194, 1) AS locked')).rows[0].locked) return await finish(failure(409,'Review worker is busy. Retry shortly.'));
+    const target = await lockedTarget(client,input.kind,input.id);
+    if (!target) return await finish(failure(404,'Review target not found.'));
+    if (reviewVersion(target) !== input.version) return await finish(failure(409,'Review version changed.'));
+    if (!isReviewTarget(target)) return await finish(failure(422,'Target is not in review.'));
+    const params = [input.kind,input.id,input.version,input.stage];
+    const claim = (await client.query(`SELECT reviewer_key_id FROM content_ai_review_claims
+      WHERE target_kind=$1 AND target_id=$2 AND version=$3 AND stage=$4 AND expires_at>NOW()`,params)).rows[0];
+    if (claim && claim.reviewer_key_id !== identity.keyId) return await finish(failure(409,'Stage claimed by another reviewer.'));
+    const recorded = (await reviewHistory(client,target)).find(row => row.stage === input.stage);
+    if (claimOnly) {
+      if (recorded) return await finish(failure(409,'Stage already reviewed.'));
+      const row = (await client.query(`INSERT INTO content_ai_review_claims(target_kind,target_id,version,stage,reviewer_key_id,reviewer_name,expires_at)
+        VALUES($1,$2,$3,$4,$5,$6,NOW()+INTERVAL '60 minutes')
+        ON CONFLICT(target_kind,target_id,version,stage) DO UPDATE SET reviewer_key_id=EXCLUDED.reviewer_key_id,
+        reviewer_name=EXCLUDED.reviewer_name,claimed_at=NOW(),expires_at=EXCLUDED.expires_at
+        RETURNING reviewer_name AS claimed_by,expires_at`,[...params,identity.keyId,identity.name])).rows[0];
+      return await finish({status:200,body:row});
+    }
+    if (target.creator && (target.creator === identity.name || `${target.creator}-ai-review` === identity.name)) return await finish(failure(422,'Creator cannot review their own content.'));
+    let verdict;
+    try { verdict = validateAiVerdict(input,questionsForTarget(target)); }
+    catch (error) { return await finish(failure(422,error.message)); }
+    if (recorded && (recorded.model !== identity.name || recorded.verdict !== verdict.verdict || !isDeepStrictEqual(recorded.findings, verdict.findings))) return await finish(failure(409,'Stage already has a different review.'));
+    if (!recorded) await client.query(`INSERT INTO content_ai_reviews(id,target_kind,target_id,version,stage,verdict,model,findings)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,[randomUUID(),...params,verdict.verdict,identity.name,JSON.stringify(verdict.findings)]);
+    await client.query('DELETE FROM content_ai_review_claims WHERE target_kind=$1 AND target_id=$2 AND version=$3 AND stage=$4',params);
+    return await finish({status:200,body:recorded ?? {...verdict,stage:input.stage,model:identity.name}});
+  } catch (error) { await client.query('ROLLBACK'); throw error; }
+  finally { client.release(); }
+}
+
+export const claimAiReview = (pool,input,identity) => externalReview(pool,input,identity,true);
+export const submitAiReview = (pool,input,identity) => externalReview(pool,input,identity,false);
+
+export async function aiReviewQueue(client,stage,offset=0,limit=50) {
+  const targets = await listReviewTargets(client);
+  const histories = await reviewHistories(client,targets);
+  const selected = targets.filter(target => {
+    const history = historyFor(histories,target);
+    const first = history.some(row => row.stage === 1);
+    const second = history.some(row => row.stage === 2);
+    return stage === 'ai_1' ? !first : first && !second;
+  });
+  const items = [];
+  for (const target of selected.slice(offset,offset+limit)) {
+    const version = reviewVersion(target);
+    const claim = (await client.query(`SELECT reviewer_name AS claimed_by,expires_at FROM content_ai_review_claims
+      WHERE target_kind=$1 AND target_id=$2 AND version=$3 AND stage=$4 AND expires_at>NOW()`,
+    [target.kind,target.id,version,stage === 'ai_1' ? 1 : 2])).rows[0];
+    items.push({kind:target.kind,id:target.id,version,status:target.status,
+      level:target.cefr_level ?? target.cefr_section ?? target.pack_json?.level,
+      creator:target.creator ?? null,questions:questionsForTarget(target),
+      lesson:target.kind === 'lesson' ? { explanation:target.pack_json?.explanation,outcome:target.pack_json?.outcome } : null,
+      duplicates:(await duplicatesForTarget(client,target,{excludeRejected:true,includeStatus:true})).slice(0,25),
+      ...(claim ?? {})});
+  }
+  return {total:selected.length,items};
 }

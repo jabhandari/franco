@@ -216,6 +216,13 @@ ALTER TABLE public.learner_lesson_positions ENABLE ROW LEVEL SECURITY;
   await pool.query(await readFile(new URL('../supabase/migrations/20261016_race_rooms.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261027000000_five_player_races.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261027010000_ai_content_review.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261029020000_ai_reviewer_claims.sql', import.meta.url), 'utf8'));
+  for (const [variable, name] of [['CONTENT_AI_REVIEW_KEY_MUSE', 'muse-ai-review'], ['CONTENT_AI_REVIEW_KEY_CODEX', 'codex-ai-review']]) {
+    if (!process.env[variable]) continue;
+    const hash = createHash('sha256').update(process.env[variable]).digest('hex');
+    await query('INSERT INTO content_api_keys(id,key_hash,name,scopes) VALUES(?,?,?,?) ON CONFLICT(key_hash) DO NOTHING',
+      [createHash('sha256').update(`id:${hash}`).digest('hex'), hash, name, ['content:ai-review']]);
+  }
   await pool.query(await readFile(new URL('../supabase/migrations/20261029010000_accent_reindex.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261018_ungradable_choices.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261019000000_learn_progress.sql', import.meta.url), 'utf8'));

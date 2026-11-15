@@ -1,0 +1,145 @@
+import { validateBatch } from '../server/content-contract.js';
+import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { authenticateContentKey } from '../server/content-key.js';
+import { claimAiReview, submitAiReview, aiReviewQueue, reviewVersion, questionsForTarget, validateAiVerdict, runOneContentReview } from '../server/ai-content-review.js';
+
+const muse = {keyId:'muse',name:'muse-ai-review',scopes:['content:ai-review']};
+const codex = {keyId:'codex',name:'codex-ai-review',scopes:['content:ai-review']};
+// Ephemeral credentials are generated in memory and never printed or persisted.
+const supplied = randomBytes(32).toString('hex');
+for (const [scopes,scope,allowed] of [
+  [['content:ai-review'],'content:review',false],
+  [['content:review'],'content:ai-review',false],
+  [['content:ai-review'],'content:ai-review',true],
+]) {
+  const identity = await authenticateContentKey(async sql => {
+    assert.ok(sql.includes('revoked_at IS NULL'));
+    return [{id:'id',name:'codex-ai-review',scopes}];
+  },supplied,scope);
+  assert.equal(Boolean(identity),allowed);
+}
+assert.equal(await authenticateContentKey(async () => [],supplied,'content:ai-review'),null);
+const target = {kind:'content',id:'item',item_type:'multiple_choice',version:1,review_cycle:0,
+  cefr_level:'A1',status:'pending_review',creator:'human',prompt:'Bonjour ?',
+  response_json:{choices:[{id:'a',text:'Bonjour'},{id:'b',text:'Merci'}],answer:'a'}};
+let claim;
+let reviews = [];
+let busy = false;
+let duplicateOptionsChecked = false;
+let duplicateRows = [];
+const client = {
+  release() {},
+  async query(sql,params=[]) {
+    if (['BEGIN','COMMIT','ROLLBACK'].includes(sql)) return {rows:[]};
+    if (sql.includes('SELECT question_count')) return {rows:[{question_count:1}]};
+    if (sql.includes('pg_advisory_unlock')) return {rows:[]};
+    if (sql.includes('FROM content_ai_review_errors')) return {rows:[]};
+    if (sql.includes('pg_try_advisory')) return {rows:[{locked:!busy}]};
+    if (sql.includes('FROM content_items')) return {rows:[{...target}]};
+    if (sql.includes('FROM curriculum_lessons') || sql.includes('FROM exam_questions') || sql.includes('FROM exercise_items')) return {rows:[]};
+    if (sql.includes('FROM content_ai_reviews')) return {rows:reviews};
+    if (sql.startsWith('INSERT INTO content_ai_reviews')) {
+      reviews.push({stage:params[4],verdict:params[5],model:params[6],findings:JSON.parse(params[7]),target_id:target.id,version:params[3]});
+      return {rows:[]};
+    }
+    if (sql.startsWith('INSERT INTO content_ai_review_claims')) {
+      claim = {reviewer_key_id:params[4],claimed_by:params[5],expires_at:new Date(Date.now()+3600000)};
+      return {rows:[claim]};
+    }
+    if (sql.startsWith('DELETE FROM content_ai_review_claims')) {claim=undefined; return {rows:[]};}
+    if (sql.includes('FROM content_ai_review_claims') && !sql.includes('target_kind=$1')) return {rows:claim && claim.expires_at>Date.now() ? [{...claim,target_kind:target.kind,target_id:target.id,version:reviewVersion(target),stage:reviews.length ? 2 : 1}] : []};
+    if (sql.includes('FROM content_ai_review_claims')) return {rows:claim && claim.expires_at>Date.now() ? [claim] : []};
+    if (sql.includes('FROM question_search_index')) {
+      assert.equal(params[5],true); assert.ok(sql.includes("status<>'rejected'")); duplicateOptionsChecked=true;
+      return {rows:duplicateRows};
+    }
+    throw new Error(`Unexpected query: ${sql}`);
+  },
+};
+const pool = {...client, async connect() {return client;}};
+const input = {kind:'content',id:target.id,version:reviewVersion(target),stage:1};
+assert.equal((await claimAiReview(pool,input,muse)).status,200);
+assert.equal((await claimAiReview(pool,input,codex)).status,409);
+claim.expires_at = new Date(0);
+assert.equal((await claimAiReview(pool,input,codex)).status,200);
+assert.equal((await claimAiReview(pool,input,codex)).status,200);
+assert.equal((await submitAiReview(pool,{...input,verdict:'reject',findings:[]},codex)).status,422);
+assert.equal((await submitAiReview(pool,{...input,version:'stale',verdict:'approve',findings:[]},codex)).status,409);
+target.creator='codex';
+assert.equal((await submitAiReview(pool,{...input,verdict:'approve',findings:[]},codex)).status,422);
+target.creator='human';
+assert.equal((await submitAiReview(pool,{...input,reviewer:'human',verdict:'approve',findings:[]},codex)).status,422);
+const verdict = {...input,verdict:'approve',findings:[]};
+assert.equal((await submitAiReview(pool,verdict,codex)).status,200);
+assert.equal(claim,undefined);
+assert.equal((await submitAiReview(pool,verdict,codex)).status,200);
+assert.equal(reviews.length,1);
+assert.equal((await submitAiReview(pool,{...input,verdict:'reject',findings:[{question_id:questionsForTarget(target)[0].id,issue:'wrong',reason:'wrong answer'}]},codex)).status,409);
+// JSONB can reorder object properties: identical findings must still replay.
+reviews=[];
+const rejected={...input,verdict:'reject',findings:[{question_id:questionsForTarget(target)[0].id,issue:'wrong',reason:'STAGE_ONE_SECRET'}]};
+assert.equal((await submitAiReview(pool,rejected,codex)).status,200);
+reviews[0].findings=reviews[0].findings.map(({reason,issue,question_id}) => ({reason,issue,question_id}));
+assert.equal((await submitAiReview(pool,rejected,codex)).status,200);
+assert.equal(reviews.length,1);
+const queue = await aiReviewQueue(pool,'ai_2');
+assert.equal(queue.items.length,1);
+assert.ok(!JSON.stringify(queue).includes('STAGE_ONE_SECRET'));
+assert.equal(queue.items[0].reviews,undefined);
+assert.ok(duplicateOptionsChecked);
+duplicateRows=[{...questionsForTarget(target)[0],id:'other',ownerId:'other',status:'pending_review'},
+  {...questionsForTarget(target)[0],id:'rejected',ownerId:'rejected',status:'rejected'}];
+const duplicates=(await aiReviewQueue(pool,'ai_2')).items[0].duplicates;
+assert.equal(duplicates.length,1);
+assert.equal(duplicates[0].other_status,'pending_review');
+duplicateRows=[];
+assert.equal((await aiReviewQueue(pool,'ai_1')).items.length,0);
+reviews.push({...reviews[0],stage:2});
+assert.equal((await aiReviewQueue(pool,'ai_2')).items.length,0);
+busy=true;
+assert.equal((await claimAiReview(pool,input,muse)).status,409);
+busy=false;target.status='published';
+assert.equal((await submitAiReview(pool,verdict,codex)).status,422);
+for (const finding of [{question_id:'missing',issue:'a',reason:'b'},{question_id:questionsForTarget(target)[0].id,issue:' ',reason:'b'}]) {
+  assert.throws(() => validateAiVerdict({verdict:'reject',findings:[finding]},questionsForTarget(target)));
+}
+const capped=validateAiVerdict({verdict:'reject',findings:[{question_id:questionsForTarget(target)[0].id,issue:'x'.repeat(121),reason:'x'.repeat(1001)}]},questionsForTarget(target));
+assert.equal(capped.findings[0].issue.length,120);assert.equal(capped.findings[0].reason.length,1000);
+const batch={schema_version:'content.v1',batch_id:'creator-test',idempotency_key:'creator-test-batch',
+  source:{id:'test',name:'test',url:'https://example.test',license:'CC0',attribution:'test'},
+  items:[{external_id:'test',type:'cloze',cefr:{level:'A1',method:'human_review'},prompt:'Bonjour',response:{answer:'Bonjour'},evaluation:{mode:'exact'}}]};
+for (const creator of ['human','muse','codex',undefined]) assert.equal(validateBatch({...batch,creator}).valid,true);
+for (const creator of ['other',null,42]) assert.equal(validateBatch({...batch,creator}).valid,false);
+// Exercise the actual route guards without importing the production server or DB.
+const source = await readFile(new URL('../server/index.js',import.meta.url),'utf8');
+const routes = source.slice(source.indexOf("            if (['/api/content/v1/review/ai-queue'"),source.indexOf("            if (u.pathname === '/api/content/v1/review/return'"));
+for (const [path,scopes] of [['finalize',['content:ai-review']],['ai-verdict',['content:review']]]) {
+  const result = await runInNewContext(`(async () => { ${routes} })()`, {
+    u:new URL(`https://example.test/api/content/v1/review/${path}`),req:{method:'POST'},res:{},
+    apiKey:async (req,scope) => authenticateContentKey(async () => [{id:'id',name:'name',scopes}],supplied,scope),
+    json:(res,status,body) => ({status,body}),
+  });
+  assert.equal(result.status,401,`${path} rejects the other scope before touching handlers`);
+}
+// The worker must skip both a claimed first stage and a claimed second stage.
+target.status='pending_review';
+const priorEnabled=process.env.CONTENT_AI_REVIEW_ENABLED;
+const priorGroq=process.env.GROQ_API_KEY;
+try {
+  process.env.CONTENT_AI_REVIEW_ENABLED='true';
+  process.env.GROQ_API_KEY=randomBytes(32).toString('hex');
+  for (const stage of [1,2]) {
+    reviews=stage===1 ? [] : [{stage:1,version:reviewVersion(target),target_id:target.id,verdict:'approve',model:muse.name,findings:[]}];
+    claim={reviewer_key_id:codex.keyId,expires_at:new Date(Date.now()+3600000)};
+    const result=await runOneContentReview(pool,async () => {throw new Error('Claimed stage must never call provider');});
+    assert.equal(result.idle,true);
+    assert.ok(claim,'worker preserves claim');
+  }
+} finally {
+  if (priorEnabled===undefined) delete process.env.CONTENT_AI_REVIEW_ENABLED; else process.env.CONTENT_AI_REVIEW_ENABLED=priorEnabled;
+  if (priorGroq===undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY=priorGroq;
+}
+console.log('AI reviewer tests passed: scopes, revocation, claims, expiry, worker exclusion, blindness, creator, validation, versions, idempotency.');

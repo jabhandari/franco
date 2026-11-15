@@ -85,13 +85,15 @@ export async function searchQuestionDuplicates(client, questions, options = {}) 
       WHERE (exact_hash=$1 OR normalized_task % $2)
         AND NOT (kind=$3 AND question_id=$4)
         AND ($5::boolean=false OR status='published')
+        AND ($6::boolean=false OR status<>'rejected')
       ORDER BY (exact_hash=$1) DESC, lexical_similarity DESC LIMIT 60`,
-    [signature.exactHash, signature.task, question.kind, question.id, options.publishedOnly === true]);
+    [signature.exactHash, signature.task, question.kind, question.id, options.publishedOnly === true, options.excludeRejected === true]);
     for (const other of rows) {
+      if (options.excludeRejected && other.status === 'rejected') continue;
       if (options.publishedOnly && other.status !== 'published') continue;
       const match = compareQuestions(question, other);
       if (match) matches.push({ question_id: question.id, other_kind: other.kind,
-        other_id: other.id, other_owner_id: other.ownerId, other_prompt: other.prompt, other_answer: other.answer, ...match });
+        other_id: other.id, other_owner_id: other.ownerId, other_prompt: other.prompt, other_answer: other.answer, ...(options.includeStatus ? { other_status: other.status } : {}), ...match });
     }
   }
   return matches;
