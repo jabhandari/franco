@@ -1,8 +1,8 @@
 // FRA-47 presenter: Learn view helpers (CEFR level-first navigation).
 // Pure functions only — no JSX, no hooks, no side effects.
-import type { CefrLevel, SkillId } from '../types';
+import type { CefrLevel, SkillId, PracticeFilterId } from '../types';
 import type { LearnerConceptMastery } from '../api/client.js';
-import { LEARNING_SKILL_ITEM_TYPES } from '../../shared/learning-skills.js';
+import { EXAM_SKILLS, LEARNING_SKILL_ITEM_TYPES } from '../../shared/learning-skills.js';
 
 /** Skill tab ids on the Learn level views. */
 export type { SkillId } from '../types';
@@ -53,11 +53,50 @@ export function itemBelongsToSkill(itemType: string | null | undefined, skill: S
   return typeof itemType === 'string' && SKILL_ITEM_TYPES[skill].includes(itemType.trim().toLowerCase());
 }
 
+// FRA-224: chips are individual item types from the chosen skill's taxonomy.
+const PRACTICE_TYPE_LABELS: Record<PracticeFilterId, string> = {
+  reading: 'Reading passages',
+  multiple_choice: 'Multiple choice',
+  grammar_focus: 'Grammar',
+  listening: 'Listening passages',
+  listen_repeat: 'Listen & repeat',
+  writing_prompt: 'Writing prompts',
+  spelling: 'Spelling',
+  cloze: 'Fill in the blanks',
+  free_text: 'Free text',
+  word_order: 'Word order',
+  speaking_prompt: 'Speaking prompts',
+};
+
+export function practiceFilters(skill: SkillId): { id: PracticeFilterId; label: string }[] {
+  return SKILL_ITEM_TYPES[skill].map(id => ({ id, label: PRACTICE_TYPE_LABELS[id] }));
+}
+
+/** Null requests the full skill list; [] defensively rejects foreign selections. */
+export function practiceFilterTypes(selected: PracticeFilterId[], skill: SkillId): string[] | null {
+  if (!selected.length) return null;
+  return SKILL_ITEM_TYPES[skill].filter(type => selected.includes(type));
+}
+
+/**
+ * Exam questions have skill tags, not item subtypes. Keep all questions for
+ * the chosen skill under every valid subtype selection (and All), on page 0.
+ * Never invent a subtype split from the exam skill tags.
+ */
+export function examQuestionMatchesFilter(examSkill: string | null | undefined, selected: PracticeFilterId[], skill: SkillId): boolean {
+  const normalized = typeof examSkill === 'string' ? examSkill.trim().toLowerCase() : '';
+  const types = practiceFilterTypes(selected, skill);
+  return EXAM_SKILLS[normalized] === skill && (types === null || types.length > 0);
+}
+
 // Practice requests only the selected skill's content types. The endpoint
 // accepts a comma-separated types filter and paginates the filtered result.
+// FRA-224: typesOverride narrows the request to the selected filter
+// subtypes (already intersected with the skill's types); null keeps the
+// skill's full type list.
 export const PRACTICE_PAGE_SIZE = 40;
-export function practiceItemsUrl(skill: SkillId, level: string, offset = 0, limit = PRACTICE_PAGE_SIZE): string {
-  const types = encodeURIComponent(SKILL_ITEM_TYPES[skill].join(','));
+export function practiceItemsUrl(skill: SkillId, level: string, offset = 0, limit = PRACTICE_PAGE_SIZE, typesOverride?: string[] | null): string {
+  const types = encodeURIComponent((typesOverride ?? SKILL_ITEM_TYPES[skill]).join(','));
   return `/api/content/v1/items?level=${encodeURIComponent(level)}&types=${types}&limit=${limit}&offset=${offset}`;
 }
 
