@@ -3,7 +3,8 @@ import {ArrowLeft,BookOpen,Compass,RotateCcw,SkipForward,Sparkles,ArrowRight,Boo
 import {apiGet,apiPost,getErrorMessage} from '../api/client';
 import type {ReadingStory,StoryActionResult,StoryState,StoryStop} from '../types';
 import {nextStory,storyCtaLabel} from '../presenters/stories.presenter';
-import {Box,Button,EmptyState,ErrorMessage,LoadingSpinner,Page,Panel,StoryAnswerOptions,StoryCoverImage,StoryPath,StoryTrophyShelf,Text} from '../components/ui';
+import {splitParagraphs} from '../presenters/read-aloud.presenter';
+import {Box,Button,EmptyState,ErrorMessage,LoadingSpinner,Page,Panel,ReadAloud,StoryAnswerOptions,StoryCoverImage,StoryPath,StoryTrophyShelf,Text} from '../components/ui';
 
 function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;token:string;onBack:()=>void;onProgress:()=>Promise<void>}) {
   const [story,setStory]=React.useState<ReadingStory|null>(null),[state,setState]=React.useState<StoryState>('current');
@@ -12,6 +13,8 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
   const [skipConfirm,setSkipConfirm]=React.useState(false),[skipDone,setSkipDone]=React.useState(false);
   const [resetConfirm,setResetConfirm]=React.useState(false);
   function openResetConfirm() {setSkipConfirm(false);setSkipDone(false);setResetConfirm(true);}
+  const [readingSentence,setReadingSentence]=React.useState<number|null>(null);
+  const paragraphs=React.useMemo(()=>{const groups=splitParagraphs(story?.text ?? '');let offset=0;return groups.map((sentences)=>{const start=offset;offset+=sentences.length;return {sentences,start};});},[story?.text]);
   React.useEffect(()=>{
     let active=true;
     apiGet<{story:ReadingStory;state:StoryState}>(`/api/me/stories/${id}`,token).then(data=>{if(active){setStory(data.story);setAnswered(data.story.answered_question_ids);setState(data.state);}}).catch(error=>{if(active) setError(getErrorMessage(error));});
@@ -64,7 +67,8 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
       <Box className="story-book">
         <Box className="story-book-topline"><Text>FRANCO STORIES</Text><Text>{story.level} · {story.id.slice(-2)}</Text></Box>
         <Text as="h2" className="story-book-title">{story.title}</Text>
-        <Box as="div" className="story-reading-text" lang="fr">{story.text}</Box>
+        <ReadAloud text={story.text} onSentence={setReadingSentence}/>
+        <Box as="div" className="story-reading-text" lang="fr">{paragraphs.length ? paragraphs.map((paragraph,paragraphIndex)=><React.Fragment key={paragraphIndex}>{paragraphIndex>0 && '\n\n'}{paragraph.sentences.map((sentence,index)=>{const globalIndex=paragraph.start+index;return <Text as="span" key={index} className={globalIndex===readingSentence ? 'story-reading-sentence is-reading' : 'story-reading-sentence'}>{sentence}{' '}</Text>;})}</React.Fragment>) : story.text}</Box>
         <Box as="details" className="story-glossary"><Box as="summary">Words to help you along</Box><Box className="story-glossary-grid">{story.glossary.map(word=><Text key={word.french}><Text as="strong">{word.french}</Text> — {word.english}</Text>)}</Box></Box>
       </Box>
       {skipDone ? <Panel><Text as="h2">Questions skipped</Text><Text>No problem — this story stays on your path. Open it again whenever you want the questions.</Text><Button variant="primary" icon={Compass} onClick={onBack}>Explore the path</Button></Panel>
