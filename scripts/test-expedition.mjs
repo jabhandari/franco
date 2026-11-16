@@ -1,4 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { JSDOM } from 'jsdom';
+import { tsImport } from 'tsx/esm/api';
+import postcss from 'postcss';
 import { BOSS_ENCOUNTERS, EXPEDITION_LENGTH, comboMultiplier, expeditionAnswer, expeditionChoice, expeditionLevelOrder, freshExpeditionState, isBossEncounter, loupeRemovals, useProvision } from '../server/expedition-rules.js';
 
 const fresh = { step: 0, phase: 'question', route: 'start', reward: 1, trail: [] };
@@ -88,4 +94,48 @@ assert.ok(!removed.includes('a'));
 assert.ok(removed.every((id) => ['b', 'c', 'd'].includes(id)));
 assert.equal(loupeRemovals([{ id: 'a', text: 'x' }, { id: 'b', text: 'y' }], 'a'), null);
 assert.equal(loupeRemovals([{ id: 'a', text: 'x' }], 'a'), null);
-console.log('Expedition rules passed');
+// The fork must contribute its own height instead of overflowing a fixed map.
+const { ExpeditionMap } = await tsImport('../src/components/ui/ExpeditionMap.tsx', import.meta.url);
+const mapProps = { step: 1, trail: [], complete: false, place: 'Orchard', score: 1,
+  livesLeft: 3, livesTotal: 3, combo: 1, timeOfDay: 'day', result: null, resultKey: 0, summit: false };
+function renderMap(props) {
+  return new JSDOM(renderToStaticMarkup(React.createElement(ExpeditionMap, { ...mapProps, ...props }))).window.document;
+}
+const forkMap = renderMap({ children: [false, false], sheet: React.createElement('p', null, 'Choose your path, voyageur.') });
+const sheet = forkMap.querySelector('.expedition-map-sheet');
+assert.ok(sheet, 'fork sheet exists');
+assert.ok(sheet.previousElementSibling.matches('.expedition-map-stage'), 'fork sheet follows stage in document flow');
+assert.ok(sheet.nextElementSibling.matches('.expedition-map-caption'), 'caption follows complete fork sheet');
+assert.equal(forkMap.querySelector('.expedition-map-encounter'), null, 'false-array children must not render an empty negative-margin encounter');
+for (const state of ['question', 'feedback']) {
+  const encounterMap = renderMap({ children: [React.createElement('p', { key: state }, state), false] });
+  assert.equal(encounterMap.querySelector('.expedition-map-stage > .expedition-map-encounter')?.textContent, state,
+    `${state} keeps the existing encounter wrapper within the scenic stage`);
+  assert.equal(encounterMap.querySelector('.expedition-map-sheet'), null);
+}
+const resultMap = renderMap({ complete: true, children: [false, false] });
+assert.equal(resultMap.querySelector('.expedition-map-encounter')?.textContent, '', 'result keeps its existing stage layout');
+assert.match(resultMap.querySelector('.expedition-map-caption').textContent, /Journey’s end/);
+
+const css = postcss.parse(readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'));
+let flowRule = false;
+css.walkRules((rule) => {
+  if (!rule.selector.includes('.expedition-map-sheet')) return;
+  rule.walkDecls((declaration) => {
+    if (declaration.prop === 'position') {
+      assert.ok(['static', 'relative'].includes(declaration.value), 'fork sheet must stay in document flow at every breakpoint/theme');
+      flowRule = true;
+    }
+    assert.ok(!['height', 'max-height', 'overflow', 'overflow-y', 'transform', 'inset', 'top', 'bottom'].includes(declaration.prop),
+      `fork sheet must grow with its contents: ${declaration.prop}`);
+  });
+});
+assert.ok(flowRule, 'fork sheet has an explicit flow position');
+
+const forkSource = readFileSync(new URL('../src/views/FrenchExpedition.tsx', import.meta.url), 'utf8');
+for (const label of ['Choose your path, voyageur.', 'THE GENTLE TRAIL', 'Take it easy', 'Lower difficulty · +1 point',
+  'THE HIGH ROAD', 'Push onward', 'Higher difficulty · +${wager ? 6 : 3} points',
+  'THE REST STOP', 'Make camp', 'Full hearts · next question +1 point', 'Restore one life · next question +1 point']) {
+  assert.ok(forkSource.includes(label), `complete fork route label: ${label}`);
+}
+console.log('Expedition rules, complete fork labels and flow layout passed');

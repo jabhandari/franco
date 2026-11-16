@@ -204,6 +204,9 @@ function BoardScene({ points, cy, viewBox, id, step, trail, complete, result, re
 
 export function ExpeditionMap({ step, trail, complete, place, score, livesLeft, livesTotal, combo, timeOfDay, result, resultKey, summit, children, sheet }: Props) {
   const [expanded, setExpanded] = React.useState(false);
+  // Empty conditional children must not pull the flowing fork sheet over the map.
+  // Keep the existing encounter layout for every state without a sheet.
+  const hasEncounter = sheet ? React.Children.toArray(children).length > 0 : Boolean(children);
   const mobileFocus = projectY(mobile[Math.min(step, 9)][1], 560) / 1120 * 100;
   return <div className={`expedition-map is-${timeOfDay}${step >= 5 ? ' is-late' : ''}${expanded ? ' is-expanded' : ''}${summit ? ' is-summit' : ''}`}
     role="region" aria-label={`Expedition map: ${step} of 10 encounters completed. ${complete ? 'Journey complete.' : `Current location: ${place}.`}`}>
@@ -242,9 +245,9 @@ export function ExpeditionMap({ step, trail, complete, place, score, livesLeft, 
           {Array.from({ length: 26 }).map((_, index) => <i key={index} style={cssVars({ left: `${(index * 37) % 100}%`, animationDelay: `${(index % 9) * 0.18}s`, '--drift': `${((index * 53) % 60) - 30}px` })} />)}
         </div>}
       </div>
-      {children && <div className="expedition-map-encounter">{children}</div>}
-      {sheet && <div className="expedition-map-sheet">{sheet}</div>}
+      {hasEncounter && <div className="expedition-map-encounter">{children}</div>}
     </div>
+    {sheet && <div className="expedition-map-sheet">{sheet}</div>}
     <div className="expedition-map-caption"><span><Footprints size={17} /> You are at <strong>{complete ? 'Journey’s end' : place}</strong></span><span><Flag size={17} /> Summit ahead</span></div>
   </div>;
 }

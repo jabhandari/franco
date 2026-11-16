@@ -3586,7 +3586,7 @@ html .landing h1, html .landing h2, html .landing h3 { color: var(--color-text);
 .expedition-map-encounter .expedition-feedback { border:2px solid #e9d7b5; box-shadow:0 7px 0 #bca786,0 23px 45px #15372f55; animation:expedition-card-in .42s cubic-bezier(.22,.9,.3,1.15) both; }
 .expedition-map-encounter .expedition-question h2 { font-size:clamp(1.35rem,2vw,1.85rem); }
 .expedition-map-encounter .expedition-choice { min-height:57px; }
-.expedition-map-sheet { position:absolute; z-index:6; left:14px; right:14px; bottom:14px; }
+.expedition-map-sheet { position:relative; z-index:6; margin:14px; }
 .expedition-fork-sheet { display:grid; gap:14px; padding:18px; border:1px solid var(--color-border); border-radius:18px; background:color-mix(in srgb,var(--color-surface) 90%,transparent); box-shadow:0 18px 44px #07162638; backdrop-filter:blur(10px); animation:expedition-card-in .42s cubic-bezier(.22,.9,.3,1.15) both; }
 .expedition-fork-title { font-family:var(--font-heading); font-size:var(--text-20); }
 .expedition-fork-sheet .expedition-routes { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -3697,7 +3697,7 @@ html .landing h1, html .landing h2, html .landing h3 { color: var(--color-text);
   .expedition-map-encounter .expedition-question-meta { align-items:flex-start; flex-direction:column; }
   .expedition-badges { margin-left:0; }
   .expedition-map-encounter .expedition-choice { min-height:54px; }
-  .expedition-map-sheet { left:10px; right:10px; bottom:10px; }
+  .expedition-map-sheet { margin:10px; }
   .expedition-result-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(prefers-reduced-motion:reduce) { .expedition-board-mobile-wrap { transition:none; } }
