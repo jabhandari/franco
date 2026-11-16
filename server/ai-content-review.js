@@ -27,7 +27,7 @@ export async function duplicatesForTarget(client, target, options) {
 }
 
 export async function listReviewTargets(client, includeRevisions = false) {
-  const content = await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.prompt,r.context,r.response_json,r.evaluation_json
+  const content = await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.metadata_json,r.prompt,r.context,r.response_json,r.evaluation_json
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
       LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.status IN ('pending_review','approved') ${includeRevisions ? "OR i.status='revision_needed'" : ''} ORDER BY i.created_at`);
@@ -205,6 +205,15 @@ export async function reviewQueue(client, stage, offset = 0, limit = 50) {
   for (const entry of page) {
     const target = targets.find(candidate => candidate.kind === entry.kind && candidate.id === entry.id);
     entry.audit = await finalReviewHistory(client, target);
+    if (stage === 'needs_fixes') {
+      const proposal = (await client.query(`SELECT id,type,fixed_by,revision_json,findings,created_at FROM content_fix_proposals
+        WHERE target_kind=$1 AND target_id=$2 AND version=$3 AND status='pending'`, [target.kind,target.id,entry.version])).rows[0];
+      if (proposal) {
+        const { revision_json, ...summary } = proposal;
+        entry.fix_proposal = summary;
+        entry.fix_diff = proposal.type === 'revision' ? fixDiff(target, revision_json) : [];
+      }
+    }
     entry.duplicates = (await duplicatesForTarget(client, target, { includeStatus: true })).slice(0, 25);
   }
   return { total: rows.length, items: page };
@@ -239,7 +248,7 @@ async function publishedQueue(client, offset, limit) {
 
 async function lockedTarget(client, kind, id, lock = true) {
   if (kind === 'content') {
-    const row = (await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.prompt,r.context,r.response_json,r.evaluation_json
+    const row = (await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.metadata_json,r.prompt,r.context,r.response_json,r.evaluation_json
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
       LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.id=$1 ${lock ? 'FOR UPDATE OF i' : ''}`, [id])).rows[0];
@@ -400,10 +409,77 @@ export async function finalReviewHistory(client, target) {
   [target.kind,target.id])).rows;
 }
 
-function revisionForTarget(target) {
+export function revisionForTarget(target) {
   if (target.kind === 'content') return { prompt: target.prompt, context: target.context ?? '', response: target.response_json, evaluation: target.evaluation_json };
   if (target.kind === 'lesson') return { pack_json: target.pack_json };
   return { prompt: target.prompt, ...(target.kind === 'exam' ? { context: target.context ?? '' } : {}), answer: target.answer, choices: target.choices_json ?? [] };
+}
+
+// Shared by manual resubmission and agent proposals; validation never writes.
+export function validateReviewRevision(target, revision) {
+  const { kind, id } = target;
+  const object = value => value && typeof value === 'object' && !Array.isArray(value);
+  if (!object(revision)) return failure(422, 'Provide a revision object.');
+  const allowed = kind === 'content' ? ['prompt','context','response','evaluation'] : kind === 'lesson' ? ['pack_json'] : kind === 'exam' ? ['prompt','context','answer','choices'] : ['prompt','answer','choices'];
+  if (Object.keys(revision).some(key => !allowed.includes(key))) return failure(422, 'Unsupported revision fields.');
+  if (isDeepStrictEqual(revision, revisionForTarget(target))) return failure(422, 'Change the question before resubmitting.');
+  let revised;
+  if (kind === 'lesson') {
+    if (!object(revision.pack_json)) return failure(422, 'Provide a lesson pack.');
+    if (revision.pack_json.topic_id !== target.topic_id || revision.pack_json.level !== target.pack_json?.level)
+      return failure(422, 'Keep the existing lesson topic and level.');
+    let errors;
+    try { errors = lessonErrors(revision.pack_json); } catch { return failure(422, 'Malformed lesson pack.'); }
+    if (errors.length) return failure(422, errors.join('; '));
+    revised = { ...target, pack_json: revision.pack_json, version: target.version + 1, status: 'generated' };
+  } else {
+    if (typeof revision.prompt !== 'string' || !revision.prompt.trim() || revision.prompt.length > 10000 ||
+        (revision.context !== undefined && (typeof revision.context !== 'string' || revision.context.length > 50000)))
+      return failure(422, 'Provide a non-empty prompt and valid context.');
+    if (kind === 'content') {
+      if (!object(revision.response) || !object(revision.evaluation) ||
+          !['exact','choice','normalized_text','token_order','rubric','external'].includes(revision.evaluation.mode))
+        return failure(422, 'Provide response and evaluation objects with a supported evaluator.');
+      const validation = validateContentRevision({ external_id: id, type: target.item_type,
+        cefr: { level: target.cefr_level, method: 'human_review' }, ...revision });
+      if (!validation.valid) return failure(422, validation.errors.map(error => `${error.path}: ${error.message}`).join('; '));
+      revised = { ...target, prompt: revision.prompt, context: revision.context ?? '', response_json: revision.response,
+        evaluation_json: revision.evaluation, version: target.version + 1, status: 'pending_review' };
+    } else {
+      if (typeof revision.answer !== 'string' || !revision.answer.trim() || !Array.isArray(revision.choices) ||
+          revision.choices.some(choice => !object(choice) || typeof choice.text !== 'string'))
+        return failure(422, 'Provide an answer and an array of choices.');
+      revised = { ...target, prompt: revision.prompt, context: revision.context ?? '', answer: revision.answer, choices_json: revision.choices, status: 'pending_review' };
+    }
+    const errors = structuralReviewErrors(revised);
+    if (errors.length) return failure(422, errors.join('; '));
+  }
+  if (isDeepStrictEqual(revisionForTarget(revised), revisionForTarget(target)) || reviewVersion(revised) === reviewVersion(target)) return failure(422, 'Change the question before resubmitting.');
+  return { revised };
+}
+
+async function applyReviewRevision(client, target, revised, fixedBy = null) {
+  const { kind, id } = target;
+  if (kind === 'content') {
+    await client.query(`INSERT INTO content_revisions(item_id,revision,batch_id,title,prompt,instructions,context,response_json,evaluation_json,metadata_json)
+      SELECT item_id,$2,batch_id,title,$3,instructions,$4,$5,$6,(COALESCE(metadata_json, '{}'::jsonb) - 'fixed_by') || $8::jsonb FROM content_revisions WHERE item_id=$1 AND revision=$7`,
+    [id,revised.version,revised.prompt,revised.context,JSON.stringify(revised.response_json),JSON.stringify(revised.evaluation_json),target.version,JSON.stringify(fixedBy ? { fixed_by: fixedBy } : {})]);
+    await client.query("UPDATE content_items SET current_revision=$2,status='pending_review',updated_at=NOW() WHERE id=$1", [id,revised.version]);
+  } else if (kind === 'lesson') {
+    await client.query("UPDATE curriculum_lessons SET pack_json=$2,version=$3,review_status='generated',updated_at=NOW() WHERE topic_id=$1", [id,JSON.stringify(revised.pack_json),revised.version]);
+  } else {
+    const table = kind === 'exam' ? 'exam_questions' : 'exercise_items';
+    await client.query(`UPDATE ${table} SET prompt=$2,answer=$3,choices_json=$4,review_status='pending_review'${kind === 'exam' ? ',context=$5' : ''} WHERE id=$1`,
+    [id,revised.prompt,revised.answer,JSON.stringify(revised.choices_json),...(kind === 'exam' ? [revised.context] : [])]);
+  }
+  // Use the persisted JSONB key order for the version future readers compute.
+  if (fixedBy) revised = await lockedTarget(client,kind,id);
+  for (const table of ['content_ai_reviews', 'content_ai_review_chunks', 'content_ai_review_errors']) {
+    await client.query(`DELETE FROM ${table} WHERE target_kind=$1 AND target_id=$2 AND version=$3`, [kind,id,reviewVersion(revised)]);
+  }
+  if (fixedBy) await client.query('DELETE FROM content_ai_review_claims WHERE target_kind=$1 AND target_id=$2 AND version=$3', [kind,id,reviewVersion(revised)]);
+  await replaceOwnerQuestions(client, kind, id, questionsForTarget(revised));
+  return revised;
 }
 
 // Edits are restricted to returned rows, guarded by the exact version shown.
@@ -430,58 +506,174 @@ export async function resubmitContentReview(pool, input) {
     if (!target || target.status !== 'revision_needed' || reviewVersion(target) !== version)
       return await reject(409, 'Item changed or is not awaiting revision. Reload the review queue.');
     if (isDeepStrictEqual(revision, revisionForTarget(target))) return await reject(422, 'Change the question before resubmitting.');
-    let revised;
-    if (kind === 'lesson') {
-      if (!object(revision.pack_json)) return await reject(422, 'Provide a lesson pack.');
-      if (revision.pack_json.topic_id !== target.topic_id || revision.pack_json.level !== target.pack_json?.level)
-        return await reject(422, 'Keep the existing lesson topic and level.');
-      let errors;
-      try { errors = lessonErrors(revision.pack_json); } catch { return await reject(422, 'Malformed lesson pack.'); }
-      if (errors.length) return await reject(422, errors.join('; '));
-      revised = { ...target, pack_json: revision.pack_json, version: target.version + 1, status: 'generated' };
-    } else {
-      if (typeof revision.prompt !== 'string' || !revision.prompt.trim() || revision.prompt.length > 10000 ||
-          (revision.context !== undefined && (typeof revision.context !== 'string' || revision.context.length > 50000)))
-        return await reject(422, 'Provide a non-empty prompt and valid context.');
-      if (kind === 'content') {
-        if (!object(revision.response) || !object(revision.evaluation) ||
-            !['exact','choice','normalized_text','token_order','rubric','external'].includes(revision.evaluation.mode))
-          return await reject(422, 'Provide response and evaluation objects with a supported evaluator.');
-        const validation = validateContentRevision({ external_id: id, type: target.item_type,
-          cefr: { level: target.cefr_level, method: 'human_review' }, ...revision });
-        if (!validation.valid) return await reject(422, validation.errors.map(error => `${error.path}: ${error.message}`).join('; '));
-        revised = { ...target, prompt: revision.prompt, context: revision.context ?? '', response_json: revision.response,
-          evaluation_json: revision.evaluation, version: target.version + 1, status: 'pending_review' };
-      } else {
-        if (typeof revision.answer !== 'string' || !revision.answer.trim() || !Array.isArray(revision.choices) ||
-            revision.choices.some(choice => !object(choice) || typeof choice.text !== 'string'))
-          return await reject(422, 'Provide an answer and an array of choices.');
-        revised = { ...target, prompt: revision.prompt, context: revision.context ?? '', answer: revision.answer, choices_json: revision.choices, status: 'pending_review' };
-      }
-      const errors = structuralReviewErrors(revised);
-      if (errors.length) return await reject(422, errors.join('; '));
-    }
-    if (reviewVersion(revised) === version) return await reject(422, 'Change the question before resubmitting.');
-    if (kind === 'content') {
-      await client.query(`INSERT INTO content_revisions(item_id,revision,batch_id,title,prompt,instructions,context,response_json,evaluation_json,metadata_json)
-        SELECT item_id,$2,batch_id,title,$3,instructions,$4,$5,$6,metadata_json FROM content_revisions WHERE item_id=$1 AND revision=$7`,
-      [id,revised.version,revised.prompt,revised.context,JSON.stringify(revised.response_json),JSON.stringify(revised.evaluation_json),target.version]);
-      await client.query("UPDATE content_items SET current_revision=$2,status='pending_review',updated_at=NOW() WHERE id=$1", [id,revised.version]);
-    } else if (kind === 'lesson') {
-      await client.query("UPDATE curriculum_lessons SET pack_json=$2,version=$3,review_status='generated',updated_at=NOW() WHERE topic_id=$1", [id,JSON.stringify(revised.pack_json),revised.version]);
-    } else {
-      const table = kind === 'exam' ? 'exam_questions' : 'exercise_items';
-      await client.query(`UPDATE ${table} SET prompt=$2,answer=$3,choices_json=$4,review_status='pending_review'${kind === 'exam' ? ',context=$5' : ''} WHERE id=$1`,
-      [id,revised.prompt,revised.answer,JSON.stringify(revised.choices_json),...(kind === 'exam' ? [revised.context] : [])]);
-    }
-    for (const table of ['content_ai_reviews', 'content_ai_review_chunks', 'content_ai_review_errors']) {
-      await client.query(`DELETE FROM ${table} WHERE target_kind=$1 AND target_id=$2 AND version=$3`, [kind,id,reviewVersion(revised)]);
-    }
-    await replaceOwnerQuestions(client, kind, id, questionsForTarget(revised));
+    const validation = validateReviewRevision(target, revision);
+    if (validation.status) return await reject(validation.status, validation.body.error);
+    const { revised } = validation;
+    await applyReviewRevision(client, target, revised);
     await client.query(`INSERT INTO content_final_reviews(id,target_kind,target_id,version,reviewer,note,action) VALUES($1,$2,$3,$4,$5,$6,'resubmit')`,
     [randomUUID(),kind,id,reviewVersion(revised),reviewer,note]);
     await client.query('COMMIT');
     return { status: 200, body: { kind, id, status: revised.status, version: reviewVersion(revised) } };
+  } catch (error) { await client.query('ROLLBACK'); throw error; }
+  finally { client.release(); }
+}
+
+// Keys, never request text, determine the agent recorded on a proposal.
+function agentName(identity) {
+  return identity?.name === 'muse-ai-review' ? 'muse' : identity?.name === 'codex-ai-review' ? 'codex' : null;
+}
+
+async function fixerForVersion(client, target) {
+  if (target.kind === 'content') return target.metadata_json?.fixed_by ?? null;
+  return (await client.query(`SELECT fixed_by FROM content_fix_proposals
+    WHERE target_kind=$1 AND target_id=$2 AND accepted_version=$3 AND status='accepted' LIMIT 1`,
+  [target.kind,target.id,reviewVersion(target)])).rows[0]?.fixed_by ?? null;
+}
+
+async function fixReviewHistory(client, target) {
+  const current = await reviewHistory(client, target);
+  // Returning an item clears its AI rows, but preserves them in its audit.
+  const returned = (await client.query(`SELECT overridden_reviews FROM content_final_reviews
+    WHERE target_kind=$1 AND target_id=$2 AND version=$3 AND action='return' ORDER BY created_at DESC,id DESC LIMIT 1`,
+  [target.kind,target.id,reviewVersion(target)])).rows[0]?.overridden_reviews ?? [];
+  return current.length ? current : returned;
+}
+
+function assignedFixer(reviews) {
+  if (!reviews.some(row => row.verdict === 'reject')) return 'muse';
+  const rejects = new Set(reviews.filter(row => row.verdict === 'reject').map(row => agentName({name:row.model})).filter(Boolean));
+  if (rejects.size === 2) return null;
+  const approver = reviews.find(row => row.verdict === 'approve' && agentName({name:row.model}) && !rejects.has(agentName({name:row.model})));
+  return approver ? agentName({name:approver.model}) : rejects.has('muse') ? 'codex' : 'muse';
+}
+
+function needsFix(target, reviews) {
+  return target.status === 'revision_needed' || isReviewTarget(target) && reviews.some(row => row.verdict === 'reject');
+}
+
+// Lesson diffs name the changed top-level pack keys and summarize large values.
+export function fixDiff(target, revision) {
+  const before = revisionForTarget(target);
+  const fields = target.kind === 'lesson'
+    ? [...new Set([...Object.keys(before.pack_json), ...Object.keys(revision.pack_json)])]
+    : Object.keys(before);
+  const summarize = value => {
+    if (value === undefined) return null;
+    const serialized = JSON.stringify(value);
+    const fingerprint = serialized ? createHash('sha256').update(serialized).digest('hex').slice(0,12) : '';
+    if (Array.isArray(value)) return `${value.length} entries · ${serialized.slice(0,240)} · ${fingerprint}`;
+    if (value && typeof value === 'object') return `${Object.keys(value).join(', ')} · ${serialized.slice(0,240)} · ${fingerprint}`;
+    return typeof value === 'string' && value.length > 300 ? `${value.slice(0,300)}… · ${fingerprint}` : value;
+  };
+  return fields.flatMap(field => {
+    const oldValue = target.kind === 'lesson' ? before.pack_json[field] : before[field];
+    const newValue = target.kind === 'lesson' ? revision.pack_json[field] : revision[field];
+    if (isDeepStrictEqual(oldValue, newValue)) return [];
+    return [{field: target.kind === 'lesson' ? `pack_json.${field}` : field,
+      before: target.kind === 'lesson' ? summarize(oldValue) : oldValue ?? null,
+      after: target.kind === 'lesson' ? summarize(newValue) : newValue ?? null}];
+  });
+}
+
+async function fixAudit(client, target, proposal, reviewer, action, note = '') {
+  const reasons = proposal.findings.map(entry => `${entry.finding.issue}: ${entry.verdict} — ${entry.reason}`).join('\n');
+  await client.query(`INSERT INTO content_final_reviews(id,target_kind,target_id,version,reviewer,note,action) VALUES($1,$2,$3,$4,$5,$6,$7)`,
+  [randomUUID(),target.kind,target.id,reviewVersion(target),reviewer,
+    `Proposal ${proposal.id}${note ? `: ${note}` : ''}\n${reasons}`,action]);
+}
+
+export async function proposeContentFix(pool, input, identity) {
+  const fixedBy = agentName(identity);
+  if (!fixedBy) return failure(403, 'Only Muse and Codex agent keys can propose fixes.');
+  const allowed = ['kind','id','version','type','revision_json','findings'];
+  if (!input || Object.keys(input).some(key => !allowed.includes(key)) || !validReviewKind(input.kind) ||
+      typeof input.id !== 'string' || !input.id || typeof input.version !== 'string' || !input.version ||
+      !['revision','assessment'].includes(input.type) || !Array.isArray(input.findings) ||
+      (input.type === 'assessment' && input.revision_json != null)) return failure(422, 'Invalid fix proposal; identity comes from the key.');
+  const {kind,id,version,type} = input;
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const reject = async (status, message) => { await client.query('ROLLBACK'); return failure(status,message); };
+    await client.query('SELECT pg_advisory_xact_lock(194, 1)');
+    const target = await lockedTarget(client,kind,id);
+    if (!target || reviewVersion(target) !== version) return await reject(409,'Target missing or version changed.');
+    const reviews = await fixReviewHistory(client,target);
+    if (!needsFix(target,reviews)) return await reject(409,'Target is not in Needs fixes.');
+    if (assignedFixer(reviews) !== fixedBy) return await reject(409,'This agent is not the assigned fixer.');
+    const required = reviews.flatMap(row => row.findings);
+    const findings = input.findings;
+    if (findings.length !== required.length || findings.some(entry => !entry ||
+        Object.keys(entry).some(key => !['finding','verdict','reason'].includes(key)) ||
+        !['addressed','disputed'].includes(entry.verdict) || typeof entry.reason !== 'string' || !entry.reason.trim() || entry.reason.length > 5000))
+      return await reject(422,'Every AI finding needs an addressed/disputed verdict and a reason.');
+    const remaining = [...required];
+    for (const entry of findings) {
+      const index = remaining.findIndex(finding => isDeepStrictEqual(finding,entry.finding));
+      if (index < 0) return await reject(422,'Findings must cover every AI finding exactly once.');
+      remaining.splice(index,1);
+    }
+    let revision = type === 'revision' ? input.revision_json : null;
+    if (type === 'revision') {
+      const validation = validateReviewRevision(target,revision);
+      if (validation.status) return await reject(validation.status,validation.body.error);
+      revision = revisionForTarget(validation.revised);
+    }
+    const existing = (await client.query(`SELECT type,revision_json,findings,status FROM content_fix_proposals
+      WHERE target_kind=$1 AND target_id=$2 AND version=$3`,[kind,id,version])).rows;
+    if (existing.some(row => row.status === 'pending')) return await reject(409,'A proposal is already pending for this version.');
+    // Reasons or agent identity cannot disguise a previously rejected revision.
+    // For assessments, a different verdict is a new assessment; rewording is not.
+    const assessmentVerdicts = entries => entries.map(entry => ({finding:entry.finding,verdict:entry.verdict}));
+    const sameFindings = (left,right) => left.length === right.length && left.every(entry => right.some(other => isDeepStrictEqual(entry,other)));
+    if (existing.some(row => row.status === 'rejected' && row.type === type && (type === 'revision'
+      ? isDeepStrictEqual(row.revision_json,revision)
+      : sameFindings(assessmentVerdicts(row.findings),assessmentVerdicts(findings)))))
+      return await reject(409,'A human already rejected this proposal. Submit a different fix.');
+    const proposal = {id:randomUUID(),created_at:new Date().toISOString(),type,fixed_by:fixedBy,revision_json:revision,findings,status:'pending'};
+    await client.query(`INSERT INTO content_fix_proposals(id,target_kind,target_id,version,type,fixed_by,revision_json,findings,status)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,'pending')`,
+    [proposal.id,kind,id,version,type,fixedBy,revision === null ? null : JSON.stringify(revision),JSON.stringify(findings)]);
+    await fixAudit(client,target,proposal,identity.name,'fix_proposed');
+    await client.query('COMMIT');
+    return {status:201,body:{...proposal,kind,target_id:id,version}};
+  } catch (error) { await client.query('ROLLBACK'); throw error; }
+  finally { client.release(); }
+}
+
+export const acceptContentFix = (pool,input) => resolveContentFix(pool,input,true);
+export const rejectContentFix = (pool,input) => resolveContentFix(pool,input,false);
+
+async function resolveContentFix(pool,input,accept) {
+  const {kind,id,version,proposal_id} = input ?? {};
+  const reviewer = typeof input?.reviewer === 'string' ? input.reviewer.trim() : '';
+  const note = typeof input?.note === 'string' ? input.note.trim() : '';
+  if (!validReviewKind(kind) || typeof id !== 'string' || typeof version !== 'string' || typeof proposal_id !== 'string' ||
+      !reviewer || reviewer.length > 100 || note.length > 1000) return failure(422,'Provide a proposal, exact version, and reviewer name.');
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const reject = async (status,message) => { await client.query('ROLLBACK'); return failure(status,message); };
+    await client.query('SELECT pg_advisory_xact_lock(194, 1)');
+    const target = await lockedTarget(client,kind,id);
+    if (!target || reviewVersion(target) !== version) return await reject(409,'Item changed. Reload the review queue.');
+    if (!needsFix(target,await fixReviewHistory(client,target))) return await reject(409,'Target is not in Needs fixes.');
+    const proposal = (await client.query(`SELECT id,type,fixed_by,revision_json,findings,status FROM content_fix_proposals
+      WHERE id=$1 AND target_kind=$2 AND target_id=$3 AND version=$4 FOR UPDATE`,[proposal_id,kind,id,version])).rows[0];
+    if (!proposal || proposal.status !== 'pending') return await reject(409,'Proposal is no longer pending.');
+    let revised = target;
+    if (accept) {
+      if (proposal.type === 'assessment') return await reject(409,'Assessments recommend force publish of the original version; there is no revision to send to AI review.');
+      const validation = validateReviewRevision(target,proposal.revision_json);
+      if (validation.status) return await reject(validation.status,validation.body.error);
+      revised = validation.revised;
+      revised = await applyReviewRevision(client,target,revised,proposal.fixed_by);
+    }
+    await client.query(`UPDATE content_fix_proposals SET status=$2,accepted_version=$3 WHERE id=$1`,
+    [proposal_id,accept ? 'accepted' : 'rejected',accept ? reviewVersion(revised) : null]);
+    await fixAudit(client,revised,proposal,reviewer,accept ? 'fix_accepted' : 'fix_rejected',note);
+    await client.query('COMMIT');
+    return {status:200,body:{kind,id,version:reviewVersion(revised),status:revised.status,proposal_status:accept ? 'accepted' : 'rejected'}};
   } catch (error) { await client.query('ROLLBACK'); throw error; }
   finally { client.release(); }
 }
@@ -518,6 +710,7 @@ async function externalReview(pool, input, identity, claimOnly) {
     const target = await lockedTarget(client,input.kind,input.id);
     if (!target) return await finish(failure(404,'Review target not found.'));
     if (reviewVersion(target) !== input.version) return await finish(failure(409,'Review version changed.'));
+    if (agentName(identity) && await fixerForVersion(client, target) === agentName(identity)) return await finish(failure(409,'Fixer cannot review their own fix.'));
     if (!isReviewTarget(target)) return await finish(failure(422,'Target is not in review.'));
     const params = [input.kind,input.id,input.version,input.stage];
     const claim = (await client.query(`SELECT reviewer_key_id FROM content_ai_review_claims
@@ -549,10 +742,18 @@ async function externalReview(pool, input, identity, claimOnly) {
 export const claimAiReview = (pool,input,identity) => externalReview(pool,input,identity,true);
 export const submitAiReview = (pool,input,identity) => externalReview(pool,input,identity,false);
 
-export async function aiReviewQueue(client,stage,offset=0,limit=50) {
+export async function aiReviewQueue(client,stage,offset=0,limit=50,identity=null) {
   const targets = await listReviewTargets(client);
   const histories = await reviewHistories(client,targets);
-  const selected = targets.filter(target => {
+  const caller = agentName(identity);
+  const legacyIds = caller ? targets.filter(target => target.kind !== 'content').map(target => target.id) : [];
+  const fixedVersions = legacyIds.length ? (await client.query(`SELECT target_kind,target_id,accepted_version FROM content_fix_proposals
+    WHERE status='accepted' AND fixed_by=$1 AND target_id=ANY($2::text[])`,[caller,legacyIds])).rows : [];
+  const excluded = new Set(fixedVersions.map(row => `${row.target_kind}:${row.target_id}:${row.accepted_version}`));
+  const eligible = targets.filter(target => !caller || (target.kind === 'content'
+    ? target.metadata_json?.fixed_by !== caller
+    : !excluded.has(`${target.kind}:${target.id}:${reviewVersion(target)}`)));
+  const selected = eligible.filter(target => {
     const history = historyFor(histories,target);
     const first = history.some(row => row.stage === 1);
     const second = history.some(row => row.stage === 2);

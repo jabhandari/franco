@@ -237,3 +237,15 @@ export type LearnRoute = { level:CefrLevel; topic?:string; subtopic?:string };
 
 export type ViewId = 'practice' | 'home' | 'learn' | 'placement' | 'session' | 'past' | 'progress' | 'conversation' | 'review' | 'profile' | 'question-types' | 'puzzles' | 'stories' | 'race' | 'pronunciation-spike' | 'words';
 export type DialectVariant = 'france' | 'quebec' | 'both';
+
+/** Agent proposals are read-only until a human accepts or rejects them. */
+export type ReviewFinding = { question_id: string; issue: string; reason: string };
+export type FixProposal = {
+  id: string;
+  type: 'revision' | 'assessment';
+  fixed_by: 'muse' | 'codex';
+  findings: { finding: ReviewFinding; verdict: 'addressed' | 'disputed'; reason: string }[];
+  created_at: string;
+};
+export type FixDiffValue = string | number | boolean | null | FixDiffValue[] | { [key: string]: FixDiffValue };
+export type FixDiff = { field: string; before: FixDiffValue; after: FixDiffValue };

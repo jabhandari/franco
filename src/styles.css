@@ -3775,3 +3775,10 @@ html:not([data-theme="light"]) .review-studio { --color-accent:var(--palette-sea
 html:not([data-theme="light"]) .review-studio .section-tabs button.selected { background:var(--palette-seafoam-bright); border-color:var(--palette-seafoam-bright); color:var(--palette-navy-deep); }
 html:not([data-theme="light"]) .review-studio :is(.review-toolbar .text-button,.review-question-card > p:last-child,.review-question-card > p:last-child strong,.review-pipeline-steps p:last-child) { color:var(--palette-seafoam-bright); }
 html:not([data-theme="light"]) .review-studio .text-button:not(:disabled) { color:var(--palette-seafoam-bright); }
+
+/* Agent proposals use the same metrics in both themes. */
+.review-proposed-fix { display: grid; gap: 16px; border: 1px solid var(--color-border); border-radius: 16px; padding: 20px; min-width: 0; }
+.review-fix-field { min-width: 0; }
+.review-fix-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.review-fix-comparison pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+@media (max-width: 680px) { .review-fix-comparison { grid-template-columns: minmax(0, 1fr); } }

@@ -17,7 +17,7 @@ import { evaluate, gradeExamQuestion, gradeExerciseItem, normalizeText } from '.
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationScenario } from './conversation.js';
 import { contentFeedback, ContentFeedbackError } from './content-feedback.js';
-import { reviewQueue, forcePublishContentReview, resubmitContentReview, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
+import { proposeContentFix, acceptContentFix, rejectContentFix, reviewQueue, forcePublishContentReview, resubmitContentReview, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
 import { ensureQuestionIndex, indexQuestions } from './question-search.js';
 import { contentQuestions } from './question-corpus.js';
 
@@ -355,7 +355,7 @@ async function main() {
                 throw error;
               }
             }
-            if (['/api/content/v1/review/ai-queue','/api/content/v1/review/claim','/api/content/v1/review/ai-verdict'].includes(u.pathname)) {
+            if (['/api/content/v1/review/ai-queue','/api/content/v1/review/claim','/api/content/v1/review/ai-verdict','/api/content/v1/review/propose-fix'].includes(u.pathname)) {
               const identity = await apiKey(req, 'content:ai-review');
               if (!identity) return json(res,401,{error:'A content:ai-review API key is required.'});
               if (u.pathname.endsWith('/ai-queue') && req.method === 'GET') {
@@ -364,10 +364,10 @@ async function main() {
                 const limit = Number(u.searchParams.get('limit') || 50);
                 if (!['ai_1','ai_2'].includes(stage) || !Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) return json(res,400,{error:'Invalid stage or pagination.'});
                 await ensureQuestionIndex(pool);
-                return json(res,200,await aiReviewQueue(pool,stage,offset,limit));
+                return json(res,200,await aiReviewQueue(pool,stage,offset,limit,identity));
               }
               if (req.method === 'POST' && !u.pathname.endsWith('/ai-queue')) {
-                const handler = u.pathname.endsWith('/claim') ? claimAiReview : submitAiReview;
+                const handler = u.pathname.endsWith('/propose-fix') ? proposeContentFix : u.pathname.endsWith('/claim') ? claimAiReview : submitAiReview;
                 const result = await handler(pool,await body(req),identity);
                 return json(res,result.status,result.body);
               }
@@ -381,6 +381,12 @@ async function main() {
               if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) return json(res,400,{error:'Invalid pagination.'});
               try { return json(res,200,await reviewQueue(pool,u.searchParams.get('stage') || 'final',offset,limit)); }
               catch (error) { if (error.message === 'Unknown review stage.') return json(res,400,{error:error.message}); throw error; }
+            }
+            if (['/api/content/v1/review/accept-fix','/api/content/v1/review/reject-fix'].includes(u.pathname) && req.method === 'POST') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              const handler = u.pathname.endsWith('/accept-fix') ? acceptContentFix : rejectContentFix;
+              const result = await handler(pool,await body(req));
+              return json(res,result.status,result.body);
             }
             if (u.pathname === '/api/content/v1/review/finalize' && req.method === 'POST') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});

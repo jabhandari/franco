@@ -161,3 +161,52 @@ for those kinds. Content revisions without a batch also have unknown creators.
 Codex uses a courier: Muse fetches blind item JSON, briefs Codex without keys,
 then submits Codex's returned verdict JSON using the Codex key. Codex does not
 call the live API. See [operator setup and rotation](ai-reviewer-loop.md).
+
+## Agent proposals in Needs fixes
+
+An agent fixes rejected/returned versions before humans decide whether to send
+them back through review. `content_fix_proposals` stores revision or assessment,
+key-derived `fixed_by`, complete addressed/disputed findings with reasons, and
+pending/accepted/rejected status. RLS keeps proposals private like the review
+ledger. One pending proposal is allowed per target/version; an identical
+human-rejected proposal cannot be resubmitted. Submission and resolution lock
+the target and share the Groq review lock, so a version cannot change mid-action.
+
+Needs fixes exposes `fix_proposal` (id, type, fixed_by, findings, created_at) and
+`fix_diff` (`field`, `before`, `after`). Diffs cover changed prompt, context,
+answer, choices, response and evaluation fields; lessons list changed
+`pack_json.<key>` values using bounded summaries and fingerprints for large
+values. The studio renders these read-only beside the original question.
+Manual JSON editing remains in the separate Edit and resubmit editor.
+
+**Send to AI review** accepts a revision, runs the same validation/write path as
+manual resubmission, and starts AI review 1 → AI review 2 → Final from scratch.
+The new version has no AI reviews, saved chunks, retry errors or claims, and its
+search index is refreshed. Content creates an immutable revision with
+`metadata_json.fixed_by`; legacy kinds record `accepted_version` on the proposal
+so claim, verdict and queue checks can resolve their fixer. The fixing agent is
+excluded from both stages (409) and cannot see its fixes in its blind queue;
+creator exclusions remain unchanged. The orchestrator routes re-review to the
+other external agent and Groq. This adds no scheduler or review worker.
+
+**Reject fix** discards the proposal while leaving the original in Needs fixes.
+**Force publish** remains a version-bound human override for the original,
+including when an assessment disputes findings and recommends publication.
+Assessments have no edited question and cannot be accepted as revisions. Both
+actions retain structural and duplicate gates. Audit history records proposal
+submission/acceptance/rejection with reviewer, proposal ID and reasons using the
+existing ledger columns. See [the fix pass contract](ai-reviewer-loop.md#agent-fix-pass-contract-fra-217).
+
+```mermaid
+flowchart LR
+  Needs[Needs fixes: rejected or returned version] -->|Item JSON and all findings| Agent[Non-rejecting agent; Muse default]
+  Agent -->|AI key: propose-fix| Proposal[(Private fix proposal)]
+  Proposal --> Human[Read-only findings and field diff]
+  Human -->|accept-fix: new version| AI1[AI review 1]
+  AI1 --> AI2[AI review 2]
+  AI2 --> Final[Human Final]
+  Human -->|reject-fix| Needs
+  Human -->|Assessment: explicit force publish| Live[Published original]
+  Eligible[Other external agent plus Groq; fixer excluded] -.-> AI1
+  Eligible -.-> AI2
+```

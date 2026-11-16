@@ -151,7 +151,7 @@ paths:
         '401': { description: Missing or insufficiently scoped key }
   /api/content/v1/review/ai-queue:
     get:
-      description: Requires content:ai-review. Blind items with kind, id, version, level, status, questions, creator (nullable), duplicates (including other_status), optional lesson context and live claimed_by/expires_at. No prior verdicts or findings. Rejected duplicate candidates are excluded.
+      description: Requires content:ai-review. Blind items with kind, id, version, level, status, questions, creator (nullable), duplicates (including other_status), optional lesson context and live claimed_by/expires_at. No prior verdicts or findings. Rejected duplicate candidates and versions fixed by the calling agent are excluded before pagination.
       security: [{ ContentApiKey: [] }]
       parameters:
         - { in: query, name: stage, required: true, schema: { type: string, enum: [ai_1, ai_2] } }
@@ -174,11 +174,11 @@ paths:
         '200': { description: claimed_by and expires_at }
         '401': { description: Missing content:ai-review scope }
         '404': { description: Target missing }
-        '409': { description: Version changed, stage completed, another live claim or Groq worker busy }
+        '409': { description: "Version changed, stage completed, another live claim, fixer self-review or Groq worker busy" }
         '422': { description: Invalid request or target outside review }
   /api/content/v1/review/ai-verdict:
     post:
-      description: Requires content:ai-review; content:review alone is insufficient. Identity is derived from the key. Stores a versioned AI check without publishing. Rejects known matching creators; lesson/exam/drill creators are unknown in v1. Clears the claim on success.
+      description: Requires content:ai-review; content:review alone is insufficient. Identity is derived from the key. Stores a versioned AI check without publishing. Rejects known matching creators; lesson/exam/drill creators are unknown in v1. Fixers are excluded for all four kinds (409); creator rules remain unchanged. Clears the claim on success.
       security: [{ ContentApiKey: [] }]
       requestBody:
         required: true
@@ -205,7 +205,7 @@ paths:
         '200': { description: Recorded review; identical replay returns existing review }
         '401': { description: Missing content:ai-review scope }
         '404': { description: Target missing }
-        '409': { description: Version changed, conflicting review or live claim, or Groq worker busy }
+        '409': { description: "Version changed, conflicting review or live claim, fixer self-review or Groq worker busy" }
         '422': { description: Invalid input, supplied identity, self-review or target outside review }
   /api/content/v1/review/queue:
     get:
@@ -216,8 +216,61 @@ paths:
         - { in: query, name: offset, schema: { type: integer, minimum: 0 } }
         - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100 } }
       responses:
-        '200': { description: Page of review items with AI findings, duplicate candidates including status, audit history (action, reviewer, note, override_note, overridden_reviews, version, created_at), and revision_json for non-published items }
+        '200': { description: Page of review items with AI findings, duplicate candidates including status, audit history (action, reviewer, note, override_note, overridden_reviews, version, created_at), revision_json for non-published items, and fix_proposal/fix_diff per ReviewFixFields for pending Needs fixes proposals }
         '401': { description: Missing content:review key }
+  /api/content/v1/review/propose-fix:
+    post:
+      description: Requires content:ai-review and a Muse/Codex key. Proposes a fix without changing the live question. The key determines fixed_by; the non-rejecting approver fixes, Muse defaults for a human-only return. All AI findings on the exact Needs fixes version (including return snapshots) must be covered once with verdict and reason. Revision validation is shared with resubmit. Assessments recommend force publish and have no revision.
+      security: [{ ContentApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/FixProposalInput' }
+      responses:
+        '201':
+          description: Pending proposal recorded; fix_proposed audit includes key reviewer, proposal ID and reasons
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/FixProposal' }
+                  - type: object
+                    properties:
+                      revision_json: { type: [object, 'null'] }
+                      status: { const: pending }
+        '401': { description: "Missing content:ai-review scope" }
+        '403': { description: "Key is not a Muse or Codex agent" }
+        '409': { description: "Stale/missing target, not Needs fixes, wrong fixer, pending proposal, or identical human-rejected proposal" }
+        '422': { description: "Invalid shape, unchanged/invalid revision, incomplete finding coverage or missing reasons" }
+  /api/content/v1/review/accept-fix:
+    post:
+      description: Requires content:review. Applies a pending revision proposal through the resubmit path as a new version; clears that new version's AI reviews/chunks/errors/claims, refreshes the search index, returns to pending_review (lesson generated), records fixed_by and fix_accepted audit. Restarts AI review 1 then AI review 2 then Final from scratch. The fixer cannot claim/review either stage or see the version in its queue. Assessments have no revision and must use force-publish instead.
+      security: [{ ContentApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/FixDecision' }
+      responses:
+        '200': { description: "kind, id, new version, item status and proposal_status accepted" }
+        '401': { description: "Missing content:review scope" }
+        '409': { description: "Target version changed, no longer Needs fixes, proposal not pending, or assessment" }
+        '422': { description: "Invalid request or revision" }
+  /api/content/v1/review/reject-fix:
+    post:
+      description: Requires content:review. Marks a pending proposal rejected and records fix_rejected with reviewer, proposal ID and reasons. The original version stays in Needs fixes; identical rejected revisions/assessments cannot be reproposed even with reworded reasons.
+      security: [{ ContentApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/FixDecision' }
+      responses:
+        '200': { description: "kind, id, unchanged version/status and proposal_status rejected" }
+        '401': { description: "Missing content:review scope" }
+        '409': { description: "Target version changed, no longer Needs fixes or proposal not pending" }
+        '422': { description: "Invalid request" }
   /api/content/v1/review/finalize:
     post:
       description: Atomically publishes 1–500 version-bound items after both independent AI approvals, lesson validation and duplicate checks against the indexed corpus. Clients may submit successive batches.
@@ -458,7 +511,7 @@ paths:
           description: Learner IANA timezone; "today" is the learner-local date.
       description: The learner's word sets from the last 7 days before today, newest first, for review on the words page. Days without a set are omitted.
       responses:
-        '200': { description: days[] with date, level and the day's 5 words (same shape as /today words) }
+        '200': { description: "days[] with date, level and the day's 5 words (same shape as /today words)" }
         '401': { description: Authentication required }
   /api/me/words/answers:
     post:
@@ -1057,6 +1110,75 @@ components:
     BatchId: { name: id, in: path, required: true, schema: { type: string } }
     RaceCode: { name: code, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9]{8}$' } }
   schemas:
+    ReviewFinding:
+      type: object
+      additionalProperties: false
+      required: [question_id, issue, reason]
+      properties:
+        question_id: { type: string }
+        issue: { type: string }
+        reason: { type: string }
+    FixFinding:
+      type: object
+      additionalProperties: false
+      required: [finding, verdict, reason]
+      properties:
+        finding: { $ref: '#/components/schemas/ReviewFinding' }
+        verdict: { type: string, enum: [addressed, disputed] }
+        reason: { type: string, minLength: 1, maxLength: 5000 }
+    FixProposalInput:
+      type: object
+      additionalProperties: false
+      required: [kind, id, version, type, findings]
+      properties:
+        kind: { type: string, enum: [content, lesson, exam, drill] }
+        id: { type: string, minLength: 1 }
+        version: { type: string, minLength: 1 }
+        type: { type: string, enum: [revision, assessment] }
+        revision_json:
+          type: [object, 'null']
+          description: Required object for revisions; omit or null for assessments. Same per-kind fields as resubmit revision (prompt/context/response/evaluation; prompt/context/answer/choices; prompt/answer/choices; or pack_json).
+        findings:
+          type: array
+          description: Every AI finding exactly once, preserving its original object
+          items: { $ref: '#/components/schemas/FixFinding' }
+    FixProposal:
+      type: object
+      required: [id, type, fixed_by, findings, created_at]
+      properties:
+        id: { type: string }
+        type: { type: string, enum: [revision, assessment] }
+        fixed_by: { type: string, enum: [muse, codex] }
+        findings:
+          type: array
+          items: { $ref: '#/components/schemas/FixFinding' }
+        created_at: { type: string, format: date-time }
+    FixDiff:
+      type: object
+      required: [field, before, after]
+      properties:
+        field: { type: string, description: Changed editable field; lesson uses pack_json.<top-level-key> }
+        before: { description: Original JSON value; large lesson values are bounded summaries with fingerprints }
+        after: { description: Proposed JSON value; large lesson values are bounded summaries with fingerprints }
+    FixDecision:
+      type: object
+      required: [kind, id, version, proposal_id, reviewer]
+      properties:
+        kind: { type: string, enum: [content, lesson, exam, drill] }
+        id: { type: string }
+        version: { type: string }
+        proposal_id: { type: string }
+        reviewer: { type: string, minLength: 1, maxLength: 100 }
+        note: { type: string, maxLength: 1000 }
+    ReviewFixFields:
+      type: object
+      description: Present only for a Needs fixes item with a pending proposal. Original question remains unchanged.
+      properties:
+        fix_proposal: { $ref: '#/components/schemas/FixProposal' }
+        fix_diff:
+          type: array
+          description: Server-computed field diff; empty for assessments
+          items: { $ref: '#/components/schemas/FixDiff' }
     RaceConfig:
       type: object
       required: [source, level, question_count, lives, timer_seconds]

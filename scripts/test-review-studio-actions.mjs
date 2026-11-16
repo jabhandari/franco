@@ -23,6 +23,7 @@ const client={release(){},async query(sql,p=[]) {
     return {rows:target.status==='published' ? [] : [{...target}]};
   }
   if(sql.includes('FROM curriculum_lessons') || sql.includes('FROM exam_questions') || sql.includes('FROM exercise_items')) return {rows:[]};
+  if(sql.includes('FROM content_fix_proposals')) return {rows:[]};
   if(sql.includes('FROM content_final_reviews')) return {rows:audit};
   if(sql.startsWith('SELECT') && sql.includes('FROM content_ai_reviews')) return {rows:reviews.filter(r=>sql.includes('ANY(') || r.version===p[2])};
   if(sql.startsWith('DELETE FROM content_ai_')) {deleted.push([sql,p]);if(sql.startsWith('DELETE FROM content_ai_reviews')) reviews=reviews.filter(r=>r.version!==p[2]);return {rows:[]};}

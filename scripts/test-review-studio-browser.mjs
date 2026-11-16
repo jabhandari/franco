@@ -25,7 +25,7 @@ const evaluate=async(expression)=>{
   return result.result.value;
 };
 const delay=()=>new Promise(resolve=>setTimeout(resolve,100));
-async function until(expression){for(let i=0;i<50;i++){if(await evaluate(`Boolean(${expression})`))return;await delay();}throw new Error(`Not ready: ${expression}`);}
+async function until(expression){for(let i=0;i<150;i++){if(await evaluate(`Boolean(${expression})`))return;await delay();}throw new Error(`Not ready: ${expression}`);}
 async function click(text){await evaluate(`(()=>{const button=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(text)});if(!button || button.disabled)throw new Error('Missing or disabled button: '+${JSON.stringify(text)});button.click();})()`);}
 async function type(label,value){await evaluate(`(()=>{const input=document.querySelector('[aria-label='+${JSON.stringify(JSON.stringify(label))}+']');input.scrollIntoView({block:'center'});input.focus();})()`);await send('Input.insertText',{text:value});assert.equal(await evaluate(`document.activeElement.value`),value);}
 async function screenshot(name){
@@ -99,6 +99,34 @@ try {
   await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1080,deviceScaleFactor:1,mobile:false});
   await screenshot('revision-editor-dark');
   await expectError('Resubmit revised question','/resubmit');
+  const proposal={id:'proposal-fixture',type:'revision',fixed_by:'muse',created_at:'2026-11-15T20:00:00Z',findings:[{finding:reviews[1].findings[0],verdict:'addressed',reason:'The context now explicitly says the encounter begins.'}]};
+  await evaluate(`window.reviewFixture.fix_proposal=${JSON.stringify(proposal)};window.reviewFixture.fix_diff=[{field:'context',before:'Vous rencontrez une amie dans la rue.',after:'Vous arrivez et rencontrez une amie dans la rue.'}];window.reviewFixture.audit.unshift({version:window.reviewFixture.version,action:'fix_proposed',reviewer:'muse-ai-review',note:'Proposal proposal-fixture: Context addressed with arrival.',created_at:'2026-11-15T20:00:00Z',overridden_reviews:[]});`);
+  await click('Refresh');await until(`document.body.innerText.includes('Proposed fix')`);
+  const acceptLabel='Send to AI review — restart AI review 1 → AI review 2 → Final from scratch';
+  assert.ok(await evaluate(`document.body.innerText.includes('By Muse') && document.body.innerText.includes('addressed') && document.body.innerText.includes('fixing agent excluded')`));
+  assert.equal(await evaluate(`document.querySelector('.review-proposed-fix textarea')`),null,'Proposal diff is read-only');
+  await evaluate(`document.querySelector('.review-resolution details:first-child').open=false`);
+  for(const [name,width,height] of [['desktop',1440,1080],['mobile',390,844]])for(const theme of ['light','dark']){
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:name==='mobile'});
+    await evaluate(`document.documentElement.dataset.theme=${JSON.stringify(theme)}`);await delay();
+    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'),'Proposal does not overflow');
+    await screenshot(`proposal-${name}-${theme}`);
+  }
+  await expectError(acceptLabel,'/accept-fix');
+  assert.equal(await evaluate('window.actionRequests.at(-1).body.proposal_id'),'proposal-fixture');
+  await expectError('Reject fix','/reject-fix');
+  await evaluate(`window.actionSuccess=true;window.reviewFixture.fix_proposal=null;window.reviewFixture.fix_diff=[];window.reviewFixture.status='pending_review';window.reviewFixture.version='2:0:revised';window.reviewFixture.audit.unshift({version:'2:0:revised',action:'fix_accepted',reviewer:'Samyak',note:'Proposal proposal-fixture: Checked arrival.',created_at:'2026-11-15T20:01:00Z',overridden_reviews:[]});`);
+  await click(acceptLabel);await until(`!document.body.innerText.includes('Proposed fix') && document.body.innerText.includes('Fix accepted')`);
+  await evaluate(`window.actionSuccess=false;window.reviewFixture.status='revision_needed';window.reviewFixture.fix_proposal={...${JSON.stringify(proposal)},type:'assessment',fixed_by:'codex',findings:[{finding:${JSON.stringify(reviews[1].findings[0])},verdict:'disputed',reason:'The original wording is correct French; recommend force publish.'}]};`);
+  await click('Refresh');await until(`document.body.innerText.includes('This assessment recommends')`);
+  assert.ok(await evaluate(`document.body.innerText.includes('By Codex') && document.body.innerText.includes('disputed')`));
+  assert.equal(await evaluate(`document.querySelector('.review-fix-comparison')`),null);
+  assert.equal(await evaluate(`[...document.querySelectorAll('button')].some(button=>button.textContent.startsWith('Send to AI review'))`),false);
+  for(const theme of ['light','dark']){
+    await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1080,deviceScaleFactor:1,mobile:false});
+    await evaluate(`document.documentElement.dataset.theme=${JSON.stringify(theme)}`);await screenshot(`assessment-${theme}`);
+  }
+  await evaluate(`window.reviewFixture.fix_proposal=null;window.reviewFixture.audit.unshift({version:window.reviewFixture.version,action:'fix_rejected',reviewer:'Juhi',note:'Proposal proposal-fixture: Needs a clearer explanation.',created_at:'2026-11-15T20:02:00Z',overridden_reviews:[]});`);
   await evaluate(`window.reviewFixture.status='pending_review';window.reviewFixture.reviews=[{stage:1,verdict:'approve',model:'one',findings:[]},{stage:2,verdict:'approve',model:'two',findings:[]}]`);
   await click('Final review');await until(`document.body.innerText.includes('Select for publication')`);
   await click('Select for publication');await expectError('Publish 1 selected','/finalize');
@@ -119,5 +147,5 @@ try {
   await until(`document.querySelector('[aria-label="Reviewer name"]')`);
   assert.equal(await evaluate(`document.querySelector('[aria-label="Reviewer name"]').value`),'Session Reviewer','Session name takes priority over stored name');
   await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:sessionScript.identifier});
-  console.log('Review studio browser checks passed: typed fields/key, light/dark desktop/mobile, overflow, stored name prefill and optional evidence, all five action errors, override history and empty state.');
+  console.log('Review studio browser checks passed: typed fields/key, light/dark desktop/mobile, overflow, stored name prefill and optional evidence, all seven action errors, read-only proposal diff, accepted fix refresh, assessment recommendation, fix audit, override history and empty state.');
 } finally {await send('Page.removeScriptToEvaluateOnNewDocument',{identifier});socket.close();}

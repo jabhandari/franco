@@ -9,7 +9,7 @@ if (!databaseUrl || process.env.DATABASE_URL !== databaseUrl ||
   throw new Error('DATABASE_URL and TEST_DATABASE_URL must match and point to local PostgreSQL.');
 }
 const { pool, migrate } = await import('../server/database.js');
-const { auditWithModel, finalizeContentReview, reviewHistory, reviewQueue, reviewVersion, returnContentReview, structuralReviewErrors } = await import('../server/ai-content-review.js');
+const { auditWithModel, finalizeContentReview, reviewHistory, reviewQueue, reviewVersion, returnContentReview, structuralReviewErrors, proposeContentFix, acceptContentFix, rejectContentFix, revisionForTarget, claimAiReview, submitAiReview, aiReviewQueue } = await import('../server/ai-content-review.js');
 const { indexQuestions, searchQuestionDuplicates } = await import('../server/question-search.js');
 const { contentQuestions, learnQuestions } = await import('../server/question-corpus.js');
 const suffix = randomUUID();
@@ -171,9 +171,65 @@ try {
   assert.equal((await fetch(`${root}/api/content/v1/items/${nextId}/reject`,{method:'POST',headers,body:JSON.stringify({note:'Reported answer is wrong'})})).status,200);
   assert.equal((await pool.query('SELECT status FROM content_items WHERE id=$1',[nextId])).rows[0].status,'rejected',
     'a reviewer can still take a live reported question offline');
-  console.log('AI review integration passed: indexed duplicates, revision gate, final publication, Learn revision, independent models.');
+  // FRA-217: exercise real JSONB, unique pending rows and transaction rollback
+  // in the existing CI PostgreSQL gate (unit tests cannot prove these).
+  const muse={keyId:`fix-muse-${suffix}`,name:'muse-ai-review'};
+  const codex={keyId:`fix-codex-${suffix}`,name:'codex-ai-review'};
+  for(const identity of [muse,codex]) await pool.query(`INSERT INTO content_api_keys(id,key_hash,name,scopes) VALUES($1,$2,$3,$4)`,
+    [identity.keyId,createHash('sha256').update(identity.keyId).digest('hex'),identity.name,['content:ai-review']]);
+  await pool.query("UPDATE content_items SET status='revision_needed' WHERE id=$1",[nextId]);
+  let fixTarget=await contentTarget(nextId);
+  const originalPrompt=fixTarget.prompt;
+  const fixFinding={question_id:nextId,issue:'Context',reason:'Specify the arrival.'};
+  const proposalInput={kind:'content',id:nextId,version:reviewVersion(fixTarget),type:'revision',
+    revision_json:{...revisionForTarget(fixTarget),prompt:'Choose a greeting on arrival in Montréal.'},
+    findings:[{finding:fixFinding,verdict:'addressed',reason:'Added arrival.'}]};
+  await pool.query('DELETE FROM content_ai_reviews WHERE target_kind=$1 AND target_id=$2 AND version=$3',['content',nextId,proposalInput.version]);
+  for(const [stage,verdict,model,findings] of [[1,'approve',muse.name,[]],[2,'reject',codex.name,[fixFinding]]])
+    await pool.query(`INSERT INTO content_ai_reviews(id,target_kind,target_id,version,stage,verdict,model,findings) VALUES($1,'content',$2,$3,$4,$5,$6,$7)`,
+      [randomUUID(),nextId,proposalInput.version,stage,verdict,model,JSON.stringify(findings)]);
+  const concurrent=await Promise.all([proposeContentFix(pool,proposalInput,muse),proposeContentFix(pool,proposalInput,muse)]);
+  assert.deepEqual(concurrent.map(result=>result.status).sort(),[201,409],'one pending proposal under concurrent requests');
+  const proposal=concurrent.find(result=>result.status===201).body;
+  const decide={kind:'content',id:nextId,version:proposalInput.version,proposal_id:proposal.id,reviewer:'Integration',note:'Checked context.'};
+  assert.equal((await rejectContentFix(pool,decide)).status,200);
+  assert.equal((await proposeContentFix(pool,proposalInput,muse)).status,409,'rejected revision cannot repeat after JSONB roundtrip');
+  proposalInput.revision_json.prompt='Choose a greeting when arriving in Québec.';
+  const revisedProposal=await proposeContentFix(pool,proposalInput,muse);
+  assert.equal(revisedProposal.status,201,revisedProposal.body.error);
+  const accepted=await acceptContentFix(pool,{...decide,proposal_id:revisedProposal.body.id});
+  assert.equal(accepted.status,200,accepted.body.error);
+  fixTarget=await contentTarget(nextId);
+  assert.equal(fixTarget.status,'pending_review');
+  assert.equal(accepted.body.version,reviewVersion(fixTarget));
+  assert.equal((await pool.query('SELECT prompt FROM content_revisions WHERE item_id=$1 AND revision=$2',[nextId,fixTarget.version-1])).rows[0].prompt,originalPrompt,'original revision is immutable');
+  assert.equal((await pool.query('SELECT metadata_json FROM content_revisions WHERE item_id=$1 AND revision=$2',[nextId,fixTarget.version])).rows[0].metadata_json.fixed_by,'muse');
+  assert.equal((await reviewHistory(pool,fixTarget)).length,0);
+  for(const stage of [1,2]) {
+    const check={kind:'content',id:nextId,version:accepted.body.version,stage};
+    assert.equal((await claimAiReview(pool,check,muse)).status,409);
+    assert.equal((await submitAiReview(pool,{...check,verdict:'approve',findings:[]},muse)).status,409);
+  }
+  assert.ok(!(await aiReviewQueue(pool,'ai_1',0,10000,muse)).items.some(item=>item.id===nextId));
+  assert.ok((await aiReviewQueue(pool,'ai_1',0,10000,codex)).items.some(item=>item.id===nextId));
+  assert.equal((await pool.query("SELECT COUNT(*)::int AS count FROM content_final_reviews WHERE target_id=$1 AND action='fix_accepted'",[nextId])).rows[0].count,1);
+  // Lesson pack key order sent by the agent differs from PostgreSQL JSONB order.
+  await pool.query("UPDATE curriculum_lessons SET review_status='revision_needed' WHERE topic_id=$1",[topicId]);
+  const currentLesson={...(await pool.query('SELECT topic_id AS id,version,review_status AS status,pack_json FROM curriculum_lessons WHERE topic_id=$1',[topicId])).rows[0],kind:'lesson',topic_id:topicId};
+  const lessonProposal=await proposeContentFix(pool,{kind:'lesson',id:topicId,version:reviewVersion(currentLesson),type:'revision',
+    revision_json:{pack_json:{explanation:'A revised lesson about greetings.',...Object.fromEntries(Object.entries(currentLesson.pack_json).filter(([key])=>key!=='explanation'))}},findings:[]},muse);
+  assert.equal(lessonProposal.status,201,lessonProposal.body.error);
+  const lessonFix=await acceptContentFix(pool,{kind:'lesson',id:topicId,version:reviewVersion(currentLesson),proposal_id:lessonProposal.body.id,reviewer:'Integration'});
+  assert.equal(lessonFix.status,200,lessonFix.body.error);
+  const storedLesson={...(await pool.query('SELECT topic_id AS id,version,review_status AS status,pack_json FROM curriculum_lessons WHERE topic_id=$1',[topicId])).rows[0],kind:'lesson',topic_id:topicId};
+  assert.equal(lessonFix.body.version,reviewVersion(storedLesson),'fixer link uses the persisted JSONB hash');
+  assert.equal((await claimAiReview(pool,{kind:'lesson',id:topicId,version:lessonFix.body.version,stage:1},muse)).status,409);
+  console.log('AI review integration passed: indexed duplicates, revision gate, final publication, Learn revision, independent models, agent proposals, concurrent pending uniqueness, immutable fixes, fixer exclusion and persisted lesson hashes.');
 } finally {
   api?.kill();
+  await pool.query('DELETE FROM content_fix_proposals WHERE target_id=ANY($1)',[[nextId,topicId]]);
+  await pool.query('DELETE FROM content_ai_review_claims WHERE target_id=ANY($1)',[[nextId,topicId]]);
+  await pool.query('DELETE FROM content_api_keys WHERE id=ANY($1)',[[`fix-muse-${suffix}`,`fix-codex-${suffix}`]]);
   await pool.query('DELETE FROM content_final_reviews WHERE target_id=ANY($1)',[[firstId,nextId,topicId]]);
   await pool.query('DELETE FROM content_ai_reviews WHERE target_id=ANY($1)',[[firstId,nextId,topicId]]);
   await pool.query('DELETE FROM content_ai_review_chunks WHERE target_id=ANY($1)',[[firstId,nextId,topicId]]);
