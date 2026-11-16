@@ -29,7 +29,66 @@ therefore requires two fresh AI reviews before publication. Direct content
 publish, lesson bulk publish and `auto_publish`
 requests are disabled at the API boundary.
 The Published tab keeps learner reports visible and lets a reviewer take a
-reported Practice question offline with a recorded reason.
+reported Practice question offline with optional evidence.
+
+## Human overrides and revision loop
+
+The shared `content:review` key remains the human gate. Final and Needs fixes
+cards offer **Force publish with a human override**: enter your name and optional evidence in the shared text field. `POST /api/content/v1/review/force-publish`
+accepts version-bound `items` and `reviewer`, with optional `note` and `override_note`. The studio sends the shared evidence as both notes; omitted `override_note` defaults to `note`, and empty override evidence is stored as null. It bypasses
+only AI verdicts; changed versions (409), malformed answer data, invalid lesson
+packs and exact duplicate conflicts (422) still refuse publication. Normal
+`finalize` continues to require two approvals. The audit ledger stores the action,
+evidence, reason, reviewer, exact version, and a snapshot of the overridden AI
+reports/findings. Published cards expose that history, including after AI rows
+have been cleared by a later return.
+
+**Return for revision** records the reason and moves all four kinds to
+`revision_needed`. It clears that version's AI reviews, chunks and retry errors.
+Before cleanup, Return snapshots the AI reports in the ledger so a later
+override can still name the findings it overrode. Returned items remain
+visible in Needs fixes, with their return reason and
+reviewer in Review history; workers exclude them until resubmitted. Open
+**Edit and resubmit for AI review**, edit the supplied JSON, and provide name
+and optional evidence before resubmitting. The API accepts `revision_json` (JSON string)
+or an equivalent `revision` object at `POST /api/content/v1/review/resubmit`.
+Unsupported fields, unchanged edits, malformed JSON, or invalid answer data
+return 422. Every action locks the target and refuses a stale version with 409.
+
+| Kind | Editable fields | Same-ID resubmission |
+| --- | --- | --- |
+| Content | `prompt`, `context`, `response`, `evaluation` | Creates a new immutable `content_revisions` row, increments `current_revision`, enters `pending_review`. Content contract validation applies. |
+| Lesson | `pack_json` | Validates the whole lesson, increments `version`, enters `generated`. |
+| Exam | `prompt`, `context`, `answer`, `choices` | Updates the existing question, enters `pending_review`; version changes with the question hash. |
+| Drill | `prompt`, `answer`, `choices` | Updates the existing drill, enters `pending_review`; version changes with the question hash. |
+
+Resubmission refreshes the search index and clears any AI results/chunks/errors
+for the resulting version, including a legacy question edited back to historical
+wording. It enters AI review 1 with no reusable approvals. No re-ingestion or
+new duplicate item is required. Return and resubmit actions remain in the audit
+history (the studio displays the latest 20 entries).
+
+```mermaid
+flowchart LR
+  AI[AI review 1 and 2] --> Human[Human final verification]
+  Human -->|Normal publish: two approvals| Live[Published]
+  Human -->|Return with reason| Revision[Needs fixes: revision_needed]
+  Revision -->|Edit same ID and resubmit new version| AI
+  Human -->|Force publish: recorded override| Live
+  Revision -->|Force publish loaded version| Live
+```
+
+Reviewer fields use labeled, theme-aware inputs. Browser diagnosis found that
+text entry and pointer focus worked, but bare inputs inherited dark ink on a
+dark panel. Dedicated studio styling gives text, placeholders, and focus rings
+visible contrast. Only the reviewer name is required; optional evidence applies to every action, including force publish. The name is prefilled from the signed-in user, falling back to the last successful reviewer name in browser storage. Return without evidence records “Returned for revision”; take offline records just the reviewer name. Revision requirements are explained beside the editor. API failures
+appear in an announced error area that scrolls into view.
+
+See [FRA-217 validation and screenshots](evidence/fra-217/README.md). These are
+local fixtures, not production data or proof of a deployed change. The new audit
+columns are added by `20261115192822_review_studio_actions.sql` and the API's
+idempotent startup migration path. No live database operations are needed from
+the reviewer browser beyond the scoped API calls.
 
 ## Duplicate detection
 
@@ -81,9 +140,9 @@ separate environment settings.
 
 `CONTENT_AI_REVIEW_KEY_MUSE` and `CONTENT_AI_REVIEW_KEY_CODEX` bootstrap
 hashed keys named `muse-ai-review` and `codex-ai-review`, with only
-`content:ai-review`. These keys cannot publish; the human finalize scope and
-exactly two approvals are unchanged. Human `content:review` alone cannot write
-an AI verdict.
+`content:ai-review`. These keys cannot publish. Normal human finalization still
+requires two approvals; only an explicit human override bypasses AI verdicts.
+Human `content:review` alone cannot write an AI verdict.
 
 The `/api/content/v1/review/ai-queue` endpoint supplies blind `ai_1` / `ai_2`
 pages. Stage 2 requires a first review and no second review, but receives no

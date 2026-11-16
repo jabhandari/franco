@@ -7,3 +7,6 @@ npm-debug.log*
 
 !.env.example
 content/batches/
+
+# Review-studio browser evidence (screenshots live in the PR description, not the repo)
+docs/evidence/**/*.png

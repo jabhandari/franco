@@ -17,7 +17,7 @@ import { evaluate, gradeExamQuestion, gradeExerciseItem, normalizeText } from '.
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationScenario } from './conversation.js';
 import { contentFeedback, ContentFeedbackError } from './content-feedback.js';
-import { reviewQueue, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
+import { reviewQueue, forcePublishContentReview, resubmitContentReview, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
 import { ensureQuestionIndex, indexQuestions } from './question-search.js';
 import { contentQuestions } from './question-corpus.js';
 
@@ -385,6 +385,12 @@ async function main() {
             if (u.pathname === '/api/content/v1/review/finalize' && req.method === 'POST') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
               const result = await finalizeContentReview(pool,await body(req));
+              return json(res,result.status,result.body);
+            }
+            if (['/api/content/v1/review/force-publish','/api/content/v1/review/resubmit'].includes(u.pathname) && req.method === 'POST') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              const handler = u.pathname.endsWith('/force-publish') ? forcePublishContentReview : resubmitContentReview;
+              const result = await handler(pool,await body(req));
               return json(res,result.status,result.body);
             }
             if (u.pathname === '/api/content/v1/review/return' && req.method === 'POST') {

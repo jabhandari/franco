@@ -670,6 +670,9 @@ CREATE TABLE IF NOT EXISTS public.content_final_reviews (
   version TEXT NOT NULL,
   reviewer TEXT NOT NULL,
   note TEXT NOT NULL,
+  action TEXT NOT NULL DEFAULT 'publish',
+  overridden_reviews JSONB NOT NULL DEFAULT '[]'::jsonb,
+  override_note TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE TABLE IF NOT EXISTS public.question_search_index (

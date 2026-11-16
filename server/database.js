@@ -216,6 +216,7 @@ ALTER TABLE public.learner_lesson_positions ENABLE ROW LEVEL SECURITY;
   await pool.query(await readFile(new URL('../supabase/migrations/20261016_race_rooms.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261027000000_five_player_races.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261027010000_ai_content_review.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261115192822_review_studio_actions.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261029020000_ai_reviewer_claims.sql', import.meta.url), 'utf8'));
   for (const [variable, name] of [['CONTENT_AI_REVIEW_KEY_MUSE', 'muse-ai-review'], ['CONTENT_AI_REVIEW_KEY_CODEX', 'codex-ai-review']]) {
     if (!process.env[variable]) continue;

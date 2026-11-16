@@ -370,7 +370,7 @@ function App(): React.JSX.Element {
         {view === 'practice' && <Practice token={authToken} />}
         {view === 'progress' && <Progress token={authToken} />}
         {view === 'conversation' && <Conversation token={authToken} />}
-        {view === 'review' && <ReviewQueue />}
+        {view === 'review' && <ReviewQueue reviewerName={session.name} />}
         {view === 'profile' && <Profile token={authToken} user={session} userData={userData} streak={streak} onSaved={handleProfileSaved} onLogout={logout} onRoadmap={() => navigate('learn')} />}
         {view === 'question-types' && <QuestionTypes token={authToken} />}
         {view === 'puzzles' && <Puzzles token={authToken} onRace={() => navigate('race')} />}

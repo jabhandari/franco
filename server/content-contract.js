@@ -31,7 +31,7 @@ function validateSource(source, errors) {
   try { new URL(source.url); } catch { errors.push(issue(`${p}.url`, 'must be a valid URL')); }
 }
 
-function validateItem(item, index, errors) {
+function validateItem(item, index, errors, checkMedia = true) {
   const p = `$.items[${index}]`;
   const allowed = new Set(['external_id', 'type', 'title', 'prompt', 'instructions', 'context', 'cefr', 'difficulty', 'response', 'evaluation', 'concepts', 'tags', 'media', 'metadata']);
   if (!checkObject(item, p, allowed, errors)) return;
@@ -78,10 +78,24 @@ function validateItem(item, index, errors) {
     if (typeof item.response.expected !== 'string' || !item.response.expected.trim()) errors.push(issue(`${p}.response.expected`, 'Read aloud requires the exact text'));
     if (item.prompt !== item.response.expected) errors.push(issue(`${p}.prompt`, 'Read aloud prompt must be the exact text to speak'));
   }
-  if (['listening', 'speaking', 'listen_repeat'].includes(item.type) && (!Array.isArray(item.media) || !item.media.some(media => media.kind === 'audio'))) errors.push(issue(`${p}.media`, `${item.type} requires an audio media reference`));
+  if (checkMedia && ['listening', 'speaking', 'listen_repeat'].includes(item.type) && (!Array.isArray(item.media) || !item.media.some(media => media.kind === 'audio'))) errors.push(issue(`${p}.media`, `${item.type} requires an audio media reference`));
   if (Array.isArray(item.tags) && Array.isArray(item.media)) for (const message of linkedAudioErrors(item)) errors.push(issue(`${p}.metadata.linked_audio`, message));
   for (const field of ['concepts', 'tags']) if (item[field] !== undefined && (!Array.isArray(item[field]) || item[field].some(x => typeof x !== 'string' || !x.trim()))) errors.push(issue(`${p}.${field}`, 'must be an array of non-empty strings'));
   if (item.media !== undefined && (!Array.isArray(item.media) || item.media.some(m => !isObject(m) || typeof m.url !== 'string' || !['audio', 'image', 'video', 'document'].includes(m.kind)))) errors.push(issue(`${p}.media`, 'contains invalid media reference'));
+}
+
+// Review edits preserve media, provenance and identity. Validate only the editable
+// question fields through the same item contract; existing media is not replaced.
+export function validateContentRevision(item) {
+  const errors = [];
+  const choices = item.response?.choices;
+  if (choices !== undefined && (!Array.isArray(choices) || choices.some(choice =>
+    !isObject(choice) || typeof choice.id !== 'string' || !choice.id.trim() || typeof choice.text !== 'string' || !choice.text.trim()) ||
+    new Set(choices.map(choice => choice.id)).size !== choices.length)) {
+    return { valid: false, errors: [issue('$.response.choices', 'Provide unique choice IDs and non-empty text.')] };
+  }
+  validateItem(item, 0, errors, false);
+  return { valid: errors.length === 0, errors };
 }
 
 export function validateBatch(batch) {
