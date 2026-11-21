@@ -220,7 +220,7 @@ paths:
         '401': { description: Missing content:review key }
   /api/content/v1/review/propose-fix:
     post:
-      description: Requires content:ai-review and a Muse/Codex key. Proposes a fix without changing the live question. The key determines fixed_by; the non-rejecting approver fixes, Muse defaults for a human-only return. All AI findings on the exact Needs fixes version (including return snapshots) must be covered once with verdict and reason. Revision validation is shared with resubmit. Assessments recommend force publish and have no revision.
+      description: Requires content:ai-review and a Muse/Codex key. Proposes a fix without changing the live question. The key determines fixed_by; the non-rejecting approver fixes, Muse defaults when both external agents reject or for a human-only return. All AI findings on the exact Needs fixes version (including return snapshots) must be covered once with verdict and reason. Revision validation is shared with resubmit. Assessments recommend force publish and have no revision.
       security: [{ ContentApiKey: [] }]
       requestBody:
         required: true

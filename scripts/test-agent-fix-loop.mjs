@@ -68,6 +68,16 @@ assert.equal((await proposeContentFix(pool,{...request(),findings:[{finding:{...
 assert.equal((await proposeContentFix(pool,{...request(),findings:[{finding,verdict:'addressed',reason:' '}]},muse)).status,422);
 reviews[1].verdict='approve';
 assert.equal((await proposeContentFix(pool,request(),muse)).status,409,'not Needs fixes');
+// Both external rejectors still have an assigned fixer: Muse.
+reset();
+reviews[0].verdict='reject';reviews[0].findings=[{...finding,issue:'Arrival context'}];
+const bothRejectedRequest=request();
+bothRejectedRequest.findings.push({finding:reviews[0].findings[0],verdict:'addressed',reason:'Made the arrival explicit.'});
+const wrongFixer=await proposeContentFix(pool,bothRejectedRequest,codex);
+assert.equal(wrongFixer.status,409,'both rejected: Codex is not assigned');
+assert.equal(wrongFixer.body.error,'This agent is not the assigned fixer.');
+assert.equal((await proposeContentFix(pool,bothRejectedRequest,muse)).status,201,'both rejected: Muse fixes');
+assert.equal(proposals[0].fixed_by,'muse');
 reset();const oldVersion=reviewVersion(target);
 assert.equal((await proposeContentFix(pool,request(),muse)).status,201);
 assert.equal(target.version,1,'proposal leaves live item unchanged');

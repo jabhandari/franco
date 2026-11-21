@@ -542,7 +542,7 @@ async function fixReviewHistory(client, target) {
 function assignedFixer(reviews) {
   if (!reviews.some(row => row.verdict === 'reject')) return 'muse';
   const rejects = new Set(reviews.filter(row => row.verdict === 'reject').map(row => agentName({name:row.model})).filter(Boolean));
-  if (rejects.size === 2) return null;
+  if (rejects.size === 2) return 'muse';
   const approver = reviews.find(row => row.verdict === 'approve' && agentName({name:row.model}) && !rejects.has(agentName({name:row.model})));
   return approver ? agentName({name:approver.model}) : rejects.has('muse') ? 'codex' : 'muse';
 }
