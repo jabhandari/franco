@@ -151,3 +151,66 @@ orchestrator assigns the two eligible reviewers. Proposal history records
 
 The periodic review loop and hourly fix-pass trigger are orchestrator work and
 are not implemented by this change.
+
+## Permanent deletion (human only)
+
+`POST /api/content/v1/review/delete` with `x-api-key` holding **content:review**
+and `{ "kind": "content", "id": "<full item id>" }` is the only supported way
+to remove a content item with all its history. An AI-only `content:ai-review`
+key receives 401. Other kinds, malformed JSON and invalid IDs receive 400.
+There is no production deletion as part of FRA-217.
+
+The handler takes `pg_advisory_xact_lock(194, 3)` (shared with publication),
+locks the item, returns 404 if missing, and refuses with 409 if any
+`learning_attempts` row references it. Nothing is deleted on refusal.
+It deletes all versions and review cycles in the reference SQL dependency
+order, then verifies zero counts for every table before commit. Success is
+`200 { "deleted": "<id>", "verified": { "content_items": 0, ... } }`.
+Verification failure returns 500 and rolls back the entire transaction.
+
+Reference SQL reconciliation for FRA-217: the delete set and dependency order
+are unchanged. `001_content_reports.sql` defines the reports cascade; the
+handler checks the live FK and explicitly deletes reports if the cascade is
+missing. Verification is expanded from the SQL's partial list to every deleted
+table, reports and attempts, and is enforced before commit. AI history checks
+use the same `target_kind='content'` predicate as deletion, preserving other
+kinds with coincident IDs. The SQL's hard-coded Srbac presence check becomes
+an unrelated-item preservation assertion in the scratch test.
+
+`speech_transcriptions.item_id` also references content, without a cascade,
+and it is outside the authorized reference delete set — the endpoint never
+deletes those rows (they are a learner usage ledger; the FRA-126 cleanup
+nulls their `item_id` rather than deleting them, and the `learning_attempts`
+guard already refuses any item with attempts). What happens to them depends
+on how the database was built: databases built from `supabase/schema.sql`
+define the FK with no action, so deleting an item with transcriptions fails
+with a database error (500) and complete rollback; databases built from
+migration `002_speech_transcriptions.sql` or `server/database.js` define it
+`ON DELETE SET NULL`, so the delete succeeds and the transcription rows
+survive detached (`item_id` NULL). Either way the endpoint never silently
+wipes them. No schema migration is required.
+
+```mermaid
+sequenceDiagram
+  Human->>API: POST review/delete + content:review key
+  API->>Postgres: BEGIN; publication advisory lock; item row lock
+  Postgres-->>API: Missing item / learner attempts?
+  API->>Postgres: Delete reference history set + item
+  API->>Postgres: Verify all counts = 0
+  API->>Postgres: COMMIT (ROLLBACK on failure)
+  API-->>Human: deleted ID + verified counts
+```
+
+Run the local integration test against a newly created, empty PostgreSQL DB:
+
+```sh
+createdb fra217_delete_local_test
+TEST_DATABASE_URL=postgres://localhost/fra217_delete_local_test npm run test:content-delete:db
+dropdb fra217_delete_local_test
+```
+
+The test rejects remote hosts, non-scratch DB names and nonempty databases.
+It creates tables from the schema of record and reports migration, removes
+its scratch tables in `finally`, and never uses the application's `DATABASE_URL`.
+The default `npm test` also runs deletion validation, transaction and scope tests
+without requiring PostgreSQL.

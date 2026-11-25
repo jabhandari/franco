@@ -362,6 +362,40 @@ paths:
         '401': { description: Requires content:review key }
         '409': { description: Version changed or item is not awaiting revision }
         '422': { description: Missing reviewer name, invalid or unchanged revision }
+  /api/content/v1/review/delete:
+    post:
+      summary: Permanently delete a content item and all review history
+      description: Human-only content:review scope; content:ai-review alone is rejected. The only supported way to remove an item with all history. One transaction under pg_advisory_xact_lock(194, 3) checks existence, refuses learner attempts, deletes the reference delete set, and verifies all counts before committing. Other FK dependencies are never deleted: a NO ACTION FK rolls the transaction back, and an ON DELETE SET NULL FK detaches its rows.
+      security: [{ ContentApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, id]
+              properties:
+                kind: { type: string, enum: [content] }
+                id: { type: string, minLength: 1, description: Full content item ID }
+      responses:
+        '200':
+          description: Item and history deleted and verified in the transaction
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [deleted, verified]
+                properties:
+                  deleted: { type: string }
+                  verified:
+                    type: object
+                    description: Zero counts for every deleted table, content_reports and learning_attempts
+                    additionalProperties: { type: integer, enum: [0] }
+        '400': { description: Invalid JSON, kind or item ID }
+        '401': { description: Missing key or key without content:review scope }
+        '404': { description: Content item does not exist }
+        '409': { description: Learner attempts exist; nothing deleted }
+        '500': { description: Verification or database failure; transaction rolled back }
   /api/content/v1/review/return:
     post:
       description: Returns a version-bound item to revision_needed for every kind, recording reviewer and reason and deleting AI reviews, chunks and errors for that version. It remains in Needs fixes until edited and resubmitted or explicitly overridden.

@@ -367,6 +367,72 @@ export function structuralReviewErrors(target) {
   return errors;
 }
 
+// Keep this delete set in the dependency order of delete-prnjavor.sql (FRA-217).
+// Identifiers and predicates are static; only the item ID comes from the request.
+const contentDeleteTargets = [
+  ...['content_ai_review_errors', 'content_ai_review_chunks', 'content_ai_reviews',
+    'content_ai_review_claims', 'content_fix_proposals', 'content_final_reviews']
+    .map(table => [table, "target_kind='content' AND target_id=$1"]),
+  ['question_search_index', 'question_id=$1 OR owner_id=$1'],
+  ...['content_revisions', 'content_concepts', 'content_tags', 'media_assets']
+    .map(table => [table, 'item_id=$1']),
+  ['content_duplicates', 'item_id=$1 OR candidate_item_id=$1'],
+  ['content_reviews', 'item_id=$1'],
+  ['learner_item_state', 'item_id=$1'],
+  ['content_items', 'id=$1'],
+];
+
+export async function deleteContentReview(pool, input) {
+  if (input?.kind !== 'content' || typeof input?.id !== 'string' ||
+      !input.id.trim() || input.id !== input.id.trim() || input.id.includes('\0')) {
+    return { status: 400, body: { error: 'Provide kind content and a full item id.' } };
+  }
+  const id = input.id;
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(194, 3)');
+    // FOR UPDATE also blocks new FK references (including learner attempts)
+    // until commit, closing the gap between the guard and the parent delete.
+    const item = await client.query('SELECT id FROM content_items WHERE id=$1 FOR UPDATE', [id]);
+    if (!item.rows.length) {
+      await client.query('ROLLBACK');
+      return { status: 404, body: { error: 'Content item not found.' } };
+    }
+    const attempts = await client.query('SELECT 1 FROM learning_attempts WHERE item_id=$1 LIMIT 1', [id]);
+    if (attempts.rows.length) {
+      await client.query('ROLLBACK');
+      return { status: 409, body: { error: 'Learning attempts exist; this item cannot be deleted.' } };
+    }
+    // content_reports cascades in 001_content_reports.sql. Support installations
+    // without that cascade by deleting reports explicitly before the parent.
+    const cascade = await client.query(`SELECT 1 FROM pg_constraint
+      WHERE conrelid='public.content_reports'::regclass
+        AND confrelid='public.content_items'::regclass AND contype='f' AND confdeltype='c'
+        AND conkey=ARRAY[(SELECT attnum FROM pg_attribute
+          WHERE attrelid='public.content_reports'::regclass AND attname='item_id')]`);
+    for (const [table, predicate] of contentDeleteTargets) {
+      if (table === 'content_items' && !cascade.rows.length) {
+        await client.query('DELETE FROM content_reports WHERE item_id=$1', [id]);
+      }
+      await client.query(`DELETE FROM ${table} WHERE ${predicate}`, [id]);
+    }
+    const verified = {};
+    for (const [table, predicate] of [...contentDeleteTargets,
+      ['content_reports', 'item_id=$1'], ['learning_attempts', 'item_id=$1']]) {
+      const result = await client.query(`SELECT count(*)::integer AS count FROM ${table} WHERE ${predicate}`, [id]);
+      verified[table] = result.rows[0].count;
+    }
+    if (Object.values(verified).some(count => count !== 0)) {
+      await client.query('ROLLBACK');
+      return { status: 500, body: { error: 'Deletion verification failed; no changes committed.' } };
+    }
+    await client.query('COMMIT');
+    return { status: 200, body: { deleted: id, verified } };
+  } catch (error) { await client.query('ROLLBACK'); throw error; }
+  finally { client.release(); }
+}
+
 export async function returnContentReview(pool, input) {
   const kind = input?.kind;
   const id = input?.id;

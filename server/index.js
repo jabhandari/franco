@@ -17,7 +17,7 @@ import { evaluate, gradeExamQuestion, gradeExerciseItem, normalizeText } from '.
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationScenario } from './conversation.js';
 import { contentFeedback, ContentFeedbackError } from './content-feedback.js';
-import { proposeContentFix, acceptContentFix, rejectContentFix, reviewQueue, forcePublishContentReview, resubmitContentReview, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
+import { deleteContentReview, proposeContentFix, acceptContentFix, rejectContentFix, reviewQueue, forcePublishContentReview, resubmitContentReview, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
 import { ensureQuestionIndex, indexQuestions } from './question-search.js';
 import { contentQuestions } from './question-corpus.js';
 
@@ -386,6 +386,14 @@ async function main() {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
               const handler = u.pathname.endsWith('/accept-fix') ? acceptContentFix : rejectContentFix;
               const result = await handler(pool,await body(req));
+              return json(res,result.status,result.body);
+            }
+            if (u.pathname === '/api/content/v1/review/delete' && req.method === 'POST') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              let input;
+              try { input = await body(req); }
+              catch { return json(res,400,{error:'Invalid JSON body.'}); }
+              const result = await deleteContentReview(pool,input);
               return json(res,result.status,result.body);
             }
             if (u.pathname === '/api/content/v1/review/finalize' && req.method === 'POST') {
