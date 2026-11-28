@@ -1,0 +1,28 @@
+name: Runner smoke
+
+# Manual proof that the CI_HEAVY_A runner can execute a job and use Docker —
+# the prerequisite for GitHub service containers (Postgres in ci.yml).
+# Defaults to GitHub-hosted Ubuntu until CI_HEAVY_A is set.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Runner + Docker smoke
+    runs-on: ${{ fromJSON(vars.CI_HEAVY_A || '["ubuntu-latest"]') }}
+    steps:
+      - name: Runner identity
+        run: |
+          uname -a
+          whoami
+          pwd
+
+      - name: Docker version
+        run: docker version
+
+      - name: Docker hello-world
+        run: docker run --rm hello-world

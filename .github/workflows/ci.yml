@@ -1,26 +1,64 @@
 name: CI
 
-# Gate every pull request: UI boundary lint, TypeScript typecheck, tests, and
-# a production build must all pass before a PR can look mergeable. Runs only
-# on GitHub's free Actions tier with first-party actions — no paid or
-# third-party actions.
+# Gate every pull request and main push. The fast job stays on GitHub-hosted
+# Ubuntu so every change gets a signal even when the self-hosted runners are
+# offline. Integration jobs default to GitHub-hosted Ubuntu too, and can be
+# moved to the paired Oracle VMs by setting CI_HEAVY_A / CI_HEAVY_B repository
+# variables — no workflow edit needed (see docs/self-hosted-runners.md).
 
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
-# A newer push to the same PR supersedes the run still in flight.
+# A newer push to the same ref supersedes the run still in flight — except on
+# main, whose runs always complete.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  checks:
+  fast:
     name: lint:ui · typecheck · test · build
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node (version pinned by .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        # onnxruntime-node (via @huggingface/transformers) downloads CUDA GPU
+        # binaries from GitHub releases during install; that asset 404s, which
+        # breaks `npm ci` on Linux. The app only uses the CPU execution
+        # provider, so skip the CUDA download.
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: npm ci
+
+      - name: UI boundary check (FRA-21)
+        run: npm run lint:ui
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Test suite
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+  integration-a:
+    name: Integration A · MCQ API
+    runs-on: ${{ fromJSON(vars.CI_HEAVY_A || '["ubuntu-latest"]') }}
     services:
       postgres:
         image: postgres:17
@@ -53,19 +91,56 @@ jobs:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: npm ci
 
-      - name: UI boundary check (FRA-21)
-        run: npm run lint:ui
-
-      - name: TypeScript typecheck
-        run: npm run typecheck
-
-      - name: Test suite
-        run: npm test
-
       - name: MCQ API integration
         env:
           TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
         run: node scripts/test-mcq-api.mjs
+
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-a-failure-${{ github.run_id }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  integration-b:
+    name: Integration B · Learn progress + race lifecycle
+    runs-on: ${{ fromJSON(vars.CI_HEAVY_B || '["ubuntu-latest"]') }}
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: franco_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d franco_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node (version pinned by .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        # onnxruntime-node (via @huggingface/transformers) downloads CUDA GPU
+        # binaries from GitHub releases during install; that asset 404s, which
+        # breaks `npm ci` on Linux. The app only uses the CPU execution
+        # provider, so skip the CUDA download.
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: npm ci
 
       - name: Learn progress API integration
         env:
@@ -84,5 +159,59 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
         run: node scripts/test-ai-content-review.mjs
 
-      - name: Production build
-        run: npm run build
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-b-failure-${{ github.run_id }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  e2e:
+    name: E2E shard ${{ matrix.shard }} · ${{ matrix.runner_label }}
+    if: ${{ vars.FRANCO_E2E_ENABLED == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: "1/2"
+            runner_label: vm-juhi
+          - shard: "2/2"
+            runner_label: vm-samyak
+    runs-on: ${{ fromJSON(format('["self-hosted","linux","arm64","franco-heavy","{0}"]', matrix.runner_label)) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node (version pinned by .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        # onnxruntime-node (via @huggingface/transformers) downloads CUDA GPU
+        # binaries from GitHub releases during install; that asset 404s, which
+        # breaks `npm ci` on Linux. The app only uses the CPU execution
+        # provider, so skip the CUDA download.
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: npm ci
+
+      - name: E2E shard
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}
+
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-${{ matrix.runner_label }}-failure-${{ github.run_id }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 3
+
