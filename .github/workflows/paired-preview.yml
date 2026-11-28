@@ -84,6 +84,12 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        # onnxruntime-node (via @huggingface/transformers) downloads CUDA GPU
+        # binaries from GitHub releases during install; that asset 404s, which
+        # breaks `npm ci` on Linux. The app only uses the CPU execution
+        # provider, so skip the CUDA download.
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: npm ci
 
       - name: Verify Cloudflare auth
