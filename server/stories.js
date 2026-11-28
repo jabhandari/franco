@@ -47,13 +47,14 @@ export function createStoryService(pool,loadCatalog=loadStoryCatalog) {
         if(!story) return await stop(404,'Story not found.');
         if(input.version!==story.version) return await stop(409,'This story changed. Reload before answering.');
         const row=progress.find(p=>p.story_id===id),answered=new Set(row?.version===story.version?row.answered_question_ids:[]);
-        let state=node.state,correct=null,explanation=null;
+        let state=node.state,correct=null,explanation=null,correctAnswer=null;
         if(action==='answer') {
           const question=story.questions.find(q=>q.id===input.question_id);
           if(!question || !question.options.some(o=>o.id===input.option_id)) return await stop(400,'Choose an option for a valid question.');
           correct=question.correct_option_id===input.option_id;
           if(correct) answered.add(question.id);
           explanation=correct?question.explanation:'Not quite. Reread the story and try again; there is no retry limit.';
+          correctAnswer=correct?null:question.options.find(o=>o.id===question.correct_option_id)?.text ?? null;
           if(state!=='completed' && answered.size===story.questions.length) state='completed';
         } else if(action==='skip') {
           // Skipping the questions is a reading-session exit, not progress:
@@ -68,7 +69,7 @@ export function createStoryService(pool,loadCatalog=loadStoryCatalog) {
         await client.query(`INSERT INTO learner_story_progress(user_id,story_id,version,state,answered_question_ids) VALUES($1,$2,$3,$4,$5)
           ON CONFLICT(user_id,story_id) DO UPDATE SET version=EXCLUDED.version,state=EXCLUDED.state,answered_question_ids=EXCLUDED.answered_question_ids,updated_at=NOW()`,[userId,id,story.version,state,[...answered]]);
         await client.query('COMMIT');
-        return {status:200,body:{story_id:id,state,correct,explanation,answered_question_ids:[...answered]}};
+        return {status:200,body:{story_id:id,state,correct,explanation,correct_answer:correctAnswer,answered_question_ids:[...answered]}};
       } catch(error) {await client.query('ROLLBACK');throw error;} finally {client.release();}
     }
   };

@@ -101,7 +101,7 @@ function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:string;toke
           <StoryAnswerOptions options={visibleQuestion.options} selected={selection} disabled={busy || (graded?.questionId===visibleQuestion.id)} onSelect={answerOption} gradedId={graded && graded.questionId===visibleQuestion.id ? graded.optionId : null} gradedCorrect={graded?.correct ?? false}/>
           {graded && graded.questionId===visibleQuestion.id && (graded.correct
             ? <><Feedback tone="correct" title="Correct!" message={feedback?.explanation} /><Box className="story-reader-actions"><Button variant="primary" onClick={clearGraded}>{answered.length>=6 ? 'Finish' : 'Next question'}</Button></Box></>
-            : <Feedback tone="incorrect" title="Not quite." onRetry={clearGraded} retryLabel="Retry" />)}
+            : <Feedback tone="incorrect" title="Not quite." message={feedback?.correct_answer ? `Correct answer: ${feedback.correct_answer}` : undefined} onRetry={clearGraded} retryLabel="Retry" />)}
         </Box> : <><Text as="strong">All six questions answered. Well done!</Text><Box className="story-reader-actions"><Button variant="primary" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button></Box></>}
         {state!=='completed' && <Box className="story-reader-actions"><Button variant="text" icon={SkipForward} onClick={()=>setSkipConfirm(true)}>Skip questions</Button>{answered.length>0 && <Button variant="text" icon={RotateCcw} onClick={openResetConfirm}>Retry questions</Button>}</Box>}
       </Panel>}

@@ -36,8 +36,9 @@ for(let n=0;n<20;n++) {
 }
 assert.ok(permutations.size>1);assert.equal(JSON.stringify(last.questions.map(q=>q.options)),sourceOptions);
 const answer=(user,story,q,option=q.correct_option_id)=>service.act(user,story.id,'answer',{version:story.version,question_id:q.id,option_id:option});
-const q=last.questions[0],wrong=q.options.find(o=>o.id!==q.correct_option_id).id;
-for(let n=0;n<8;n++) {const r=await answer('fresh',last,q,wrong);assert.equal(r.status,200);assert.equal(r.body.correct,false);assert.deepEqual(r.body.answered_question_ids,[]);}
+const q=last.questions[0],wrong=q.options.find(o=>o.id!==q.correct_option_id).id,correctText=q.options.find(o=>o.id===q.correct_option_id).text;
+for(let n=0;n<8;n++) {const r=await answer('fresh',last,q,wrong);assert.equal(r.status,200);assert.equal(r.body.correct,false);assert.equal(r.body.correct_answer,correctText);assert.deepEqual(r.body.answered_question_ids,[]);}
+const right=await answer('fresh',last,q);assert.equal(right.status,200);assert.equal(right.body.correct,true);assert.equal(right.body.correct_answer,null);
 for(const question of last.questions) assert.equal((await answer('fresh',last,question)).status,200);
 assert.equal((await answer('fresh',last,q)).body.answered_question_ids.length,6);
 let path=(await service.list('fresh')).body.stories;
@@ -82,4 +83,4 @@ const resetOther=await service.act('other',last.id,'reset',{version:last.version
 assert.equal(resetOther.status,200);assert.deepEqual(resetOther.body.answered_question_ids,[]);
 assert.equal((await service.list('fresh')).body.stories[49].state,'completed');
 assert.ok(commits>0 && rollbacks>0);
-console.log('Stories: story 50 first, out-of-order completion, retries, idempotence, saved legacy progress, question skips, question resets, user isolation, private keys, shuffled options and input guards passed.');
+console.log('Stories: story 50 first, out-of-order completion, retries, idempotence, saved legacy progress, question skips, question resets, user isolation, private keys, shuffled options, correct-answer reveal and input guards passed.');
