@@ -13,14 +13,11 @@ assert.ok(completeSkillAggregates([]).every(row => row.exercises_total===0 && ro
 const itemTypes = Object.values(LEARNING_SKILL_ITEM_TYPES).flat();
 assert.equal(itemTypes.length - new Set(itemTypes).size,2,'Listen & repeat and Free Text span two skill tabs');
 assert.match(SKILL_AGGREGATES_SQL, /item_type IN \('listen_repeat','free_text'\)/);
-// A regional variant filters both published-content branches (the catalog
-// branch and the parler branch) but never the legacy exam branch, which
-// carries no dialect tags and stays shared.
+// A regional variant filters both published-content branches.
 const quebecSql = skillAggregatesSql('quebec');
 assert.equal(quebecSql.split(dialectPredicate('quebec')).length - 1, 2);
 const quebecCatalog = practiceCatalogSql('quebec');
 assert.ok(quebecCatalog.includes(dialectPredicate('quebec')));
-assert.ok(!quebecCatalog.slice(quebecCatalog.indexOf('FROM exam_questions')).includes('content_tags'));
 assert.equal(SKILL_AGGREGATES_SQL, skillAggregatesSql('both'));
 
 // Query orchestration must bind the session user on every read and return

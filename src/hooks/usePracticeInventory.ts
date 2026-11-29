@@ -1,15 +1,13 @@
 import React from 'react';
 import { apiGet } from '../api/client';
-import type { ContentItemsResponse, ContentReviewQueueItem, ExamQuestion, ExamQuestionsResponse } from '../api/client';
+import type { ContentItemsResponse, ContentReviewQueueItem } from '../api/client';
 import type { SkillId, CefrLevel, PracticeFilterId } from '../types';
 import { itemBelongsToSkill, practiceItemsUrl, PRACTICE_PAGE_SIZE, practiceFilterTypes } from '../presenters/learn.presenter';
 import { getErrorMessage } from '../presenters/format.presenter';
-import { EXAM_SKILLS } from '../../shared/learning-skills';
 
 type InventoryState = {
   key?: string;
   items: ContentReviewQueueItem[];
-  questions: ExamQuestion[];
   total: number;
   page: number;
   loading: boolean;
@@ -18,7 +16,7 @@ type InventoryState = {
   pageError: string;
 };
 
-const empty = (): InventoryState => ({ items: [], questions: [], total: 0, page: 0, loading: false, loadingPage: false, error: '', pageError: '' });
+const empty = (): InventoryState => ({ items: [], total: 0, page: 0, loading: false, loadingPage: false, error: '', pageError: '' });
 
 const NO_FILTERS: PracticeFilterId[] = [];
 
@@ -41,13 +39,9 @@ export function usePracticeInventory(skill: SkillId, level: CefrLevel, enabled: 
     const itemsRequest = filterTypes !== null && filterTypes.length === 0
       ? Promise.resolve({ items: [], total: 0 })
       : apiGet<ContentItemsResponse>(practiceItemsUrl(skill, level, 0, PRACTICE_PAGE_SIZE, filterTypes), token);
-    Promise.all([
-      itemsRequest,
-      apiGet<ExamQuestionsResponse>(`/api/exam/questions?section=${level}`, token),
-    ]).then(([page, exam]) => {
-      const questions = exam.questions.filter((question) => EXAM_SKILLS[question.skill.trim().toLowerCase()] === skill);
+    itemsRequest.then((page) => {
       if (!cancelled) setState({ key, items: page.items.filter((item) => itemBelongsToSkill(item.type, skill)),
-        questions, total: page.total, page: 0, loading: false, loadingPage: false, error: '', pageError: '' });
+        total: page.total, page: 0, loading: false, loadingPage: false, error: '', pageError: '' });
     }).catch((error) => {
       if (!cancelled) setState({ ...empty(), key, error: getErrorMessage(error) });
     });

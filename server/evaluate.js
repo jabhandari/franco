@@ -80,27 +80,6 @@ export function evaluate(item, response) {
   }
 }
 
-// Grading for legacy exam_questions rows (answer may be choice text or key).
-export function gradeExamQuestion(row, response) {
-  const given = normalizeText(response);
-  const answer = normalizeText(row.answer);
-  if (given && given === answer) return true;
-  let choices = row.choices_json ?? row.choices;
-  if (typeof choices === 'string') {
-    try { choices = JSON.parse(choices); } catch { choices = null; }
-  }
-  if (choices && typeof choices === 'object') {
-    const entries = Array.isArray(choices) ? choices.map((c) => [c.key, c.text]) : Object.entries(choices);
-    for (const [key, text] of entries) {
-      if (String(key).toLowerCase() === String(response ?? '').trim().toLowerCase()) {
-        return normalizeText(text) === answer || String(key).toLowerCase() === String(row.answer ?? '').trim().toLowerCase();
-      }
-      if (normalizeText(text) === given && normalizeText(text) === answer) return true;
-    }
-  }
-  return false;
-}
-
 // Grading for legacy UD-generated exercise_items.
 export function gradeExerciseItem(row, response) {
   if (row.exercise_type === 'word_order') {

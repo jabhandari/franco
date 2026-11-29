@@ -21,7 +21,6 @@ erDiagram
   users ||--o{ attempts : makes
   users ||--o{ mistakes : has
   content_sources ||--o{ example_sentences : provides
-  content_sources ||--o{ exam_questions : provides
   content_sources ||--o{ learning_topics : provides
   content_sources ||--o{ tv5_exercises : provides
   example_sentences ||--o{ exercise_items : generates

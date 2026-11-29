@@ -12,7 +12,7 @@ const finding = {question_id:'question',issue:'Context',reason:'Specify the arri
 let target, reviews, proposals, audit, queries, snapshot;
 function reset(kind='content') {
   target=structuredClone({...base,kind});
-  if(kind==='exam' || kind==='drill') Object.assign(target,{answer:'a',choices_json:base.response_json.choices});
+  if(kind==='drill') Object.assign(target,{answer:'a',choices_json:base.response_json.choices});
   reviews=[{target_id:target.id,version:reviewVersion(target),stage:1,verdict:'approve',model:muse.name,findings:[]},
     {target_id:target.id,version:reviewVersion(target),stage:2,verdict:'reject',model:codex.name,findings:[finding]}];
   proposals=[];audit=[];queries=[];
@@ -24,7 +24,7 @@ const client={release(){},async query(sql,p=[]) {
   if(sql==='COMMIT' || sql.includes('SELECT pg_advisory_xact_lock')) return {rows:[]};
   if(sql.includes('pg_try_advisory')) return {rows:[{locked:true}]};
   if(sql.includes('SELECT question_count')) return {rows:[{question_count:1}]};
-  for(const [table,kind] of [['content_items','content'],['exam_questions','exam'],['exercise_items','drill'],['curriculum_lessons','lesson']]) {
+  for(const [table,kind] of [['content_items','content'],['exercise_items','drill'],['curriculum_lessons','lesson']]) {
     if(sql.includes(`FROM ${table}`)) return {rows:target.kind===kind ? [{...target}] : []};
   }
   if(sql.includes('FROM content_fix_proposals')) {
@@ -49,7 +49,7 @@ const client={release(){},async query(sql,p=[]) {
   if(sql.startsWith('INSERT INTO content_revisions')) {target={...target,version:p[1],prompt:p[2],context:p[3],response_json:JSON.parse(p[4]),evaluation_json:JSON.parse(p[5]),metadata_json:{source:'original',...JSON.parse(p[7])}};return {rows:[]};}
   if(sql.startsWith('UPDATE content_items')) {if(sql.includes('current_revision')) {target.version=p[1];target.status='pending_review';} else target.status=p[0];return {rows:[]};}
   if(sql.startsWith('UPDATE curriculum_lessons')) {Object.assign(target,{pack_json:JSON.parse(p[1]),version:p[2],status:'generated'});return {rows:[]};}
-  if(sql.startsWith('UPDATE exam_questions') || sql.startsWith('UPDATE exercise_items')) {Object.assign(target,{prompt:p[1],answer:p[2],choices_json:JSON.parse(p[3]),status:'pending_review',...(target.kind==='exam'?{context:p[4]}:{})});return {rows:[]};}
+  if(sql.startsWith('UPDATE exercise_items')) {Object.assign(target,{prompt:p[1],answer:p[2],choices_json:JSON.parse(p[3]),status:'pending_review'});return {rows:[]};}
   if(sql.includes('FROM question_search_index')) return {rows:[]};
   if(sql.startsWith('INSERT INTO question_search_index') || sql.startsWith('UPDATE question_search_index')) return {rows:[]};
   throw new Error(`Unexpected query: ${sql}`);
@@ -139,7 +139,7 @@ assert.equal((await proposeContentFix(pool,request(),muse)).status,201);
 reset();target.status='revision_needed';reviews=[{...reviews[0],model:codex.name}];
 assert.equal((await proposeContentFix(pool,{...request(),findings:[]},codex)).status,409,'human-only return defaults to Muse');
 assert.equal((await proposeContentFix(pool,{...request(),findings:[]},muse)).status,201);
-for(const kind of ['exam','drill']) {
+for(const kind of ['drill']) {
   reset(kind);const before=reviewVersion(target);
   assert.equal((await proposeContentFix(pool,request(),muse)).status,201);
   assert.equal((await acceptContentFix(pool,decision())).status,200);
@@ -151,8 +151,8 @@ for(const kind of ['exam','drill']) {
 }
 reset();
 assert.deepEqual(fixDiff(target,{prompt:'New',context:'Arrival',response:{...base.response_json,answer:'b'},evaluation:{mode:'choice',case_sensitive:true}}).map(change=>change.field),['prompt','context','response','evaluation']);
-reset('exam');
-assert.deepEqual(fixDiff(target,{prompt:'New',context:'Arrival',answer:'b',choices:[{id:'b',text:'Merci'}]}).map(change=>change.field),['prompt','context','answer','choices']);
+reset('drill');
+assert.deepEqual(fixDiff(target,{prompt:'New',answer:'b',choices:[{id:'b',text:'Merci'}]}).map(change=>change.field),['prompt','answer','choices']);
 reset();await proposeContentFix(pool,request(),muse);await rejectContentFix(pool,decision());
 const omittedContext={...request().revision_json};delete omittedContext.context;
 assert.equal((await proposeContentFix(pool,{...request(),revision_json:omittedContext},muse)).status,409,'omitting an empty context cannot disguise a rejected revision');

@@ -1,13 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
 import { createHash, randomUUID } from 'node:crypto';
-import { contentQuestions, drillQuestions, examQuestions, learnQuestions } from './question-corpus.js';
+import { contentQuestions, drillQuestions, learnQuestions } from './question-corpus.js';
 import { ensureQuestionIndex, replaceOwnerQuestions, searchQuestionDuplicates } from './question-search.js';
 import { validateContentRevision } from './content-contract.js';
 import { lessonErrors } from './curriculum-editorial.js';
 
 const models = [process.env.GROQ_CONTENT_REVIEW_MODEL_1 || 'qwen/qwen3.8-27b',
   process.env.GROQ_CONTENT_REVIEW_MODEL_2 || 'openai/gpt-oss-20b'];
-const reviewKinds = ['content', 'lesson', 'exam', 'drill'];
+const reviewKinds = ['content', 'lesson', 'drill'];
 
 export function reviewVersion(target) {
   if (target.kind === 'lesson') return `${target.version}:${createHash('sha256').update(JSON.stringify(target.pack_json)).digest('hex')}`;
@@ -18,7 +18,6 @@ export function reviewVersion(target) {
 export function questionsForTarget(target) {
   if (target.kind === 'content') return contentQuestions([target]);
   if (target.kind === 'lesson') return learnQuestions([target]);
-  if (target.kind === 'exam') return examQuestions([target]);
   return drillQuestions([target]);
 }
 
@@ -32,12 +31,10 @@ export async function listReviewTargets(client, includeRevisions = false) {
       LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.status IN ('pending_review','approved') ${includeRevisions ? "OR i.status='revision_needed'" : ''} ORDER BY i.created_at`);
   const lessons = await client.query(`SELECT topic_id AS id,version,review_status AS status,pack_json FROM curriculum_lessons WHERE review_status IN ('generated','factual_review','language_review','license_check','approved') ${includeRevisions ? "OR review_status='revision_needed'" : ""} ORDER BY updated_at`);
-  const exams = await client.query(`SELECT id,1 AS version,cefr_section,prompt,context,answer,choices_json,review_status AS status FROM exam_questions WHERE review_status='pending_review' ${includeRevisions ? "OR review_status='revision_needed'" : ''} ORDER BY created_at`);
   const drills = await client.query(`SELECT id,1 AS version,cefr_section,prompt,answer,choices_json,review_status AS status FROM exercise_items WHERE review_status='pending_review' ${includeRevisions ? "OR review_status='revision_needed'" : ''} ORDER BY created_at`);
   return [
     ...content.rows.map(row => ({ ...row, kind: 'content' })),
     ...lessons.rows.map(row => ({ ...row, kind: 'lesson', topic_id: row.id })),
-    ...exams.rows.map(row => ({ ...row, kind: 'exam' })),
     ...drills.rows.map(row => ({ ...row, kind: 'drill' })),
   ];
 }
@@ -223,14 +220,12 @@ async function publishedQueue(client, offset, limit) {
   const total = Number((await client.query(`SELECT
     (SELECT COUNT(*) FROM content_items WHERE status='published') +
     (SELECT COUNT(*) FROM curriculum_lessons WHERE review_status='published') +
-    (SELECT COUNT(*) FROM exam_questions WHERE review_status='published') +
     (SELECT COUNT(*) FROM exercise_items WHERE review_status='published') AS total`)).rows[0].total);
   const rows = (await client.query(`SELECT kind,id,report_count FROM (
     SELECT 'content' AS kind,i.id,i.updated_at AS sort_date,
       (SELECT COUNT(*)::int FROM content_reports r WHERE r.item_id=i.id AND r.review_cycle=i.review_cycle) AS report_count
       FROM content_items i WHERE i.status='published'
     UNION ALL SELECT 'lesson',topic_id,updated_at,0 FROM curriculum_lessons WHERE review_status='published'
-    UNION ALL SELECT 'exam',id,created_at,0 FROM exam_questions WHERE review_status='published'
     UNION ALL SELECT 'drill',id,created_at,0 FROM exercise_items WHERE review_status='published'
   ) entries ORDER BY report_count DESC,sort_date DESC,kind,id LIMIT $1 OFFSET $2`, [limit,offset])).rows;
   const items = [];
@@ -257,10 +252,6 @@ async function lockedTarget(client, kind, id, lock = true) {
   if (kind === 'lesson') {
     const row = (await client.query(`SELECT topic_id AS id,version,review_status AS status,pack_json FROM curriculum_lessons WHERE topic_id=$1 ${lock ? 'FOR UPDATE' : ''}`, [id])).rows[0];
     return row && { ...row, topic_id: row.id, kind };
-  }
-  if (kind === 'exam') {
-    const row = (await client.query(`SELECT id,1 AS version,cefr_section,prompt,context,answer,choices_json,review_status AS status FROM exam_questions WHERE id=$1 ${lock ? 'FOR UPDATE' : ''}`, [id])).rows[0];
-    return row && { ...row, kind };
   }
   if (kind === 'drill') {
     const row = (await client.query(`SELECT id,1 AS version,cefr_section,prompt,answer,choices_json,review_status AS status FROM exercise_items WHERE id=$1 ${lock ? 'FOR UPDATE' : ''}`, [id])).rows[0];
@@ -334,7 +325,7 @@ async function publishContentReview(pool, input, force) {
       approved.push({ ...target, overriddenReviews: reviews });
     }
     for (const target of approved) {
-      const table = { content: 'content_items', lesson: 'curriculum_lessons', exam: 'exam_questions', drill: 'exercise_items' }[target.kind];
+      const table = { content: 'content_items', lesson: 'curriculum_lessons', drill: 'exercise_items' }[target.kind];
       const column = target.kind === 'lesson' ? 'review_status' : target.kind === 'content' ? 'status' : 'review_status';
       const idColumn = target.kind === 'lesson' ? 'topic_id' : 'id';
       await client.query(`UPDATE ${table} SET ${column}='published' WHERE ${idColumn}=$1`, [target.id]);
@@ -356,12 +347,6 @@ export function structuralReviewErrors(target) {
     const answer = String(response.answer ?? '').trim();
     if (choices.length < 2 || !answer || !choices.some(choice => String(choice.id) === answer || String(choice.text).trim() === answer))
       errors.push('Multiple-choice answer must identify one of the supplied choices.');
-  }
-  if (target.kind === 'exam') {
-    const choices = Array.isArray(target.choices_json) ? target.choices_json : [];
-    const answer = String(target.answer ?? '').trim();
-    if (choices.length < 2 || !answer || !choices.some(choice => String(choice.id ?? choice.key) === answer || String(choice.text).trim() === answer))
-      errors.push('Exam answer must identify one of the supplied choices.');
   }
   if (target.kind === 'drill' && !String(target.answer ?? '').trim()) errors.push('Drill answer is missing.');
   return errors;
@@ -450,7 +435,7 @@ export async function returnContentReview(pool, input) {
     if (!target || reviewVersion(target) !== version || !['pending_review','approved','generated','factual_review','language_review','license_check'].includes(target.status)) {
       await client.query('ROLLBACK'); return { status: 409, body: { error: 'Item changed. Reload the review queue.' } };
     }
-    const table = { content: 'content_items', lesson: 'curriculum_lessons', exam: 'exam_questions', drill: 'exercise_items' }[kind];
+    const table = { content: 'content_items', lesson: 'curriculum_lessons', drill: 'exercise_items' }[kind];
     const column = kind === 'content' ? 'status' : 'review_status';
     const idColumn = kind === 'lesson' ? 'topic_id' : 'id';
     const nextStatus = 'revision_needed';
@@ -478,7 +463,7 @@ export async function finalReviewHistory(client, target) {
 export function revisionForTarget(target) {
   if (target.kind === 'content') return { prompt: target.prompt, context: target.context ?? '', response: target.response_json, evaluation: target.evaluation_json };
   if (target.kind === 'lesson') return { pack_json: target.pack_json };
-  return { prompt: target.prompt, ...(target.kind === 'exam' ? { context: target.context ?? '' } : {}), answer: target.answer, choices: target.choices_json ?? [] };
+  return { prompt: target.prompt, answer: target.answer, choices: target.choices_json ?? [] };
 }
 
 // Shared by manual resubmission and agent proposals; validation never writes.
@@ -486,7 +471,7 @@ export function validateReviewRevision(target, revision) {
   const { kind, id } = target;
   const object = value => value && typeof value === 'object' && !Array.isArray(value);
   if (!object(revision)) return failure(422, 'Provide a revision object.');
-  const allowed = kind === 'content' ? ['prompt','context','response','evaluation'] : kind === 'lesson' ? ['pack_json'] : kind === 'exam' ? ['prompt','context','answer','choices'] : ['prompt','answer','choices'];
+  const allowed = kind === 'content' ? ['prompt','context','response','evaluation'] : kind === 'lesson' ? ['pack_json'] : ['prompt','answer','choices'];
   if (Object.keys(revision).some(key => !allowed.includes(key))) return failure(422, 'Unsupported revision fields.');
   if (isDeepStrictEqual(revision, revisionForTarget(target))) return failure(422, 'Change the question before resubmitting.');
   let revised;
@@ -534,9 +519,9 @@ async function applyReviewRevision(client, target, revised, fixedBy = null) {
   } else if (kind === 'lesson') {
     await client.query("UPDATE curriculum_lessons SET pack_json=$2,version=$3,review_status='generated',updated_at=NOW() WHERE topic_id=$1", [id,JSON.stringify(revised.pack_json),revised.version]);
   } else {
-    const table = kind === 'exam' ? 'exam_questions' : 'exercise_items';
-    await client.query(`UPDATE ${table} SET prompt=$2,answer=$3,choices_json=$4,review_status='pending_review'${kind === 'exam' ? ',context=$5' : ''} WHERE id=$1`,
-    [id,revised.prompt,revised.answer,JSON.stringify(revised.choices_json),...(kind === 'exam' ? [revised.context] : [])]);
+    const table = 'exercise_items';
+    await client.query(`UPDATE ${table} SET prompt=$2,answer=$3,choices_json=$4,review_status='pending_review' WHERE id=$1`,
+    [id,revised.prompt,revised.answer,JSON.stringify(revised.choices_json)]);
   }
   // Use the persisted JSONB key order for the version future readers compute.
   if (fixedBy) revised = await lockedTarget(client,kind,id);
@@ -562,7 +547,7 @@ export async function resubmitContentReview(pool, input) {
   if (!validReviewKind(kind) || typeof id !== 'string' || typeof version !== 'string' ||
       !reviewer || reviewer.length > 100 || note.length > 1000 || !object(revision))
     return failure(422, 'Provide a revision and reviewer name.');
-  const allowed = kind === 'content' ? ['prompt','context','response','evaluation'] : kind === 'lesson' ? ['pack_json'] : kind === 'exam' ? ['prompt','context','answer','choices'] : ['prompt','answer','choices'];
+  const allowed = kind === 'content' ? ['prompt','context','response','evaluation'] : kind === 'lesson' ? ['pack_json'] : ['prompt','answer','choices'];
   if (Object.keys(revision).some(key => !allowed.includes(key))) return failure(422, 'Unsupported revision fields.');
   const client = await pool.connect();
   try {
@@ -575,8 +560,7 @@ export async function resubmitContentReview(pool, input) {
     const validation = validateReviewRevision(target, revision);
     if (validation.status) return await reject(validation.status, validation.body.error);
     const { revised } = validation;
-    await applyReviewRevision(client, target, revised);
-    await client.query(`INSERT INTO content_final_reviews(id,target_kind,target_id,version,reviewer,note,action) VALUES($1,$2,$3,$4,$5,$6,'resubmit')`,
+    await applyReviewRevision(client, target, revised);    await client.query(`INSERT INTO content_final_reviews(id,target_kind,target_id,version,reviewer,note,action) VALUES($1,$2,$3,$4,$5,$6,'resubmit')`,
     [randomUUID(),kind,id,reviewVersion(revised),reviewer,note]);
     await client.query('COMMIT');
     return { status: 200, body: { kind, id, status: revised.status, version: reviewVersion(revised) } };

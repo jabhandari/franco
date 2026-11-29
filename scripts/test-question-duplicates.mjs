@@ -3,7 +3,7 @@ import { auditQuestionDuplicates, compareQuestions, normalizeQuestionText } from
 
 assert.equal(normalizeQuestionText('  Où  est l’école? '), 'ou est l ecole');
 const first = { kind: 'content', id: '1', prompt: 'Où est la bibliothèque ?', context: 'Dans cette ville', answer: 'Au centre' };
-const same = { kind: 'exam', id: '2', prompt: 'OÙ EST LA BIBLIOTHÈQUE?', context: 'Dans cette ville.', answer: 'Au centre' };
+const same = { kind: 'drill', id: '2', prompt: 'OÙ EST LA BIBLIOTHÈQUE?', context: 'Dans cette ville.', answer: 'Au centre' };
 const conflicting = { kind: 'learn', id: '3', prompt: 'Où est la bibliothèque?', context: 'Dans cette ville', answer: 'À gauche' };
 const different = { kind: 'content', id: '4', prompt: 'Où est la gare?', context: 'Dans cette ville', answer: 'Au centre' };
 assert.equal(compareQuestions(first, same)?.kind, 'exact');

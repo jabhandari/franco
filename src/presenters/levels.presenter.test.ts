@@ -2,7 +2,7 @@
 import { CEFR_LEVELS, CLB_BY_CEFR, clbForCefr, formatLevelWithClb } from './levels.presenter.ts';
 import { readFileSync } from 'node:fs';
 
-function assert(cond, message) {
+function assert(cond: boolean, message: string): void {
   if (!cond) throw new Error(`FAIL: ${message}`);
   console.log(`ok - ${message}`);
 }
@@ -27,11 +27,6 @@ assert(clbForCefr('Z9') === null, "clbForCefr('Z9') falls back to null");
 assert(formatLevelWithClb('B2') === 'B2 (CLB 7)', "formatLevelWithClb('B2') is 'B2 (CLB 7)'");
 assert(formatLevelWithClb('Z9') === 'Z9', "formatLevelWithClb('Z9') falls back to bare level");
 {
-  const pastSrc = readFileSync(new URL('../views/PastQuestions.tsx', import.meta.url), 'utf8');
-  assert(
-    /formatLevelWithClb\(section\)/.test(pastSrc) && /Canadian Language Benchmark/.test(pastSrc),
-    'PastQuestions references the CLB mapping in section meta and lede'
-  );
   const placementSrc = readFileSync(new URL('../views/Placement.tsx', import.meta.url), 'utf8');
   assert(
     /formatLevelWithClb\(result\.level\)/.test(placementSrc),

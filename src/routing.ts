@@ -13,7 +13,6 @@ export const viewPaths: Record<ViewId, string> = {
   learn: '/app/learn',
   placement: '/app/placement',
   session: '/app/session',
-  past: '/app/past-questions',
   progress: '/app/progress',
   conversation: '/app/conversation',
   review: '/app/review',
@@ -25,7 +24,7 @@ export const viewPaths: Record<ViewId, string> = {
   'pronunciation-spike': '/app/pronunciation-spike',
   words: '/app/words',
 };
-const VIEW_IDS: ViewId[] = ['practice', 'home', 'learn', 'placement', 'session', 'past', 'progress', 'conversation', 'review', 'profile', 'question-types', 'puzzles', 'stories', 'race', 'pronunciation-spike', 'words'];
+const VIEW_IDS: ViewId[] = ['practice', 'home', 'learn', 'placement', 'session', 'progress', 'conversation', 'review', 'profile', 'question-types', 'puzzles', 'stories', 'race', 'pronunciation-spike', 'words'];
 
 export function viewFromPath(pathname: string): ViewId {
   if(pathname.replace(/\/$/, '')==='/app/content'){window.history.replaceState({},'',legacyLearnUrl(window.location.search));return 'learn';}

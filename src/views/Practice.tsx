@@ -7,8 +7,7 @@ import type { MeResponse } from '../api/client';
 import type { SkillId, CefrLevel, PracticeFilterId } from '../types';
 import { skillCompletion } from '../presenters/progress.presenter';
 import { CEFR_LEVELS, clbForCefr, formatLevelWithClb } from '../presenters/levels.presenter';
-import { practiceFilters, examQuestionMatchesFilter } from '../presenters/learn.presenter';
-import { ExamQuestionList } from './PastQuestions';
+import { practiceFilters } from '../presenters/learn.presenter';
 import { ExerciseCard } from '../components/exercises/ExerciseCard';
 import { Box, Text, Button, SkillCard, PracticeLevelCard, LoadingSpinner, ErrorMessage, AudioPlayer } from '../components/ui';
 
@@ -34,7 +33,6 @@ export function Practice({token}:PracticeProps) {
   const ownLevel=learner?.profile?.current_level;
   const firstPage=Math.max(0,Math.min(inventory.page-2,inventory.pageCount-5));
   const visiblePages=Array.from({length:Math.min(5,inventory.pageCount)},(_,index)=>firstPage+index);
-  const filteredQuestions=inventory.questions.filter(question=>examQuestionMatchesFilter(question.skill,filters,skill));
   function chooseSkill(next:SkillId) {setSkill(next);if(!chosen.current) {setLevel(CEFR_LEVELS.find(value=>value===ownLevel) || level);chosen.current=true;}setFilters([]);setStep(2);}
   function start(next:CefrLevel) {setLevel(next);setFilters([]);setStep(3);}
   function toggleFilter(next:PracticeFilterId) {setFilters(current=>current.includes(next) ? current.filter(id=>id!==next) : [...current,next]);}
@@ -64,7 +62,7 @@ export function Practice({token}:PracticeProps) {
     </>}
     {step===3 && <>
       <Box className="practice-bar"><Button variant="text" icon={ArrowLeft} onClick={()=>setStep(2)}>Levels</Button><Text as="h2">{label?.title} <Text as="span">/ {formatLevelWithClb(level)}</Text></Text></Box>
-      <Box className="practice-exercise-bar"><Text as="span">{inventory.loading ? 'Loading exercises…' : `${inventory.total+filteredQuestions.length} question${inventory.total+filteredQuestions.length===1 ? '' : 's'}`}</Text><Button variant="reset" disabled={inventory.loading} onClick={()=>setResetKey(value=>value+1)}>Reset all</Button></Box>
+      <Box className="practice-exercise-bar"><Text as="span">{inventory.loading ? 'Loading exercises…' : `${inventory.total} question${inventory.total===1 ? '' : 's'}`}</Text><Button variant="reset" disabled={inventory.loading} onClick={()=>setResetKey(value=>value+1)}>Reset all</Button></Box>
       <Box className="practice-filters" role="group" aria-label="Filter questions by type">
         <Box as="button" type="button" className={`practice-filter${filters.length===0 ? ' active' : ''}`} aria-pressed={filters.length===0} onClick={()=>{ if (filters.length !== 0) setFilters([]); }}>All</Box>
         {practiceFilters(skill).map(filter=><Box as="button" type="button" key={filter.id} className={`practice-filter${filters.includes(filter.id) ? ' active' : ''}`} aria-pressed={filters.includes(filter.id)} onClick={()=>toggleFilter(filter.id)}>{filter.label}</Box>)}
@@ -73,9 +71,8 @@ export function Practice({token}:PracticeProps) {
       {inventory.error && <ErrorMessage message={inventory.error}/>}
       {!inventory.loading && !inventory.error && <Box id="practice-exercise-list" className="practice-exercises">
         {inventory.loadingPage ? <LoadingSpinner label="Loading this page…"/> : <Box key={resetKey} className="practice-exercises">
-          {inventory.page===0 && filteredQuestions.length>0 && <ExamQuestionList token={token} onAttempt={refresh} data={{questions:filteredQuestions,section:`${label?.gloss} · ${level}`}}/>}
           {inventory.items.map(item=><Box key={item.id}>{item.type==='listening' && <AudioPlayer src={item.media?.find(media=>media.kind==='audio')?.url} emptyText="Audio is unavailable for this question."/>}<ExerciseCard entry={item} token={token} onResult={refresh}/></Box>)}
-          {!inventory.items.length && !(inventory.page===0 && filteredQuestions.length) && <Text variant="muted">No exercises yet</Text>}
+          {!inventory.items.length && <Text variant="muted">No exercises yet</Text>}
         </Box>}
         {inventory.pageError && <ErrorMessage message={inventory.pageError}/>}
         {inventory.pageCount>1 && <Box className="practice-pagination" role="navigation" aria-label="Exercise pages">

@@ -1,20 +1,11 @@
-import { LEARNING_SKILL_ITEM_TYPES, EXAM_SKILLS } from '../shared/learning-skills.js';
+import { LEARNING_SKILL_ITEM_TYPES } from '../shared/learning-skills.js';
 import { dialectPredicate, learnerVariant } from './dialects.js';
 
 // Only these source-controlled taxonomy values are interpolated. Learner
 // identities are always bound parameters, never part of the SQL string.
 const itemCases = Object.entries(LEARNING_SKILL_ITEM_TYPES).map(([skill, types]) =>
   `WHEN i.item_type IN (${types.map(type => `'${type}'`).join(',')}) THEN '${skill}'`).join('\n');
-const examCases = Object.entries(EXAM_SKILLS).map(([type, skill]) =>
-  `WHEN LOWER(q.skill)='${type}' THEN '${skill}'`).join('\n');
-
-// Matches the Practice inventory: published, renderable content with a
-// current revision, plus the legacy exam archive. Rejected/unpublished items
-// and old UD drills duplicated in the content bank are not counted.
-// The dialect predicate applies to the published-content branches only:
-// legacy exam questions carry no dialect tags and stay shared for everyone.
-// The 'both' predicate is a tautology, so PRACTICE_CATALOG_SQL (the
-// unfiltered default) is unchanged in meaning.
+// Matches the published Practice content inventory and its dialect filter.
 export function practiceCatalogSql(variant) {
   const dialect = dialectPredicate(variant);
   return `
@@ -22,10 +13,7 @@ export function practiceCatalogSql(variant) {
          CASE ${itemCases} END AS skill
   FROM content_items i
   JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
-  WHERE i.status='published' AND ${dialect}
-  UNION ALL
-  SELECT 'exam_question', q.id, UPPER(q.cefr_section), CASE ${examCases} END
-  FROM exam_questions q`;
+  WHERE i.status='published' AND ${dialect}`;
 }
 
 export const PRACTICE_CATALOG_SQL = practiceCatalogSql('both');
@@ -69,13 +57,11 @@ export const CONCEPT_PROGRESS_SQL = `
   ORDER BY c.level_code NULLS LAST,c.list_order NULLS LAST,c.title,c.id`;
 
 export const RECENT_MISTAKES_SQL = `
-  SELECT a.*,COALESCE(r.prompt,q.prompt) AS prompt,
-         COALESCE(i.cefr_level,q.cefr_section) AS level
+  SELECT a.*,r.prompt AS prompt, i.cefr_level AS level
   FROM learning_attempts a
   LEFT JOIN content_items i ON i.id=a.item_id AND i.status='published'
   LEFT JOIN content_revisions r ON r.item_id=i.id AND r.revision=a.revision
-  LEFT JOIN exam_questions q ON a.item_kind='exam_question' AND q.id=a.legacy_ref
-  WHERE a.user_id=$1 AND a.correct=FALSE
+  WHERE a.user_id=$1 AND a.correct=FALSE AND a.item_kind IN ('content_item','exercise')
   ORDER BY a.created_at DESC,a.id DESC LIMIT 50`;
 
 export function completeSkillAggregates(rows) {

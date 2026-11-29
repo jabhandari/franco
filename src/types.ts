@@ -235,7 +235,7 @@ export type LearnTopicCard = { slug:string; topicId:string; title:string; descri
 export type LearnJump = { topicTitle:string; subtopicTitle:string; slug:string; subtopicId:string };
 export type LearnRoute = { level:CefrLevel; topic?:string; subtopic?:string };
 
-export type ViewId = 'practice' | 'home' | 'learn' | 'placement' | 'session' | 'past' | 'progress' | 'conversation' | 'review' | 'profile' | 'question-types' | 'puzzles' | 'stories' | 'race' | 'pronunciation-spike' | 'words';
+export type ViewId = 'practice' | 'home' | 'learn' | 'placement' | 'session' | 'progress' | 'conversation' | 'review' | 'profile' | 'question-types' | 'puzzles' | 'stories' | 'race' | 'pronunciation-spike' | 'words';
 export type DialectVariant = 'france' | 'quebec' | 'both';
 
 /** Agent proposals are read-only until a human accepts or rejects them. */

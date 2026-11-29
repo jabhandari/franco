@@ -223,7 +223,7 @@ export type WordAnswerResponse = {
 export type ContentQueueKind = 'review' | 'new' | 'weak' | 'exam' | 'drill';
 
 /** The kind of target an attempt grades: a content-bank item or a legacy row. */
-export type AttemptItemKind = 'content_item' | 'exam_question' | 'exercise';
+export type AttemptItemKind = 'content_item' | 'exercise';
 
 /** A media_assets row attached to a queue entry. kind is free text in the
  *  DB; kind follows the audio/image/video/document ingest contract. */
@@ -418,7 +418,8 @@ export type LearningAttempt = {
   id: string;
   user_id: string;
   item_id: string | null;
-  item_kind: AttemptItemKind;
+  // Historical rows remain readable after the legacy question archive retires.
+  item_kind: AttemptItemKind | 'exam_question';
   legacy_ref: string | null;
   revision: number;
   response_json: AttemptResponse;
@@ -734,52 +735,6 @@ export type ConversationTargetsResponse = {
 };
 
 // ---------------------------------------------------------------------------
-// Exam and past questions (/api/exam/*)
-// ---------------------------------------------------------------------------
-
-/** The metadata_json on exam_questions rows in the normalized dataset. */
-export type ExamMetadata = {
-  format_reference: string;
-  original: boolean;
-  audio_item_id?: string;
-};
-
-/** One exam_questions row (SELECT *, choices_json AS choices). In the stored
- *  dataset choices_json is a key->text map; callers normalize via
- *  normalizeChoices(). */
-export type ExamQuestion = {
-  id: string;
-  source_id: string;
-  external_id: string;
-  exam_name: string;
-  cefr_section: string;
-  skill: string;
-  prompt: string;
-  context: string | null;
-  choices_json: Record<string, string> | null;
-  choices: Record<string, string> | null;
-  answer: string | null;
-  explanation: string | null;
-  source_url: string;
-  metadata_json: ExamMetadata;
-  created_at: string;
-};
-
-/** GET /api/exam/questions?section=<CEFR>. sources is always [] — the server
- *  hardcodes it (reserved for future source attribution). */
-export type ExamQuestionsResponse = {
-  section: string;
-  questions: ExamQuestion[];
-  sources: never[];
-};
-
-/** GET /api/exam/past-questions. */
-export type PastQuestionsResponse = {
-  questions: ExamQuestion[];
-  sources: never[];
-};
-
-// ---------------------------------------------------------------------------
 // Deprecated legacy track (/api/content/sections, /topics, /tv5-exercises)
 // ---------------------------------------------------------------------------
 
@@ -913,8 +868,6 @@ export type ApiResponse =
   | SpeechStatusResponse
   | SpeechTranscribeResponse
   | ConversationTargetsResponse
-  | ExamQuestionsResponse
-  | PastQuestionsResponse
   | ContentSectionsResponse
   | ContentTopicsResponse
   | Tv5ExercisesResponse;

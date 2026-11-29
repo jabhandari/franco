@@ -7,7 +7,7 @@ import { ApiError, apiRequest } from '../api/client.js';
 import { canStartWithSavedRules, createRaceConfigSaver } from '../race/configSaver';
 
 type RaceConfig = {
-  source: 'past_questions' | 'lesson_exercises';
+  source: 'lesson_exercises';
   level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
   question_count: number;
   lives: 1 | 3 | 5 | null;
@@ -75,7 +75,7 @@ type HostedRoom = {
 
 const DEFAULT_CONFIG: RaceConfig = { source: 'lesson_exercises', level: 'A1', question_count: 10, lives: 3, timer_seconds: 300 };
 const LEVELS: RaceConfig['level'][] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const SOURCES: { id: RaceConfig['source']; label: string }[] = [{ id: 'past_questions', label: 'Past questions' }, { id: 'lesson_exercises', label: 'Lesson exercises' }];
+const SOURCES: { id: RaceConfig['source']; label: string }[] = [{ id: 'lesson_exercises', label: 'Lesson exercises' }];
 const LIFE_OPTIONS: RaceConfig['lives'][] = [1, 3, 5, null];
 const TIME_OPTIONS: { seconds: number | null; label: string }[] = [{ seconds: 180, label: '3 min' }, { seconds: 300, label: '5 min' }, { seconds: null, label: 'No limit' }];
 
@@ -86,8 +86,7 @@ function timeLabel(ms: number) {
 }
 function errorText(error: string | Error) { return error instanceof Error ? error.message : error; }
 function roomSummary(config: RaceConfig) {
-  const pool = config.source === 'past_questions' ? 'Past questions' : 'Lesson exercises';
-  return `${pool} · ${config.level} · ${config.question_count} questions`;
+  return `Lesson exercises · ${config.level} · ${config.question_count} questions`;
 }
 function ageLabel(iso: string) {
   const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -395,7 +394,7 @@ export function Race({ code, token, onExit }: Props) {
           {canJoin && <Box className="race-join-panel"><Text className="race-kicker">YOU’RE INVITED</Text><Text as="h2">Enter your name to join</Text><Text>Choose the name your friend will see, then select Join race. You won’t have a seat until you join.</Text><TextInput value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Your display name" autoComplete="nickname" onKeyDown={(event) => { if (event.key === 'Enter') void join(); }} /><Button variant="primary" icon={ArrowRight} iconPosition="after" disabled={busy || !displayName.trim()} onClick={() => void join()}>{busy ? 'Joining…' : error ? 'Retry joining' : 'Join race'}</Button></Box>}
           <Box className="race-lobby-card"><Text className="race-kicker">ON YOUR MARKS · {players.length} OF 5 PLAYERS</Text><Text as="h2">{me ? 'You’re in the starting line-up.' : 'Join the starting line-up.'}</Text><Box className="race-runners">{Array.from({ length: 5 }, (_, index) => { const player = players.find((entry) => entry.seat === index + 1) ?? null; return <RaceRunner key={index} player={player} label={player?.seat === me?.seat ? 'YOU' : index === 0 ? 'HOST' : `PLAYER ${index + 1}`} count={maxQuestions} />; })}</Box>{me && players.length >= 2 && <Box className="race-ready"><CheckCircle2 size={18} /> {players.length} players are here. The host can start {players.length === 5 ? 'now.' : 'now or wait for more.'}</Box>}</Box>
           {isHost && <Box className="race-lobby-settings"><Box><Text className="race-kicker">RACE RULES</Text><Text as="h2">Choose your challenge.</Text></Box><RaceSettings value={config} onChange={(next) => void persistRules(next)} disabled={busy} /><Box className="race-lobby-actions"><Text as="span" className="race-save-status" role="status">{rulesError ? 'Rules not saved' : savingRules || rulesUnsaved ? 'Saving changes…' : 'Rules saved automatically'}</Text><Button variant="primary" icon={ArrowRight} iconPosition="after" disabled={busy || !canStartWithSavedRules(players.length, !rulesUnsaved, configSaver.current?.saver.state() ?? { saving: savingRules, pending: rulesUnsaved, error: rulesError || null })} onClick={() => void act('/start')}>{busy ? 'Starting…' : 'Start race'}</Button></Box>{rulesError && <Box className="race-save-error"><ErrorMessage message={rulesError} /><Button variant="text" onClick={() => void configSaver.current?.saver.retry()}>Retry saving</Button></Box>}<Text className="race-footnote">Each choice saves as you select it. At least two people must join before you start.</Text></Box>}
-          {!isHost && <Box className="race-lobby-settings"><Box><Text className="race-kicker">RACE RULES</Text><Text as="h2">Your challenge.</Text></Box><Box className="race-rule-summary"><Text>{room.config.source === 'past_questions' ? 'Past questions' : 'Lesson exercises'} · {room.config.level}</Text><Text>{room.config.question_count} questions · {room.config.lives === null ? 'Unlimited' : room.config.lives} lives · {room.config.timer_seconds === null ? 'No time limit' : `${Math.round(room.config.timer_seconds / 60)} min`}</Text></Box><Text className="race-footnote">The host can update the rules until the race starts.</Text></Box>}
+          {!isHost && <Box className="race-lobby-settings"><Box><Text className="race-kicker">RACE RULES</Text><Text as="h2">Your challenge.</Text></Box><Box className="race-rule-summary"><Text>Lesson exercises · {room.config.level}</Text><Text>{room.config.question_count} questions · {room.config.lives === null ? 'Unlimited' : room.config.lives} lives · {room.config.timer_seconds === null ? 'No time limit' : `${Math.round(room.config.timer_seconds / 60)} min`}</Text></Box><Text className="race-footnote">The host can update the rules until the race starts.</Text></Box>}
 
           {!me && !canJoin && <Box className="race-guest-wait"><LockKeyhole size={24} /><Text as="h2">This room is full.</Text><Text>Five players have joined. Ask the host to create another race for you.</Text></Box>}
           {!isHost && me && <Box className="race-guest-wait"><Clock3 size={24} /><Text as="h2">You’re in. Waiting for the host.</Text><Text>This page will update when the race begins.</Text></Box>}

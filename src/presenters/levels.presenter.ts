@@ -1,5 +1,5 @@
 // FRA-21 presenter: the shared CEFR level list. Single source of truth for
-// the section tabs used by Session, Content, PastQuestions, and concepts.
+// the section tabs used by Session, Content, and concepts.
 import type { CefrLevel } from '../types';
 import { safeText } from './format.presenter.ts';
 

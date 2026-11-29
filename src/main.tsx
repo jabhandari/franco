@@ -27,7 +27,6 @@ import { streakPath } from './presenters/streak.presenter.js';
 import { Home } from './views/Home.js';
 import { Session } from './views/Session.js';
 import { Learn } from './views/Learn';
-import { PastQuestions } from './views/PastQuestions.js';
 import { Practice } from './views/Practice';
 import { Progress } from './views/Progress.js';
 import { Conversation } from './views/Conversation.js';
@@ -329,7 +328,7 @@ function App(): React.JSX.Element {
             <NavButton
               key={item.id}
               icon={item.icon}
-              active={view === item.id || (item.id === 'practice' && view === 'past')}
+              active={view === item.id}
               onClick={() => navigate(item.id)}
             >
               {item.label}
@@ -350,7 +349,7 @@ function App(): React.JSX.Element {
       </Box>
 
       <Box as="nav" className="phone-tabs" aria-label="Phone navigation">
-        {navItems.map((item) => <NavButton key={item.id} icon={item.icon} active={view === item.id || (item.id === 'practice' && view === 'past')} onClick={() => navigate(item.id)}>{item.label}</NavButton>)}
+        {navItems.map((item) => <NavButton key={item.id} icon={item.icon} active={view === item.id} onClick={() => navigate(item.id)}>{item.label}</NavButton>)}
       </Box>
 
       <Box as="main" className="main-content">
@@ -366,7 +365,6 @@ function App(): React.JSX.Element {
         {view === 'learn' && <Learn token={authToken} currentLevel={userData?.profile?.current_level || 'A1'} onPractice={(level) => { setSessionLevel(level); navigate('session'); }} />}
         {view === 'placement' && <Placement token={authToken} onPlaced={() => refreshUserData()} />}
         {view === 'session' && <Session key={sessionLevel || 'default'} token={authToken} initialLevel={sessionLevel} />}
-        {view === 'past' && <PastQuestions token={authToken} />}
         {view === 'practice' && <Practice token={authToken} />}
         {view === 'progress' && <Progress token={authToken} />}
         {view === 'conversation' && <Conversation token={authToken} />}

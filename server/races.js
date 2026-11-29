@@ -1,8 +1,8 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { pool } from './database.js';
 import { raceTransaction } from './race-transaction.js';
-import { evaluate, gradeExamQuestion } from './evaluate.js';
-import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceChoices, raceWinner, raceWinningSeats, resolveRaceChoice, validRaceConfig } from './race-rules.js';
+import { evaluate } from './evaluate.js';
+import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceWinner, raceWinningSeats, validRaceConfig } from './race-rules.js';
 import { originalChoiceId, puzzleReveal, usesWordBank } from './puzzle-rules.js';
 import { localDateString, normalizeTimeZone } from './streak.js';
 
@@ -175,11 +175,9 @@ function requireHost(room, players, userId) {
 }
 
 async function fetchQuestion(client, item) {
-  if (!item || !['exam_question', 'content_item'].includes(item.kind)) return null;
+  if (!item || item.kind !== 'content_item') return null;
   if (item.row) return item.row;
-  const query = item.kind === 'exam_question'
-    ? "SELECT id,cefr_section,prompt,context,choices_json,answer,explanation FROM exam_questions WHERE id=$1 AND review_status='published'"
-    : `SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,
+  const query = `SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,
       r.response_json,r.evaluation_json,
       (SELECT m.url FROM media_assets m WHERE m.item_id=i.id AND m.kind='audio' LIMIT 1) AS audio_url
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=$1`;
@@ -197,7 +195,7 @@ async function state(client, room, players, player, extra = {}) {
     opponent: publicPlayer(opponent, Boolean(player) && room.status === 'finished'),
     players: players.map((entry) => publicPlayer(entry, Boolean(player) && (room.status === 'finished' || entry.id === player.id))),
     review: me?.review ?? [],
-    question: questionRow ? publicRaceQuestion(questionRow, room.choice_secret, ref.kind) : null, ...extra };
+    question: questionRow ? publicRaceQuestion(questionRow, room.choice_secret) : null, ...extra };
 }
 
 const ELIGIBLE_CONTENT = `i.status='published' AND (
@@ -216,25 +214,19 @@ const ELIGIBLE_CONTENT = `i.status='published' AND (
 )`;
 
 async function selectQuestions(client, config) {
-  const isExam = config.source === 'past_questions';
-  const result = isExam
-    ? await client.query(`SELECT id,cefr_section,prompt,context,choices_json,answer FROM exam_questions
-      WHERE cefr_section=$1 AND review_status='published' AND choices_json IS NOT NULL AND answer IS NOT NULL ORDER BY random() LIMIT 1500`, [config.level])
-    : await client.query(`SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,
+  const result = await client.query(`SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,
       r.response_json,r.evaluation_json,
       (SELECT m.url FROM media_assets m WHERE m.item_id=i.id AND m.kind='audio' LIMIT 1) AS audio_url
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
       WHERE i.cefr_level=$1 AND ${ELIGIBLE_CONTENT} ORDER BY random() LIMIT 1500`, [config.level]);
-  const eligible = isExam ? result.rows.filter((row) => raceChoices(row)) : result.rows;
+  const eligible = result.rows;
   if (eligible.length < config.question_count) throw new RaceError(409,
-    `Only ${eligible.length} race-ready ${config.source === 'past_questions' ? 'past questions' : 'lesson exercises'} are available at ${config.level}. Choose fewer questions or another level.`);
+    `Only ${eligible.length} race-ready lesson exercises are available at ${config.level}. Choose fewer questions or another level.`);
   // Snapshot the full server-only source row. Reimports or edits cannot give
   // participants different choices or answers halfway through a race.
-  return eligible.slice(0, config.question_count).map((row) => ({ kind: isExam ? 'exam_question' : 'content_item',
-    id: row.id, revision: isExam ? null : row.current_revision,
-    row: isExam ? { id: row.id, cefr_section: row.cefr_section, prompt: row.prompt,
-      context: row.context ?? null, choices_json: row.choices_json, answer: row.answer }
-      : { id: row.id, item_type: row.item_type, cefr_level: row.cefr_level, current_revision: row.current_revision,
+  return eligible.slice(0, config.question_count).map((row) => ({ kind: 'content_item',
+    id: row.id, revision: row.current_revision,
+    row: { id: row.id, item_type: row.item_type, cefr_level: row.cefr_level, current_revision: row.current_revision,
         prompt: row.prompt, context: row.context, instructions: row.instructions,
         response_json: row.response_json, evaluation_json: row.evaluation_json, audio_url: row.audio_url } }));
 }
@@ -355,8 +347,8 @@ async function recordAttempt(client, room, player, ref, response, correct, timeZ
   await client.query(`INSERT INTO learning_attempts
     (id,user_id,item_id,item_kind,legacy_ref,revision,response_json,evaluation_json,score,correct,attempt_number,session_id)
     VALUES($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10,$11,$12)`,
-  [randomUUID(), player.user_id, kind === 'content_item' ? ref.id : null, kind,
-    kind === 'exam_question' ? ref.id : null, ref.revision ?? 1,
+  [randomUUID(), player.user_id, ref.id, kind,
+    null, ref.revision ?? 1,
     JSON.stringify(response), JSON.stringify({ correct, evaluator: 'race' }), Number(correct), correct, count + 1, room.id]);
   await client.query(`INSERT INTO learner_activity_days(user_id,activity_date,attempts_count,first_activity_at,last_activity_at)
     VALUES($1,$2,1,NOW(),NOW())
@@ -385,20 +377,12 @@ export async function answerRoom(roomCode, userId, playerToken, questionId, resp
     const ref = room.question_ids[player.current_index];
     if (!ref || ref.id !== questionId) throw new RaceError(409, 'This question is no longer active. Refresh the race.');
     const source = await fetchQuestion(client, ref);
-    if (!source || ref.kind === 'exam_question' && !raceChoices(source)) throw new RaceError(409, 'This question is no longer available.');
+    if (!source) throw new RaceError(409, 'This question is no longer available.');
     let gradedResponse;
     let selectedText;
     let correct;
     let reveal;
-    if (ref.kind === 'exam_question') {
-      const selected = resolveRaceChoice(source, response, room.choice_secret);
-      if (!selected) throw new RaceError(400, 'Choose one of the displayed answers.');
-      gradedResponse = selected.text;
-      selectedText = selected.text;
-      correct = gradeExamQuestion(source, selected.id) || gradeExamQuestion(source, selected.text);
-      reveal = raceChoices(source).find((choice) => gradeExamQuestion(source, choice.id)
-        || gradeExamQuestion(source, choice.text))?.text ?? source.answer;
-    } else if (source.item_type === 'word_order') {
+    if (source.item_type === 'word_order') {
       if (!Array.isArray(response) || !usesWordBank(response, source.response_json.tokens)) {
         throw new RaceError(400, 'Build your answer from the words shown.');
       }

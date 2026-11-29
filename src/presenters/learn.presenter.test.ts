@@ -11,7 +11,6 @@ import {
   MASTERED_THRESHOLD,
   practiceFilters,
   practiceFilterTypes,
-  examQuestionMatchesFilter,
 } from './learn.presenter.ts';
 
 function assert(cond: boolean, message: string) {
@@ -55,10 +54,6 @@ const expectedTypes: Record<SkillId, string[]> = {
   ecrire: ['writing_prompt', 'spelling', 'cloze', 'free_text', 'word_order'],
   parler: ['speaking_prompt', 'listen_repeat', 'free_text'],
 };
-const examSkills: Record<SkillId, string[]> = {
-  lire: ['reading', 'grammar', 'language structures'],
-  ecouter: ['listening'], ecrire: ['writing'], parler: ['speaking'],
-};
 for (const { id: skill } of SKILL_TABS) {
   const chips = practiceFilters(skill);
   assert(chips.map(chip => chip.id).join(',') === expectedTypes[skill].join(','), `${skill}: exact subtype chips and order`);
@@ -69,14 +64,7 @@ for (const { id: skill } of SKILL_TABS) {
     assert(chip.label && !chip.label.includes('_'), `${skill}/${chip.id}: readable label`);
     assert(practiceFilterTypes([chip.id], skill).join(',') === chip.id, `${skill}/${chip.id}: one chip requests exactly its own type`);
     assert(practiceItemsUrl(skill, 'A1', 40, 40, [chip.id]).includes(`types=${chip.id}&limit=40&offset=40`), `${skill}/${chip.id}: narrowed paginated request`);
-    for (const examSkill of Object.values(examSkills).flat()) {
-      assert(examQuestionMatchesFilter(examSkill, [chip.id], skill) === examSkills[skill].includes(examSkill), `${skill}/${chip.id}: exam ${examSkill} follows skill`);
-    }
   }
-  for (const examSkill of examSkills[skill]) {
-    assert(examQuestionMatchesFilter(examSkill, [], skill), `${skill}: All includes exam ${examSkill}`);
-  }
-  assert(!examQuestionMatchesFilter(null, [], skill) && !examQuestionMatchesFilter('future', [], skill), `${skill}: excludes missing/unrecognized exam skills`);
 }
 assert(!practiceFilters('lire').some(chip => chip.id === 'writing_prompt'), 'Lire never offers writing');
 assert(!practiceFilters('ecouter').some(chip => chip.id === 'speaking_prompt'), 'Ecouter never offers speaking');
@@ -92,8 +80,6 @@ for (const [type, skills, label] of sharedTypeCases) {
   }
 }
 assert(practiceFilterTypes(['writing_prompt'], 'lire').length === 0, 'Foreign selection retains defensive empty-request guard');
-assert(!examQuestionMatchesFilter('reading', ['writing_prompt'], 'lire'), 'Foreign selection cannot reveal exam questions');
-assert(examQuestionMatchesFilter(' LANGUAGE STRUCTURES ', ['grammar_focus'], 'lire'), 'Exam skill normalization preserved');
 assert(practiceFilterTypes(['grammar_focus', 'multiple_choice', 'grammar_focus'], 'lire').join(',') === 'multiple_choice,grammar_focus', 'Multi-select unions types without duplicates');
 assert(practiceItemsUrl('parler', 'B1').includes('types=speaking_prompt%2Clisten_repeat%2Cfree_text&limit=40&offset=0'), 'Practice queries only Speaking types in a bounded first page');
 assert(practiceItemsUrl('lire', 'B2', 40).endsWith('&limit=40&offset=40'), 'Practice can request the next page without reloading the level');

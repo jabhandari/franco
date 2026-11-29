@@ -1,32 +1,19 @@
 import assert from 'node:assert/strict';
-import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceChoices, raceWinner, raceWinningSeats, resolveRaceChoice, validRaceConfig } from '../server/race-rules.js';
-import { evaluate, gradeExamQuestion } from '../server/evaluate.js';
+import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceWinner, raceWinningSeats, validRaceConfig } from '../server/race-rules.js';
+import { evaluate } from '../server/evaluate.js';
 import { originalChoiceId, usesWordBank } from '../server/puzzle-rules.js';
 
-const config = { source: 'past_questions', level: 'A1', question_count: 10, lives: 3, timer_seconds: 300 };
+const config = { source: 'lesson_exercises', level: 'A1', question_count: 10, lives: 3, timer_seconds: 300 };
 assert.equal(validRaceConfig(config), true);
 assert.equal(validRaceConfig({ ...config, lives: null, timer_seconds: null }), true);
 assert.equal(validRaceConfig({ ...config, question_count: 0 }), false);
 assert.equal(validRaceConfig({ ...config, source: 'arbitrary' }), false);
 assert.equal(validRaceConfig({ ...config, timer_seconds: 0 }), false);
 
-const exam = { id: 'exam-1', cefr_section: 'A1', prompt: 'Quelle heure est-il ?', answer: 'B',
-  choices_json: { A: 'À six heures', B: 'À sept heures', C: 'À huit heures' } };
-const shown = publicRaceQuestion(exam, 'room-secret');
-assert.equal(shown.choices.length, 3);
-assert.equal(JSON.stringify(shown).includes('"answer"'), false);
-assert.equal(shown.choices.some((choice) => choice.id === 'B'), false);
-const selected = resolveRaceChoice(exam, shown.choices[1].id, 'room-secret');
-assert.equal(selected.text, 'À sept heures');
-assert.equal(gradeExamQuestion(exam, selected.id), true);
-assert.equal(resolveRaceChoice(exam, shown.choices[1].id, 'different-room'), null);
-assert.equal(resolveRaceChoice(exam, 'B', 'room-secret'), null);
-assert.equal(resolveRaceChoice(exam, 'À sept heures', 'room-secret'), null);
-
 const canonical = { id: 'content-1', item_type: 'multiple_choice', cefr_level: 'A1', prompt: 'Choose bonjour',
   response_json: { choices: [{ id: 'a', text: 'Bonjour' }, { id: 'b', text: 'Bonsoir' }], answer: 'a' },
   evaluation_json: { mode: 'choice' } };
-const canonicalShown = publicRaceQuestion(canonical, 'room-secret', 'content_item');
+const canonicalShown = publicRaceQuestion(canonical, 'room-secret');
 assert.equal(canonicalShown.choices.length, 2);
 assert.equal(JSON.stringify(canonicalShown).includes('"answer"'), false);
 assert.equal(originalChoiceId(canonical, canonicalShown.choices[0].id, 'room-secret'), 'a');
@@ -34,13 +21,11 @@ assert.equal(evaluate(canonical, originalChoiceId(canonical, canonicalShown.choi
 const wordOrder = { id: 'content-2', item_type: 'word_order', cefr_level: 'A1', prompt: 'Put the words in order',
   response_json: { tokens: ['canadien', 'suis', 'Je'], expected: 'Je suis canadien' },
   evaluation_json: { mode: 'token_order' } };
-const orderShown = publicRaceQuestion(wordOrder, 'room-secret', 'content_item');
+const orderShown = publicRaceQuestion(wordOrder, 'room-secret');
 assert.equal(orderShown.kind, 'word_order');
 assert.equal(usesWordBank(['Je', 'suis', 'canadien'], wordOrder.response_json.tokens), true);
 assert.equal(evaluate(wordOrder, ['Je', 'suis', 'canadien']), true);
 assert.equal(evaluate(wordOrder, ['suis', 'Je', 'canadien']), false);
-assert.equal(raceChoices({ id: 'legacy', choices_json: ['verb', 'verb'], answer: 'verb' }), null);
-assert.equal(raceChoices({ ...exam, answer: 'nonexistent' }), null);
 
 const finished = '2026-10-16T10:00:00Z';
 assert.equal(canStartRace([{ seat: 1 }]), false);
@@ -114,3 +99,28 @@ await assert.rejects(raceTransaction(fakePool, async () => {
   calls += 1; throw Object.assign(new Error('deadlock detected'), { code: '40P01' });
 }), /race is busy/);
 assert.equal(calls, 3);
+
+// Verify the real selector uses the existing published content pool and
+// snapshots its revision and answer without querying a second source.
+const { readFile } = await import('node:fs/promises');
+const { runInNewContext } = await import('node:vm');
+const raceSource = await readFile(new URL('../server/races.js', import.meta.url), 'utf8');
+const selectorSource = raceSource.slice(raceSource.indexOf('const ELIGIBLE_CONTENT ='), raceSource.indexOf('export async function createRoom'));
+const selectQuestions = runInNewContext(`${selectorSource}; selectQuestions`, { RaceError: class extends Error { constructor(status, message) { super(message); this.status = status; } } });
+const poolCalls = [];
+const poolClient = { query: async (sql, params) => {
+  poolCalls.push({ sql, params });
+  return { rows: [{ ...canonical, current_revision: 3 }] };
+} };
+const selectedPool = await selectQuestions(poolClient, { ...config, question_count: 1 });
+assert.equal(poolCalls.length, 1);
+assert.match(poolCalls[0].sql, /FROM content_items i JOIN content_revisions/);
+assert.match(poolCalls[0].sql, /i.status='published'/);
+assert.match(poolCalls[0].sql, /i.item_type='word_order'/);
+assert.deepEqual(Array.from(poolCalls[0].params), ['A1']);
+assert.equal(selectedPool[0].kind, 'content_item');
+assert.equal(selectedPool[0].revision, 3);
+assert.equal(selectedPool[0].row.response_json.answer, 'a');
+await assert.rejects(selectQuestions(poolClient, { ...config, question_count: 2 }), /Only 1 race-ready lesson exercises/);
+assert.equal(publicRaceQuestion(null, 'room-secret'), null);
+console.log('Content-only race selection and insufficient-pool checks passed');

@@ -37,12 +37,6 @@ export function contentQuestions(rows) {
   });
 }
 
-export function examQuestions(rows) {
-  return rows.map(row => ({ kind: 'exam', id: row.id, ownerId: row.id, level: row.cefr_section,
-    prompt: row.prompt, context: row.context ?? '', answer: answerText({ answer: row.answer, choices: row.choices_json }),
-    choices: row.choices_json ?? [], status: row.review_status ?? row.status ?? 'published' }));
-}
-
 export function drillQuestions(rows) {
   return rows.map(row => ({ kind: 'drill', id: row.id, ownerId: row.id, level: row.cefr_section,
     prompt: row.prompt, context: '', answer: String(row.answer ?? ''),
@@ -54,10 +48,9 @@ export async function loadQuestionCorpus(client) {
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
       WHERE i.status <> 'rejected'`);
   const learn = await client.query('SELECT topic_id,review_status,pack_json FROM curriculum_lessons');
-  const exam = await client.query('SELECT id,cefr_section,prompt,context,answer,choices_json,review_status FROM exam_questions');
   const drills = await client.query('SELECT id,cefr_section,prompt,answer,choices_json,review_status FROM exercise_items');
   return [
     ...contentQuestions(content.rows), ...learnQuestions(learn.rows),
-    ...examQuestions(exam.rows), ...drillQuestions(drills.rows),
+    ...drillQuestions(drills.rows),
   ];
 }

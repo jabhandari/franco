@@ -146,25 +146,6 @@ CREATE TABLE public.exercise_items (
   CONSTRAINT exercise_items_pkey PRIMARY KEY (id),
   CONSTRAINT exercise_items_example_id_fkey FOREIGN KEY (example_id) REFERENCES public.example_sentences(id)
 );
-CREATE TABLE public.exam_questions (
-  id text NOT NULL,
-  source_id text NOT NULL,
-  external_id text NOT NULL,
-  exam_name text NOT NULL,
-  cefr_section text NOT NULL,
-  skill text NOT NULL,
-  prompt text NOT NULL,
-  context text,
-  choices_json jsonb,
-  answer text,
-  explanation text,
-  source_url text NOT NULL,
-  metadata_json jsonb NOT NULL,
-  created_at timestamp with time zone NOT NULL DEFAULT now(),
-  review_status text NOT NULL DEFAULT 'pending_review',
-  CONSTRAINT exam_questions_pkey PRIMARY KEY (id),
-  CONSTRAINT exam_questions_source_id_fkey FOREIGN KEY (source_id) REFERENCES public.content_sources(id)
-);
 CREATE TABLE public.learning_topics (
   id text NOT NULL,
   cefr_section text NOT NULL,
@@ -431,7 +412,6 @@ ALTER TABLE public.content_reports ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.content_sources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.example_sentences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.exercise_items ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.exam_questions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.learning_topics ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.tv5_exercises ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.concepts ENABLE ROW LEVEL SECURITY;

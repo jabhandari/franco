@@ -47,10 +47,18 @@ try {
   assert(healthy, `API did not start: ${apiErrors}`);
   await db.query(await readFile(new URL('../supabase/migrations/001_content_reports.sql', import.meta.url), 'utf8'));
   await db.query('INSERT INTO content_sources(id,name,url,license,attribution) VALUES($1,$1,$2,$3,$4)', [sourceId, 'https://example.test', 'test', 'test']);
-  const legacyExamId = `mcq-test-${randomUUID()}`;
-  await db.query('INSERT INTO exam_questions(id,source_id,external_id,exam_name,cefr_section,skill,prompt,choices_json,answer,source_url,metadata_json) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)', [legacyExamId, sourceId, 'tcf-example-2', 'TCF', 'A1', 'listening', 'Picture question', [], null, 'https://example.test', {}]);
   await db.query('INSERT INTO users(id,email,name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5)', [userId, `${userId}@example.test`, 'MCQ Test', 'unused', 'unused']);
   await db.query('INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL \'1 hour\')', [randomUUID(), userId, createHash('sha256').update(token).digest('hex')]);
+
+  for (const path of ['/api/exam/questions', '/api/exam/past-questions']) {
+    const removed = await fetch(`${root}${path}`);
+    assert.equal(removed.status,404,`${path} is retired`);
+  }
+  const retiredAttempt = await fetch(`${root}/api/me/attempts`, { method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ item_kind: 'exam_question', legacy_ref: 'retired', response: 'A' }) });
+  assert.equal(retiredAttempt.status,400,'Retired item kind must be rejected before a table lookup');
+  assert.equal((await retiredAttempt.json()).error,'Unknown item_kind.');
 
   const choices = [{ id: '0', text: 'verb' }, { id: '1', text: 'noun' }, { id: '2', text: 'adverb' }, { id: '3', text: 'adjective' }];
   const textAnswer = await insertItem('text-answer', { choices, answer: 'noun' });
@@ -88,12 +96,9 @@ try {
     assert.equal(result.reveal, 'noun', `key-case-answer: reveal for ${choice.key}`);
   }
   assert.equal((await attempt(answerless, '1')).correct, false);
-  const migration = await readFile(new URL('../supabase/migrations/20261018_ungradable_choices.sql', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../server/sql/choice-answers.sql', import.meta.url), 'utf8');
   await db.query(migration);
   await db.query(migration); // Startup reruns this migration; it must be idempotent.
-  const legacy = (await db.query('SELECT answer,metadata_json->>\'image_url\' AS image_url FROM exam_questions WHERE id=$1', [legacyExamId])).rows[0];
-  assert.equal(legacy.answer, 'C', 'Past Questions answer is backfilled');
-  assert.match(legacy.image_url, /image-comprehension-orale-exemple-2\.jpg$/, 'Past Questions gets its source image');
   for (const { id, number, answer } of imported) {
     const row = (await db.query('SELECT i.status,r.response_json->>\'answer\' AS answer FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=$1', [id])).rows[0];
     assert.equal(row.status, 'published', `TCF example ${number} remains in Practice`);
@@ -125,7 +130,6 @@ try {
       await db.query('DELETE FROM content_revisions WHERE item_id=$1', [id]);
       await db.query('DELETE FROM content_items WHERE id=$1', [id]);
     }
-    await db.query('DELETE FROM exam_questions WHERE source_id=$1', [sourceId]);
     await db.query('DELETE FROM content_sources WHERE id=$1', [sourceId]);
   } finally {
     await db.end();

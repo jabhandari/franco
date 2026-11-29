@@ -107,7 +107,7 @@ const pack={topic_id:'A1-01',level:'A1',explanation:'Greetings',outcome:'I can g
   reading:{french:'Bonjour',english:'Hello',prompt:'Read.',provenance:{kind:'original'}},
   realistic_use:{prompt:'Say hello.',rubric:['Greeting'],model:'Bonjour',model_translation:'Hello'},feedback,
   review_due_policy:{initial_days:1,subsequent_days:[3,7]}};
-for(const kind of ['lesson','exam','drill']) {
+for(const kind of ['lesson','drill']) {
   const row={kind,id:kind==='lesson'?'A1-01':'legacy',topic_id:'A1-01',version:1,status:'pending_review',pack_json:pack,
     prompt:'Choisissez la salutation.',context:'',answer:'a',choices_json:[{id:'a',text:'Bonjour'},{id:'b',text:'Merci'}]};
   const calls=[];
@@ -119,7 +119,7 @@ for(const kind of ['lesson','exam','drill']) {
   const db={async connect(){return connection;}};
   const request={kind,id:row.id,version:reviewVersion(row),reviewer:'Reviewer',note:'Fix wording.'};
   assert.equal((await returnContentReview(db,request)).status,200,kind);
-  const table=kind==='lesson'?'curriculum_lessons':kind==='exam'?'exam_questions':'exercise_items';
+  const table=kind==='lesson'?'curriculum_lessons':'exercise_items';
   assert.ok(calls.some(c=>c.sql.startsWith(`UPDATE ${table} SET`) && c.params[0]==='revision_needed'),kind);
   row.status='revision_needed';calls.length=0;
   if(kind==='lesson') {
@@ -127,7 +127,7 @@ for(const kind of ['lesson','exam','drill']) {
     assert.equal((await resubmitContentReview(db,{...request,revision:{pack_json:{...pack,topic_id:'A1-02'}}})).status,422);
   }
   const revision=kind==='lesson'?{pack_json:{...pack,explanation:'Revised greeting explanation.'}}:
-    {prompt:'Comment saluer un ami ?',answer:'a',choices:row.choices_json,...(kind==='exam'?{context:'À son arrivée.'}:{})};
+    {prompt:'Comment saluer un ami ?',answer:'a',choices:row.choices_json};
   const resubmitted=await resubmitContentReview(db,{...request,revision_json:JSON.stringify(revision)});
   assert.equal(resubmitted.status,200,kind);assert.notEqual(resubmitted.body.version,request.version,kind);
   assert.equal(resubmitted.body.status,kind==='lesson'?'generated':'pending_review');

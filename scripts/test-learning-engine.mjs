@@ -1,8 +1,7 @@
 // Unit checks for the adaptive learning loop: SM-2 scheduling math and the
 // server-side answer normalizer/evaluator.
 import { sm2Update } from '../server/sm2.js';
-import { evaluate, gradeExamQuestion, gradeExerciseItem, normalizeText } from '../server/evaluate.js';
-import { cleanExamPrompt, cleanExamPassage } from '../server/exam-text.js';
+import { evaluate, gradeExerciseItem, normalizeText } from '../server/evaluate.js';
 
 function assert(cond, message) {
   if (!cond) throw new Error(`FAIL: ${message}`);
@@ -64,18 +63,8 @@ const pronItem = { response_json: {}, evaluation_json: { expected: 'être' } };
 assert(evaluate(pronItem, 'être') === true, 'pronunciation: evaluation_json.expected grades');
 assert(evaluate(pronItem, '') === false, 'pronunciation: empty self-report rejected');
 
-// --- legacy graders ---
-const examRow = { answer: 'À sept heures', choices_json: JSON.stringify({ A: 'À six heures', B: 'À sept heures' }) };
-assert(gradeExamQuestion(examRow, 'B') === true, 'exam: choice key resolves to correct text');
-assert(gradeExamQuestion(examRow, 'à sept heures') === true, 'exam: free text matches answer');
-assert(gradeExamQuestion(examRow, 'A') === false, 'exam: wrong key rejected');
-
+// --- legacy drill grader ---
 const drillRow = { exercise_type: 'spelling', answer: 'Je parle français.' };
 assert(gradeExerciseItem(drillRow, 'je parle français') === true, 'drill: spelling graded case-insensitively');
-
-// --- exam-text cleanup runs at import, not in the UI ---
-const cleaned = cleanExamPassage('Sur le livret, vous lisez : Quelle heure est-il ? Cochez la bonne réponse A. midi', 'Sur le livret, vous lisez : Quelle heure est-il ?');
-assert(cleaned.prompt === 'Quelle heure est-il ?', 'exam-text: booklet prefix stripped from prompt');
-assert(!cleaned.passage.toLowerCase().includes('cochez'), 'exam-text: instruction suffix stripped from passage');
 
 console.log('\nlearning engine checks passed');

@@ -92,7 +92,7 @@ type SessionQueueMedia = {
   transcript?: string | null;
 };
 
-/** One normalized MCQ choice (server normalizeChoices) — exam and drill entries only. */
+/** One normalized MCQ choice (server normalizeChoices) — drill entries only. */
 type SessionChoice = {
   key: string;
   text: string;
@@ -133,21 +133,6 @@ type SessionContentEntry = {
   expected?: string;
 };
 
-/** Exam-practice entry (legacy exam_questions track). */
-type SessionExamEntry = {
-  queue_kind: 'exam';
-  item_kind: 'exam_question';
-  id: string;
-  level: string;
-  type: 'multiple_choice';
-  skill: string;
-  title: string;
-  prompt: string;
-  context?: string | null;
-  choices: SessionChoice[];
-  media: SessionQueueMedia[];
-};
-
 /** Extra legacy drill entry (UD-generated exercise_items). */
 type SessionDrillEntry = {
   queue_kind: 'drill';
@@ -162,7 +147,7 @@ type SessionDrillEntry = {
 };
 
 /** One queued exercise from GET /api/me/session-plan (buildSessionPlan). */
-type SessionQueueEntry = SessionContentEntry | SessionExamEntry | SessionDrillEntry;
+type SessionQueueEntry = SessionContentEntry | SessionDrillEntry;
 
 /** GET /api/me/session-plan response. */
 type SessionPlanResponse = {

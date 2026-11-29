@@ -1,5 +1,5 @@
 import { compareQuestions, questionSignature } from './question-duplicates.js';
-import { contentQuestions, drillQuestions, examQuestions, learnQuestions } from './question-corpus.js';
+import { contentQuestions, drillQuestions, learnQuestions } from './question-corpus.js';
 
 export async function indexQuestions(client, questions) {
   for (let offset = 0; offset < questions.length; offset += 100) {
@@ -37,7 +37,6 @@ export async function rebuildQuestionIndex(client) {
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
       WHERE i.id>$1 AND i.status<>'rejected' ORDER BY i.id LIMIT 200`, shape: contentQuestions },
     { key: 'topic_id', sql: 'SELECT topic_id,review_status,pack_json FROM curriculum_lessons WHERE topic_id>$1 ORDER BY topic_id LIMIT 200', shape: learnQuestions },
-    { key: 'id', sql: 'SELECT id,cefr_section,prompt,context,answer,choices_json,review_status FROM exam_questions WHERE id>$1 ORDER BY id LIMIT 200', shape: examQuestions },
     { key: 'id', sql: 'SELECT id,cefr_section,prompt,answer,choices_json,review_status FROM exercise_items WHERE id>$1 ORDER BY id LIMIT 200', shape: drillQuestions },
   ];
   for (const source of sources) {

@@ -39,7 +39,7 @@ const client = {
     if (sql.includes('FROM content_ai_review_errors')) return {rows:[]};
     if (sql.includes('pg_try_advisory')) return {rows:[{locked:!busy}]};
     if (sql.includes('FROM content_items')) return {rows:[{...target}]};
-    if (sql.includes('FROM curriculum_lessons') || sql.includes('FROM exam_questions') || sql.includes('FROM exercise_items')) return {rows:[]};
+    if (sql.includes('FROM curriculum_lessons') || sql.includes('FROM exercise_items')) return {rows:[]};
     if (sql.includes('FROM content_ai_reviews')) return {rows:reviews};
     if (sql.startsWith('INSERT INTO content_ai_reviews')) {
       reviews.push({stage:params[4],verdict:params[5],model:params[6],findings:JSON.parse(params[7]),target_id:target.id,version:params[3]});

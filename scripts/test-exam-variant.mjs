@@ -39,7 +39,6 @@ const planner = runInNewContext(`${plannerSource}; buildSessionPlan`, {
   query: async (sql, params) => {
     databaseCalls.push({ sql, params });
     if (sql.includes('COUNT(*)')) return [{ count: 0 }];
-    if (sql.includes('FROM exam_questions')) return [{ id: 'legacy', cefr_section: 'B1', choices_json: [] }];
     return [];
   },
   sessionContentItems: async (where, params, order, limit) => {
@@ -51,7 +50,7 @@ const planner = runInNewContext(`${plannerSource}; buildSessionPlan`, {
   attachDrillChoices: async () => {}, normalizeChoices: (value) => value,
 });
 const oldPlan = await planner('learner', 'B1');
-assert.equal(oldPlan.queue.find((entry) => entry.queue_kind === 'exam').id, 'legacy');
+assert.equal(oldPlan.queue.some((entry) => entry.queue_kind === 'exam'), false);
 assert.equal(oldPlan.examVariant, undefined);
 assert.equal(regionalCalls.length, 0);
 databaseCalls.length = 0;
@@ -62,7 +61,6 @@ assert.equal(regionalPlan.examPracticeCount, 1);
 assert.match(regionalPlan.scoreDisclaimer, /not an official/);
 assert.equal(regionalPlan.queue[0].id, 'adaptive');
 assert.equal(regionalPlan.queue[1].id, 'quebec');
-assert.equal(databaseCalls.some(({ sql }) => sql.includes('FROM exam_questions')), false);
 assert.equal(regionalCalls.length, 1);
 const selection = regionalCalls[0];
 assert.deepEqual(Array.from(selection.params).slice(0, 4), ['B1', 'quebec', 'quebec', 'learner']);

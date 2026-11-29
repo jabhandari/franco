@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import pg from 'pg';
-import { cleanExamPassage } from '../server/exam-text.js';
 import { rebuildQuestionIndex } from '../server/question-search.js';
 
 const { Pool } = pg;
@@ -17,7 +16,6 @@ if (!databaseUrl || databaseUrl.includes('[YOUR-PASSWORD]')) {
 const tables = [
   'content_sources',
   'example_sentences',
-  'exam_questions',
   'content_items',
   'content_revisions',
   'media_assets',
@@ -33,13 +31,7 @@ async function insertRows(client, table, rows) {
   if (!Array.isArray(rows)) throw new Error(`Expected ${table} to be an array.`);
   if (!rows.length) return 0;
 
-  // Exam text is cleaned once at import so the UI never does regex surgery.
-  const cleaned = table === 'exam_questions'
-    ? rows.map((row) => {
-        const { prompt, passage } = cleanExamPassage(row.prompt, row.context);
-        return { ...row, prompt, context: passage || null };
-      })
-    : table === 'content_items'
+  const cleaned = table === 'content_items'
       ? rows.map(row => ({ ...row, status: 'pending_review' }))
       : rows;
 

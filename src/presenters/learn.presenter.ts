@@ -2,7 +2,7 @@
 // Pure functions only — no JSX, no hooks, no side effects.
 import type { CefrLevel, SkillId, PracticeFilterId } from '../types';
 import type { LearnerConceptMastery } from '../api/client.js';
-import { EXAM_SKILLS, LEARNING_SKILL_ITEM_TYPES } from '../../shared/learning-skills.js';
+import { LEARNING_SKILL_ITEM_TYPES } from '../../shared/learning-skills.js';
 
 /** Skill tab ids on the Learn level views. */
 export type { SkillId } from '../types';
@@ -76,17 +76,6 @@ export function practiceFilters(skill: SkillId): { id: PracticeFilterId; label: 
 export function practiceFilterTypes(selected: PracticeFilterId[], skill: SkillId): string[] | null {
   if (!selected.length) return null;
   return SKILL_ITEM_TYPES[skill].filter(type => selected.includes(type));
-}
-
-/**
- * Exam questions have skill tags, not item subtypes. Keep all questions for
- * the chosen skill under every valid subtype selection (and All), on page 0.
- * Never invent a subtype split from the exam skill tags.
- */
-export function examQuestionMatchesFilter(examSkill: string | null | undefined, selected: PracticeFilterId[], skill: SkillId): boolean {
-  const normalized = typeof examSkill === 'string' ? examSkill.trim().toLowerCase() : '';
-  const types = practiceFilterTypes(selected, skill);
-  return EXAM_SKILLS[normalized] === skill && (types === null || types.length > 0);
 }
 
 // Practice requests only the selected skill's content types. The endpoint

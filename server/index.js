@@ -13,7 +13,7 @@ import { query, pool, migrate, createProfileForUser } from './database.js';
 import { CONTENT_SCHEMA_VERSION, normalizeItem, schemaDocument, validateBatch } from './content-contract.js';
 import { sm2Update, masteryDelta } from './sm2.js';
 import { localDateString, normalizeTimeZone, shiftDate, summarizeActivity } from './streak.js';
-import { evaluate, gradeExamQuestion, gradeExerciseItem, normalizeText } from './evaluate.js';
+import { evaluate, gradeExerciseItem, normalizeText } from './evaluate.js';
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationScenario } from './conversation.js';
 import { contentFeedback, ContentFeedbackError } from './content-feedback.js';
@@ -195,22 +195,6 @@ async function buildSessionPlan(userId, level, examVariant = null) {
       [level, region, region, userId, queue.filter((entry) => entry.item_kind === 'content_item').map((entry) => entry.id)], 'i.external_id, i.id', limit
     ));
     for (const row of regional.items) queue.push(shapeContentItem(row, 'exam', regional.mediaByItem));
-  } else {
-    const exam = await query(
-      `SELECT id, exam_name, cefr_section, skill, prompt, context, choices_json
-       FROM exam_questions
-       WHERE cefr_section = ? AND review_status='published'
-         AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_kind = 'exam_question' AND a.legacy_ref = exam_questions.id)
-       ORDER BY skill, external_id LIMIT 6`,
-      [level, userId]
-    );
-    for (const q of exam) {
-      queue.push({
-        queue_kind: 'exam', item_kind: 'exam_question', id: q.id, level: q.cefr_section,
-        type: 'multiple_choice', skill: q.skill, title: q.exam_name, prompt: q.prompt, context: q.context,
-        choices: normalizeChoices(q.choices_json), media: [],
-      });
-    }
   }
 
   // 5. Extra legacy drills (UD-generated; deprecated track, kept for practice volume).
@@ -667,9 +651,9 @@ async function main() {
                 if (!b.item_id) return json(res, 400, { error: 'item_id is required for content items.' });
                 target = (await query("SELECT i.*,r.revision,r.response_json,r.evaluation_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=? AND i.status='published'", [b.item_id]))[0];
                 if (!target) return json(res, 404, { error: 'Content item not found.' });
-              } else if (itemKind === 'exam_question' || itemKind === 'exercise') {
+              } else if (itemKind === 'exercise') {
                 if (!b.legacy_ref) return json(res, 400, { error: 'legacy_ref is required for legacy items.' });
-                legacyRow = (await query(`SELECT * FROM ${itemKind === 'exam_question' ? 'exam_questions' : 'exercise_items'} WHERE id=? AND review_status='published'`, [b.legacy_ref]))[0];
+                legacyRow = (await query(`SELECT * FROM exercise_items WHERE id=? AND review_status='published'`, [b.legacy_ref]))[0];
                 if (!legacyRow) return json(res, 404, { error: 'Legacy item not found.' });
               } else return json(res, 400, { error: 'Unknown item_kind.' });
               if (target?.item_type === 'speaking_prompt' || (target?.item_type === 'listen_repeat' && typeof b.response === 'object' && b.response !== null && (b.response.transcription_id || b.response.completed === true))) {
@@ -702,8 +686,7 @@ async function main() {
                 }
                 const selfAssessed = !target.evaluation_json?.mode && (target.evaluation_json?.rubric || target.evaluation_json?.expected_points);
                 score = (target.item_type === 'speaking_prompt' || spokenRepeat || freeTextResponse || target.evaluation_json?.mode === 'rubric' || selfAssessed) ? null : (correct ? 1 : 0);
-              } else if (itemKind === 'exam_question') { correct = gradeExamQuestion(legacyRow, b.response); score = correct ? 1 : 0; }
-              else { correct = gradeExerciseItem(legacyRow, b.response); score = correct ? 1 : 0; }
+              } else { correct = gradeExerciseItem(legacyRow, b.response); score = correct ? 1 : 0; }
               const attemptNumber = Number((await query('SELECT COUNT(*)::int AS count FROM learning_attempts WHERE user_id=? AND item_kind=? AND COALESCE(legacy_ref, item_id)=?', [x.id, itemKind, target?.id ?? legacyRow.id]))[0].count) + 1;
               const skillId = target?.item_type === 'free_text' ? (b.response.modality === 'spoken' ? 'parler' : 'ecrire') : null;
               const attempt = (await query('INSERT INTO learning_attempts(id,user_id,item_id,item_kind,legacy_ref,item_type,skill_id,revision,response_json,evaluation_json,score,duration_ms,correct,attempt_number,session_id,hint_used) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING *', [randomUUID(), x.id, target?.id ?? null, itemKind, legacyRow?.id ?? null, target?.item_type ?? null, skillId, target?.revision ?? 1, JSON.stringify(b.response), JSON.stringify({ correct, evaluator: target?.evaluation_json?.mode ?? itemKind }), score, b.duration_ms ?? null, correct, attemptNumber, b.session_id ?? null, Boolean(b.hint_used)]))[0];
@@ -839,8 +822,6 @@ async function main() {
             if (req.method === 'GET' && u.pathname.startsWith('/api/content/sections/')) return json(res, 200, await section(decodeURIComponent(u.pathname.split('/').pop())));
             if (req.method === 'GET' && u.pathname === '/api/content/topics') { const t = (u.searchParams.get('section') || 'A1').toUpperCase(); return json(res, 200, { section: t, topics: await query('SELECT * FROM learning_topics WHERE cefr_section=? ORDER BY category,title', [t]) }); }
             if (req.method === 'GET' && u.pathname === '/api/content/tv5-exercises') return json(res, 200, { section: u.searchParams.get('section') || 'all', exercises: await query('SELECT * FROM tv5_exercises WHERE ($1 IS NULL OR cefr_section=$1) ORDER BY cefr_section,title', [u.searchParams.get('section')?.toUpperCase() || null]) });
-            if (req.method === 'GET' && u.pathname === '/api/exam/questions') return json(res, 200, { section: u.searchParams.get('section') || 'A1', questions: await query("SELECT *,choices_json AS choices FROM exam_questions WHERE cefr_section=? AND review_status='published' ORDER BY external_id", [u.searchParams.get('section')?.toUpperCase() || 'A1']), sources: [] });
-            if (req.method === 'GET' && u.pathname === '/api/exam/past-questions') return json(res, 200, { questions: await query("SELECT *,choices_json AS choices FROM exam_questions WHERE review_status='published' ORDER BY cefr_section,external_id"), sources: [] });
             if (u.pathname === '/api/races' && req.method === 'POST') {
               const viewer = await user(req);
               if (!viewer) return json(res, 401, { error: 'Sign in to create a race.' });
