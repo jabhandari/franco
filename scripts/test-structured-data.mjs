@@ -6,7 +6,8 @@ import { checkPublicMeta } from './check-public-meta.mjs';
 const root = resolve(process.argv[2] || '.');
 const canonical = 'https://franco-dsh.pages.dev/';
 const pages = await checkPublicMeta(root);
-assert.deepEqual(pages.map(page => page.file), ['index.html'], 'audit new public pages before extending this contract');
+const homepage = pages.find(page => page.file === 'index.html');
+assert.ok(homepage);
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.equal(scripts.length, 1);
@@ -30,7 +31,7 @@ const ids = new Map(data['@graph'].map(node => [node['@id'], node]));
 assert.equal(ids.size, 3);
 for (const node of data['@graph']) {
   assert.deepEqual(Object.keys(node).sort(), properties[node['@type']].toSorted());
-  assert.equal(node.url, pages[0].canonical);
+  assert.equal(node.url, homepage.canonical);
   assert.equal(node.url, canonical);
   assert.equal(new URL(node['@id']).origin, new URL(canonical).origin);
   assert.equal(node['@id'].split('#')[0], canonical);

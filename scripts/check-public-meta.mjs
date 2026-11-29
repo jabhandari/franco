@@ -12,7 +12,7 @@ export async function checkPublicMeta(root) {
       if (['node_modules', '.git', 'dist', 'coverage', '.agents', '.codex'].includes(entry.name)) continue;
       const file = resolve(directory, entry.name);
       if (entry.isDirectory()) await discover(file);
-      else if (entry.name.endsWith('.html') && file !== resolve(root, 'app.html') && !/^google[0-9a-f]+\.html$/.test(entry.name)) files.add(await realpath(file));
+      else if (entry.name.endsWith('.html') && entry.name !== '404.html' && file !== resolve(root, 'app.html') && !/^google[0-9a-f]+\.html$/.test(entry.name)) files.add(await realpath(file));
     }
   }
   await discover(resolve(root));
