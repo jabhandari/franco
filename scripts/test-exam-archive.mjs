@@ -21,12 +21,12 @@ const hash = rows => createHash('md5').update(jsonbText(rows)).digest('hex');
 assert.equal(hash(archive.exam_questions), archive.questions_md5);
 assert.equal(hash(archive.learning_attempts), archive.attempts_md5);
 assert.equal(archive.exam_questions.length,48);
-assert.equal(archive.learning_attempts.length,53);
+assert.equal(archive.learning_attempts.length,59);
 const ids = new Set(archive.exam_questions.map(row => row.id));
 assert.equal(ids.size,48);
-assert.equal(new Set(archive.learning_attempts.map(row => row.id)).size,53);
+assert.equal(new Set(archive.learning_attempts.map(row => row.id)).size,59);
 for (const attempt of archive.learning_attempts) {
   assert.equal(attempt.item_kind,'exam_question');
   assert(ids.has(attempt.legacy_ref),`Missing question for attempt ${attempt.id}`);
 }
-console.log('Archive integrity: 48 questions, 53 attempts, matching export fingerprints and complete legacy references');
+console.log('Archive integrity: 48 questions, 59 attempts, matching export fingerprints and complete legacy references');

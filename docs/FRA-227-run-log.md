@@ -62,3 +62,44 @@ Screenshots use the real app at this working tree and a temporary base snapshot,
 | Practice, dark mobile | `/tmp/fra227-screenshots/before-practice-dark-mobile.png` | `/tmp/fra227-screenshots/practice-dark-mobile.png` |
 | Race lobby, light desktop | `/tmp/fra227-screenshots/before-race-lobby-light-desktop.png` | `/tmp/fra227-screenshots/race-lobby-light-desktop.png` |
 | Race lobby, dark desktop | `/tmp/fra227-screenshots/before-race-lobby-dark-desktop.png` | `/tmp/fra227-screenshots/race-lobby-dark-desktop.png` |
+
+## Archive re-export follow-up — 2026-11-29
+
+Verdict: APPROVED — local diff review found no P0/P1 findings.
+
+Not orchestrating: one sequential read-only export and verification task. Branch: `FRA-227/reexport-archive-fingerprints`. Actual starting HEAD: `1d99d29` (one existing question-generator commit after the brief's `bd891a9`); existing work was preserved. This follow-up changes only the archive, migration fingerprint literal, archive-test counts/output, and this run log. Local commit only; no push, PR, or merge.
+
+Production project: `mgmctqarqdrplprggddm`. Exact Postgres snapshot/export time: **2026-11-29 10:03:45.024635+00**. Supabase MCP `execute_sql` ran one SELECT returning complete rows, counts, timestamps and both fingerprints from the same statement snapshot. No database writes or production migration ran.
+
+| Table/filter | Rows | Postgres-computed MD5 |
+| --- | --- | --- |
+| `public.exam_questions` | 48 | `9ee37fcf3e86a32b8336798899b82cbc` |
+| `public.learning_attempts WHERE item_kind='exam_question'` | 59 | `c13d734bcc135513a22689b7ab9083c6` |
+
+Both fingerprints used the migration's exact expressions, evaluated inside Postgres:
+
+```sql
+SELECT md5(COALESCE(jsonb_agg(to_jsonb(q) ORDER BY id)::text, '[]')) FROM public.exam_questions q;
+SELECT md5(COALESCE(jsonb_agg(to_jsonb(a) ORDER BY id)::text, '[]')) FROM public.learning_attempts a WHERE item_kind='exam_question';
+```
+
+The questions table is unchanged: all 48 rows and its fingerprint match the Nov 15 export. All 53 previously archived attempts match their live rows; six new attempts were inserted into the ID-sorted archive. Every original row line was retained verbatim, with no history removed or overwritten. The manifest now records this snapshot time, counts and hashes. The unchanged questions hash remains in the migration; only the attempts hash literal differs. No other migration text changed. The integrity test now expects 59 attempts and still verifies both fingerprints, unique IDs and complete legacy references.
+
+Final verification used pinned Node **22.12.0**, downloaded under `/tmp` (nvm unavailable). Commands had no output pipes; exit codes below are the actual process results.
+
+| Check | Exit | Result |
+| --- | --- | --- |
+| `npm ci --onnxruntime-node-install-cuda=skip` | 0 | Locked dependencies installed; optional CUDA disabled after upstream download 404 |
+| `node scripts/test-exam-archive.mjs` | 0 | 48 questions, 59 attempts; fingerprints and references match |
+| `node scripts/test-exam-retirement.mjs` | 0 | Disposable local PostgreSQL 17 on `127.0.0.1:55432`; guards, rollback, removal, retained history and restart pass |
+| `npm run lint:ui` | 0 | UI boundary passes |
+| `npm run typecheck` | 0 | TypeScript passes |
+| `npm test` | 0 | Full pretest/test/posttest chain passes |
+| `npm run build` | 0 | Production build and postbuild checks pass |
+| `git diff --check` | 0 | No whitespace errors |
+
+Initial attempts exposed missing dependencies, tsx socket restrictions, and absent local PostgreSQL. Tests/build passed after dependency installation and local socket access. PostgreSQL was installed only under `/tmp`, run under the existing unprivileged `nobody` account; an initial integration attempt exhausted the 512 MB temporary filesystem. Removing this run's download cache freed space, and the unchanged integration test then passed. Production was never used for integration tests.
+
+Code-review checklist: acceptance criteria checked against the starting commit; all original archive records preserved, live export fully represented and ID-sorted; manifest and migration hashes agree; migration diff is one hash literal only; test counts agree. FRA-21 lint passes; FRA-16, presenters, frontend TypeScript changes and screenshots are inapplicable because there are no UI/runtime code changes. Auth/API scopes, data flows and dependencies in the repository are unchanged. All four gates were run and passed. No content import, publish, sync or seed operation ran; no API-key model billing or paid service was used.
+
+**Deploy timing:** legacy exam practice can still write new attempts. This archive certifies the exact snapshot above; any subsequent attempt can invalidate the migration guard again. The orchestrator should merge and deploy promptly with legacy writers stopped as required by the existing migration comment. No guard was bypassed.
