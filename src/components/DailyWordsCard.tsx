@@ -3,7 +3,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { useApiResource } from '../hooks/useApi.js';
 import type { DailyWordsResponse } from '../api/client.js';
 import { dailyWordsPath, wordsTeaser } from '../presenters/daily-words.presenter.js';
-import { Box, Text } from './ui';
+import { Box, Text, CardSkeleton, RequestStatus } from './ui';
 
 // FRA-155: the Home entry point for Words of the Day — one compact,
 // whole-card-clickable teaser. The words and practice live on the words
@@ -11,11 +11,15 @@ import { Box, Text } from './ui';
 // today's headline and progress. Renders nothing when logged out or
 // when the bank is empty.
 export function DailyWordsCard({ token, onOpen }: { token?: string | null; onOpen: () => void }) {
-  const { data } = useApiResource<DailyWordsResponse>(dailyWordsPath(), token);
-  if (!token || !data || !Array.isArray(data.words) || !data.words.length) return null;
+  const resource = useApiResource<DailyWordsResponse>(dailyWordsPath(), token);
+  const {data}=resource;
+  if (!token) return null;
+  if(resource.loading) return <><RequestStatus {...resource} onRetry={resource.retry}/><CardSkeleton kind="words" label="Loading daily words…"/></>;
+  if(resource.error && !data) return <RequestStatus {...resource} onRetry={resource.retry}/>;
+  if (!data || !Array.isArray(data.words) || !data.words.length) return null;
   const teaser = wordsTeaser(data);
   return (
-    <Box as="button" type="button" className="daily-words-teaser" onClick={onOpen}>
+    <><RequestStatus {...resource} onRetry={resource.retry}/><Box as="button" type="button" className="daily-words-teaser" onClick={onOpen}>
       <Box className="daily-words-teaser-copy">
         <Text as="span" className="home-kicker">{teaser.kicker}</Text>
         <Text as="span" className="daily-words-teaser-title">{teaser.title}</Text>
@@ -25,6 +29,6 @@ export function DailyWordsCard({ token, onOpen }: { token?: string | null; onOpe
         <Text as="span" className="daily-words-teaser-progress">{teaser.progressLabel}</Text>
         {teaser.done ? <Check size={20} aria-hidden="true" /> : <ArrowRight size={20} aria-hidden="true" />}
       </Box>
-    </Box>
+    </Box></>
   );
 }

@@ -109,3 +109,22 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 | `OptionList` | `options` (`{key,label}[]`), `selectedKey`, `answered`, `correct`, `disabled`, `onSelect` | `div.mcq-options` |
 | `AnswerForm` | `rows`, `value`, `onChange`, `placeholder`, `disabled`, `submitDisabled`, `hideSubmit`, `submitLabel`, `submitting`, `submittingLabel`, `onSubmit` | `form` + `Textarea` + submit `Button` |
 | `ReportButton` | `itemId`, `token` | Report-a-problem toggle + form |
+
+## Request and loading states
+
+Use `PageSkeleton` (`layout`: cards/list/profile, `count`) for a known page
+shape and `CardSkeleton` for a known card on cold load. Both accept a loading
+`label`, reserve space, hide decorative shapes, and expose `aria-busy`.
+Keep the labeled spinner for unknown composition and boot.
+
+`useApiResource` exposes idle/loading/success-empty/success-data/refreshing/error,
+`retry`/`refetch`, optional initial data for cached parent snapshots, and `slow` after ten seconds. Requests time out after thirty
+seconds; stale responses are ignored. Data survives refresh failure; changing
+credentials clears it. `RequestStatus` announces updating, slow requests or
+errors and offers keyboard-focusable Retry. Keep existing content mounted
+during refresh. Use `ActionStatus` for short saving actions and disable only
+the affected controls. Skeletons are static; reduced motion removes transitions
+and smooth scrolling.
+
+`LearnTopic.progressState` hides completion counters when progress is pending or
+unavailable; an unverified progress request must never read as zero completed.

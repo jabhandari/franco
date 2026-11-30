@@ -3794,3 +3794,52 @@ html:not([data-theme="light"]) .review-studio .text-button:not(:disabled) { colo
 .review-fix-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .review-fix-comparison pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 @media (max-width: 680px) { .review-fix-comparison { grid-template-columns: minmax(0, 1fr); } }
+
+/* Reserved loading geometry is shared across themes; shapes are decorative. */
+.loading-page { width: 100%; }
+.loading-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.loading-page-list .loading-grid { grid-template-columns: minmax(0, 1fr); }
+.loading-card { min-height: 230px; padding: 24px; border: 1px solid var(--color-border); border-radius: 20px; }
+.loading-shapes { display: grid; gap: 22px; }
+.loading-shapes span { display: block; height: 18px; border-radius: 6px; background: currentColor; opacity: .12; }
+.loading-shapes span:first-child { width: 28%; height: 44px; }
+.loading-shapes span:nth-child(2) { width: 65%; height: 26px; }
+.loading-shapes span:last-child { width: 45%; }
+.request-status:has(p:empty) { display: none; }
+.request-status { margin-block: 12px; }
+.request-status p { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .loading-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+.loading-page-recommendations .loading-grid, .loading-page-levels .loading-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.loading-page-skills .loading-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.loading-page-topics .loading-grid { grid-template-columns: minmax(0,1fr); }
+.loading-page-topics .loading-card { min-height: 170px; }
+.loading-card-words { min-height: 112px; }
+.loading-card-words .loading-shapes { gap: 10px; }
+.loading-card-words .loading-shapes span { height: 12px; }
+.loading-card-words .loading-shapes span:first-child { height: 18px; }
+@media (max-width:1100px) { .loading-page-skills .loading-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) { .loading-page-recommendations .loading-grid,.loading-page-levels .loading-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .loading-page-recommendations .loading-grid,.loading-page-levels .loading-grid,.loading-page-skills .loading-grid { grid-template-columns:minmax(0,1fr); } }
+.home-streak { width:185px; flex:0 0 185px; position:relative; z-index:1; }
+.loading-card-streak { min-height:180px; }
+.loading-page-profile .loading-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.loading-page-profile .loading-card { min-height:95px; padding:14px; }
+.loading-page-profile .loading-shapes { gap:14px; }
+.loading-page-profile .loading-shapes span:first-child { height:24px; }
+.loading-page-profile .loading-shapes span:nth-child(2) { width:80%; height:12px; }
+.loading-page-profile .loading-shapes span:nth-child(n+3) { display:none; }
+.home-continue .loading-card-lesson { min-height:160px; padding:0; border:0; }
+.mcq-options button[aria-pressed="true"] { outline:2px solid var(--color-accent); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) {
+  :is(.home-page,.practice-page,.learn-topics-page,.learn-lesson-page,.profile-page) button:hover { transform:none !important; }
+}
+@media (max-width:650px) { .home-streak { width:100%; flex-basis:auto; } }
+.loading-label { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+/* Failed playback still keeps its local recording and fits narrow screens. */
+.recording-playback { min-width:0; flex-wrap:wrap; }
+.recording-playback input[type="range"] { width:0; }
+.recording-playback-error { flex-basis:100%; overflow-wrap:anywhere; }

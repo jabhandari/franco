@@ -1,53 +1,12 @@
 import React from 'react';
+import { RequestStatus, ActionStatus } from '../components/ui';
 import { ClipboardCheck } from 'lucide-react';
 import { apiPost } from '../api/client.js';
 import { getErrorMessage } from '../presenters/format.presenter.js';
 import { shuffle } from '../presenters/collections.presenter.js';
 import { levelGuides } from '../components/concepts';
 import { formatLevelWithClb } from '../presenters/levels.presenter.js';
-import { Box as BoxJsx, ErrorMessage as ErrorMessageJsx, ExerciseShell as ExerciseShellJsx, Page as PageJsx, PageHeader as PageHeaderJsx, Text as TextJsx } from '../components/ui';
-
-// FRA-66 interim bridge: src/components/ui/ is still .jsx (typed by FRA-63),
-// so these imports carry no prop types. Each is pinned to the minimal prop
-// subset this view passes via an explicit annotation (no `as`) so JSX is
-// checked against real props instead of the inferred ones.
-// Justification: proper component typing is impossible until FRA-63 ships
-// real prop types for src/components/ui — delete this block then. Box's
-// props vary too widely for a minimal interface, so it bridges on the
-// per-view prop subset only.
-type BoxProps = {
-  as?: string;
-  className?: string;
-  onClick?: () => void;
-  children?: React.ReactNode;
-};
-type ErrorMessageProps = {
-  message?: string;
-};
-type ExerciseShellProps = {
-  eyebrow?: string;
-  children?: React.ReactNode;
-};
-type PageProps = {
-  children?: React.ReactNode;
-};
-type PageHeaderProps = {
-  eyebrow?: string;
-  title?: React.ReactNode;
-  lede?: string;
-};
-type TextProps = {
-  as?: string;
-  variant?: string;
-  size?: string;
-  children?: React.ReactNode;
-};
-const Box: React.ComponentType<BoxProps> = BoxJsx;
-const ErrorMessage: React.ComponentType<ErrorMessageProps> = ErrorMessageJsx;
-const ExerciseShell: React.ComponentType<ExerciseShellProps> = ExerciseShellJsx;
-const Page: React.ComponentType<PageProps> = PageJsx;
-const PageHeader: React.ComponentType<PageHeaderProps> = PageHeaderJsx;
-const Text: React.ComponentType<TextProps> = TextJsx;
+import { Box, ExerciseShell, Page, PageHeader, Text } from '../components/ui';
 
 // --- Local types (FRA-66; for FRA-68: centralize into shared API types) ---
 
@@ -115,27 +74,33 @@ export function Placement({ token, onPlaced }: PlacementProps) {
   const [result, setResult] = React.useState<PlacementResult | null>(null);
   const [error, setError] = React.useState('');
 
+  const [saving,setSaving]=React.useState(false);
+  const [slow,setSlow]=React.useState(false);
+  const savingRef=React.useRef(false);
   const question = QUESTIONS[index];
 
   async function choose(key: string) {
-    if (result) return;
+    if (result || savingRef.current || answers.length===QUESTIONS.length) return;
     const next = [...answers, key];
     setAnswers(next);
     if (next.length < QUESTIONS.length) {
       setIndex(index + 1);
       return;
     }
-    const score = QUESTIONS.filter((q, i) => next[i] === q.answer).length;
-    const level = levelForScore(score);
+    await submit(next);
+  }
+  async function submit(next:string[]) {
+    if(savingRef.current)return;
+    savingRef.current=true;setSaving(true);setError('');setSlow(false);
+    const slowTimer=setTimeout(()=>setSlow(true),10000);
+    let timeout:ReturnType<typeof setTimeout>|undefined;
+    const score=QUESTIONS.filter((q,i)=>next[i]===q.answer).length;
+    const level=levelForScore(score);
     try {
-      const res: PlacementResponse = await apiPost('/api/me/placement', { level }, token);
-      setResult({ score, level, placementStatus: res.placement_status });
-      onPlaced?.();
-    } catch (e) {
-      // getErrorMessage is the null-safe normalizer for caught values —
-      // the catch parameter stays unannotated per the type-boundary rule.
-      setError(getErrorMessage(e));
-    }
+      const res=await Promise.race([apiPost<PlacementResponse>('/api/me/placement',{level},token),new Promise<PlacementResponse>((resolve,reject)=>{timeout=setTimeout(()=>reject(new Error('This is taking too long. Your answers are saved here; please retry.')),30000);})]);
+      setResult({score,level,placementStatus:res.placement_status});onPlaced?.();
+    } catch(e) {setError(e instanceof Error ? getErrorMessage(e) : 'Could not save your result. Please retry.');}
+    finally {clearTimeout(slowTimer);clearTimeout(timeout);savingRef.current=false;setSaving(false);setSlow(false);}
   }
 
   if (result) {
@@ -171,13 +136,13 @@ export function Placement({ token, onPlaced }: PlacementProps) {
         <Text as="h2">{question.prompt}</Text>
         <Box className="mcq-options">
           {options[index].map((option) => (
-            <Box as="button" key={option.key} onClick={() => choose(option.key)}>
-              {option.key}. {option.text}
+            <Box as="button" key={option.key} disabled={saving || answers.length===QUESTIONS.length} aria-pressed={answers[index]===option.key} onClick={() => choose(option.key)}>
+              {option.key}. {option.text}{answers[index]===option.key && <Text as="span"> · Selected</Text>}
             </Box>
           ))}
         </Box>
       </ExerciseShell>
-      {error && <ErrorMessage message={error} />}
+      <RequestStatus slow={slow} error={error} onRetry={()=>void submit(answers)}/>{saving && <ActionStatus label="Saving result…"/>}
       <Text variant="muted" size="sm"><ClipboardCheck size={14} aria-hidden="true" /> Your result sets your starting level — nothing is graded here.</Text>
     </Page>
   );

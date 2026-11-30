@@ -3,14 +3,14 @@ import { ArrowRight, BookOpen, Bookmark, Calendar, Check, ChevronDown, ChevronRi
 import type { LucideIcon } from 'lucide-react';
 import type { LearnTopicCard, CefrLevel } from '../../types';
 const ICONS:Record<string,LucideIcon>={BookOpen,Bookmark,Calendar,CircleUserRound,CircleMinus,Clock,Coffee,Copy,Heart,HelpCircle,ListOrdered,MapPin,MessageCircle,Palette,Tag,Users,Zap};
-export function LearnTopic({card,index,expanded,onToggle,onOpen}:{key?:React.Key;card:LearnTopicCard;index:number;expanded:boolean;onToggle:()=>void;onOpen:(id:string)=>void}) {
+export function LearnTopic({card,index,expanded,onToggle,onOpen,progressState='ready'}:{progressState?:'ready'|'pending'|'unavailable';key?:React.Key;card:LearnTopicCard;index:number;expanded:boolean;onToggle:()=>void;onOpen:(id:string)=>void}) {
  const paint:React.CSSProperties & {'--topic-colour':string}={'--topic-colour':card.colour};
  const Icon=ICONS[card.icon] ?? BookOpen;const region=`subtopics-${card.topicId}`;
  return <article className="learn-topic" style={paint} id={`topic-${card.slug}`}>
   <button className="learn-topic-art" id={`toggle-${card.slug}`} type="button" aria-expanded={expanded} aria-controls={region} onClick={onToggle}>
    <span className="learn-topic-medallion"><Icon size={28}/></span><span className="learn-topic-heading"><small>TOPIC {index+1}</small><strong>{card.title}</strong></span><span className="learn-lesson-count">{card.subtopicCount} lessons</span><span className="learn-topic-description">{card.description}</span>
   </button>
-  <div className="learn-topic-body"><div className="learn-topic-progress"><progress max={card.subtopicCount || 1} value={card.doneCount} aria-label={`${card.title} completion`}/><span>{card.state==='completed'?'All done':`${card.doneCount} of ${card.subtopicCount} done`}</span></div>
+  <div className="learn-topic-body"><div className="learn-topic-progress">{progressState==='ready' ? <><progress max={card.subtopicCount || 1} value={card.doneCount} aria-label={`${card.title} completion`}/><span>{card.state==='completed'?'All done':`${card.doneCount} of ${card.subtopicCount} done`}</span></> : <span>{progressState==='pending'?'Progress loading…':'Progress unavailable'}</span>}</div>
    {expanded && <div id={region} role="region" aria-label={`${card.title} lessons`}>{card.subtopics.map((s,i)=><button type="button" className="learn-subtopic" key={s.subtopicId} aria-label={`Open lesson: ${s.title}`} onClick={()=>onOpen(s.subtopicId)}><span className={`learn-subtopic-number ${s.state==='completed'?'is-done':''}`}>{s.state==='completed'?<Check size={19}/>:i+1}</span><strong>{s.title}</strong><span className={`learn-subtopic-state ${s.state}`}>{s.state==='completed'?'✓ Done':s.state==='in_progress'?'In progress':''}</span><ChevronRight size={18}/></button>)}</div>}
    <button className="learn-topic-toggle" tabIndex={-1} type="button" aria-expanded={expanded} aria-controls={region} onClick={onToggle}>{expanded?'Hide lessons':'See the lessons'}{expanded?<ChevronUp size={18}/>:<ChevronDown size={18}/>}</button>
   </div>

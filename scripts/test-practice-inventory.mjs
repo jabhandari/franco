@@ -60,6 +60,18 @@ try {
   assert.equal(inventory.error, 'Inventory unavailable');
   assert.equal(inventory.total, 0);
   assert.equal(inventory.loading, false);
+  fail=false;
+  await act(async()=>inventory.retry());
+  assert.equal(inventory.items[0].id,'reading-0','Initial failure can be retried');
+  fail=true;
+  await act(async()=>inventory.goToPage(1));
+  assert.equal(inventory.items[0].id,'reading-0','Failed pagination retains current exercise data');
+  assert.equal(inventory.page,0);
+  assert.equal(inventory.pageError,'Inventory unavailable');
+  fail=false;
+  await act(async()=>inventory.retryPage());
+  assert.equal(inventory.page,1,'Retry targets the failed page');
+  assert.equal(inventory.items[0].id,'reading-40');
   console.log('Practice inventory: content-only requests, counts, pagination, filters and error handling passed');
 } finally {
   await act(async () => root.unmount());

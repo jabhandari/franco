@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loading state verification</title><body><main class="main-content" id="root"></main><script type="module">
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {ThemeProvider} from 'next-themes';
+import {Home} from '/src/views/Home.tsx';
+import {Learn} from '/src/views/Learn.tsx';
+import {Practice} from '/src/views/Practice.tsx';
+import {Profile} from '/src/views/Profile.tsx';
+import {Placement} from '/src/views/Placement.tsx';
+import '/src/styles.css';
+const user={id:'fixture',name:'Camille Martin',first_name:'Camille',last_name:'Martin',email:'camille@example.test'};
+const learner={user,profile:{current_level:'A1',placement_status:'complete',dialect_variant:'both'},progress:[],skill_progress:['lire','ecrire','parler','ecouter'].map(skill=>({skill,level:'A1',exercises_done:2,exercises_correct:1,exercises_total:80})),mistakes:[],attempts:[]};
+const concepts={concepts:[{id:'fixture',slug:'salutations',title:'Bonjour et bienvenue',description:'Meet people and introduce yourself in French.',concept_type:'topic',level_code:'A1',metadata:{subtopics:[{subtopic_id:'greetings',title:'Saying hello'}],lesson:{topic_id:'A1-01'}},prerequisites:[]}]};
+const word={id:'bonjour',word:'bonjour',part_of_speech:'interjection'};
+const payload=path=>path.includes('/speech/status')?{available:true,max_seconds:60}:path.includes('/streak')?{currentStreak:2,longestStreak:3,activeDays:5,totalAttempts:10,today:'2026-11-29',days:[]}:path.includes('session-plan')?{reviewsDue:2,queue:[],section:'A1'}:path.includes('lesson-position')?{lesson:null}:path.includes('/words/')?{words:[word],level:'A1',total_questions:10,answered_count:0,completed:false}:path.includes('/concepts')?concepts:path.includes('/learn/progress')?{level:'A1',subtopics:[]}:path.includes('/items')?{items:[{id:'write',type:'free_text',level:'A1',title:'Introduce yourself',prompt:'Présentez-vous en français.',item_kind:'content_item',response:{},evaluation:{mode:'manual'}}],total:81}:path.includes('/placement')?{placement_status:'complete'}:path.includes('/profile')?{user}:learner;
+const audioContext=new AudioContext();
+const destination=audioContext.createMediaStreamDestination();
+const oscillator=audioContext.createOscillator();oscillator.connect(destination);oscillator.start();
+navigator.mediaDevices.getUserMedia=async()=>{await audioContext.resume();return destination.stream.clone();};
+window.mode='hold';window.waiting=[];window.posts=[];
+window.fetch=async(url,options={})=>{
+ const path=String(url);if(options.method==='POST')window.posts.push({path,body:JSON.parse(options.body)});
+ if(window.mode==='hold')await new Promise(resolve=>window.waiting.push(resolve));
+ if(window.mode==='fail')return new Response(JSON.stringify({error:'Connection interrupted. Please retry.'}),{status:503});
+ const data=window.mode==='empty'?(path.includes('/concepts')?{concepts:[]}:path.includes('/items')?{items:[],total:0}:payload(path)):payload(path);
+ return new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}});
+};
+window.release=mode=>{window.mode=mode;window.waiting.splice(0).forEach(resolve=>resolve());};
+const root=createRoot(document.getElementById('root'));
+const noop=()=>{};
+window.renderView=(name,cached=false)=>{
+ const shared={token:'fixture',user,userData:cached?learner:null,streak:null};
+ const props={...shared,onStart:noop,onPlacement:noop,onContinue:noop,onLesson:noop,onExplore:noop,onConversation:noop,onPuzzles:noop,onWords:noop,onPractice:noop,onLogout:noop,onRoadmap:noop};
+ const View={Home,Learn,Practice,Profile,Placement}[name];
+ root.render(React.createElement(ThemeProvider,{attribute:'data-theme',forcedTheme:window.theme||'light'},React.createElement(View,{...props,key:name+Math.random()})));
+};
+window.ready=true;
+</script></body></html>

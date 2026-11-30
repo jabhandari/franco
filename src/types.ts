@@ -249,3 +249,15 @@ export type FixProposal = {
 };
 export type FixDiffValue = string | number | boolean | null | FixDiffValue[] | { [key: string]: FixDiffValue };
 export type FixDiff = { field: string; before: FixDiffValue; after: FixDiffValue };
+
+/** Shared request lifecycle. Refresh failures keep the last accepted data. */
+export type ApiResourceState<T> = {
+  data: T | null;
+  status: 'idle' | 'loading' | 'success-empty' | 'success-data' | 'refreshing' | 'error';
+  loading: boolean;
+  refreshing: boolean;
+  error: string;
+  slow: boolean;
+  retry: () => void;
+  refetch: () => void;
+};

@@ -1,3 +1,5 @@
+import { streakPath } from '../presenters/streak.presenter';
+import { useApiResource } from '../hooks/useApi';
 import { DialectPicker } from '../components/ui';
 import type { DialectVariant } from '../types';
 import React from 'react';
@@ -10,7 +12,7 @@ import type { SkillId } from '../types';
 import { apiPost, type UpdateProfileResponse } from '../api/client.js';
 import type { UserPayload } from '../types';
 import { getErrorMessage } from '../presenters/format.presenter.js';
-import { Box, Button, CheckRow, ErrorMessage, Field, Text, TextInput, StreakHeatmap, ProgressRing } from '../components/ui';
+import { Box, Button, PageSkeleton, CardSkeleton, RequestStatus, ActionStatus, CheckRow, ErrorMessage, Field, Text, TextInput, StreakHeatmap, ProgressRing } from '../components/ui';
 
 export type ProfileProps = {
   token: string | null;
@@ -25,11 +27,11 @@ export type ProfileProps = {
 
 // FRA-56: profile page — shows the signed-in user's email (read-only) and
 // lets them edit the first/last name collected at signup.
-export function Profile({ token, user, userData, streak, onSaved, onLogout, onRoadmap }: ProfileProps) {
+export function Profile({ token, user, userData, streak:initialStreak, onSaved, onLogout, onRoadmap }: ProfileProps) {
   const [firstName, setFirstName] = React.useState(user?.first_name || '');
   const [lastName, setLastName] = React.useState(user?.last_name || '');
   const [variant, setVariant] = React.useState<DialectVariant>('both');
-  React.useEffect(() => { if (userData?.profile) setVariant(userData.profile.dialect_variant || 'both'); }, [userData?.profile?.dialect_variant]);
+  const dialectEdited=React.useRef(false);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState('');
   const [saved, setSaved] = React.useState(false);
@@ -37,7 +39,11 @@ export function Profile({ token, user, userData, streak, onSaved, onLogout, onRo
   // No notification-preferences API exists yet. These are session-only controls.
   const [reminder, setReminder] = React.useState(false);
   const [emailUpdates, setEmailUpdates] = React.useState(false);
-  const learner=userData && 'skill_progress' in userData ? userData : null;
+  const streakResource=useApiResource<StreakResponse>(streakPath(),token,initialStreak);
+  const streak=streakResource.data;
+  const resource=useApiResource<MeResponse>('/api/me',token,userData && 'skill_progress' in userData ? userData : null);
+  const learner=resource.data || (userData && 'skill_progress' in userData ? userData : null);
+  React.useEffect(()=>{if(!dialectEdited.current && learner?.profile)setVariant(learner.profile.dialect_variant || 'both');},[learner?.profile?.dialect_variant]);
   const level = learner?.profile?.current_level;
   const clb = clbForCefr(level);
   const skills: { id: SkillId; label: string }[] = [{id:'lire',label:'Lire'},{id:'ecouter',label:'Écouter'},{id:'ecrire',label:'Écrire'},{id:'parler',label:'Parler'}];
@@ -79,7 +85,7 @@ export function Profile({ token, user, userData, streak, onSaved, onLogout, onRo
       <Box className="profile-header">
         <Box className="profile-avatar" aria-hidden="true">{Array.from(user?.name.trim() || 'F')[0].toUpperCase()}</Box>
         <Box><Text as="h1">{user?.name || 'Your profile'}</Text><Text>{user?.email}</Text>
-          <Text className="profile-facts">{!learner ? 'Loading your learning profile…' : `${level ? `Level ${level}${clb ? ` · CLB ${clb}` : ''}` : 'Not placed yet'} · ${learner.profile?.placement_status === 'complete' ? 'Placement complete' : 'Placement pending'}`}</Text>
+          <Text className="profile-facts">{!learner ? (resource.loading ? 'Loading your learning profile…' : 'Learning profile unavailable') : `${level ? `Level ${level}${clb ? ` · CLB ${clb}` : ''}` : 'Not placed yet'} · ${learner.profile?.placement_status === 'complete' ? 'Placement complete' : 'Placement pending'}`}</Text>
         </Box>
       </Box>
       <Box className="profile-columns">
@@ -92,9 +98,9 @@ export function Profile({ token, user, userData, streak, onSaved, onLogout, onRo
                 <Field label="First name"><TextInput name="first_name" value={firstName} onChange={event => {setFirstName(event.target.value);setSaved(false);}} autoComplete="given-name" required /></Field>
                 <Field label="Last name"><TextInput name="last_name" value={lastName} onChange={event => {setLastName(event.target.value);setSaved(false);}} autoComplete="family-name" required /></Field>
               </Box>
-              <DialectPicker value={variant} onChange={value => { setVariant(value); setSaved(false); }} disabled={saving || !learner}/>
+              <DialectPicker value={variant} onChange={value => { dialectEdited.current=true; setVariant(value); setSaved(false); }} disabled={saving || !learner}/>
               {error && <ErrorMessage message={error} />}
-              <Box className="profile-save"><Button variant="primary" type="submit" disabled={saving || !learner}>{saving ? 'Saving…' : 'Save changes'}</Button><Box as="span" role="status">{saved && !error ? 'Saved' : ''}</Box></Box>
+              <Box className="profile-save"><Button variant="primary" type="submit" disabled={saving || !learner}>{saving ? <ActionStatus label="Saving…"/> : 'Save changes'}</Button><Box as="span" role="status">{saved && !error ? 'Saved' : ''}</Box></Box>
             </Box>
           </Box>
           <Box as="section" aria-label="Settings" className="profile-settings">
@@ -113,7 +119,7 @@ export function Profile({ token, user, userData, streak, onSaved, onLogout, onRo
         </Box>
         <Box as="section" aria-label="Your progress" className="profile-progress">
           <Text as="h2" className="profile-section-title">Your progress</Text>
-          {!learner && <Text variant="muted">Loading progress…</Text>}
+          <RequestStatus label="Learning progress" {...resource} onRetry={resource.retry}/>{!learner && resource.loading && <PageSkeleton label="Loading progress…" layout="profile" count={6}/>}
           {learner && <Box className="profile-stats">
             <Box><Text as="strong">{streak ? <><Flame size={18} aria-hidden="true" /> {streak.currentStreak}</> : '—'}</Text><Text>Day streak · best {streak?.longestStreak ?? '—'}</Text></Box>
             <Box><Text as="strong">{completed}</Text><Text>Lessons completed</Text></Box>
@@ -121,8 +127,8 @@ export function Profile({ token, user, userData, streak, onSaved, onLogout, onRo
             <Box><Text as="strong">{done ? `${Math.round(correct / done * 100)}%` : '—'}</Text><Text>Accuracy</Text></Box>
             <Box><Text as="strong">{streak?.activeDays ?? '—'}</Text><Text>Active days</Text></Box>
           </Box>}
-          <Text as="h3" className="profile-section-title">Activity · last 16 weeks</Text>
-          {streak?.today ? <Box className="profile-heatmap"><StreakHeatmap days={streak.days} today={streak.today} weeks={16} /><Text className="profile-activity-summary">Any day with an exercise counts toward your streak.</Text></Box> : <Text variant="muted">Activity is currently unavailable.</Text>}
+          <RequestStatus label="Activity" {...streakResource} onRetry={streakResource.retry}/><Text as="h3" className="profile-section-title">Activity · last 16 weeks</Text>
+          {!streak && streakResource.loading ? <CardSkeleton kind="activity" label="Loading activity…"/> : streak?.today ? <Box className="profile-heatmap"><StreakHeatmap days={streak.days} today={streak.today} weeks={16} /><Text className="profile-activity-summary">Any day with an exercise counts toward your streak.</Text></Box> : <Text variant="muted">Activity is currently unavailable.</Text>}
           <Text as="h3" className="profile-section-title">Skills</Text>
           <Box className="profile-skills">{skills.map(skill => {
             const progress = skillCompletion(learner?.skill_progress || [], skill.id);
