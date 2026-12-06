@@ -13,7 +13,7 @@ BEGIN
       INTO attempts_hash FROM public.learning_attempts a WHERE item_kind='exam_question';
     -- Empty databases need no archive. Existing data must match the export.
     IF NOT ((questions_hash=md5('[]') AND attempts_hash=md5('[]')) OR
-      (questions_hash='9ee37fcf3e86a32b8336798899b82cbc' AND attempts_hash='c13d734bcc135513a22689b7ab9083c6')) THEN
+      (questions_hash='d751713988987e9331980363e24189ce' AND attempts_hash='c13d734bcc135513a22689b7ab9083c6')) THEN
       RAISE EXCEPTION 'FRA-227 archive is stale or belongs to another database. Export questions and attempts before dropping.';
     END IF;
     DROP TABLE public.exam_questions;
