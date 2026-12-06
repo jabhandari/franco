@@ -218,7 +218,7 @@ ALTER TABLE public.learner_lesson_positions ENABLE ROW LEVEL SECURITY;
   await pool.query(await readFile(new URL('../supabase/migrations/20261115192822_review_studio_actions.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261115205154_agent_fix_proposals.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261029020000_ai_reviewer_claims.sql', import.meta.url), 'utf8'));
-  for (const [variable, name] of [['CONTENT_AI_REVIEW_KEY_MUSE', 'muse-ai-review'], ['CONTENT_AI_REVIEW_KEY_CODEX', 'codex-ai-review']]) {
+  for (const [variable, name] of [['CONTENT_AI_REVIEW_KEY_MUSE', 'muse-ai-review'], ['CONTENT_AI_REVIEW_KEY_CODEX', 'codex-ai-review'], ['CONTENT_AI_REVIEW_KEY_CLAUDE', 'claude-ai-review']]) {
     if (!process.env[variable]) continue;
     const hash = createHash('sha256').update(process.env[variable]).digest('hex');
     await query('INSERT INTO content_api_keys(id,key_hash,name,scopes) VALUES(?,?,?,?) ON CONFLICT(key_hash) DO NOTHING',
