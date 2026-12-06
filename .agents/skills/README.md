@@ -1,6 +1,6 @@
 # Franco workspace skills — routing policy
 
-Skills live in `.agents/skills/` inside this repo. Codex auto-discovers them on clone — there is no install step for anyone working in this repo. (Personal/global skills, if ever needed, are distributed separately via `npx skills add <repo>` or a repo `install.sh` — not pip; skills are markdown plus optional scripts, not Python packages.)
+Skills live in `.agents/skills/` inside this repo. Claude discovers them through the committed `.claude/skills/` symlinks, which point at the same directories — there is no install step for anyone working in this repo. (Personal/global skills, if ever needed, are distributed separately via `npx skills add <repo>` or a repo `install.sh` — not pip; skills are markdown plus optional scripts, not Python packages.)
 
 ## Which skill when
 

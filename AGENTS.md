@@ -56,21 +56,29 @@ earn its tokens by parallelism or by tier savings, or it shouldn't happen.
    tier; promote a node only when its acceptance criteria demand it
    (ambiguous requirements, cross-file reasoning, review/judgment work).
 
-   | Task class | Examples | Tier | Effort |
+   | Task class | Examples | Tier | Model |
    | --- | --- | --- | --- |
-   | Mechanical | renames, formatting, scaffolding, boilerplate, find-and-replace, file moves | economy (smallest available) | low |
-   | Standard implementation | a ticket node with clear acceptance criteria, tests to write against a known pattern, docs | standard (mid-tier) | medium |
-   | Judgment / integration | cross-file refactors, architecture choices, code review, debugging unknown failures, final verification | frontier (strongest available) | high |
+   | Mechanical | renames, formatting, scaffolding, boilerplate, find-and-replace, file moves | economy (smallest available) | claude-haiku-5-5 |
+   | Standard implementation | a ticket node with clear acceptance criteria, tests to write against a known pattern, docs | standard (mid-tier) | claude-sonnet-5-5 |
+   | Judgment / integration | cross-file refactors, architecture choices, code review, debugging unknown failures, final verification | frontier (strongest available) | claude-opus-5-5 |
 
-   Resolve `<model>` for each tier from the local `codex` configuration
-   at dispatch time — model IDs change; this table pins classes and
-   effort, not product names.
-4. **Dispatch headlessly**, one `codex exec` per node, in dependency
-   order; independent nodes may run in parallel:
+   Resolve `<model>` for each tier from the table above. Model IDs
+   change; re-check the current IDs at dispatch time — this table pins
+   classes, not product names. There is no reasoning-effort flag:
+   effort is set by model choice only.
+4. **Dispatch headlessly**, one `claude -p` per node, in dependency
+   order; independent nodes may run in parallel (`claude -p` has no
+   output-file flag — capture stdout with shell redirection):
 
    ```
-   codex exec -m <model> -c model_reasoning_effort=<effort> --sandbox workspace-write -o <node-output-file> "<brief>"
+   claude -p --model <model> --permission-mode acceptEdits --allowedTools "Bash(npm run lint:ui *),Bash(npm run typecheck *),Bash(npm test *),Bash(npm run build *),Bash(git status *),Bash(git diff *)" --output-format json "<brief>" > <node-output-file>
    ```
+
+   The `--allowedTools` entry is required, not optional: under
+   `acceptEdits`, shell commands other than the read-only set still need
+   an explicit allow rule, so without it a worker cannot run the repo
+   checks in step 5 unattended. Keep the list scoped to the checks and
+   the read-only git commands above — workers never commit or push.
 
    The brief repeats the goal, scope, acceptance criteria, and the
    standing prohibitions (never merge, never push to another author's
@@ -100,7 +108,7 @@ Operating rules:
   and never widen their own scope; scope questions come back to the
   orchestrator.
 - Depth limit: one level. Workers do not orchestrate their own sub-DAGs.
-- If dispatch tooling (`codex exec`) is unavailable, stop and say so —
+- If dispatch tooling (`claude -p`) is unavailable, stop and say so —
   do not silently do all the work yourself and call it orchestration.
 
 ## Mandatory coding rules
@@ -290,50 +298,22 @@ Within-page or within-component changes do not need one.
 - Branch per ticket: `<KEY>/<slug>` (e.g. `FRA-29/agents-md-source-of-truth`).
 - Reviews are comments only; the author makes the changes. Agents never
   merge PRs — a human merges.
+- Design ownership: Claude owns all design/redesign work (Samyak's call) —
+  the assistant stays out of its way; he flags the next task.
 - UI changes ship with before/after screenshots in the PR, both themes.
 - Free-tier only: prefer solutions that cost $0 (hosting, CI, tooling).
 
-## RTK Codex Guard — evaluation and decision
+## RTK Codex Guard — dropped
 
-Evaluated for FRA-29 (source: https://github.com/v1kstrand/rtk-codex-hooks).
-
-**What it is.** A single PreToolUse guard hook for Codex (companion to
-RTK, https://github.com/rtk-ai/rtk). It intercepts noisy commands before
-they run — `git diff`/`git log`, `rg`/`grep`, file listing/viewing, and,
-per preset, test/build/lint commands — blocks the raw run, and tells the
-agent to retry through `rtk`, which compacts the output. Presets:
-`minimal` (exploration commands), `default` (adds tests/builds/lint),
-`full` (adds cargo/npx/make/docker/kubectl/aws families). It only blocks
-when RTK actually knows a rewrite; raw output stays available via
-`NO_RTK <cmd>` or `RTK_DISABLED=1`. Requires Codex hooks, the `rtk`
-binary, and Python 3.
-
-**Fit and token overhead.** Franco's noisy commands are exactly the
-covered ones (`npm test`, `npm run build`, `rg` searches, git diffs).
-RTK claims ~60–90% output-token savings on common dev commands (search/git
-~75–80% smaller, test output ~90%). The hook's own overhead is near zero:
-no static context cost; it speaks only when a matched command is
-attempted. Costs/risks: unofficial companion project; every dev machine
-must have `rtk` installed or matched commands get blocked with a retry
-instruction; a blocked raw run costs one retry round-trip.
-
-**Decision: ADAPT.** Adopt project-scoped (`.codex/hooks.json`), preset
-`default`, with these adaptations:
-- Do NOT install globally (`~/.codex/hooks.json` persists across all of a
-  user's projects — too broad).
-- Keep raw output one step away for failure debugging: when a test/build
-  failure needs full output, rerun with `NO_RTK` (this is expected, not a
-  workaround).
-- Prerequisite: install `rtk` on the dev machine first, then run the
-  project's `install.py --target project --preset default`, and trust the
-  hook in Codex (`/hooks`). Verify on a real dev machine before relying on
-  it — if `rtk` is missing in an environment, work there proceeds with
-  `RTK_DISABLED=1`.
+This was a Codex-only guard (a PreToolUse hook that routed noisy
+commands through `rtk`); evaluated for FRA-29 but never installed in
+this repo — no `.codex/hooks.json` exists here. The Claude equivalent
+would be a PreToolUse hook in `~/.claude/settings.json`, not built yet.
 
 ## Code Review Rules
 
-When reviewing a pull request (Codex cloud review, automatic or
-`@codex review`), follow this protocol. These rules govern the review
+When reviewing a pull request (Claude Code review, automatic or
+`@claude review`), follow this protocol. These rules govern the review
 only; the repo's code-review skill checklist still applies in full.
 
 ### Verdict (mandatory, first line of the review)
@@ -341,7 +321,7 @@ only; the repo's code-review skill checklist still applies in full.
 Post exactly one verdict line, computed from the findings:
 
 - `Verdict: BLOCKING` — at least one P0 exists. The author must fix and
-  request a re-review (`@codex review` after pushing) before merge.
+  request a re-review (`@claude review` after pushing) before merge.
 - `Verdict: FIX-THEN-MERGE` — no P0, at least one P1. Merge only after
   each P1 is fixed or explicitly waived by the author in a reply
   naming the finding. No re-review required unless a fix touches
