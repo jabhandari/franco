@@ -187,6 +187,11 @@ Operating rules:
 - **Services / hosting** — Cloudflare Pages serves the web app
   (`public/_redirects`, PR preview deploys via
   `.github/workflows/paired-preview.yml`); the API deploys to Render.
+  Pages production builds need `NODE_VERSION=22.12.0` (matches `.nvmrc`)
+  in the dashboard; the onnxruntime CUDA skip lives in `.npmrc` at the
+  repo root so it travels with the code — never rely on a dashboard-only
+  variable for it (Dec 2026: the Git integration died silently, and the
+  first build after reconnect failed on the missing skip).
   Content API contract: `docs/content-api.openapi.yaml`.
 
 ## Directory map
