@@ -1,6 +1,8 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LandingPage } from '../src/components/ui/LandingPage';
+import { GuidePage } from '../src/components/ui/GuidePage';
+import { publicGuides } from '../src/content/public-guides';
 
 // Register every indexable page here. Both HTML and sitemap use this registry.
 // Build-only imports deliberately avoid bundling the private app's UI barrel.
@@ -16,7 +18,15 @@ export const publicRoutes: PublicRoute[] = [{
   title: 'franco — Make French part of your life',
   description: 'Learn French with franco: CEFR A1–C2 lessons, everyday practice, and practice-grade DELF and DALF exam-style practice. Create your free account.',
   component: LandingPage,
-}];
+}, ...publicGuides.map(guide => ({
+  path: guide.path,
+  title: guide.title,
+  description: guide.description,
+  component: () => React.createElement(GuidePage, {
+    guide,
+    related: publicGuides.filter(other => other.path !== guide.path).map(other => ({ href: other.path, label: other.heading })),
+  }),
+}))];
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char] || char));
 export const routeFile = (path: string) => path === '/' ? 'index.html' : `${path.slice(1)}.html`;
 

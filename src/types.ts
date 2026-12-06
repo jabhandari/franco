@@ -261,3 +261,44 @@ export type ApiResourceState<T> = {
   retry: () => void;
   refetch: () => void;
 };
+// Static, source-linked public guides; rendered at build time.
+export type GuideSource = { label: string; href: string };
+export type GuideParagraph = { text: string; sources: GuideSource[] };
+export type GuideTable = {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+  sources: GuideSource[];
+};
+/** BCP 47 tag for French sample text: France or Canadian (incl. Québec) French. */
+export type GuideDialect = 'fr-FR' | 'fr-CA';
+/** An original practice task modelled on an official format, never an official item. */
+export type GuideSample = {
+  title: string;
+  lang: GuideDialect;
+  basis: GuideParagraph;
+  prompt: string[];
+  answerLabel: string;
+  answer: string[];
+  notes: string[];
+};
+export type GuideSection = {
+  id: string;
+  question: string;
+  paragraphs: GuideParagraph[];
+  list?: GuideParagraph[];
+  table?: GuideTable;
+  sample?: GuideSample;
+};
+export type PublicGuide = {
+  path: string;
+  title: string;
+  description: string;
+  heading: string;
+  region: string;
+  reviewed: string;
+  answer: GuideParagraph;
+  practice: { href: string; label: string; text: string };
+  sections: GuideSection[];
+  faq: { question: string; answer: GuideParagraph }[];
+};

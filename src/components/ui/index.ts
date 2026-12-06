@@ -119,3 +119,4 @@ export { GameArtImage } from './GameArtImage';
 export type { GameArtImageProps, GameArtKind } from './GameArtImage';
 export { DialectPicker } from './DialectPicker';
 export { CardSkeleton, PageSkeleton, RequestStatus, ActionStatus } from './LoadingState';
+export { GuidePage } from './GuidePage';

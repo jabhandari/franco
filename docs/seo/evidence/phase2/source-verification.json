@@ -1,0 +1,61 @@
+{
+  "checked": "2026-12-06",
+  "method": "Official pages and PDFs downloaded with curl and read in full; each guide claim matched to a verbatim statement. Local copies are reference material and are not committed.",
+  "guides": {
+    "/guides/delf-b2-writing": [
+      { "claim": "Writing: 1 hour, one text, 250 words minimum", "source": "https://www.france-education-international.fr/diplome/delf-tout-public/niveau-b2", "quote": "Écrire 1 texte de 250 mots minimum." },
+      { "claim": "Task type: personal argued position (debate contribution, formal letter, critical article)", "source": "https://www.france-education-international.fr/document/manuel-candidat-delf-b2", "quote": "Prise de position personnelle argumentée (contribution à un débat, lettre formelle, article critique…)" },
+      { "claim": "Must not write fewer than 250 words", "source": "https://www.france-education-international.fr/document/manuel-candidat-delf-b2", "quote": "Je peux écrire plus mais je ne dois pas écrire moins." },
+      { "claim": "Pass 50/100, minimum 5/25 per paper, below 5/25 eliminatory", "source": "https://www.france-education-international.fr/diplome/delf-tout-public/niveau-b2", "quote": "Seuil de réussite pour obtenir le diplôme : 50/100. Note minimale requise par épreuve : 5/25." },
+      { "claim": "Group papers total 2h30; two formats in circulation (2 or 3 comprehension exercises); oral 20 min after 30 min preparation", "source": "https://www.france-education-international.fr/document/manuel-candidat-delf-b2", "quote": "Durée totale des épreuves collectives : 2 heures 30 minutes" },
+      { "claim": "Five criteria scored 0/1/3/5 (max 25); double marking compulsory", "source": "https://www.france-education-international.fr/document/grille-pe-b2", "quote": "la double évaluation est obligatoire pour tous les niveaux et toutes les compétences" },
+      { "claim": "124 words or fewer scores 0 on every criterion; off-topic rules", "source": "https://www.france-education-international.fr/document/grille-pe-b2", "quote": "si le candidat produit moins de 50 % du nombre de mots attendus (soit 124 mots ou moins), attribuez 0 à l'ensemble des critères" },
+      { "claim": "Word counting rule", "source": "https://www.france-education-international.fr/document/manuel-candidat-delf-b2", "quote": "Un mot est un ensemble de caractères, séparé par un espace." },
+      { "claim": "Check 5-10 minutes (training page: 5)", "source": "https://www.france-education-international.fr/document/manuel-candidat-delf-b2", "quote": "Je prends 5 à 10 minutes pour vérifier l'orthographe et la grammaire." },
+      { "claim": "Valid for life; FEI says B2 can be used for French nationality and university entry", "source": "https://www.france-education-international.fr/diplome/delf-tout-public", "quote": "Ce diplôme est reconnu dans le monde entier, et il est valable à vie." },
+      { "claim": "Québec PSTQ accepts DELF; full scan; results two years or less", "source": "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-selection-travailleurs-qualifies/exigences/connaissance-francais", "quote": "Vos résultats doivent dater de deux ans ou moins à la date où vous présentez votre demande" },
+      { "claim": "DELF B2 = Échelle québécoise 7-8", "source": "https://cdn-contenu.quebec.ca/cdn-contenu/immigration/formulaires/fr/PSTQ/TAB_PSTQ_Correspondance_niveaux_francais.pdf", "quote": "Version du 4 décembre 2026" },
+      { "claim": "Express Entry French tests: TEF Canada and TCF Canada only", "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html", "quote": "TEF Canada / TCF Canada" }
+    ],
+    "/guides/tef-canada-speaking": [
+      { "claim": "15 minutes; Section A 5 min obtain information, ~10 questions; Section B 10 min present and convince", "source": "https://www.lefrancaisdesaffaires.fr/wp-content/uploads/2024/10/tef-exemples-epreuve-eo.pdf", "quote": "Posez une dizaine de questions. / Objectif : présenter le document à l'examinateur ; argumenter pour le convaincre de participer à la situation décrite" },
+      { "claim": "Section A assessed as formal conversation, Section B informal; criteria lexique, syntaxe, prononciation", "source": "https://www.lefrancaisdesaffaires.fr/wp-content/uploads/2024/10/tef-exemples-epreuve-eo.pdf", "quote": "tenir une conversation formelle / tenir une conversation informelle" },
+      { "claim": "Face to face; recorded for double marking; no notes", "source": "https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/passation/", "quote": "cette épreuve est systématiquement enregistrée pour permettre une double évaluation" },
+      { "claim": "Four tests: listening 40 q/40 min, reading 40 q/60 min, writing 2 sections/60 min (80 and 200 words min), speaking 15 min; all on the same day", "source": "https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/presentation/", "quote": "Toutes les épreuves doivent être passées le même jour pour que votre attestation soit reconnue par les autorités canadiennes." },
+      { "claim": "Score 0-699, CEFR A1-C2, NCLC 1-12; criteria", "source": "https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/resultats/", "quote": "votre score TEF, de 0 à 699 points ; votre niveau CECRL, de A1 à C2 ; votre niveau NCLC, de 1 à 12" },
+      { "claim": "~130,000 candidates/year (TEF + DFP), 500+ centres", "source": "https://www.lefrancaisdesaffaires.fr/partenaire/", "quote": "près de 130 000 candidat(e)s qui passent chaque année nos tests et diplômes" },
+      { "claim": "Speaking /699 NCLC 4-10 bands for tests after 10 Dec 2023 (NCLC 7 = 456-493)", "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/language-results.html", "quote": "If you took your test after December 10, 2023" },
+      { "claim": "Express Entry uses Équivalence ancien score (speaking NCLC 7 = 310-348; 9 = 371-392; 10 = 393-450)", "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html", "quote": "Only enter the scores for each language ability from that column." },
+      { "claim": "Validity two years from attestation date; 20-day wait; results in 1-10 working days", "source": "https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/presentation/", "quote": "valide 2 ans (à compter de la date d'émission de l'attestation)" },
+      { "claim": "TEFAQ recognised since 2006, modular, same oral format, valid two years", "source": "https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-quebec/presentation/", "quote": "Chaque épreuve peut être passée indépendamment des autres" },
+      { "claim": "Citizenship: listening + speaking, NCLC 4 minimum", "source": "https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/presentation/", "quote": "Un niveau minimum NCLC 4 est requis pour les épreuves d'expression orale et de compréhension orale." },
+      { "claim": "PSTQ main stream: oral level 7+, written level 5+", "source": "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-selection-travailleurs-qualifies/exigences", "quote": "à l'oral de niveau 7 ou plus et à l'écrit de niveau 5 ou plus" }
+    ],
+    "/guides/tcf-canada-listening": [
+      { "claim": "39 MCQ, 4 options, 35 minutes; progressive difficulty; heard once", "source": "https://www.france-education-international.fr/test/tcf-canada", "quote": "39 questions à choix multiple (4 choix de réponses, une seule réponse correcte). Durée : 35 minutes." },
+      { "claim": "Score bands 0-99 A1 not reached ... 600-699 C2; A1 starts 100 (p.23) or 101 (p.25)", "source": "https://www.france-education-international.fr/document/manuelcandidattoutes20dc3a9clinaisonsi", "quote": "score compris entre 100 et 699 points" },
+      { "claim": "/20 mapping: 2-5 A2, 6-9 B1, 10-13 B2, 14-17 C1, 18-20 C2", "source": "https://www.france-education-international.fr/document/manuelcandidattoutes20dc3a9clinaisonsi", "quote": "200 à 299 points / 2 à 5/20" },
+      { "claim": "Total 2h47; all four tests compulsory; valid 2 years from results; 20 days between sittings; 15 working days", "source": "https://www.france-education-international.fr/test/tcf-canada", "quote": "Votre attestation aura une durée de validité de 2 ans à partir de la date de délivrance des résultats." },
+      { "claim": "IRCC listening NCLC 4-10+: 331-368 ... 549-699; programme minimums; results < 2 years", "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html", "quote": "must be less than 2 years old" },
+      { "claim": "TCF Québec listening 29 MCQ / 25 min, modular 1-4 tests", "source": "https://www.france-education-international.fr/test/tcf-quebec", "quote": "29 questions" },
+      { "claim": "Québec table splits A2: 200-259 level 3, 260-299 level 4", "source": "https://cdn-contenu.quebec.ca/cdn-contenu/immigration/formulaires/fr/PSTQ/TAB_PSTQ_Correspondance_niveaux_francais.pdf", "quote": "Version du 4 décembre 2026" },
+      { "claim": "FEI tips: no notes, stay focused; 7 listening examples", "source": "https://www.france-education-international.fr/test/tcf-canada", "quote": "ne pas perdre de temps en prenant des notes pour les épreuves QCM" }
+    ]
+  },
+  "not_verified_left_out": [
+    "TEF Canada speaking preparation time (not stated by CCI; the page says so)",
+    "Remote/online TEF speaking option",
+    "A '/450' label for the old TEF scale",
+    "Any DELF B2 deduction for 125-249 words",
+    "Candidate counts for DELF/DALF or TCF alone; country counts",
+    "Exam fees",
+    "DELF Pro B2 writing format"
+  ],
+  "attribution_resolved_2026_12_06": [
+    "TEF 20-day retake wait and 1-10 working-day results: both pinned to the CCI TEF Canada attestation page (https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/attestation/) — 'un délai de carence de 20 jours' and 'Les résultats sont transmis dans un délai de 1 à 10 jours ouvrés'. Red-team verified live 2026-12-06."
+  ],
+  "red_team_2026_12_06": [
+    "REMOVED from the DELF four-papers table: 'recordings total at most 15 minutes' — no official source states it (manual format 1 gives no recording durations; format 2 has one ~5-minute recording heard twice). The guide's own source map cited only the 2h30 quote for that cell.",
+    "Reworded 'three written papers' to 'three group papers' (listening is a collective paper, not a written one); 'the manual is blunter' to 'FEI's B2 page is blunter' (the eliminatory sentence is on the B2 page, not in the manual); training-page check time 'at least 5' to 'to use 5' (page says 'J'utilise 5 minutes'); TCF Québec listening now notes the computer variant (34 items, 5 unscored), matching the Canada section's paper-session qualifier."
+  ]
+}
