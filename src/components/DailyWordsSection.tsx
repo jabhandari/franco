@@ -23,6 +23,7 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
   const [answeredLocal, setAnsweredLocal] = React.useState<Record<string, { correct: boolean }>>({});
   const [focusId, setFocusId] = React.useState<string | null>(null);
   const [lastResult, setLastResult] = React.useState<LastResult | null>(null);
+  const [retryingQuestionId, setRetryingQuestionId] = React.useState<string | null>(null);
   const [pending, setPending] = React.useState(false);
   const [answerError, setAnswerError] = React.useState('');
 
@@ -48,7 +49,7 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
   const correctChoiceText = current && lastResult ? current.choices.find((c) => c.id === lastResult.correct_choice_id)?.text : undefined;
 
   async function choose(choiceId: string) {
-    if (!current || pending || focusAnswered) return;
+    if (!current || pending || (focusAnswered && retryingQuestionId !== current.id)) return;
     setPending(true);
     setAnswerError('');
     try {
@@ -56,6 +57,7 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
       const result = await apiPost<WordAnswerResponse>('/api/me/words/answers', { question_id: current.id, choice_id: choiceId, tz: browserTimeZone() }, token);
       setAnsweredLocal((prev) => ({ ...prev, [current.id]: { correct: result.correct } }));
       setLastResult({ question_id: current.id, correct: result.correct, correct_choice_id: result.correct_choice_id, choice_id: choiceId });
+      setRetryingQuestionId(null);
     } catch {
       setAnswerError('Could not save that answer. Check your connection and try again.');
     } finally {
@@ -68,6 +70,13 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
     const merged = { ...answered };
     const next = nextQuestion(data.questions, merged);
     setFocusId(next ? next.id : null);
+    setLastResult(null);
+    setRetryingQuestionId(null);
+  }
+
+  function retry() {
+    if (!current || !lastResult || lastResult.correct) return;
+    setRetryingQuestionId(current.id);
     setLastResult(null);
   }
 
@@ -94,7 +103,7 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
       </Box>
 
       <Box className="daily-words-practice">
-        {completed && !showFeedback ? (
+        {completed && !showFeedback && !retryingQuestionId ? (
           <Feedback tone="correct" title="Done for today" message="You finished today's words. Come back tomorrow for five new ones." />
         ) : current ? (
           <Box className="daily-words-question">
@@ -111,16 +120,19 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
             />
             {answerError && <ErrorMessage message={answerError} />}
             {showFeedback && lastResult ? (
-              <Box className="daily-words-feedback">
+              <>
                 <Feedback
                   tone={lastResult.correct ? 'correct' : 'incorrect'}
-                  title={lastResult.correct ? 'Correct!' : 'Not quite'}
-                  message={lastResult.correct ? undefined : `The right answer is: ${correctChoiceText || ''}`}
+                  title={lastResult.correct ? 'Correct!' : 'Not quite.'}
+                  reveal={lastResult.correct ? undefined : correctChoiceText}
+                  revealLabel="Correct answer:"
+                  onRetry={lastResult.correct ? undefined : retry}
+                  retryLabel="Retry"
                 />
                 <Button variant="text" icon={ArrowRight} iconPosition="after" onClick={advance}>
                   {answeredCount >= data.total_questions ? 'Finish' : 'Next question'}
                 </Button>
-              </Box>
+              </>
             ) : null}
           </Box>
         ) : null}
