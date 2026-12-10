@@ -51,30 +51,60 @@ export function dayNumber(dateStr) {
   return Date.UTC(year, month - 1, day) / 86400000;
 }
 
+// FRA-292 streak freezes, derived from the activity days alone (no stored
+// state): every FREEZE_EARN_DAYS consecutive active days bank one freeze,
+// up to FREEZE_BANK_MAX. A banked freeze is spent automatically on a single
+// missed day that is followed by an active day; the frozen day keeps the
+// streak alive but does not add to it. Two or more missed days in a row
+// break the streak. Banked freezes survive a broken streak (they were earned).
+export const FREEZE_EARN_DAYS = 7;
+export const FREEZE_BANK_MAX = 2;
+// Streak lengths that get the bigger celebration.
+export const STREAK_MILESTONES = [3, 7, 14, 30, 100, 365];
+
 // Current/longest streaks from a list of active date strings. Current:
 // consecutive active days ending today, or ending yesterday while today
-// is still in play. Longest: the longest run anywhere in the list.
+// is still in play (bridged by freezes, see above). Longest: the longest
+// run anywhere in the list. While today is not yet active and yesterday
+// was missed, a banked freeze keeps the current streak alive
+// (`freezePending`): activity today spends it, a second missed day does not.
 export function computeStreaks(activeDates, today) {
   const days = new Set((activeDates || []).map(toDateString).filter(Boolean));
   const studiedToday = days.has(today);
-
-  let longestStreak = 0;
+  const sorted = [...days].filter((date) => date <= today).sort();
   let run = 0;
-  let previous = null;
-  for (const date of [...days].sort()) {
-    run = previous !== null && dayNumber(date) - dayNumber(previous) === 1 ? run + 1 : 1;
-    if (run > longestStreak) longestStreak = run;
-    previous = date;
+  let longestStreak = 0;
+  let earned = 0;
+  let freezes = 0;
+  const frozenDates = [];
+  if (sorted.length) {
+    for (let date = sorted[0]; date <= today; date = shiftDate(date, 1)) {
+      if (days.has(date)) {
+        run += 1;
+        earned += 1;
+        if (earned === FREEZE_EARN_DAYS) { freezes = Math.min(FREEZE_BANK_MAX, freezes + 1); earned = 0; }
+        if (run > longestStreak) longestStreak = run;
+        continue;
+      }
+      if (date === today) break; // today still in play
+      const next = shiftDate(date, 1);
+      const bridged = run > 0 && freezes > 0 && (days.has(next) || next === today);
+      if (bridged && days.has(next)) { freezes -= 1; frozenDates.push(date); continue; }
+      if (bridged) continue; // yesterday missed, today not yet played: pending
+      run = 0;
+      earned = 0;
+    }
   }
-
-  let currentStreak = 0;
-  let cursor = studiedToday ? today : shiftDate(today, -1);
-  while (days.has(cursor)) {
-    currentStreak += 1;
-    cursor = shiftDate(cursor, -1);
-  }
-
-  return { currentStreak, longestStreak, studiedToday };
+  const yesterday = shiftDate(today, -1);
+  const freezePending = !studiedToday && run > 0 && !days.has(yesterday) && sorted.length > 0;
+  return {
+    currentStreak: run,
+    longestStreak,
+    studiedToday,
+    freezes: freezePending ? freezes - 1 : freezes,
+    frozenDates,
+    freezePending,
+  };
 }
 
 // Read model for GET /api/me/streak from learner_activity_days rows:
@@ -84,11 +114,14 @@ export function summarizeActivity(rows, today) {
   const days = (rows || [])
     .map((row) => ({ date: toDateString(row.activity_date), attempts: Number(row.attempts_count) || 0 }))
     .filter((row) => row.date);
-  const { currentStreak, longestStreak, studiedToday } = computeStreaks(days.map((day) => day.date), today);
+  const { currentStreak, longestStreak, studiedToday, freezes, frozenDates, freezePending } = computeStreaks(days.map((day) => day.date), today);
   return {
     currentStreak,
     longestStreak,
     studiedToday,
+    freezes,
+    frozenDates,
+    freezePending,
     activeDays: days.length,
     totalAttempts: days.reduce((sum, day) => sum + day.attempts, 0),
     days,

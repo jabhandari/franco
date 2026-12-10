@@ -182,6 +182,8 @@ export async function migrate() {
     -- from learning_attempts by the attempts handler. Streaks and the
     -- activity heatmap derive from this table at read time.
     CREATE TABLE IF NOT EXISTS learner_activity_days (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, activity_date DATE NOT NULL, attempts_count INTEGER NOT NULL DEFAULT 0, first_activity_at TIMESTAMPTZ NOT NULL, last_activity_at TIMESTAMPTZ NOT NULL, PRIMARY KEY(user_id, activity_date));
+    -- FRA-292: which kinds of activity lit each day (practice, lesson, story, …).
+    ALTER TABLE learner_activity_days ADD COLUMN IF NOT EXISTS sources TEXT[] NOT NULL DEFAULT '{}';
     -- One-time backfill so existing learners do not start from zero. Dates
     -- are derived in UTC (a one-time approximation); live rows use the
     -- learner's timezone. Idempotent: DO NOTHING leaves live rows untouched.

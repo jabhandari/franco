@@ -414,6 +414,7 @@ CREATE TABLE public.concept_prerequisites (
   attempts_count integer NOT NULL DEFAULT 0,
   first_activity_at timestamp with time zone NOT NULL,
   last_activity_at timestamp with time zone NOT NULL,
+  sources text[] NOT NULL DEFAULT '{}'::text[],
   CONSTRAINT learner_activity_days_pkey PRIMARY KEY (user_id, activity_date),
   CONSTRAINT learner_activity_days_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id)
 );

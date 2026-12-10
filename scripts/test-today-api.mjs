@@ -79,7 +79,7 @@ try {
   await attempt(everyday,{itemType:'reading',correct:true,durationMs:180_000});
   await attempt(everyday,{itemType:'reading',correct:false,durationMs:20*60_000});
   await attempt(everyday,{itemType:'reading',correct:true,durationMs:60_000,minutesAgo:3*24*60});
-  await db.query("INSERT INTO learner_activity_days(user_id,activity_date,attempts_count,first_activity_at,last_activity_at) VALUES($1,$2,2,NOW(),NOW()),($1,$3,1,NOW(),NOW())",[everyday.id,utcDate(),utcDate(-1)]);
+  await db.query("INSERT INTO learner_activity_days(user_id,activity_date,attempts_count,first_activity_at,last_activity_at) VALUES($1,$2,2,NOW(),NOW()),($1,$3,1,NOW(),NOW()) ON CONFLICT(user_id,activity_date) DO UPDATE SET attempts_count=EXCLUDED.attempts_count",[everyday.id,utcDate(),utcDate(-1)]);
   body=(await today(everyday)).body;
   assert.equal(body.mode,'everyday');assert.equal(body.level,'C2');assert.equal(body.greeting.first_name,'Lina');
   assert.deepEqual(body.streak,{current:2,best:2,studied_today:true});

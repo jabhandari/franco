@@ -19,6 +19,26 @@ import { query, pool, migrate, createProfileForUser, transaction } from './datab
 import { CONTENT_SCHEMA_VERSION, normalizeItem, schemaDocument, validateBatch } from './content-contract.js';
 import { sm2Update, masteryDelta } from './sm2.js';
 import { localDateString, normalizeTimeZone, shiftDate, summarizeActivity } from './streak.js';
+import { recordActivity } from './activity.js';
+
+// FRA-292: roll a counted completion into today's streak and attach the
+// reward. The learner's timezone comes from the body when the route already
+// sends one, else from the x-timezone header every API call carries.
+// `finish` marks a whole finish (lesson, story, game run, placement): the
+// client's once-a-day Week Builder celebration keys off it.
+// Game answers count only when graded (not a stale or timed-out run), and
+// the answer that ends the run is the run's finish.
+function gameStreak(req, userId, result) {
+  if (typeof result?.correct !== 'boolean' || result.retry === true) return result;
+  return withStreak(req, userId, 'game', result, { finish: result.run?.status === 'finished' });
+}
+
+async function withStreak(req, userId, source, payload, { timeZone, finish = false } = {}) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return payload;
+  const header = req.headers['x-timezone'];
+  const streak = await recordActivity(query, { userId, timeZone: timeZone ?? (typeof header === 'string' ? header : undefined), source, finish });
+  return { ...payload, streak };
+}
 import { evaluate, gradeExerciseItem, normalizeText } from './evaluate.js';
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationConcepts, conversationScenario } from './conversation.js';
@@ -50,7 +70,7 @@ import { allowAuthEmail, authClientIp, genericEmailResponse, hashEmailToken, sen
 import { emailConfigured } from './email.js';
 
 const PORT = getPort(); const HOST = getHost(); const hashToken = (v) => createHash('sha256').update(v).digest('hex');
-const json = (res, status, body, headers = {}) => { res.writeHead(status, { 'content-type': 'application/json', 'access-control-allow-headers': 'content-type, authorization, x-api-key, x-race-player-token', 'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS', 'access-control-expose-headers': 'retry-after', ...headers }); res.end(JSON.stringify(body)); };
+const json = (res, status, body, headers = {}) => { res.writeHead(status, { 'content-type': 'application/json', 'access-control-allow-headers': 'content-type, authorization, x-api-key, x-race-player-token, x-timezone', 'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS', 'access-control-expose-headers': 'retry-after', ...headers }); res.end(JSON.stringify(body)); };
 const body = (req) => new Promise((resolve, reject) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { try { resolve(b ? JSON.parse(b) : {}) } catch (e) { reject(e) } }); });
 async function user(req) { const h = req.headers.authorization || ''; if (!h.startsWith('Bearer ')) return null; const r = await query('SELECT u.id,u.email,u.name,u.first_name,u.last_name,u.password_set,s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?', [hashToken(h.slice(7))]); return r[0] && new Date(r[0].expires_at) > new Date() ? r[0] : null; }
 // Public user payload shape shared by signup/login, /api/me, and /api/me/profile (FRA-56).
@@ -430,6 +450,7 @@ async function main() {
               else if(req.method==='GET' && !storyRoute[2]) result=await storyService.detail(viewer.id,storyRoute[1]);
               else if(req.method==='POST' && storyRoute[2]) result=await storyService.act(viewer.id,storyRoute[1],storyRoute[2],await body(req));
               else return json(res,405,{error:'Method not allowed.'});
+              if(result.status===200 && storyRoute[2]==='answer') return json(res,200,await withStreak(req,viewer.id,'story',result.body,{finish:result.body.state==='completed' && result.body.correct===true}));
               return json(res,result.status,result.body);
             }
             const reportRoute = u.pathname.match(/^\/api\/me\/exam-reports(?:\/([^/]+))?$/);
@@ -472,7 +493,7 @@ async function main() {
                 const { mime, extension } = audioMime(req.headers['content-type']);
                 const audio = await readAudio(req, config.maxBytes);
                 const duration = await audioDuration(audio, mime, 120);
-                return json(res, 200, await transcribeSpeech({ userId: viewer.id, item: { id: null, response_json: {} }, audio, mime, extension, duration, config }));
+                return json(res, 200, await withStreak(req, viewer.id, 'conversation', await transcribeSpeech({ userId: viewer.id, item: { id: null, response_json: {} }, audio, mime, extension, duration, config })));
               } catch (error) {
                 if (!(error instanceof SpeechError)) throw error;
                 const headers = error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {};
@@ -605,7 +626,10 @@ async function main() {
             }
             if (u.pathname === '/api/me/learn/progress' && ['GET','POST'].includes(req.method)) {
               const x=await user(req); if(!x) return json(res,401,{error:'Authentication required.'});
-              const result=req.method==='GET' ? await getLearnProgress(query,x.id,u.searchParams.get('level')) : await saveLearnProgress(transaction,x.id,await body(req));
+              const input=req.method==='POST' ? await body(req) : null;
+              const result=req.method==='GET' ? await getLearnProgress(query,x.id,u.searchParams.get('level')) : await saveLearnProgress(transaction,x.id,input);
+              // FRA-292: a finished lesson lights the day; in-progress saves do not.
+              if(result.status===200 && input?.status==='completed') return json(res,200,await withStreak(req,x.id,'lesson',result.body,{timeZone:input.time_zone,finish:true}));
               return json(res,result.status,result.body);
             }
             // FRA-257: level checkpoints (server/checkpoints.js).
@@ -617,6 +641,7 @@ async function main() {
                   const result=!match[1] ? await startCheckpoint(transaction,x.id,await body(req))
                     : match[2]==='answer' ? await answerCheckpoint(transaction,x.id,match[1],await body(req))
                     : await finishCheckpoint(transaction,x.id,match[1]);
+                  if(result.status===200 && match[2]==='answer') return json(res,200,await withStreak(req,x.id,'checkpoint',result.body));
                   return json(res,result.status,result.body);
                 } catch (error) {
                   if (error instanceof CheckpointError) return json(res,error.status,{error:error.message});
@@ -643,7 +668,7 @@ async function main() {
             if (req.method === 'GET' && u.pathname === '/api/me/mistakes') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const mistakes = await getMistakes(query, x.id, u.searchParams); return json(res, mistakes.status, mistakes.body); }
             if (req.method === 'GET' && u.pathname === '/api/me/exam/overview') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); res.setHeader('cache-control', 'no-store'); const overview = await getExamOverview({ query }, x, u.searchParams); return json(res, overview.status, overview.body); }
             if (req.method === 'GET' && u.pathname === '/api/me/today') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const today = await getToday({ query, words: wordsOfDayService, stories: storyService }, x, u.searchParams); return json(res, today.status, today.body); }
-            if (req.method === 'GET' && u.pathname === '/api/me/streak') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const timeZone = normalizeTimeZone(u.searchParams.get('tz')); const today = localDateString(new Date(), timeZone); const rows = await query('SELECT activity_date, attempts_count FROM learner_activity_days WHERE user_id=? ORDER BY activity_date', [x.id]); const summary = summarizeActivity(rows, today); const windowStart = shiftDate(today, -370); return json(res, 200, { currentStreak: summary.currentStreak, longestStreak: summary.longestStreak, studiedToday: summary.studiedToday, activeDays: summary.activeDays, totalAttempts: summary.totalAttempts, today, days: summary.days.filter((day) => day.date >= windowStart) }); }
+            if (req.method === 'GET' && u.pathname === '/api/me/streak') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const timeZone = normalizeTimeZone(u.searchParams.get('tz')); const today = localDateString(new Date(), timeZone); const rows = await query('SELECT activity_date, attempts_count FROM learner_activity_days WHERE user_id=? ORDER BY activity_date', [x.id]); const summary = summarizeActivity(rows, today); const windowStart = shiftDate(today, -370); return json(res, 200, { currentStreak: summary.currentStreak, longestStreak: summary.longestStreak, studiedToday: summary.studiedToday, freezes: summary.freezes, freezePending: summary.freezePending, activeDays: summary.activeDays, totalAttempts: summary.totalAttempts, today, days: summary.days.filter((day) => day.date >= windowStart) }); }
             if (u.pathname === '/api/me/puzzles' || u.pathname === '/api/me/puzzles/runs' || u.pathname.startsWith('/api/me/puzzles/runs/') || u.pathname.startsWith('/api/me/puzzles/verb-sprint/runs') || u.pathname.startsWith('/api/me/puzzles/expedition/runs')) {
               const x = await user(req);
               if (!x) return json(res, 401, { error: 'Authentication required.' });
@@ -655,7 +680,7 @@ async function main() {
                 if (expeditionMatch && req.method === 'GET' && !expeditionMatch[2]) return json(res, 200, await getExpedition(x.id, expeditionRunId));
                 if (expeditionMatch && req.method === 'POST' && expeditionMatch[2] === 'answer') {
                   const submission = await body(req);
-                  return json(res, 200, await answerExpedition(x.id, expeditionRunId, submission.question_id, submission.response));
+                  return json(res, 200, await gameStreak(req, x.id, await answerExpedition(x.id, expeditionRunId, submission.question_id, submission.response)));
                 }
                 if (expeditionMatch && req.method === 'POST' && expeditionMatch[2] === 'route') {
                   const selection = await body(req);
@@ -672,7 +697,7 @@ async function main() {
                 if (sprintMatch && req.method === 'GET' && !sprintMatch[2]) return json(res, 200, await getVerbSprint(x.id, sprintRunId));
                 if (sprintMatch && req.method === 'POST' && sprintMatch[2] === 'answer') {
                   const submission = await body(req);
-                  return json(res, 200, await answerVerbSprint(x.id, sprintRunId, submission.question_id, submission.response));
+                  return json(res, 200, await gameStreak(req, x.id, await answerVerbSprint(x.id, sprintRunId, submission.question_id, submission.response)));
                 }
                 if (sprintMatch && req.method === 'POST' && sprintMatch[2] === 'end') return json(res, 200, await endVerbSprint(x.id, sprintRunId));
                 if (req.method === 'POST' && u.pathname === '/api/me/puzzles/runs') {
@@ -683,7 +708,7 @@ async function main() {
                 if (match && req.method === 'GET' && !match[2]) return json(res, 200, await getPuzzle(x.id, match[1]));
                 if (match && req.method === 'POST' && match[2] === 'answer') {
                   const submission = await body(req);
-                  return json(res, 200, await answerPuzzle(x.id, match[1], submission.question_id, submission.response));
+                  return json(res, 200, await gameStreak(req, x.id, await answerPuzzle(x.id, match[1], submission.question_id, submission.response)));
                 }
                 if (match && req.method === 'POST' && match[2] === 'end') return json(res, 200, await endPuzzle(x.id, match[1]));
               } catch (error) {
@@ -739,11 +764,9 @@ async function main() {
               const attemptNumber = Number((await query('SELECT COUNT(*)::int AS count FROM learning_attempts WHERE user_id=? AND item_kind=? AND COALESCE(legacy_ref, item_id)=?', [x.id, itemKind, target?.id ?? legacyRow.id]))[0].count) + 1;
               const skillId = target?.item_type === 'free_text' ? (b.response.modality === 'spoken' ? 'parler' : 'ecrire') : null;
               const attempt = (await query('INSERT INTO learning_attempts(id,user_id,item_id,item_kind,legacy_ref,item_type,skill_id,revision,response_json,evaluation_json,score,duration_ms,correct,attempt_number,session_id,hint_used) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING *', [randomUUID(), x.id, target?.id ?? null, itemKind, legacyRow?.id ?? null, target?.item_type ?? null, skillId, target?.revision ?? 1, JSON.stringify(b.response), JSON.stringify({ correct, evaluator: target?.evaluation_json?.mode ?? itemKind }), score, b.duration_ms ?? null, correct, attemptNumber, b.session_id ?? null, Boolean(b.hint_used)]))[0];
-              // FRA-44: roll the attempt into the learner's activity day.
-              // The client sends its IANA timezone; the day boundary is the
-              // learner-local calendar date of the attempt.
-              const activityDate = localDateString(attempt.created_at, b.timezone);
-              await query('INSERT INTO learner_activity_days(user_id,activity_date,attempts_count,first_activity_at,last_activity_at) VALUES(?,?,1,?,?) ON CONFLICT(user_id,activity_date) DO UPDATE SET attempts_count=learner_activity_days.attempts_count+1,first_activity_at=LEAST(learner_activity_days.first_activity_at,EXCLUDED.first_activity_at),last_activity_at=GREATEST(learner_activity_days.last_activity_at,EXCLUDED.last_activity_at)', [x.id, activityDate, attempt.created_at, attempt.created_at]);
+              // FRA-44/292: roll the attempt into the learner's activity day
+              // (learner-local date from the client's IANA timezone).
+              const streak = await recordActivity(query, { userId: x.id, timeZone: b.timezone, source: 'practice', at: attempt.created_at });
               let nextDueAt = null;
               if (target) {
                 const old = (await query('SELECT * FROM learner_item_state WHERE user_id=? AND item_id=?', [x.id, target.id]))[0];
@@ -776,14 +799,14 @@ async function main() {
               } else if (legacyRow) {
                 reveal = legacyRow.answer ?? null;
               }
-              return json(res, 201, { attempt, correct, score, reveal, next_due_at: nextDueAt });
+              return json(res, 201, { attempt, correct, score, reveal, next_due_at: nextDueAt, streak });
             }
             if (req.method === 'POST' && u.pathname === '/api/me/placement') {
               const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' });
               const b = await body(req); const level = String(b.level || '').toUpperCase();
               if (!['A1','A2','B1','B2','C1','C2'].includes(level)) return json(res, 400, { error: 'level must be a CEFR code.' });
               await query("UPDATE learner_profiles SET current_level=?,placement_status='complete',updated_at=NOW() WHERE user_id=?", [level, x.id]);
-              return json(res, 200, { level, placement_status: 'complete' });
+              return json(res, 200, await withStreak(req, x.id, 'placement', { level, placement_status: 'complete' }, { timeZone: b.timezone, finish: true }));
             }
             if (req.method === 'POST' && u.pathname === '/api/auth/signup') {
               const b = await body(req) || {}, email = typeof b.email === 'string' ? b.email.trim().toLowerCase() : '';
@@ -922,7 +945,10 @@ async function main() {
                 }
                 if (req.method === 'GET' && !action) return json(res, 200, await accessExam(pool, viewer.id, id));
                 if (req.method === 'POST' && ['start','pause','finish','answer','recording','playback','next-task'].includes(action)) {
-                  return json(res, 200, await accessExam(pool, viewer.id, id, action, await body(req) || {}));
+                  const result = await accessExam(pool, viewer.id, id, action, await body(req) || {});
+                  // FRA-292: an answered or recorded exam task counts toward the streak.
+                  if (action === 'answer' || action === 'recording') return json(res, 200, await withStreak(req, viewer.id, 'mock_exam', result));
+                  return json(res, 200, result);
                 }
                 return json(res, 405, { error: 'Action non autorisée.' });
               } catch (error) {

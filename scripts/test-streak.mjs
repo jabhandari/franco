@@ -1,11 +1,14 @@
 // Unit checks for the FRA-44 daily-streak date math (server/streak.js):
 // timezone conversion, streak counting, and the read-model summary.
+import { streakReward, weekChain } from '../server/activity.js';
 import {
   toDateString,
   normalizeTimeZone,
   localDateString,
   shiftDate,
   computeStreaks,
+  FREEZE_BANK_MAX,
+  STREAK_MILESTONES,
   summarizeActivity,
 } from '../server/streak.js';
 
@@ -77,6 +80,32 @@ assert(s.currentStreak === 1 && s.longestStreak === 7, 'computeStreaks: longest 
 s = computeStreaks(['2026-01-30', '2026-01-31', '2026-02-01'], '2026-02-01');
 assert(s.currentStreak === 3 && s.longestStreak === 3, 'computeStreaks: run across a month boundary');
 
+// --- FRA-292 streak freezes ---
+const range = (from, count) => Array.from({ length: count }, (_, k) => shiftDate(from, k));
+s = computeStreaks(range('2026-10-01', 6), '2026-10-06');
+assert(s.freezes === 0 && s.frozenDates.length === 0, 'freezes: none before 7 active days');
+s = computeStreaks(range('2026-10-01', 7), '2026-10-07');
+assert(s.freezes === 1 && s.currentStreak === 7, 'freezes: 7 active days bank one freeze');
+s = computeStreaks([...range('2026-10-01', 7), '2026-10-09'], '2026-10-09');
+assert(s.currentStreak === 8 && s.freezes === 0 && s.frozenDates.join() === '2026-10-08', 'freezes: a single missed day is bridged and the frozen day adds nothing');
+s = computeStreaks([...range('2026-10-01', 7), '2026-10-10'], '2026-10-10');
+assert(s.currentStreak === 1 && s.longestStreak === 7 && s.freezes === 1 && s.frozenDates.length === 0, 'freezes: two missed days break the streak and the freeze stays banked');
+s = computeStreaks(range('2026-10-01', 7), '2026-10-09');
+assert(s.currentStreak === 7 && s.freezePending === true && s.freezes === 0, 'freezes: yesterday missed, today not yet played: streak alive, freeze reserved');
+s = computeStreaks(range('2026-10-01', 6), '2026-10-08');
+assert(s.currentStreak === 0 && s.freezePending === false, 'freezes: no banked freeze, a missed day breaks the streak');
+s = computeStreaks(range('2026-10-01', 7), '2026-10-10');
+assert(s.currentStreak === 0, 'freezes: a second missed day ends the pending freeze');
+s = computeStreaks(range('2026-09-01', 28), '2026-09-28');
+assert(s.freezes === FREEZE_BANK_MAX, 'freezes: the bank caps at FREEZE_BANK_MAX');
+s = computeStreaks([...range('2026-09-01', 14), '2026-09-16', '2026-09-18'], '2026-09-18');
+assert(s.currentStreak === 16 && s.freezes === 0 && s.frozenDates.join() === '2026-09-15,2026-09-17', 'freezes: two banked freezes bridge two separate single gaps');
+s = computeStreaks([...range('2026-09-01', 7), '2026-09-09', '2026-09-11'], '2026-09-11');
+assert(s.currentStreak === 1 && s.frozenDates.join() === '2026-09-08', 'freezes: a gap after the bank is empty breaks the streak');
+s = computeStreaks(['2026-10-12'], '2026-10-11');
+assert(s.currentStreak === 0 && s.studiedToday === false, 'freezes: future-dated rows are ignored');
+assert(STREAK_MILESTONES.join() === '3,7,14,30,100,365', 'milestones: 3, 7, 14, 30, 100, 365');
+
 // --- summarizeActivity ---
 const summary = summarizeActivity(
   [
@@ -92,5 +121,17 @@ assert(summary.days[1].date === '2026-10-10' && summary.days[1].attempts === 4, 
 
 const empty = summarizeActivity([], '2026-10-11');
 assert(empty.currentStreak === 0 && empty.activeDays === 0 && empty.totalAttempts === 0 && empty.days.length === 0, 'summarizeActivity: brand-new learner');
+
+// --- FRA-292: reward payload ---
+const rows = (dates) => dates.map((date) => ({ activity_date: date, attempts_count: 1 }));
+let reward = streakReward(summarizeActivity(rows(['2026-12-08', '2026-12-09', '2026-12-10']), '2026-12-10'), { extendedToday: true, today: '2026-12-10', source: 'lesson', finish: true });
+assert(reward.current === 3 && reward.milestone === 3 && reward.extended_today && reward.finish && reward.source === 'lesson', 'reward: day 3 is a milestone');
+assert(reward.week.map((cell) => cell.label).join() === 'Mon,Tue,Wed,Thu,Fri,Sat,Sun' && reward.week[0].date === '2026-12-07', 'reward: week runs Mon-Sun');
+assert(reward.week.filter((cell) => cell.active).length === 3 && reward.week[3].today && reward.week[4].future, 'reward: week marks active, today, future');
+reward = streakReward(summarizeActivity(rows(['2026-12-08', '2026-12-09', '2026-12-10']), '2026-12-10'), { extendedToday: false, today: '2026-12-10', source: 'practice' });
+assert(reward.milestone === null && reward.finish === false && reward.freeze_used === false, 'reward: a later answer the same day repeats no milestone');
+reward = streakReward(summarizeActivity(rows([...range('2026-11-30', 7), '2026-12-08']), '2026-12-08'), { extendedToday: true, today: '2026-12-08', source: 'practice' });
+assert(reward.freeze_used === true && reward.current === 8 && reward.freezes === 0, 'reward: a bridged yesterday reports the freeze used');
+assert(weekChain([], '2026-12-13')[6].today && weekChain([], '2026-12-13')[0].date === '2026-12-07', 'weekChain: Sunday ends the week');
 
 console.log('streak checks passed');

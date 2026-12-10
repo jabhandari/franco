@@ -4,7 +4,7 @@ import { raceTransaction } from './race-transaction.js';
 import { evaluate } from './evaluate.js';
 import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceWinner, raceWinningSeats, validRaceConfig } from './race-rules.js';
 import { originalChoiceId, puzzleReveal, usesWordBank } from './puzzle-rules.js';
-import { localDateString, normalizeTimeZone } from './streak.js';
+import { recordActivity } from './activity.js';
 
 export class RaceError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -340,7 +340,7 @@ export async function startRoom(roomCode, userId) {
 }
 
 async function recordAttempt(client, room, player, ref, response, correct, timeZone) {
-  if (!player.user_id) return;
+  if (!player.user_id) return null;
   const kind = ref.kind;
   const count = (await client.query(`SELECT COUNT(*)::int AS count FROM learning_attempts
     WHERE user_id=$1 AND item_kind=$2 AND COALESCE(item_id,legacy_ref)=$3`, [player.user_id, kind, ref.id])).rows[0].count;
@@ -350,12 +350,9 @@ async function recordAttempt(client, room, player, ref, response, correct, timeZ
   [randomUUID(), player.user_id, ref.id, kind,
     null, ref.revision ?? 1,
     JSON.stringify(response), JSON.stringify({ correct, evaluator: 'race' }), Number(correct), correct, count + 1, room.id]);
-  await client.query(`INSERT INTO learner_activity_days(user_id,activity_date,attempts_count,first_activity_at,last_activity_at)
-    VALUES($1,$2,1,NOW(),NOW())
-    ON CONFLICT(user_id,activity_date) DO UPDATE SET attempts_count=learner_activity_days.attempts_count+1,
-      first_activity_at=LEAST(learner_activity_days.first_activity_at,EXCLUDED.first_activity_at),
-      last_activity_at=GREATEST(learner_activity_days.last_activity_at,EXCLUDED.last_activity_at)`,
-  [player.user_id, localDateString(new Date(), normalizeTimeZone(timeZone))]);
+  // FRA-292: shared streak write path; the reward rides the answer response.
+  return recordActivity((sql, params) => client.query(sql, params).then((result) => result.rows),
+    { userId: player.user_id, timeZone, source: 'race' });
 }
 
 export async function answerRoom(roomCode, userId, playerToken, questionId, response, timeZone) {
@@ -410,12 +407,12 @@ export async function answerRoom(roomCode, userId, playerToken, questionId, resp
       finished_at=CASE WHEN $6 THEN NOW() ELSE finished_at END,
       final_score=CASE WHEN $6 THEN correct_count+$3 ELSE final_score END WHERE id=$1 RETURNING *`,
     [player.id, nextIndex, Number(correct), livesLeft, JSON.stringify(history), finished])).rows[0];
-    await recordAttempt(client, room, player, ref, gradedResponse, correct, timeZone);
+    const streak = await recordAttempt(client, room, player, ref, gradedResponse, correct, timeZone);
     players = players.map((entry) => entry.id === player.id ? updated : entry);
     if (players.every((entry) => entry.finished_at)) {
       room = (await client.query("UPDATE race_rooms SET status='finished',question_ids='[]'::jsonb WHERE id=$1 RETURNING *", [room.id])).rows[0];
     }
-    return state(client, room, players, updated, { correct, reveal, duplicate: false });
+    return state(client, room, players, updated, { correct, reveal, duplicate: false, ...(streak ? { streak } : {}) });
   });
 }
 
