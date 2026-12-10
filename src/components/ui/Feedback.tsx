@@ -1,6 +1,8 @@
 import React from 'react';
 import { CheckCircle2, Info, RotateCcw, XCircle } from 'lucide-react';
 import { Button } from './Button';
+import { FlamePop } from './FlamePop';
+import { claimRecentStreakReward } from '../../api/streak-events';
 
 export type FeedbackTone = 'info' | 'correct' | 'incorrect';
 
@@ -32,9 +34,13 @@ export function Feedback({
   action,
 }: FeedbackProps) {
   const toneClass = tone === 'correct' || tone === 'incorrect' ? ` ${tone}` : '';
+  // FRA-292: graded feedback rendered right after a recorded answer claims
+  // its streak reward once and shows the flame. Feedback with no recorded
+  // answer behind it (Words of the day, simulated submits) finds none.
+  const [recorded] = React.useState(() => tone !== 'info' && claimRecentStreakReward() !== null);
   return (
     <div className={`mcq-feedback${toneClass}`} role="status">
-      <span className="mcq-feedback-icon" aria-hidden="true">{tone === 'correct' ? <CheckCircle2 size={22} /> : tone === 'incorrect' ? <XCircle size={22} /> : <Info size={22} />}</span>
+      <span className="mcq-feedback-icon" aria-hidden="true">{tone === 'correct' ? <CheckCircle2 size={22} /> : tone === 'incorrect' ? <XCircle size={22} /> : <Info size={22} />}{recorded ? <FlamePop /> : null}</span>
       <div className="mcq-feedback-copy">
         {title ? <strong>{title}</strong> : null}
         {message ? <span>{message}</span> : null}

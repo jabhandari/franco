@@ -132,6 +132,8 @@ reward = streakReward(summarizeActivity(rows(['2026-12-08', '2026-12-09', '2026-
 assert(reward.milestone === null && reward.finish === false && reward.freeze_used === false, 'reward: a later answer the same day repeats no milestone');
 reward = streakReward(summarizeActivity(rows([...range('2026-11-30', 7), '2026-12-08']), '2026-12-08'), { extendedToday: true, today: '2026-12-08', source: 'practice' });
 assert(reward.freeze_used === true && reward.current === 8 && reward.freezes === 0, 'reward: a bridged yesterday reports the freeze used');
+reward = streakReward(summarizeActivity(rows(['2026-12-08', '2026-12-09', '2026-12-10']), '2026-12-10'), { extendedToday: false, today: '2026-12-10', source: 'story', finish: true });
+assert(reward.milestone === 3, 'reward: a later finish on a milestone day still carries it');
 assert(weekChain([], '2026-12-13')[6].today && weekChain([], '2026-12-13')[0].date === '2026-12-07', 'weekChain: Sunday ends the week');
 
 console.log('streak checks passed');

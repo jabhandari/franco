@@ -82,6 +82,9 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `Tabs` | live | Underlined tablist with its panel (`children`), arrow keys and Home/End, optional `count` per tab | Live (FRA-264, Library; question types). The section, library, roadmap and learnSkill rows are gone (FRA-320) |
 | `AnswerModePicker` | live | Type vs speak answer mode | Rebuilt on `SegmentedControl` (FRA-244) |
 | `Feedback` | live | Correct/incorrect feedback block; `action` puts a next step beside the message (a game's Next question). v2 paint inside every exercise card and the lesson player | Live (FRA-285); lesson steps and game screens (FRA-276) reuse |
+| `FlamePop` | live | Small flame that pops in on answer `Feedback` when the answer counted toward the streak; `size` sm/lg | FRA-292 (from FRA-238); static under reduced motion |
+| `StreakToast` | live | Non-blocking "Day N" note when an answer lights the day; optional milestone/freeze `note` | FRA-292 |
+| `StreakCelebration` | live | Week Builder pop-up on the first whole finish of the day: headline, Mon–Sun chain, freeze line, confetti | FRA-292 (from FRA-237); modal with focus trap |
 | `ErrorMessage` | live | Inline error | Keep |
 | `SuccessMessage` | live | Inline success | Keep |
 | `Field` | live | Labelled input: label above a v2 input; `hint` under the input and an `action` at the end of the label row ("Forgot password?") | Live (FRA-268; hint and action FRA-271). The legacy icon field is gone (FRA-320) |

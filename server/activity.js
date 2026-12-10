@@ -27,13 +27,16 @@ export function weekChain(activeDates, today) {
 // it is the event that lit the day.
 export function streakReward(summary, { extendedToday, today, source, finish = false }) {
   const yesterday = shiftDate(today, -1);
+  // Milestone and freeze news ride the write that lit the day, and every
+  // whole finish (the client shows the finish pop-up once a day).
+  const news = Boolean(extendedToday) || Boolean(finish);
   return {
     current: summary.currentStreak,
     best: summary.longestStreak,
     studied_today: summary.studiedToday,
     extended_today: Boolean(extendedToday),
-    milestone: extendedToday && STREAK_MILESTONES.includes(summary.currentStreak) ? summary.currentStreak : null,
-    freeze_used: Boolean(extendedToday) && summary.frozenDates.includes(yesterday),
+    milestone: news && STREAK_MILESTONES.includes(summary.currentStreak) ? summary.currentStreak : null,
+    freeze_used: news && summary.frozenDates.includes(yesterday),
     freezes: summary.freezes,
     source,
     finish: Boolean(finish),

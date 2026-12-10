@@ -22,6 +22,7 @@ import { ApiError, apiGet, apiPost, getErrorMessage } from './api/client.js';
 import type { AuthResponse, LearnerProfile, MeResponse } from './api/client.js';
 import type { AuthMode, UserPayload, ViewId } from './types';
 import { ThemeProvider, useTheme } from 'next-themes';
+import { StreakRewards } from './components/StreakRewards';
 import { AppMain, AppNav, AppShell, Button, GameRun, LoadingScreen, PageSkeleton, PronunciationSpikePanel, Text } from './components/ui';
 import type { AppNavItem } from './components/ui';
 import { NAV_ENTRIES, activeNavId, visibleNavEntries } from './presenters/navigation.presenter';
@@ -330,6 +331,7 @@ function App(): React.JSX.Element {
     <NotebookProvider key={session.id} userId={session.id} token={authToken}>
     <AppShell>
       <LanguageTools token={authToken} page={view}/>
+      <StreakRewards />
       <AppNav
         items={navItemsFor(learner.profile?.learning_goal ?? null)}
         activeId={activeNavId(view)}

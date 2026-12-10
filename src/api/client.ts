@@ -18,6 +18,8 @@ export { sanitizeEntry } from '../presenters/entry.presenter.js';
 // this import is the only intentional runtime change in this file.
 import { safeText } from '../presenters/format.presenter.js';
 import { browserTimeZone } from '../presenters/streak.presenter.js';
+import { emitStreakReward, isStreakReward } from './streak-events';
+import type { StreakReward } from './streak-events';
 import type { LessonPosition, LessonSection } from '../types';
 import type { UserPayload, ContentItemStatus, EvaluationMode, ContentItemType, CefrMeta, ConceptProgress, SkillId, SkillProgress } from '../types';
 
@@ -167,6 +169,9 @@ export type StreakResponse = {
   currentStreak: number;
   longestStreak: number;
   studiedToday: boolean;
+  /** FRA-292: banked streak freezes, and whether one is reserved for a missed yesterday. */
+  freezes?: number;
+  freezePending?: boolean;
   activeDays: number;
   totalAttempts: number;
   today: string;
@@ -477,6 +482,8 @@ export type AttemptResult = {
   score: number | null;
   reveal: string | null;
   next_due_at: string | null;
+  /** FRA-292: the streak reward for this answer. */
+  streak?: StreakReward;
 };
 
 // ---------------------------------------------------------------------------
@@ -966,6 +973,9 @@ async function parseApiResponse<T = ApiResponse>(response: Response): Promise<T>
     throw new ApiError(errorMessageFrom(payload, response.status), response.status,
       isJsonObject(payload) ? safeText(payload.code) || null : null, Boolean(reported));
   }
+  // FRA-292: a counted completion carries its streak reward; publish it to
+  // the app-level celebration host and the answer flame.
+  if (isJsonObject(payload) && isStreakReward(payload.streak)) emitStreakReward(payload.streak);
   // Justification: T is the caller-declared endpoint response shape (the
   // apiGet/apiPost type argument, defaulting to ApiResponse); the JSON body
   // crosses the network boundary here as unknown and this is the single
@@ -1048,7 +1058,7 @@ export async function apiGet<T = ApiResponse>(path: string, token?: string | nul
 }
 
 export async function apiPost<T = ApiResponse>(path: string, body?: JsonValue, token?: string | null, options: ApiRequestOptions = {}): Promise<T> {
-  const headers: Record<string, string> = { 'content-type': 'application/json' };
+  const headers: Record<string, string> = { 'content-type': 'application/json', 'x-timezone': browserTimeZone() };
   if (token) headers.authorization = `Bearer ${token}`;
   if (options.apiKey) headers['x-api-key'] = options.apiKey;
   const response = await fetch(apiUrl(path), {
@@ -1062,7 +1072,7 @@ export async function apiPost<T = ApiResponse>(path: string, body?: JsonValue, t
 /** Shared JSON transport for feature endpoints with PATCH or guest seat tokens. */
 export async function apiRequest<T = ApiResponse>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', body?: object,
   token?: string | null, options: ApiRequestOptions = {}): Promise<T> {
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { 'x-timezone': browserTimeZone() };
   if (body !== undefined) headers['content-type'] = 'application/json';
   if (token) headers.authorization = `Bearer ${token}`;
   if (options.apiKey) headers['x-api-key'] = options.apiKey;
@@ -1088,7 +1098,7 @@ export async function uploadSpeech(itemId: string, audio: Blob, token: string, p
   const path = '/api/speech/transcribe?item_id=' + encodeURIComponent(itemId) + (practiceId ? '&practice=' + encodeURIComponent(practiceId) : '');
   const response = await fetch(apiUrl(path), {
     method: 'POST',
-    headers: { authorization: 'Bearer ' + token, 'content-type': audio.type },
+    headers: { authorization: 'Bearer ' + token, 'content-type': audio.type, 'x-timezone': browserTimeZone() },
     body: audio,
   });
   return parseApiResponse(response);
@@ -1096,7 +1106,7 @@ export async function uploadSpeech(itemId: string, audio: Blob, token: string, p
 
 export async function uploadConversationSpeech(audio: Blob, token: string): Promise<SpeechTranscribeResponse> {
   const response = await fetch(apiUrl('/api/speech/conversation/transcribe'), {
-    method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': audio.type }, body: audio,
+    method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': audio.type, 'x-timezone': browserTimeZone() }, body: audio,
   });
   return parseApiResponse(response);
 }
