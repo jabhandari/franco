@@ -96,7 +96,7 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 | `Field` | `label`, `icon`, `iconSize`, `variant` (`legacy`\|`v2`), + input props | Legacy: labelled `input-wrap` field. v2: `label.v2-field`, the label above a `v2-input` |
 | `Textarea` | `rows`, `variant` (`legacy`\|`v2`\|`v2-code`), + textarea props | `textarea.free-text-input`; v2 `textarea.v2-input.v2-textarea` (`v2-code`: monospace) |
 | `EmptyState` | `icon`, `title`, `text`, `action` | `div.empty-state` |
-| `LoadingScreen` | — | Auth-style loading splash |
+| `LoadingScreen` | `label` | App-shell skeleton for boot (nav, phone bars, a page of cards) |
 | `AppNav` | `items` (`{id,label,icon,href,phone}[]`), `activeId`, `onNavigate`, `homeHref`, `user`, `profileHref`, `profileActive`, `theme`, `onToggleTheme`, `onLogout` | v2 sidebar + phone top bar and tab bar |
 | `CardGrid` | `min` (`2xs`\|`xs`\|`sm`\|`md`\|`lg`), `list`, `aria-label`, `children` | v2 auto-fit card grid; `list` renders `ol`; 2xs keeps two story covers a row on phones |
 | `PlanStep` | `number`, `kicker`, `minutes`, `title`, `description`, `href`, `onNavigate`, `current` | Plan step `li` whose card links to the step |
@@ -163,10 +163,14 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 
 ## Request and loading states
 
-Use `PageSkeleton` (`layout`: cards/list/topics/levels, `count`) for a known
-page shape on cold load. It takes a loading `label`, reserves space, hides
-decorative shapes, and exposes `aria-busy`.
-Keep the labeled spinner for unknown composition and boot.
+Use `PageSkeleton` for every content load (FRA-299): `layout` is
+cards/list/topics/levels/skills/recommendations for panels, `rows` for a list
+inside a panel, `chips` for a chip wrap; `count` sets how many. It takes a
+loading `label`, reserves space, hides decorative shapes, and exposes
+`aria-busy`. There is no spinner for content: boot uses `LoadingScreen`, the
+shell-shaped skeleton. A list that loads after its panel (notebook, hosted
+rooms) keeps a loaded flag, so an empty list is never shown as "nothing yet"
+before the first answer.
 
 `useApiResource` exposes idle/loading/success-empty/success-data/refreshing/error,
 `retry`/`refetch`, optional initial data for cached parent snapshots, and `slow` after ten seconds. Requests time out after thirty
@@ -174,8 +178,8 @@ seconds; stale responses are ignored. Data survives refresh failure; changing
 credentials clears it. `RequestStatus` announces updating, slow requests or
 errors and offers keyboard-focusable Retry. Keep existing content mounted
 during refresh. Use `ActionStatus` for short saving actions and disable only
-the affected controls. Skeletons are static; reduced motion removes transitions
-and smooth scrolling.
+the affected controls. Skeleton bars pulse softly; reduced motion stops the pulse
+and removes transitions and smooth scrolling.
 
 My path (`path.presenter`) hides completion counters, level bars and lesson
 states while progress is pending or unavailable; an unverified progress

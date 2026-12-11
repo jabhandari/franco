@@ -5,7 +5,7 @@ import type { DailyWordsResponse, WordAnswerResponse, WordQuestion } from '../ap
 import { useApiResource } from '../hooks/useApi.js';
 import { browserTimeZone } from '../presenters/streak.presenter.js';
 import { dailyWordsPath, practiceProgress, questionHeading, wordMeta, nextQuestion } from '../presenters/daily-words.presenter.js';
-import { Button, CardGrid, ErrorMessage, ExerciseShell, Feedback, OptionList, Panel, PhraseCard, QuestionPrompt, SectionHeader } from './ui';
+import { Button, CardGrid, ErrorMessage, ExerciseShell, Feedback, OptionList, PageSkeleton, Panel, PhraseCard, QuestionPrompt, SectionHeader } from './ui';
 
 type DailyWordsSectionProps = {
   token?: string | null;
@@ -32,7 +32,8 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
     if (error) return null; // The page stays usable if today's words fail to load.
     return (
       <Panel tone="plain" aria-labelledby={headingId}>
-        <SectionHeader id={headingId} eyebrow="Words of the day" title="Five new words for today" meta="Loading today's words…" />
+        <SectionHeader id={headingId} eyebrow="Words of the day" title="Five new words for today" />
+        <PageSkeleton label="Loading today's words…" layout="skills" count={4} />
       </Panel>
     );
   }

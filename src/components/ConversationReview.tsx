@@ -9,7 +9,7 @@ import {
 import { viewPaths } from '../routing';
 import type { TurnRewrite } from '../types';
 import {
-  AudioPlayer, Box, Button, CardGrid, ChatBubble, ChatTranscript, CollapsibleSection, ErrorMessage, LoadingSpinner, Page,
+  AudioPlayer, Box, Button, CardGrid, ChatBubble, ChatTranscript, CollapsibleSection, ErrorMessage, Page, PageSkeleton,
   PageHeader, PhraseCard, SectionHeader, SpeakingFeedback, StatTile, Text,
 } from './ui';
 import type { NavigateHandler } from './ui/AppLink';
@@ -165,7 +165,7 @@ export function ConversationReview({
         <StatTile label="You spoke" value={spokenLabel(spoken)} note={typed ? `${typed} typed ${typed === 1 ? 'answer' : 'answers'}` : undefined} />
         {targets.length ? <StatTile label="Ideas used" value={`${Math.min(ideasUsed, targets.length)} of ${targets.length}`} /> : null}
       </CardGrid>
-      {feedback.status === 'loading' ? <LoadingSpinner label="Reading your conversation…" /> : null}
+      {feedback.status === 'loading' ? <PageSkeleton label="Reading your conversation…" layout="rows" count={3} /> : null}
       {feedback.status === 'error' ? (
         <Box direction="column" gap="sm">
           <ErrorMessage message={feedback.error} />

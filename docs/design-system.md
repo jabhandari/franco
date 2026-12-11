@@ -91,8 +91,7 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `Textarea` | live | Free text; `variant="v2"` the v2 input look, `v2-code` monospace for JSON | Keep; v2 from FRA-273 (review studio) |
 | `RecordingPlayback` | live | Play back a recording | Keep |
 | `EmptyState` | live | Empty lists | Restyle |
-| `LoadingScreen` | live | Boot splash | Keep |
-| `LoadingSpinner` | live | Unknown-shape loading | Keep |
+| `LoadingScreen` | live | Boot skeleton: the app shell's shape (nav, phone bars, a page of cards) while the session and profile load | Rebuilt as a shell skeleton (FRA-299) |
 | `NavButton` | live | Nav link for the sidebar and phone tab bar (`variant`: sidebar, tab); real link with `aria-current` | Restyled v2 (FRA-245) |
 | `UserMenu` | live | Profile row (avatar only on phones); real link | Restyled v2 (FRA-245) |
 | `StreakHeatmap` | live | Activity heatmap. `from` blanks days before a range start and sizes the grid to reach it; `size="lg"` is the Progress card (16 px cells, neutral empty days) | Keep; Progress (FRA-266). Profile dropped it (FRA-268) |
@@ -138,9 +137,9 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `PronunciationSpikePanel` | live | Pronunciation spike | Keep (spike route) |
 | `PronunciationComparison` | live | Pronunciation compare | Keep |
 | `DialectPicker` | live | France / Québec / Both. `label` and `hint` rename it (My path: "Accent") | Rebuilt on `SegmentedControl` (FRA-244); label and hint props (FRA-252); `bare` hides both inside a `SettingRow` (FRA-268) |
-| `PageSkeleton` | live | Known-page loading | Keep |
+| `PageSkeleton` | live | The one content loading state. `layout`: cards, list, topics, levels, skills, recommendations; `rows` (lists inside a panel), `chips` (chip wraps). v2 surfaces and a soft pulse | v2 paint, `rows` and `chips` layouts; replaces `LoadingSpinner`, deleted (FRA-299) |
 | `RequestStatus` | live | Slow/error/retry status | Keep |
-| `ActionStatus` | live | Saving status | Keep |
+| `ActionStatus` | live | Short in-place action (saving, checking): small spinner and label | Own `action-status` class (FRA-299) |
 | `GuidePage` | build-only | Public exam guide (static build): question h1, review line, short answer with key facts, sourced sections, FAQ, sidebar with contents, practice CTA and related guides | Template v2 (FRA-279); breadcrumb and `/guides` link from SEO Phase 1 (FRA-270) |
 | `GuidesIndexPage` | build-only | The `/guides` hub (static build): short answer, then every guide with its description and check date | SEO Phase 1 (FRA-270); guide template v2 (FRA-279) |
 | `PublicHeader` | build-only | Static public header: brand, nav (Exam guides; Grammar links to `/grammar` once reviewed grammar pages are published, else to the landing's path section; Stories points at the landing section), Log in, Start free | FRA-279; the landing uses it too (FRA-278); `current="grammar"` and the Grammar link FRA-280 |

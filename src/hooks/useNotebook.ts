@@ -33,6 +33,9 @@ const LOAD_ERROR = 'Your notebook could not be loaded. Check your connection and
 export type Notebook = {
   entries: DiaryEntry[];
   error: string;
+  // False until the first sync has finished (or failed): until then an empty
+  // list means "not known yet", not "nothing saved".
+  loaded: boolean;
   save: (result: TranslationResult) => Promise<boolean>;
   remove: (id: string) => Promise<void>;
   refresh: () => Promise<void>;
@@ -52,6 +55,7 @@ function useNotebook(userId: string, token: string | null): Notebook {
   const removing = React.useRef(new Set<string>());
   const [entries, setEntries] = React.useState<DiaryEntry[]>(rows.current);
   const [error, setError] = React.useState('');
+  const [loaded, setLoaded] = React.useState(false);
   const queue = React.useRef<Promise<void>>(Promise.resolve());
 
   const commit = React.useCallback((next: DiaryEntry[]) => {
@@ -65,7 +69,7 @@ function useNotebook(userId: string, token: string | null): Notebook {
   }, []);
 
   const sync = React.useCallback(() => enqueue(async (): Promise<void> => {
-    if (!token) return;
+    if (!token) { setLoaded(true); return; }
     let uploadFailed = false;
     const local = pending.current ?? [];
     if (local.length) {
@@ -88,6 +92,7 @@ function useNotebook(userId: string, token: string | null): Notebook {
     } catch {
       setError(uploadFailed ? SYNC_ERROR : LOAD_ERROR);
     }
+    setLoaded(true);
   }), [commit, enqueue, key, token]);
 
   React.useEffect(() => { void sync(); }, [sync]);
@@ -140,7 +145,7 @@ function useNotebook(userId: string, token: string | null): Notebook {
     });
   }
 
-  return { entries, error, save, remove, refresh: sync };
+  return { entries, error, loaded, save, remove, refresh: sync };
 }
 
 // One notebook per signed-in learner (FRA-264): the language tools and the

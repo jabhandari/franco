@@ -11,7 +11,7 @@ import {
   composerStatus, conversationPartner, goalsUsed, partnerMeta, spokenLabel, usedLabel,
 } from '../presenters/conversation.presenter';
 import {
-  AudioPlayer, Box, Button, CardGrid, ChatBubble, CheckRow, ConversationThread, ErrorMessage, LoadingSpinner, Page, Panel,
+  AudioPlayer, Box, Button, CardGrid, ChatBubble, CheckRow, ConversationThread, ErrorMessage, Page, PageSkeleton, Panel,
   PhraseCard, SectionHeader, SplitLayout, StatTile, Text, TurnNote, VoiceComposer,
 } from '../components/ui';
 import type { NavigateHandler } from '../components/ui/AppLink';
@@ -251,7 +251,7 @@ export function Conversation({ token, previewData, onNavigate }: ConversationPro
     return (
       <Page width="wide">
         {back}
-        {waiting ? <LoadingSpinner label="Preparing your conversation…" /> : null}
+        {waiting ? <PageSkeleton label="Preparing your conversation…" layout="rows" count={3} /> : null}
         {error ? (
           <>
             <ErrorMessage message={error} />

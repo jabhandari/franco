@@ -75,7 +75,7 @@ const a1 = topicCards(concepts, rows, 'A1');
 const b1 = topicCards(concepts, rows, 'B1');
 assert.equal(topicsDoneLine(a1, 'ready'), '2 of 2 topics done');
 assert.equal(topicsDoneLine(b1, 'ready'), '0 of 2 topics done');
-assert.equal(topicsDoneLine(b1, 'pending'), 'Progress loading…');
+assert.equal(topicsDoneLine(b1, 'pending'), '');
 assert.equal(topicsDoneLine(b1, 'unavailable'), 'Progress unavailable');
 
 // Up next: the lesson in progress first.

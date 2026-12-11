@@ -151,7 +151,7 @@ function PracticeHome({ token, level, learner, learnerError, onRetryLearner, onL
           <Box direction="column" gap="md">
             <SectionHeader id={typesId} title="By question type" meta={`Formats with questions at ${level}`} />
             <RequestStatus error={counts.error} onRetry={counts.retry} />
-            {counts.loading ? <Text variant="muted">Loading question types…</Text> : null}
+            {counts.loading ? <PageSkeleton label="Loading question types…" layout="chips" count={8} /> : null}
             {counts.data && types.length ? <QuestionTypeChips label={`Question types at ${level}`} items={types} onNavigate={onNavigate} /> : null}
             {counts.data && !types.length ? <Text variant="muted">No questions at {level} yet. Try another level.</Text> : null}
           </Box>

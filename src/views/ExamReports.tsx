@@ -3,7 +3,7 @@ import { apiPost } from '../api/client';
 import { useApiResource } from '../hooks/useApi';
 import type { ExamReport, ExamReportHistory } from '../types';
 import { criterionStatus, remediationUrl, reportScore, reportTarget } from '../presenters/exam-report.presenter';
-import { Box, Button, ErrorMessage, InlineLink, LoadingSpinner, Page, PageHeader, Panel, PanelHeader, Text } from '../components/ui';
+import { Box, Button, ErrorMessage, InlineLink, Page, PageHeader, PageSkeleton, Panel, PanelHeader, Text } from '../components/ui';
 
 export function ScoreReport({ report }: { report: ExamReport }) {
   return <Box direction="column" gap="lg">
@@ -48,7 +48,7 @@ export function ExamReports({ token }: { token?: string | null }) {
   }, [sessionId, token]);
   return <Page><PageHeader title="Bilans des examens blancs" lede="Comprenez vos résultats et choisissez votre prochaine pratique." />
     <Text variant="note">Les corrections écrites et orales seront ajoutées lorsqu’elles seront disponibles.</Text>
-    {(loading || history.loading) && <LoadingSpinner label="Chargement des bilans…" />}
+    {(loading || history.loading) && <PageSkeleton label="Chargement des bilans…" layout="list" count={2} />}
     {(error || history.error) && <ErrorMessage message={error || history.error} />}
     {selected && <ScoreReport report={selected} />}
     <Panel><PanelHeader title="Historique des tentatives" />

@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Compass, Crosshair, Heart, Map, RotateCcw, Sparkl
 import { apiGet, apiPost } from '../api/client.js';
 import {
   AudioPlayer, Box, Button, Callout, ErrorMessage, ExerciseShell, ExpeditionFork, ExpeditionMap, Feedback, GameIntro, GameResult, GameRun, GlossList,
-  OptionList, PageHeader, SectionHeader, Tag, Text, TrailProvisions, WordBank,
+  OptionList, PageHeader, PageSkeleton, SectionHeader, Tag, Text, TrailProvisions, WordBank,
 } from '../components/ui';
 import type { ExpeditionRoute, GameFact } from '../components/ui';
 import { getErrorMessage } from '../presenters/format.presenter.js';
@@ -142,6 +142,7 @@ export function FrenchExpedition({ token, summary, autostart = null, onBack, onU
   ];
 
   return <GameRun onBack={onBack}>
+    {!run && launching && <PageSkeleton label="Starting your expedition…" layout="list" count={1} />}
     {!run && !launching && <GameIntro
       eyebrow="The path is yours" icon={Compass} title="A new route through French, every time."
       line="Ten encounters stand between you and the summit. Chain correct answers for combo multipliers, spend trail provisions, hunt down your bounties, face the Gardiens — or wager it all on the high road."

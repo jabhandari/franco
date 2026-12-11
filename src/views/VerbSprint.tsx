@@ -4,7 +4,7 @@ import { apiGet, apiPost } from '../api/client.js';
 import { getErrorMessage } from '../presenters/format.presenter.js';
 import type { PuzzleAnswer, PuzzleQuestion, PuzzleRun, PuzzleState, PuzzleSummary } from '../types';
 import {
-  Button, CardGrid, ErrorMessage, ExerciseShell, Feedback, GameIntro, GameResult, GameRun, OptionList, PageHeader, StatTile, Text,
+  Button, CardGrid, ErrorMessage, ExerciseShell, Feedback, GameIntro, GameResult, GameRun, OptionList, PageHeader, PageSkeleton, StatTile, Text,
 } from '../components/ui';
 import type { GameFact } from '../components/ui';
 
@@ -126,13 +126,14 @@ export function VerbSprint({ token, summary, autostart = null, onBack, onUpdated
   const isBest = Boolean(run && run.score > 0 && run.score >= (summary?.verb_best ?? 0));
 
   return <GameRun onBack={onBack}>
+    {stage === 'intro' && launching && <PageSkeleton label="Starting your sprint…" layout="list" count={1} />}
     {stage === 'intro' && !launching && <GameIntro
       eyebrow="The one-minute game" icon={Zap} title="Think fast. Conjugate faster."
       line="Choose the right present-tense verb form before the clock runs out. Keep a streak alive and beat your best score."
       facts={INTRO_FACTS}
       actions={<>
         {summary?.verb_active && <Button variant="solid" icon={ArrowRight} iconPosition="after" onClick={() => void resume()} disabled={busy}>Resume sprint</Button>}
-        <Button variant={summary?.verb_active ? 'secondary' : 'solid'} icon={Zap} onClick={() => void start()} disabled={busy}>{busy ? 'Loading…' : 'Start sprint'}</Button>
+        <Button variant={summary?.verb_active ? 'secondary' : 'solid'} icon={Zap} onClick={() => void start()} disabled={busy}>{busy ? 'Starting…' : 'Start sprint'}</Button>
       </>}
       aside={<StatTile tone="navy" size="lg" label="Personal best" value={summary?.verb_best ?? '—'} note="correct in one minute" />}
       note="A wrong answer breaks your streak, but the sprint keeps going. Answers and time are checked by the server."

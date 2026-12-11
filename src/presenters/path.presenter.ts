@@ -100,9 +100,11 @@ export function pathLevels(concepts: ContentConcept[], rows: LearnProgressRow[],
   });
 }
 
-// "8 of 15 topics done", or the progress state when rows aren't ready.
+// "8 of 15 topics done", or the progress state when rows aren't ready. While
+// progress loads the line stays empty (FRA-299: no text loaders); the rows
+// already hide their counts until then.
 export function topicsDoneLine(cards: LearnTopicCard[], progress: ProgressState): string {
-  if (progress === 'pending') return 'Progress loading…';
+  if (progress === 'pending') return '';
   if (progress === 'unavailable') return 'Progress unavailable';
   return `${cards.filter(card => card.state === 'completed').length} of ${cards.length} topics done`;
 }

@@ -3,7 +3,7 @@ import {ArrowLeft,ArrowRight,BookOpen,Compass,RotateCcw,SkipForward} from 'lucid
 import {apiGet,apiPost,getErrorMessage} from '../api/client';
 import type {ReadingStory,StoryActionResult,StoryState} from '../types';
 import {
-  Box,Button,ErrorMessage,ExerciseShell,Feedback,GlossList,LoadingSpinner,OptionList,PageHeader,Panel,QuestionPrompt,
+  Box,Button,ErrorMessage,ExerciseShell,Feedback,GlossList,OptionList,PageHeader,PageSkeleton,Panel,QuestionPrompt,
   SectionHeader,SplitLayout,StoryCoverImage,StoryPassage,Text,
 } from '../components/ui';
 
@@ -141,7 +141,7 @@ export function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:stri
   return <Box direction="column" gap="lg">
     <Box display="flex"><Button variant="ghost" size="sm" icon={ArrowLeft} onClick={onBack}>Back to the library</Button></Box>
     {error && <ErrorMessage message={error}/>}
-    {!story && !error && <LoadingSpinner label="Loading story…"/>}
+    {!story && !error && <PageSkeleton label="Loading story…" layout="list" count={2}/>}
     {story && <>
       <PageHeader variant="v2" eyebrow={`Reading room · ${story.level} · ${story.text.trim().split(/\s+/).length} words`} title={story.title} titleLang="fr" lede={story.title_en}
         aside={<StoryCoverImage storyId={story.id} level={story.level} title={story.title}/>}/>

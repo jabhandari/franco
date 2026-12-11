@@ -3,7 +3,7 @@ import QRCode from 'qrcode';
 import { ArrowRight, Check, CheckCircle2, Clock3, Copy, Heart, LockKeyhole, QrCode, RotateCcw, Share2, Sparkles, Trophy, Users } from 'lucide-react';
 import {
   AudioPlayer, Box, Button, Callout, CardGrid, ChipGroup, EmptyState, ErrorMessage, ExerciseShell, Feedback, Field, GameIntro, GameResult, GameRun,
-  GlossList, LivesLeft, LoadingSpinner, OptionList, PageHeader, Panel, RaceInviteCode, RaceLineup, RaceStandings, SectionHeader, SettingRow,
+  GlossList, LivesLeft, OptionList, PageHeader, PageSkeleton, Panel, RaceInviteCode, RaceLineup, RaceStandings, SectionHeader, SettingRow,
   SettingsSection, SplitLayout, StatTile, Tag, Text, WordBank,
 } from '../components/ui';
 import type { GameFact, RaceSeat, RaceStanding, TagTone } from '../components/ui';
@@ -144,6 +144,8 @@ export function Race({ code, token, onExit }: Props) {
   const [hostedRooms, setHostedRooms] = React.useState<HostedRoom[]>([]);
   const [closingCode, setClosingCode] = React.useState<string | null>(null);
   const [hostedLoadError, setHostedLoadError] = React.useState('');
+  // False until the hosted-rooms list has answered once, so an empty list is not shown as "no rooms" while it loads.
+  const [hostedLoaded, setHostedLoaded] = React.useState(false);
   const polling = React.useRef(false);
   const mutationVersion = React.useRef(0);
   const mounted = React.useRef(true);
@@ -222,7 +224,7 @@ export function Race({ code, token, onExit }: Props) {
   }, [state?.room.status]);
 
   React.useEffect(() => {
-    if (!token || roomCode) { setHostedRooms([]); setHostedLoadError(''); return; }
+    if (!token || roomCode) { setHostedRooms([]); setHostedLoadError(''); setHostedLoaded(false); return; }
     void refreshHosted();
   }, [token, roomCode]);
 
@@ -286,9 +288,9 @@ export function Race({ code, token, onExit }: Props) {
     if (!token) { if (mounted.current) { setHostedRooms([]); setHostedLoadError(''); } return; }
     try {
       const data = await raceRequest<{ rooms: HostedRoom[] }>('/api/races/hosted', 'GET', token, null);
-      if (mounted.current) { setHostedRooms(data.rooms); setClosingCode(null); setHostedLoadError(''); }
+      if (mounted.current) { setHostedRooms(data.rooms); setClosingCode(null); setHostedLoadError(''); setHostedLoaded(true); }
     } catch (caught) {
-      if (mounted.current) setHostedLoadError(errorText(caught instanceof Error ? caught : 'Could not load your open races.'));
+      if (mounted.current) { setHostedLoadError(errorText(caught instanceof Error ? caught : 'Could not load your open races.')); setHostedLoaded(true); }
     }
   }
 
@@ -449,7 +451,8 @@ export function Race({ code, token, onExit }: Props) {
           <ErrorMessage message={hostedLoadError} />
           <Button variant="ghost" onClick={() => void refreshHosted()}>Try again</Button>
         </Box>}
-        {!hostedLoadError && hostedRooms.length === 0 && <Text variant="muted">No open rooms yet. Create an invite to get started.</Text>}
+        {!hostedLoadError && !hostedLoaded && <PageSkeleton label="Loading your rooms…" layout="rows" count={2} />}
+        {!hostedLoadError && hostedLoaded && hostedRooms.length === 0 && <Text variant="muted">No open rooms yet. Create an invite to get started.</Text>}
         {hostedRooms.map((hosted) => <SettingRow key={hosted.code} label={`Room ${hosted.code}`}
           value={`${roomSummary(hosted.config)} · ${hosted.player_count} of 5 players · opened ${ageLabel(hosted.created_at)}`}
           control={<Box display="flex" gap="sm" wrap>
@@ -459,7 +462,7 @@ export function Race({ code, token, onExit }: Props) {
       </SettingsSection>}
     </>}
 
-    {roomCode && !room && !error && <LoadingSpinner label="Finding your race…" />}
+    {roomCode && !room && !error && <PageSkeleton label="Finding your race…" layout="list" count={2} />}
     {roomCode && !room && error && <EmptyState icon={QrCode} title="Race unavailable" text={error} action={<Button variant="solid" onClick={onExit}>Browse games</Button>} />}
 
     {room && <>
@@ -500,7 +503,7 @@ export function Race({ code, token, onExit }: Props) {
         {me?.finished_at && !feedback && room.status === 'live' && <EmptyState icon={Trophy} title="You crossed the finish line."
           text={`Your score is in. Waiting for the others to finish…${room.config.timer_seconds === null ? ' If another player disconnects, the race ends after 10 minutes of inactivity.' : ''}`} />}
         {!me && <EmptyState icon={LockKeyhole} title="This race has started." text="Only players who joined before the start can race. Ask for a new invite if you missed it." />}
-        {me && !shownQuestion && !me.finished_at && <LoadingSpinner label="Loading your next question…" />}
+        {me && !shownQuestion && !me.finished_at && <PageSkeleton label="Loading your next question…" layout="list" count={1} />}
         {players.length > 0 && <Panel tone="plain">
           <SectionHeader level={2} size="sm" title="Live standings" />
           <RaceStandings label="Live standings" rows={liveRows} />

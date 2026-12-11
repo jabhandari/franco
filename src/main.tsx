@@ -22,7 +22,7 @@ import { ApiError, apiGet, apiPost, getErrorMessage } from './api/client.js';
 import type { AuthResponse, LearnerProfile, MeResponse } from './api/client.js';
 import type { AuthMode, UserPayload, ViewId } from './types';
 import { ThemeProvider, useTheme } from 'next-themes';
-import { AppMain, AppNav, AppShell, Button, LoadingScreen, PronunciationSpikePanel, Text } from './components/ui';
+import { AppMain, AppNav, AppShell, Button, GameRun, LoadingScreen, PageSkeleton, PronunciationSpikePanel, Text } from './components/ui';
 import type { AppNavItem } from './components/ui';
 import { NAV_ENTRIES, activeNavId, visibleNavEntries } from './presenters/navigation.presenter';
 import type { NavId } from './presenters/navigation.presenter';
@@ -303,7 +303,7 @@ function App(): React.JSX.Element {
 
   if (view === 'race') {
     const code = window.location.pathname.match(/^\/app\/race\/([A-Za-z0-9]{8})\/?$/)?.[1] ?? null;
-    return <React.Suspense fallback={<LoadingScreen />}><Race code={code} token={authToken} onExit={() => navigate('play')} /></React.Suspense>;
+    return <React.Suspense fallback={<GameRun standalone onBack={() => navigate('play')}><PageSkeleton label="Loading the race…" layout="list" count={2} /></GameRun>}><Race code={code} token={authToken} onExit={() => navigate('play')} /></React.Suspense>;
   }
 
   if (view === 'mock-exam') {

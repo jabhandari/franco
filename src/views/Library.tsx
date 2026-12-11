@@ -184,7 +184,8 @@ function StoriesTab({ token, stories, onOpen, onTab }: StoriesTabProps) {
                 />
                 <NotebookPreview
                   items={notebookGlossItems(notebook.entries)}
-                  action={{ label: `Open notebook (${notebook.entries.length}) →`, ...tabAction('notebook') }}
+                  loading={!notebook.loaded}
+                  action={{ label: notebook.loaded || notebook.entries.length ? `Open notebook (${notebook.entries.length}) →` : 'Open notebook →', ...tabAction('notebook') }}
                 />
               </>
             }
@@ -229,7 +230,9 @@ function NotebookTab() {
       {notebook.error ? <ErrorMessage message={notebook.error} /> : null}
       {items.length ? (
         <GlossList items={items} listen onRemove={item => { void notebook.remove(item.id); }} aria-label="Saved words" />
-      ) : (
+      ) : !notebook.loaded ? (
+        <PageSkeleton label="Loading your notebook…" layout="rows" count={4} />
+      ) : notebook.error ? null : (
         <Callout tone="neutral" title="Nothing saved yet">
           Turn on &quot;Add to notebook&quot; in the language tools, then select any French in the app to save it here.
         </Callout>
