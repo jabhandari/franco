@@ -6,6 +6,21 @@ const connectionString = process.env.DATABASE_URL;
 if (!connectionString || connectionString.includes('[YOUR-PASSWORD]')) throw new Error('DATABASE_URL must point to Supabase PostgreSQL.');
 export const pool = new Pool({ connectionString, ssl: { rejectUnauthorized: false }, max: Number(process.env.DB_POOL_SIZE || 5) });
 export function query(sql, params = []) { let i = 0; return pool.query(sql.replace(/\?/g, () => `$${++i}`), params).then((r) => r.rows); }
+// Runs work(query) in one transaction on one connection; `query` takes the
+// same ? placeholders as above. Commits when work resolves, rolls back when it throws.
+export async function transaction(work) {
+  const client = await pool.connect();
+  const txQuery = (sql, params = []) => { let i = 0; return client.query(sql.replace(/\?/g, () => `$${++i}`), params).then((r) => r.rows); };
+  try {
+    await client.query('BEGIN');
+    const value = await work(txQuery);
+    await client.query('COMMIT');
+    return value;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally { client.release(); }
+}
 export async function migrate() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,password_hash TEXT NOT NULL,password_salt TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
@@ -160,6 +175,9 @@ export async function migrate() {
     CREATE INDEX IF NOT EXISTS speech_transcriptions_time_idx ON speech_transcriptions(created_at DESC);
     CREATE TABLE IF NOT EXISTS content_feedback_requests (id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,model TEXT NOT NULL,estimated_tokens INTEGER NOT NULL,used_tokens INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'pending',created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
     CREATE INDEX IF NOT EXISTS content_feedback_requests_user_time_idx ON content_feedback_requests(user_id,created_at DESC);
+    -- FRA-287: one row per speaking-partner reply, for the daily cap.
+    CREATE TABLE IF NOT EXISTS conversation_turn_requests (id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,model TEXT NOT NULL DEFAULT 'pending',status TEXT NOT NULL DEFAULT 'pending',created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+    CREATE INDEX IF NOT EXISTS conversation_turn_requests_user_time_idx ON conversation_turn_requests(user_id,created_at DESC);
     -- FRA-44: one row per learner per active (learner-local) day, rolled up
     -- from learning_attempts by the attempts handler. Streaks and the
     -- activity heatmap derive from this table at read time.
@@ -185,7 +203,7 @@ ALTER TABLE public.learner_lesson_positions ENABLE ROW LEVEL SECURITY;
 
     -- Match the private-data migrations on fresh or existing databases.
     DO $$ DECLARE table_name TEXT; BEGIN
-      FOREACH table_name IN ARRAY ARRAY['email_tokens','auth_email_requests','users','sessions','learner_profiles','user_skill_estimates','attempts','mistakes','learning_attempts','learner_item_state','learner_concept_mastery','learner_activity_days','speech_transcriptions','content_feedback_requests','content_api_keys','content_reports','content_sources','example_sentences','exercise_items','learning_topics','tv5_exercises','concepts','schema_migrations','cefr_levels','content_batches','content_items','content_concepts','content_revisions','content_tags','tags','media_assets','content_duplicates','content_reviews','concept_prerequisites','puzzle_runs'] LOOP
+      FOREACH table_name IN ARRAY ARRAY['email_tokens','auth_email_requests','users','sessions','learner_profiles','user_skill_estimates','attempts','mistakes','learning_attempts','learner_item_state','learner_concept_mastery','learner_activity_days','speech_transcriptions','content_feedback_requests','conversation_turn_requests','content_api_keys','content_reports','content_sources','example_sentences','exercise_items','learning_topics','tv5_exercises','concepts','schema_migrations','cefr_levels','content_batches','content_items','content_concepts','content_revisions','content_tags','tags','media_assets','content_duplicates','content_reviews','concept_prerequisites','puzzle_runs'] LOOP
         IF to_regclass(format('public.%I',table_name)) IS NOT NULL THEN
           EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY',table_name);
         END IF;
@@ -227,6 +245,14 @@ ALTER TABLE public.learner_lesson_positions ENABLE ROW LEVEL SECURITY;
   await pool.query(await readFile(new URL('../supabase/migrations/20261029010000_accent_reindex.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('./sql/choice-answers.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261019000000_learn_progress.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261028000000_exam_sessions.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261028000002_exam_reports.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261115220000_remove_legacy_exam_archive.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261207000000_learner_goals.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261208000000_lesson_reviews.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261209000000_level_checkpoints.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261210000000_curriculum_exam_tags.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261211000000_password_set.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261212000000_learner_notebook.sql', import.meta.url), 'utf8'));
 }
 export async function createProfileForUser(userId) { await query('INSERT INTO learner_profiles (user_id) VALUES (?) ON CONFLICT (user_id) DO NOTHING', [userId]); }

@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { publicRoutes, renderPublicRoute, renderSitemap, routeFile, validatePublicRoutes } from './scripts/public-routes';
+import { publicRoutes, renderLlmsTxt, renderPublicRoute, renderSitemap, routeFile, validatePublicRoutes } from './scripts/public-routes';
 import { defineConfig, transformWithEsbuild } from 'vite';
 import { renderOgImage } from './scripts/render-og-image.mjs';
-import { landingCss } from './scripts/landing-css';
+import { grammarCss, guideCss, landingCss } from './scripts/landing-css';
 import react from '@vitejs/plugin-react';
 
 validatePublicRoutes(publicRoutes);
@@ -10,8 +10,10 @@ async function publicHtml(path: string) {
   const route = publicRoutes.find(route => route.path === path);
   if (!route) throw new Error(`Unregistered public route: ${path}`);
   const source = await readFile(new URL('./src/styles.css', import.meta.url), 'utf8');
-  // Future pages use the shared stylesheet; homepage retains its optimized CSS.
-  const css = await transformWithEsbuild(path === '/' ? landingCss(source) : source, 'public.css', { loader: 'css', minify: true });
+  // Each public page family inlines only its own subset of the shared stylesheet,
+  // so crawlers and AI fetchers reach the article text within the first few KB.
+  const subset = path === '/' ? landingCss : path === '/grammar' || path.startsWith('/grammar/') ? grammarCss : guideCss;
+  const css = await transformWithEsbuild(subset(source), 'public.css', { loader: 'css', minify: true });
   return renderPublicRoute(route, await readFile(new URL('./index.html', import.meta.url), 'utf8'), css.code);
 }
 
@@ -21,6 +23,7 @@ export default defineConfig({
     name: 'public-route-html',
     async generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap(publicRoutes) });
+      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: renderLlmsTxt(publicRoutes) });
       for (const route of publicRoutes.filter(route => route.path !== '/')) {
         this.emitFile({ type: 'asset', fileName: routeFile(route.path), source: await publicHtml(route.path) });
       }
@@ -34,6 +37,11 @@ export default defineConfig({
         if (path === '/sitemap.xml') {
           res.setHeader('Content-Type', 'application/xml');
           res.end(renderSitemap(publicRoutes));
+          return;
+        }
+        if (path === '/llms.txt') {
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+          res.end(renderLlmsTxt(publicRoutes));
           return;
         }
         if (path && path !== '/' && publicRoutes.some(route => route.path === path)) {

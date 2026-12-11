@@ -18,7 +18,7 @@ try {
       page.on('request', request => requests.push(request.url()));
       const response = await page.goto('http://127.0.0.1:4173/');
       assert.equal(response.status(), 200);
-      assert.match(await response.text(), /DELF and DALF exam-style practice/);
+      assert.match(await response.text(), /Independent practice\. Not an official exam/);
       assert.equal(await page.locator('script:not([type="application/ld+json"])').count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       // Absolute first-party favicon metadata points at production during
@@ -46,7 +46,7 @@ try {
     page.on('request', request => {
       if (/\/api\/(me|streak|practice|progress|exam|stories)/.test(request.url())) learnerRequests.push(request.url());
     });
-    for (const path of ['/app', '/app/learn', '/app/practice', '/app/progress', '/app/profile', '/app/session', '/app/conversation', '/app/past-questions', '/app/review', '/app/puzzles', '/app/stories', '/app/words', '/app/placement', '/app/question-types', '/app/content', '/app/pronunciation-spike']) {
+    for (const path of ['/app', '/app/learn', '/app/practice', '/app/progress', '/app/profile', '/app/session', '/app/conversation', '/app/past-questions', '/app/review', '/app/puzzles', '/app/stories', '/app/words', '/app/placement', '/app/question-types', '/app/content', '/app/pronunciation-spike', '/app/path', '/app/library', '/app/play', '/app/exam']) {
       await page.goto('http://127.0.0.1:4173' + path, { waitUntil: 'domcontentloaded' });
       await page.getByRole('heading', { name: 'Welcome back', exact: true }).waitFor();
       assert.equal(await page.locator('.app-shell').count(), 0);

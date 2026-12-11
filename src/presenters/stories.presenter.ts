@@ -1,85 +1,71 @@
 import type {CefrLevel, StoryStop} from '../types';
 
-export type StoryChapterTone = 'teal' | 'sky' | 'amber' | 'coral' | 'violet' | 'navy';
-
-export type StoryChapter = {
-  level: CefrLevel;
-  number: number;
-  nameFr: string;
-  descriptor: string;
-  tone: StoryChapterTone;
-  stops: StoryStop[];
-  total: number;
-  completed: number;
-  earned: boolean;
-};
-
-export type StoryTrophyProgress = {
-  chapters: StoryChapter[];
-  total: number;
-  completed: number;
-  earned: number;
-};
-
+// FRA-264: the Library's stories. Every story has six questions.
+export const STORY_QUESTIONS = 6;
+const QUESTIONS = STORY_QUESTIONS;
 const LEVEL_ORDER: CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-const CHAPTER_META: Record<CefrLevel, {nameFr: string; descriptor: string; tone: StoryChapterTone}> = {
-  A1: {nameFr: 'Premiers pas', descriptor: 'Everyday beginnings', tone: 'teal'},
-  A2: {nameFr: 'Petites aventures', descriptor: 'A little more to discover', tone: 'sky'},
-  B1: {nameFr: 'En route', descriptor: 'Choices and consequences', tone: 'amber'},
-  B2: {nameFr: 'Nouveaux horizons', descriptor: 'More than one point of view', tone: 'coral'},
-  C1: {nameFr: 'Voix et idées', descriptor: 'Read between the lines', tone: 'violet'},
-  C2: {nameFr: 'Les grandes questions', descriptor: 'Ideas with many layers', tone: 'navy'},
+export type StoryLevelFilter = 'all' | 'A1' | 'A2' | 'B1' | 'B2' | 'C';
+
+/** The Library's level filter; C1 and C2 share a chip. */
+export const STORY_LEVEL_FILTERS: readonly {value: StoryLevelFilter; label: string}[] = [
+  {value: 'all', label: 'All'},
+  {value: 'A1', label: 'A1'},
+  {value: 'A2', label: 'A2'},
+  {value: 'B1', label: 'B1'},
+  {value: 'B2', label: 'B2'},
+  {value: 'C', label: 'C1–C2'},
+];
+
+/** Stories at the filter's level, in reading order. */
+export function storiesAtLevel(stories: readonly StoryStop[], filter: StoryLevelFilter): StoryStop[] {
+  const sorted = [...stories].sort((a, b) => a.order_index - b.order_index);
+  if (filter === 'all') return sorted;
+  if (filter === 'C') return sorted.filter(s => s.level === 'C1' || s.level === 'C2');
+  return sorted.filter(s => s.level === filter);
+}
+
+/** One chapter per level: A1 is chapter 1, C2 chapter 6. */
+export function storyChapter(level: CefrLevel): number {
+  return LEVEL_ORDER.indexOf(level) + 1;
+}
+
+/** The line under a story card: how far its questions got. */
+export function storyCardMeta(stop: StoryStop): string {
+  if (stop.state === 'completed') return `All ${QUESTIONS} questions answered`;
+  if (stop.answered) return `${stop.answered} of ${QUESTIONS} answered`;
+  return `${QUESTIONS} questions`;
+}
+
+/** The first unfinished story in reading order, or null when all are done. */
+export function nextStory(stories: readonly StoryStop[]): StoryStop | null {
+  return [...stories].sort((a, b) => a.order_index - b.order_index).find(s => s.state !== 'completed') ?? null;
+}
+
+export type ContinueReading = {
+  stop: StoryStop;
+  eyebrow: string;
+  meta: string;
+  action: string;
+  progress?: {value: number; label: string};
 };
 
-export function storyStateLabel(stop: StoryStop): string {
-  return stop.state === 'completed' ? 'Completed' : stop.answered ? `${stop.answered}/6 answered` : 'Ready to read';
-}
-
-export function storySummary(stories: StoryStop[]): string {
-  const completed = stories.filter(s => s.state === 'completed').length;
-  return `${completed} completed · ${stories.length} stories`;
-}
-
-export function storyChapters(stories: StoryStop[]): StoryChapter[] {
+/**
+ * The story to resume at the top of the Library: one with questions
+ * started, else the next unread one. Null once every story is done.
+ */
+export function continueReading(stories: readonly StoryStop[]): ContinueReading | null {
   const sorted = [...stories].sort((a, b) => a.order_index - b.order_index);
-  return LEVEL_ORDER.flatMap((level, index) => {
-    const stops = sorted.filter(s => s.level === level);
-    if (!stops.length) return [];
-    const completed = stops.filter(s => s.state === 'completed').length;
-    return [{
-      level,
-      number: index + 1,
-      nameFr: CHAPTER_META[level].nameFr,
-      descriptor: CHAPTER_META[level].descriptor,
-      tone: CHAPTER_META[level].tone,
-      stops,
-      total: stops.length,
-      completed,
-      earned: completed === stops.length,
-    }];
-  });
-}
-
-export function storyTrophyProgress(stories: StoryStop[]): StoryTrophyProgress {
-  const chapters = storyChapters(stories);
+  const started = sorted.find(s => s.state !== 'completed' && s.answered > 0);
+  const stop = started ?? nextStory(sorted);
+  if (!stop) return null;
+  const meta = `Chapter ${storyChapter(stop.level)} · ${stop.level} · ${QUESTIONS} questions`;
+  if (!started) return {stop, eyebrow: 'Up next', meta, action: 'Start reading'};
   return {
-    chapters,
-    total: stories.length,
-    completed: stories.filter(s => s.state === 'completed').length,
-    earned: chapters.filter(c => c.earned).length,
+    stop,
+    eyebrow: 'Continue reading',
+    meta,
+    action: 'Finish the questions',
+    progress: {value: Math.round((stop.answered / QUESTIONS) * 100), label: `Questions: ${stop.answered} of ${QUESTIONS} answered`},
   };
-}
-
-export function nextStory(stories: StoryStop[]): StoryStop | null {
-  const sorted = [...stories].sort((a, b) => a.order_index - b.order_index);
-  return sorted.find(s => s.state !== 'completed') ?? sorted[0] ?? null;
-}
-
-export function storyCtaLabel(stop: StoryStop): string {
-  return stop.state === 'completed'
-    ? `Read again · ${stop.title}`
-    : stop.answered
-      ? `Continue · ${stop.title}`
-      : `Start · ${stop.title}`;
 }

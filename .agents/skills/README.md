@@ -8,6 +8,7 @@ Skills live in `.agents/skills/` inside this repo. Claude discovers them through
 |---|---|---|
 | Any output at all (baseline style) | `lightweight` | Always on — the repo default |
 | Reviewing a PR, branch, or diff | `code-review` | On request ("review PR #n") |
+| Designing, redesigning or mocking up a screen, or building one from a design | `franco-design` | Any design request; composes only `docs/design-system.md` |
 | Work that is parallel or mixed-difficulty AND the user asked to fan out | `orchestrate` | Explicit request only |
 | Architecture / trade-off decision that's expensive to reverse | `multi-approach` | Explicit invocation only (`allow_implicit_invocation: false`) |
 | A hard, unknown-cause bug | `bug-investigation` | Explicit invocation only (`allow_implicit_invocation: false`) |

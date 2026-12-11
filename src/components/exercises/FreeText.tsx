@@ -4,8 +4,11 @@ import { getSpeechStatus, reportAttempt, requestContentFeedback, uploadSpeech } 
 import type { SimulateSubmit } from './ExerciseCard';
 import { getErrorMessage } from '../../presenters/format.presenter.js';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
-import { Mic, RotateCcw, Square } from 'lucide-react';
-import { AnswerModePicker, Box, Button, ErrorMessage, ExerciseEyebrow, ExerciseShell, RecordingPlayback, Text, Textarea } from '../ui';
+import { Mic, RotateCcw } from 'lucide-react';
+import {
+  AnswerModePicker, AnswerModeRow, AnswerSubmit, Button, ErrorMessage, ExampleDisclosure, ExerciseBody, ExerciseEyebrow, ExerciseShell,
+  RecordingLive, RecordingPlayback, RecordingReviewPanel, RecordingStage, ResponsePanel, SpeakingFeedback, TaskBrief, Text, Textarea,
+} from '../ui';
 import type { AnswerMode } from '../ui';
 
 type Entry = { id: string; item_kind: AttemptItemKind; level?: string; prompt?: string; context?: string; instructions?: string; example?: string };
@@ -96,44 +99,37 @@ export function FreeText({ entry, token, onResult, simulateSubmit }: Props) {
   }
 
   return <ExerciseShell>
-    <Box className="freeform-exercise">
+    <ExerciseBody kind="freeform">
       <ExerciseEyebrow level={entry.level} kind="Free Text" />
       <Text as="h2">{entry.prompt}</Text>
-      <Box className="practice-task-note">
-        <Text as="strong">YOUR BRIEF</Text>
+      <TaskBrief label="YOUR BRIEF">
         {entry.context && <Text>{entry.context}</Text>}
         {entry.instructions && <Text>{entry.instructions}</Text>}
-        <Text className="speaking-task-note">{GUIDANCE[entry.level || 'A1'] || GUIDANCE.A1}</Text>
-      </Box>
-      {entry.example && <Box as="details" className="speaking-followups"><Box as="summary">See an example</Box><Text>{entry.example}</Text></Box>}
-      {!feedback && <Box className="practice-response-panel">
-        <Box className="practice-response-heading"><Text as="h3">Your answer</Text><Text>Speak or type in French</Text></Box>
-        <Box className="answer-mode-row">
+        <Text variant="taskNote">{GUIDANCE[entry.level || 'A1'] || GUIDANCE.A1}</Text>
+      </TaskBrief>
+      {entry.example && <ExampleDisclosure summary="See an example"><Text>{entry.example}</Text></ExampleDisclosure>}
+      {!feedback && <ResponsePanel title="Your answer" hint="Speak or type in French">
+        <AnswerModeRow>
           <AnswerModePicker value={mode} onChange={choose} disabled={busy || recorder.phase === 'requesting'} />
-        </Box>
+        </AnswerModeRow>
         {mode === 'typed' ? <Textarea rows={7} value={value} onChange={(event) => setValue(event.target.value)} placeholder="Write your answer in French…" />
-          : <Box className="practice-recording-stage">
-            {!available && !simulateSubmit && <Text className="speaking-task-note">Recording is unavailable. You can type your answer instead.</Text>}
+          : <RecordingStage>
+            {!available && !simulateSubmit && <Text variant="taskNote">Recording is unavailable. You can type your answer instead.</Text>}
             {recorder.phase === 'idle' && (available || simulateSubmit) && !heard && <Button variant="primary" icon={Mic} onClick={useSpokenInput}>{simulateSubmit ? 'Use sample recording' : 'Start recording'}</Button>}
-            {recorder.phase === 'recording' && <Box className="practice-recording-live"><Text role="status">Recording <Text as="span">{recorder.elapsed}s / 60s</Text></Text><Button variant="primary" icon={Square} onClick={recorder.stopRecording}>Finish recording</Button></Box>}
+            {recorder.phase === 'recording' && <RecordingLive elapsed={recorder.elapsed} onStop={recorder.stopRecording} />}
             {recorder.phase === 'requesting' && <Text role="status">Requesting microphone…</Text>}
-            {recorder.phase === 'ready' && <Box className="practice-recording-review">
-              <Box className="practice-recording-review-heading"><Box><Text as="strong">Your recording</Text><Text>Play it back before getting feedback.</Text></Box><Button variant="text" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button></Box>
+            {recorder.phase === 'ready' && <RecordingReviewPanel title="Your recording" text="Play it back before getting feedback."
+              action={<Button variant="text" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button>}>
               <RecordingPlayback src={recorder.previewUrl} />
-            </Box>}
-            {heard && !recorder.previewUrl && <Text className="speaking-task-note">Sample answer ready for feedback.</Text>}
-          </Box>}
-        {(mode === 'typed' ? Boolean(value.trim()) : Boolean(heard || recorder.blob)) && <Box className="answer-submit"><Button variant="primary" wide disabled={busy} onClick={submit}>{busy ? 'Getting feedback…' : 'Get feedback'}</Button></Box>}
-      </Box>}
-      {feedback && <Box className="content-feedback" aria-live="polite">
-        <Text as="h3">What went well</Text>
-        {feedback.what_went_well.map((item, index) => <Box key={index}><Text>{item.point}</Text><Text className="speaking-feedback-note">“{item.quote}”</Text></Box>)}
-        <Text as="h3">What to work on</Text>
-        {feedback.needs_work.map((item, index) => <Box key={index}><Text>{item.point}</Text><Text className="speaking-feedback-note">“{item.quote}”</Text></Box>)}
-      </Box>}
+            </RecordingReviewPanel>}
+            {heard && !recorder.previewUrl && <Text variant="taskNote">Sample answer ready for feedback.</Text>}
+          </RecordingStage>}
+        {(mode === 'typed' ? Boolean(value.trim()) : Boolean(heard || recorder.blob)) && <AnswerSubmit><Button variant="primary" wide disabled={busy} onClick={submit}>{busy ? 'Getting feedback…' : 'Get feedback'}</Button></AnswerSubmit>}
+      </ResponsePanel>}
+      {feedback && <SpeakingFeedback wentWell={feedback.what_went_well} needsWork={feedback.needs_work} />}
       {pendingResponse && <Button variant="primary" disabled={busy} onClick={async () => { setBusy(true); setError(''); await saveResponse(pendingResponse); setBusy(false); }}>Retry saving practice</Button>}
       {recorder.recordingError && <ErrorMessage message={recorder.recordingError} />}
       {error && <ErrorMessage message={error} />}
-    </Box>
+    </ExerciseBody>
   </ExerciseShell>;
 }

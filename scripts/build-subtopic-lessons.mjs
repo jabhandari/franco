@@ -1,5 +1,6 @@
 // Offline authoring tool. Emits reviewable lesson packs; never publishes or writes the database.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { enrichLesson, enrichPack } from './curriculum-enrichment.mjs';
 const directory = new URL('../content/curriculum/', import.meta.url);
 const topics = JSON.parse(await readFile(new URL('topics.json', directory), 'utf8'));
 const source = await readFile(new URL('subtopics.source.txt', directory), 'utf8');
@@ -17,11 +18,27 @@ for (const line of source.split('\n')) {
     authored.get(current).push(fields);
   }
 }
+// FRA-249: levels with an enrichment file (glossed passages, word banks with
+// distractors, common mistakes) take its version; the others stay at 3.
+const enrichments = new Map();
+for (const name of (await readdir(directory)).filter(name => name.endsWith('.enrichment.json'))) {
+  const enrichment = JSON.parse(await readFile(new URL(name, directory), 'utf8'));
+  if (`${enrichment.level}.enrichment.json` !== name || !Number.isInteger(enrichment.version) || enrichment.version <= 3) throw new Error(`Invalid enrichment file: ${name}`);
+  for (const [topicId, entry] of Object.entries(enrichment.topics)) {
+    const topic = topics.find(row => row.topic_id === topicId && row.level === enrichment.level);
+    if (!topic) throw new Error(`${name}: ${topicId} is not a ${enrichment.level} topic`);
+    for (const id of Object.keys(entry.subtopics ?? {})) if (!topic.subtopics.some(row => row.subtopic_id === id)) throw new Error(`${name}: ${id} is not a lesson of ${topicId}`);
+  }
+  enrichments.set(enrichment.level, enrichment);
+}
 const provenance = { kind: 'original', source_url: null, source_author: 'Franco', license_id: 'original', attribution_text: 'Original Franco subtopic lesson.' };
 for (const filename of (await readdir(directory)).filter(name => name.endsWith('.lessons.json'))) {
   const packs = JSON.parse(await readFile(new URL(filename, directory), 'utf8'));
-  for (const pack of packs) {
+  for (const [packIndex, pack] of packs.entries()) {
     const topic = topics.find(row => row.topic_id === pack.topic_id);
+    const enrichment = enrichments.get(pack.level);
+    const topicEnrichment = enrichment?.topics[pack.topic_id];
+    if (enrichment && !topicEnrichment) throw new Error(`No enrichment for ${pack.topic_id}`);
     const rows = authored.get(pack.topic_id);
     if (!topic || rows?.length !== topic.subtopics.length) throw new Error(`Incomplete subtopic source: ${pack.topic_id}`);
     pack.version = 3;
@@ -59,13 +76,14 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
         mastery: [question('build', `Build the French sentence: ${english} Word bank: ${tokens.toReversed().join(' / ')}`, [french])],
         review_status: 'generated', version: 3, review_due_policy: pack.review_due_policy,
       };
-      return [id, lesson];
+      return [id, topicEnrichment ? enrichLesson(lesson, topicEnrichment.subtopics?.[id], tokens, enrichment.version) : lesson];
     }));
     // The topic overview remains available in editorial review, with honest typing instructions.
     for (const section of ['guided_production', 'mastery']) for (const question of pack[section]) {
       question.prompt = question.prompt.replace(/ Use the wording from the example, including accents and punctuation\./g, ' Use the expressions from the lesson.').replace(/, keeping accents and punctuation/g, '');
     }
     pack.reading.prompt = 'Try to understand the passage. Translate if you need a hand.';
+    if (topicEnrichment) packs[packIndex] = enrichPack(pack, topicEnrichment, enrichment.version);
   }
   const serialized = `${JSON.stringify(packs, null, 2)}\n`;
   if (process.argv.includes('--check')) {

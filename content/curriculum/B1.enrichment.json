@@ -1,0 +1,854 @@
+{
+  "level": "B1",
+  "version": 4,
+  "topics": {
+    "B1-01": {
+      "common_mistakes": [
+        { "wrong": "Quand je suis arrivé, il a plu.", "right": "Quand je suis arrivé, il pleuvait.", "why": "The rain was already going on when you arrived: it is background, so it takes the imparfait." },
+        { "wrong": "Enfant, j'ai joué au foot tous les samedis.", "right": "Enfant, je jouais au foot tous les samedis.", "why": "A repeated habit in the past is background, so French uses the imparfait." },
+        { "wrong": "Il habitait à Lyon pendant dix ans, puis il a déménagé.", "right": "Il a habité à Lyon pendant dix ans, puis il a déménagé.", "why": "A period with a clear end (pendant dix ans) is a completed event in the story, so it takes the passé composé even though it was long." }
+      ],
+      "reading_glosses": [
+        { "text": "cherchait", "lemma": "chercher", "gloss": "was looking for" },
+        { "text": "inquiète", "lemma": "inquiet", "gloss": "worried" },
+        { "text": "les a trouvées", "lemma": "trouver", "gloss": "found them" }
+      ],
+      "mastery_distractors": { "B1-01-mastery-1": ["lu", "sonnait"] },
+      "subtopics": {
+        "B1-01-1": {
+          "passage": "Hier soir, il pleuvait fort. Pendant que je préparais le dîner, Léa est arrivée. Elle était trempée, alors je lui ai prêté un pull.",
+          "english": "Last night, it was raining hard. While I was preparing dinner, Léa arrived. She was soaked, so I lent her a sweater.",
+          "glosses": [
+            { "text": "pleuvait", "lemma": "pleuvoir", "gloss": "was raining" },
+            { "text": "trempée", "lemma": "trempé", "gloss": "soaked" },
+            { "text": "ai prêté", "lemma": "prêter", "gloss": "lent" }
+          ],
+          "distractors": ["préparé", "arrivait"]
+        },
+        "B1-01-2": {
+          "passage": "Marc a éteint la lumière. Il a fermé la porte, puis il est parti. Ensuite, il a pris le bus pour aller au travail.",
+          "english": "Marc switched off the light. He closed the door, then he left. Next, he took the bus to go to work.",
+          "glosses": [
+            { "text": "a éteint", "lemma": "éteindre", "gloss": "switched off" },
+            { "text": "puis", "lemma": "puis", "gloss": "then" },
+            { "text": "ensuite", "lemma": "ensuite", "gloss": "next" }
+          ],
+          "distractors": ["fermait", "partait"]
+        },
+        "B1-01-3": {
+          "passage": "Il était minuit et les rues étaient vides. La ville dormait quand nous sommes arrivés. Nous avons trouvé l'hôtel sans difficulté.",
+          "english": "It was midnight and the streets were empty. The city was asleep when we arrived. We found the hotel without difficulty.",
+          "glosses": [
+            { "text": "vides", "lemma": "vide", "gloss": "empty" },
+            { "text": "dormait", "lemma": "dormir", "gloss": "was sleeping" },
+            { "text": "sans difficulté", "lemma": "sans difficulté", "gloss": "without difficulty" }
+          ],
+          "distractors": ["dormi", "arrivions"]
+        }
+      }
+    },
+    "B1-02": {
+      "common_mistakes": [
+        { "wrong": "Quand j'arrive demain, je t'appellerai.", "right": "Quand j'arriverai demain, je t'appellerai.", "why": "After quand, French uses the future for a future event, where English uses the present." },
+        { "wrong": "Je voirai Paul demain.", "right": "Je verrai Paul demain.", "why": "Voir has the irregular future stem verr-: je verrai, nous verrons." },
+        { "wrong": "Nous allerons au cinéma.", "right": "Nous irons au cinéma.", "why": "Aller has the irregular future stem ir-: j'irai, nous irons." }
+      ],
+      "reading_glosses": [
+        { "text": "viendrai", "lemma": "venir", "gloss": "will come" },
+        { "text": "prendrons", "lemma": "prendre", "gloss": "will take" },
+        { "text": "dès que", "lemma": "dès que", "gloss": "as soon as" }
+      ],
+      "mastery_distractors": { "B1-02-mastery-1": ["sommes", "serions"] },
+      "subtopics": {
+        "B1-02-1": {
+          "passage": "Cette semaine, nous sommes très occupés. Demain, nous aurons plus de temps. Nous irons au marché et nous ferons un gâteau.",
+          "english": "This week, we are very busy. Tomorrow, we will have more time. We will go to the market and we will make a cake.",
+          "glosses": [
+            { "text": "occupés", "lemma": "occupé", "gloss": "busy" },
+            { "text": "irons", "lemma": "aller", "gloss": "will go" },
+            { "text": "ferons", "lemma": "faire", "gloss": "will make" }
+          ],
+          "distractors": ["avons", "aurions"]
+        },
+        "B1-02-2": {
+          "passage": "Selon la météo, l'été arrivera bientôt. Les températures augmenteront cette semaine. Il fera chaud et le soleil brillera tous les jours.",
+          "english": "According to the forecast, summer will arrive soon. Temperatures will rise this week. It will be hot and the sun will shine every day.",
+          "glosses": [
+            { "text": "selon", "lemma": "selon", "gloss": "according to" },
+            { "text": "augmenteront", "lemma": "augmenter", "gloss": "will rise" },
+            { "text": "brillera", "lemma": "briller", "gloss": "will shine" }
+          ],
+          "distractors": ["augmentent", "augmenteraient"]
+        },
+        "B1-02-3": {
+          "passage": "Mon avion part à midi. Je te rappellerai dès mon arrivée. Je t'enverrai aussi une photo de l'hôtel.",
+          "english": "My plane leaves at noon. I will call you back as soon as I arrive. I will also send you a photo of the hotel.",
+          "glosses": [
+            { "text": "rappellerai", "lemma": "rappeler", "gloss": "will call back" },
+            { "text": "dès", "lemma": "dès", "gloss": "as soon as, from" },
+            { "text": "enverrai", "lemma": "envoyer", "gloss": "will send" }
+          ],
+          "distractors": ["rappelle", "rappelais"]
+        },
+        "B1-02-4": {
+          "passage": "J'ai encore un an d'université. Quand je terminerai mes études, je chercherai un emploi. Je préparerai mon CV pendant l'été.",
+          "english": "I still have one year of university. When I finish my studies, I will look for a job. I will prepare my CV over the summer.",
+          "glosses": [
+            { "text": "terminerai", "lemma": "terminer", "gloss": "will finish" },
+            { "text": "emploi", "lemma": "emploi", "gloss": "job" },
+            { "text": "CV", "lemma": "CV", "gloss": "résumé, CV" }
+          ],
+          "distractors": ["termine", "cherche"]
+        }
+      }
+    },
+    "B1-03": {
+      "common_mistakes": [
+        { "wrong": "Je veux un café, s'il vous plaît.", "right": "Je voudrais un café, s'il vous plaît.", "why": "Je veux sounds like a demand; the conditional je voudrais is the polite way to ask." },
+        { "wrong": "Tu devrerais te reposer.", "right": "Tu devrais te reposer.", "why": "The conditional is the future stem (devr-) plus the imparfait endings (-ais), with no extra -er-." },
+        { "wrong": "Si j'aurais le temps, je viendrais.", "right": "Si j'avais le temps, je viendrais.", "why": "After si, use the imparfait; the conditional goes in the other clause." }
+      ],
+      "reading_glosses": [
+        { "text": "voudrais", "lemma": "vouloir", "gloss": "would like" },
+        { "text": "À ta place", "lemma": "à ta place", "gloss": "if I were you" },
+        { "text": "choisirais", "lemma": "choisir", "gloss": "would choose" }
+      ],
+      "mastery_distractors": { "B1-03-mastery-1": ["dois", "devras"] },
+      "subtopics": {
+        "B1-03-1": {
+          "passage": "Il fait froid dans la salle. Pourriez-vous fermer la fenêtre ? Merci, c'est très gentil de votre part.",
+          "english": "It is cold in the room. Could you close the window? Thank you, that is very kind of you.",
+          "glosses": [
+            { "text": "Pourriez-vous", "lemma": "pouvoir", "gloss": "could you" },
+            { "text": "gentil", "lemma": "gentil", "gloss": "kind" },
+            { "text": "de votre part", "lemma": "de la part de", "gloss": "of you" }
+          ],
+          "distractors": ["Pouvez-vous", "fermez"]
+        },
+        "B1-03-2": {
+          "passage": "Tu travailles trop depuis lundi. Tu devrais prendre un peu de repos. Tu pourrais aussi te coucher plus tôt.",
+          "english": "You have been working too much since Monday. You should get some rest. You could also go to bed earlier.",
+          "glosses": [
+            { "text": "devrais", "lemma": "devoir", "gloss": "should" },
+            { "text": "repos", "lemma": "repos", "gloss": "rest" },
+            { "text": "te coucher", "lemma": "se coucher", "gloss": "go to bed" }
+          ],
+          "distractors": ["dois", "devras"]
+        },
+        "B1-03-3": {
+          "passage": "J'habite loin de mon travail. J'aimerais apprendre à conduire. Avec une voiture, je gagnerais beaucoup de temps.",
+          "english": "I live far from my work. I would like to learn to drive. With a car, I would save a lot of time.",
+          "glosses": [
+            { "text": "J'aimerais", "lemma": "aimer", "gloss": "I would like" },
+            { "text": "conduire", "lemma": "conduire", "gloss": "to drive" },
+            { "text": "gagnerais", "lemma": "gagner", "gloss": "would save (time)" }
+          ],
+          "distractors": ["J'aime", "conduis"]
+        },
+        "B1-03-4": {
+          "passage": "Nous travaillons six jours par semaine. Avec plus de temps, nous voyagerions davantage. Nous visiterions le Québec et nous verrions la mer.",
+          "english": "We work six days a week. With more time, we would travel more. We would visit Quebec and we would see the sea.",
+          "glosses": [
+            { "text": "voyagerions", "lemma": "voyager", "gloss": "would travel" },
+            { "text": "davantage", "lemma": "davantage", "gloss": "more" },
+            { "text": "visiterions", "lemma": "visiter", "gloss": "would visit" }
+          ],
+          "distractors": ["voyagerons", "voyageons"]
+        }
+      }
+    },
+    "B1-04": {
+      "common_mistakes": [
+        { "wrong": "Si je serais riche, j'achèterais une maison.", "right": "Si j'étais riche, j'achèterais une maison.", "why": "Never put the conditional right after si: use the imparfait, and keep the conditional for the result." },
+        { "wrong": "Si tu viendras, nous mangerons ensemble.", "right": "Si tu viens, nous mangerons ensemble.", "why": "For a real possibility, si takes the present and the result takes the future." },
+        { "wrong": "Si il pleut, nous restons ici.", "right": "S'il pleut, nous restons ici.", "why": "Si becomes s' before il and ils, but not before elle or on." }
+      ],
+      "reading_glosses": [
+        { "text": "cuisinerons", "lemma": "cuisiner", "gloss": "will cook" },
+        { "text": "voyagerais", "lemma": "voyager", "gloss": "would travel" },
+        { "text": "repose-toi", "lemma": "se reposer", "gloss": "rest" }
+      ],
+      "mastery_distractors": { "B1-04-mastery-1": ["aurions", "partirons"] },
+      "subtopics": {
+        "B1-04-1": {
+          "passage": "Nous organisons une fête samedi. Si tu viens, nous préparerons un repas. Si tu ne peux pas venir, envoie-moi un message.",
+          "english": "We are having a party on Saturday. If you come, we will prepare a meal. If you cannot come, send me a message.",
+          "glosses": [
+            { "text": "organisons", "lemma": "organiser", "gloss": "are organising" },
+            { "text": "préparerons", "lemma": "préparer", "gloss": "will prepare" },
+            { "text": "envoie-moi", "lemma": "envoyer", "gloss": "send me" }
+          ],
+          "distractors": ["viendras", "préparerions"]
+        },
+        "B1-04-2": {
+          "passage": "La gare est loin de chez toi. Si j'avais une voiture, je viendrais te chercher. Malheureusement, je n'ai qu'un vélo.",
+          "english": "The station is far from your place. If I had a car, I would come and pick you up. Unfortunately, I only have a bike.",
+          "glosses": [
+            { "text": "te chercher", "lemma": "chercher", "gloss": "pick you up" },
+            { "text": "Malheureusement", "lemma": "malheureusement", "gloss": "unfortunately" },
+            { "text": "n'ai qu'un", "lemma": "ne… que", "gloss": "only have one" }
+          ],
+          "distractors": ["aurais", "viendrai"]
+        },
+        "B1-04-3": {
+          "passage": "Je suis au bureau jusqu'à dix-huit heures. Si vous avez besoin d'aide, appelez-moi. Je répondrai le plus vite possible.",
+          "english": "I am at the office until six p.m. If you need help, call me. I will answer as quickly as possible.",
+          "glosses": [
+            { "text": "besoin d'aide", "lemma": "avoir besoin de", "gloss": "need help" },
+            { "text": "appelez-moi", "lemma": "appeler", "gloss": "call me" },
+            { "text": "le plus vite possible", "lemma": "le plus vite possible", "gloss": "as quickly as possible" }
+          ],
+          "distractors": ["aviez", "appellerez"]
+        }
+      }
+    },
+    "B1-05": {
+      "common_mistakes": [
+        { "wrong": "Grâce à la pluie, le match est annulé.", "right": "À cause de la pluie, le match est annulé.", "why": "Grâce à introduces a cause with a good result; for a bad result, use à cause de." },
+        { "wrong": "Je suis en retard parce que le bus.", "right": "Je suis en retard à cause du bus.", "why": "Parce que needs a full clause with a subject and a verb; before a noun, use à cause de." },
+        { "wrong": "Car il pleut, je reste à la maison.", "right": "Comme il pleut, je reste à la maison.", "why": "Car cannot start a sentence; to give the cause first, use comme." }
+      ],
+      "reading_glosses": [
+        { "text": "neige", "lemma": "neiger", "gloss": "is snowing" },
+        { "text": "donc", "lemma": "donc", "gloss": "therefore" },
+        { "text": "Grâce à", "lemma": "grâce à", "gloss": "thanks to" }
+      ],
+      "mastery_distractors": { "B1-05-mastery-1": ["Grâce", "reportée"] },
+      "subtopics": {
+        "B1-05-1": {
+          "passage": "La réunion a duré trois heures. Je suis rentré parce que j'étais fatigué. Je me suis couché tout de suite.",
+          "english": "The meeting lasted three hours. I went home because I was tired. I went to bed straight away.",
+          "glosses": [
+            { "text": "a duré", "lemma": "durer", "gloss": "lasted" },
+            { "text": "rentré", "lemma": "rentrer", "gloss": "went home" },
+            { "text": "tout de suite", "lemma": "tout de suite", "gloss": "straight away" }
+          ],
+          "distractors": ["rentrais", "fatiguée"]
+        },
+        "B1-05-2": {
+          "passage": "Léa déménage aujourd'hui et elle a beaucoup de cartons. Puisque tu es ici, aidons Léa. Nous irons plus vite ensemble.",
+          "english": "Léa is moving today and she has a lot of boxes. Since you are here, let us help Léa. We will go faster together.",
+          "glosses": [
+            { "text": "déménage", "lemma": "déménager", "gloss": "is moving house" },
+            { "text": "cartons", "lemma": "carton", "gloss": "cardboard boxes" },
+            { "text": "Puisque", "lemma": "puisque", "gloss": "since" }
+          ],
+          "distractors": ["est", "aidez"]
+        },
+        "B1-05-3": {
+          "passage": "Attention, il faut faire un détour. La route est fermée, car des travaux sont en cours. Prenez plutôt l'autoroute.",
+          "english": "Careful, you need to take a detour. The road is closed, because work is under way. Take the motorway instead.",
+          "glosses": [
+            { "text": "détour", "lemma": "détour", "gloss": "detour" },
+            { "text": "travaux", "lemma": "travaux", "gloss": "roadworks" },
+            { "text": "en cours", "lemma": "en cours", "gloss": "under way" },
+            { "text": "plutôt", "lemma": "plutôt", "gloss": "instead" }
+          ],
+          "distractors": ["fermé", "donc"]
+        },
+        "B1-05-4": {
+          "passage": "Il est minuit et il pleut. Le dernier bus est parti, donc nous prendrons un taxi. Nous partagerons le prix.",
+          "english": "It is midnight and it is raining. The last bus has left, so we will take a taxi. We will share the cost.",
+          "glosses": [
+            { "text": "dernier", "lemma": "dernier", "gloss": "last" },
+            { "text": "donc", "lemma": "donc", "gloss": "so" },
+            { "text": "partagerons", "lemma": "partager", "gloss": "will share" }
+          ],
+          "distractors": ["car", "prenions"]
+        },
+        "B1-05-5": {
+          "passage": "Ce matin, j'ai ouvert le placard. Il n'y avait plus de pain, alors j'en ai acheté. J'ai aussi pris des croissants pour tout le monde.",
+          "english": "This morning, I opened the cupboard. There was no bread left, so I bought some. I also got croissants for everyone.",
+          "glosses": [
+            { "text": "placard", "lemma": "placard", "gloss": "cupboard" },
+            { "text": "n'y avait plus", "lemma": "il n'y a plus", "gloss": "there was no … left" },
+            { "text": "j'en ai acheté", "lemma": "acheter", "gloss": "I bought some" }
+          ],
+          "distractors": ["car", "achetais"]
+        },
+        "B1-05-6": {
+          "passage": "Tu m'as expliqué la grammaire tous les soirs. Grâce à ton aide, j'ai réussi. J'ai eu la meilleure note de la classe.",
+          "english": "You explained the grammar to me every evening. Thanks to your help, I succeeded. I got the best mark in the class.",
+          "glosses": [
+            { "text": "Grâce à", "lemma": "grâce à", "gloss": "thanks to" },
+            { "text": "réussi", "lemma": "réussir", "gloss": "succeeded, passed" },
+            { "text": "note", "lemma": "note", "gloss": "mark, grade" }
+          ],
+          "distractors": ["cause", "réussis"]
+        },
+        "B1-05-7": {
+          "passage": "Il pleut depuis ce matin et le terrain est inondé. Le match est annulé à cause de la pluie. Il aura lieu la semaine prochaine.",
+          "english": "It has been raining since this morning and the pitch is flooded. The match is cancelled because of the rain. It will take place next week.",
+          "glosses": [
+            { "text": "inondé", "lemma": "inonder", "gloss": "flooded" },
+            { "text": "à cause de", "lemma": "à cause de", "gloss": "because of" },
+            { "text": "aura lieu", "lemma": "avoir lieu", "gloss": "will take place" }
+          ],
+          "distractors": ["grâce", "annulée"]
+        }
+      }
+    },
+    "B1-06": {
+      "common_mistakes": [
+        { "wrong": "Selon moi, je pense que c'est une bonne idée.", "right": "Selon moi, c'est une bonne idée.", "why": "Selon moi and je pense que both introduce your opinion; use one of them, not both." },
+        { "wrong": "Je ne pense pas que c'est vrai.", "right": "Je ne pense pas que ce soit vrai.", "why": "Je pense que takes the indicative, but je ne pense pas que takes the subjunctive." },
+        { "wrong": "Je suis d'accord à toi.", "right": "Je suis d'accord avec toi.", "why": "Être d'accord takes avec before a person." }
+      ],
+      "reading_glosses": [
+        { "text": "utile", "lemma": "utile", "gloss": "useful" },
+        { "text": "tout à fait", "lemma": "tout à fait", "gloss": "entirely" },
+        { "text": "horaire", "lemma": "horaire", "gloss": "timetable" }
+      ],
+      "mastery_distractors": { "B1-06-mastery-1": ["soit", "pratiques"] },
+      "subtopics": {
+        "B1-06-1": {
+          "passage": "Nous avons deux options pour le voyage. À mon avis, cette solution est plus simple. Elle coûte moins cher et elle prend moins de temps.",
+          "english": "We have two options for the trip. In my opinion, this solution is simpler. It costs less and it takes less time.",
+          "glosses": [
+            { "text": "À mon avis", "lemma": "à mon avis", "gloss": "in my opinion" },
+            { "text": "moins cher", "lemma": "cher", "gloss": "less (expensive)" },
+            { "text": "moins de temps", "lemma": "moins de", "gloss": "less time" }
+          ],
+          "distractors": ["simples", "ces"]
+        },
+        "B1-06-2": {
+          "passage": "Tu dis que le télétravail isole les employés. Je comprends ton avis, mais je ne partage pas ta conclusion. Beaucoup de collègues restent en contact en ligne.",
+          "english": "You say that remote work isolates employees. I understand your view, but I do not share your conclusion. Many colleagues stay in touch online.",
+          "glosses": [
+            { "text": "télétravail", "lemma": "télétravail", "gloss": "remote work" },
+            { "text": "isole", "lemma": "isoler", "gloss": "isolates" },
+            { "text": "partage", "lemma": "partager", "gloss": "share" }
+          ],
+          "distractors": ["partages", "comprend"]
+        },
+        "B1-06-3": {
+          "passage": "Tu cherches un appartement à Montréal ? Je recommande ce quartier parce qu'il est bien desservi. Il y a aussi des parcs et des commerces.",
+          "english": "Are you looking for an apartment in Montreal? I recommend this neighbourhood because it has good transport links. There are also parks and shops.",
+          "glosses": [
+            { "text": "quartier", "lemma": "quartier", "gloss": "neighbourhood" },
+            { "text": "bien desservi", "lemma": "desservir", "gloss": "well served by public transport" },
+            { "text": "commerces", "lemma": "commerce", "gloss": "shops" }
+          ],
+          "distractors": ["recommandes", "cette"]
+        }
+      }
+    },
+    "B1-07": {
+      "common_mistakes": [
+        { "wrong": "C'est le livre que je t'ai parlé.", "right": "C'est le livre dont je t'ai parlé.", "why": "Parler de takes de, so the relative pronoun is dont." },
+        { "wrong": "La femme que parle est ma tante.", "right": "La femme qui parle est ma tante.", "why": "Qui is the subject of the verb that follows; que is its object." },
+        { "wrong": "Le jour que je suis arrivé, il neigeait.", "right": "Le jour où je suis arrivé, il neigeait.", "why": "After a time expression such as le jour, French uses où (when), not que." }
+      ],
+      "reading_glosses": [
+        { "text": "collègue", "lemma": "collègue", "gloss": "colleague" },
+        { "text": "organise", "lemma": "organiser", "gloss": "organises" },
+        { "text": "dont", "lemma": "dont", "gloss": "about which" }
+      ],
+      "mastery_distractors": { "B1-07-mastery-1": ["que", "dont"] },
+      "subtopics": {
+        "B1-07-1": {
+          "passage": "Regarde le quai numéro trois. Le train qui arrive vient de Nantes. Les voyageurs qui descendent vont au festival.",
+          "english": "Look at platform three. The train that is arriving comes from Nantes. The passengers getting off are going to the festival.",
+          "glosses": [
+            { "text": "quai", "lemma": "quai", "gloss": "platform" },
+            { "text": "voyageurs", "lemma": "voyageur", "gloss": "passengers" },
+            { "text": "descendent", "lemma": "descendre", "gloss": "get off" }
+          ],
+          "distractors": ["que", "arrivé"]
+        },
+        "B1-07-2": {
+          "passage": "Tu lis depuis le petit-déjeuner. Le livre que tu lis est passionnant. L'histoire que l'auteur raconte se passe à Québec.",
+          "english": "You have been reading since breakfast. The book you are reading is fascinating. The story that the author tells takes place in Quebec City.",
+          "glosses": [
+            { "text": "passionnant", "lemma": "passionnant", "gloss": "fascinating" },
+            { "text": "raconte", "lemma": "raconter", "gloss": "tells" },
+            { "text": "se passe", "lemma": "se passer", "gloss": "takes place" }
+          ],
+          "distractors": ["qui", "lit"]
+        },
+        "B1-07-3": {
+          "passage": "Nous traversons la montagne en voiture. Voici le village où j'ai grandi. La maison où habitait ma grand-mère est toujours là.",
+          "english": "We are driving across the mountain. Here is the village where I grew up. The house where my grandmother lived is still there.",
+          "glosses": [
+            { "text": "traversons", "lemma": "traverser", "gloss": "are crossing" },
+            { "text": "grandi", "lemma": "grandir", "gloss": "grew up" },
+            { "text": "toujours là", "lemma": "toujours", "gloss": "still there" }
+          ],
+          "distractors": ["que", "dont"]
+        },
+        "B1-07-4": {
+          "passage": "Regarde ces plans sur mon bureau. C'est le projet dont je t'ai parlé. L'équipe dont je fais partie le présentera lundi.",
+          "english": "Look at these plans on my desk. It is the project I told you about. The team I am part of will present it on Monday.",
+          "glosses": [
+            { "text": "plans", "lemma": "plan", "gloss": "plans, drawings" },
+            { "text": "dont", "lemma": "dont", "gloss": "about which, of which" },
+            { "text": "fais partie", "lemma": "faire partie de", "gloss": "am part of" }
+          ],
+          "distractors": ["que", "où"]
+        },
+        "B1-07-5": {
+          "passage": "Je connais bien les gens de mon immeuble. J'ai une voisine qui travaille à l'hôpital. Elle rentre souvent tard, mais elle est toujours de bonne humeur.",
+          "english": "I know the people in my building well. I have a neighbour who works at the hospital. She often gets home late, but she is always in a good mood.",
+          "glosses": [
+            { "text": "immeuble", "lemma": "immeuble", "gloss": "apartment building" },
+            { "text": "voisine", "lemma": "voisin", "gloss": "neighbour" },
+            { "text": "de bonne humeur", "lemma": "de bonne humeur", "gloss": "in a good mood" }
+          ],
+          "distractors": ["que", "travaillent"]
+        }
+      }
+    },
+    "B1-08": {
+      "common_mistakes": [
+        { "wrong": "Je lui connais bien.", "right": "Je le connais bien.", "why": "Connaître takes a direct object, so use le, la or les, not lui." },
+        { "wrong": "Je les téléphone souvent.", "right": "Je leur téléphone souvent.", "why": "Téléphoner à takes an indirect object: replace à + person with lui or leur." },
+        { "wrong": "Je lui le donne.", "right": "Je le lui donne.", "why": "Le, la and les come before lui and leur." },
+        { "wrong": "Des pommes ? J'ai trois.", "right": "Des pommes ? J'en ai trois.", "why": "With a number or a quantity, French keeps en for the thing counted." }
+      ],
+      "reading_glosses": [
+        { "text": "le lui", "lemma": "le + lui", "gloss": "it to her" },
+        { "text": "en a besoin", "lemma": "avoir besoin de", "gloss": "needs it" }
+      ],
+      "mastery_distractors": { "B1-08-mastery-1": ["lui", "leurs"] },
+      "subtopics": {
+        "B1-08-1": {
+          "passage": "Mes voisins sont très sympathiques. Je les connais et je leur parle souvent. Parfois, je leur prête des livres.",
+          "english": "My neighbours are very friendly. I know them and often talk to them. Sometimes, I lend them books.",
+          "glosses": [
+            { "text": "sympathiques", "lemma": "sympathique", "gloss": "friendly" },
+            { "text": "leur", "lemma": "leur", "gloss": "to them" },
+            { "text": "prête", "lemma": "prêter", "gloss": "lend" }
+          ],
+          "distractors": ["lui", "leurs"]
+        },
+        "B1-08-2": {
+          "passage": "Tu as des frères ? Oui, j'en ai deux. Ils habitent à Lyon, et je vais les voir chaque été.",
+          "english": "Do you have brothers? Yes, I have two. They live in Lyon, and I go to see them every summer.",
+          "glosses": [
+            { "text": "j'en ai", "lemma": "en", "gloss": "I have (of them)" },
+            { "text": "habitent", "lemma": "habiter", "gloss": "live" },
+            { "text": "les voir", "lemma": "voir", "gloss": "see them" }
+          ],
+          "distractors": ["les", "y"]
+        },
+        "B1-08-3": {
+          "passage": "Paul a oublié son parapluie chez moi. Il passe le chercher ce soir. Je le lui donne.",
+          "english": "Paul left his umbrella at my place. He is coming by to get it tonight. I am giving it to him.",
+          "glosses": [
+            { "text": "a oublié", "lemma": "oublier", "gloss": "forgot, left behind" },
+            { "text": "parapluie", "lemma": "parapluie", "gloss": "umbrella" },
+            { "text": "passe le chercher", "lemma": "passer chercher", "gloss": "is coming by to get it" }
+          ],
+          "distractors": ["leur", "la"]
+        }
+      }
+    },
+    "B1-09": {
+      "common_mistakes": [
+        { "wrong": "Il faut que tu vas à la banque.", "right": "Il faut que tu ailles à la banque.", "why": "Il faut que always takes the subjunctive: aller becomes que tu ailles." },
+        { "wrong": "Je veux que je parte tôt.", "right": "Je veux partir tôt.", "why": "With the same subject in both parts, use the infinitive, not que + subjunctive." },
+        { "wrong": "Bien qu'il est malade, il travaille.", "right": "Bien qu'il soit malade, il travaille.", "why": "Bien que is always followed by the subjunctive." }
+      ],
+      "reading_glosses": [
+        { "text": "viennes", "lemma": "venir", "gloss": "come" },
+        { "text": "parlions", "lemma": "parler", "gloss": "talk" },
+        { "text": "sois", "lemma": "être", "gloss": "are" }
+      ],
+      "mastery_distractors": { "B1-09-mastery-1": ["faisons", "ferons"] },
+      "subtopics": {
+        "B1-09-1": {
+          "passage": "Le train part à huit heures précises. Il faut que tu sois à l'heure. Il faut aussi que tu prennes ton passeport.",
+          "english": "The train leaves at eight o'clock sharp. You need to be on time. You also need to take your passport.",
+          "glosses": [
+            { "text": "précises", "lemma": "précis", "gloss": "sharp, exactly" },
+            { "text": "à l'heure", "lemma": "à l'heure", "gloss": "on time" },
+            { "text": "prennes", "lemma": "prendre", "gloss": "take" }
+          ],
+          "distractors": ["es", "seras"]
+        },
+        "B1-09-2": {
+          "passage": "Nous fêtons l'anniversaire de Léa. Je veux que vous veniez demain. J'aimerais aussi que vous apportiez de la musique.",
+          "english": "We are celebrating Léa's birthday. I want you to come tomorrow. I would also like you to bring some music.",
+          "glosses": [
+            { "text": "fêtons", "lemma": "fêter", "gloss": "are celebrating" },
+            { "text": "veniez", "lemma": "venir", "gloss": "come" },
+            { "text": "apportiez", "lemma": "apporter", "gloss": "bring" }
+          ],
+          "distractors": ["venez", "viendrez"]
+        },
+        "B1-09-3": {
+          "passage": "La route est longue et il y a souvent des bouchons. Il est nécessaire que nous partions tôt. Il vaut mieux que nous mangions avant.",
+          "english": "The road is long and there are often traffic jams. It is necessary for us to leave early. It is better that we eat beforehand.",
+          "glosses": [
+            { "text": "bouchons", "lemma": "bouchon", "gloss": "traffic jams" },
+            { "text": "partions", "lemma": "partir", "gloss": "leave" },
+            { "text": "Il vaut mieux", "lemma": "valoir mieux", "gloss": "it is better" }
+          ],
+          "distractors": ["partons", "partirons"]
+        },
+        "B1-09-4": {
+          "passage": "Tu étais malade toute la semaine. Je suis heureuse que tu ailles mieux. Je regrette seulement que tu ne puisses pas venir ce soir.",
+          "english": "You were ill all week. I am happy that you are feeling better. I am only sorry that you cannot come tonight.",
+          "glosses": [
+            { "text": "malade", "lemma": "malade", "gloss": "ill" },
+            { "text": "ailles mieux", "lemma": "aller mieux", "gloss": "are feeling better" },
+            { "text": "regrette", "lemma": "regretter", "gloss": "am sorry" }
+          ],
+          "distractors": ["vas", "heureux"]
+        },
+        "B1-09-5": {
+          "passage": "Le projet doit être prêt demain matin. Bien qu'il soit tard, nous continuons. Nous terminerons avant minuit.",
+          "english": "The project must be ready tomorrow morning. Although it is late, we are continuing. We will finish before midnight.",
+          "glosses": [
+            { "text": "Bien qu'il", "lemma": "bien que", "gloss": "although it" },
+            { "text": "tard", "lemma": "tard", "gloss": "late" },
+            { "text": "terminerons", "lemma": "terminer", "gloss": "will finish" }
+          ],
+          "distractors": ["est", "continuions"]
+        }
+      }
+    },
+    "B1-10": {
+      "common_mistakes": [
+        { "wrong": "Il m'a demandé est-ce que je viens.", "right": "Il m'a demandé si je venais.", "why": "Reported yes/no questions use si, not est-ce que; after a past verb, the present shifts to the imparfait." },
+        { "wrong": "Elle a dit qu'elle viendra demain.", "right": "Elle a dit qu'elle viendrait le lendemain.", "why": "After a past reporting verb, the future becomes the conditional, and demain becomes le lendemain." },
+        { "wrong": "Il demande qu'est-ce que tu veux.", "right": "Il demande ce que tu veux.", "why": "In a reported question, qu'est-ce que becomes ce que." }
+      ],
+      "reading_glosses": [
+        { "text": "demande si", "lemma": "demander si", "gloss": "asks whether" },
+        { "text": "viendrait", "lemma": "venir", "gloss": "would come" }
+      ],
+      "mastery_distractors": { "B1-10-mastery-1": ["si", "habitions"] },
+      "subtopics": {
+        "B1-10-1": {
+          "passage": "Léa m'appelle depuis la gare. Elle dit qu'elle est prête et demande si nous venons. Elle ajoute que le train part dans dix minutes.",
+          "english": "Léa is calling me from the station. She says she is ready and asks whether we are coming. She adds that the train leaves in ten minutes.",
+          "glosses": [
+            { "text": "prête", "lemma": "prêt", "gloss": "ready" },
+            { "text": "demande si", "lemma": "demander si", "gloss": "asks whether" },
+            { "text": "ajoute", "lemma": "ajouter", "gloss": "adds" }
+          ],
+          "distractors": ["que", "venions"]
+        },
+        "B1-10-2": {
+          "passage": "J'ai revu Marc à la fête de Noël. Il disait qu'il travaillait ce jour-là. Pourtant, je l'avais vu au marché le matin même.",
+          "english": "I saw Marc again at the Christmas party. He was saying that he was working that day. Yet I had seen him at the market that very morning.",
+          "glosses": [
+            { "text": "revu", "lemma": "revoir", "gloss": "saw again" },
+            { "text": "ce jour-là", "lemma": "ce jour-là", "gloss": "that day" },
+            { "text": "le matin même", "lemma": "même", "gloss": "that very morning" }
+          ],
+          "distractors": ["travaille", "aujourd'hui"]
+        }
+      }
+    },
+    "B1-11": {
+      "common_mistakes": [
+        { "wrong": "Je travaille pour que je gagne de l'argent.", "right": "Je travaille pour gagner de l'argent.", "why": "With the same subject, use pour + infinitive; pour que + subjunctive needs a different subject." },
+        { "wrong": "Même si il pleuve, nous sortirons.", "right": "Même s'il pleut, nous sortirons.", "why": "Même si takes the indicative, not the subjunctive, and si becomes s' before il." },
+        { "wrong": "Bien que c'est difficile, elle continue.", "right": "Bien que ce soit difficile, elle continue.", "why": "Bien que always takes the subjunctive." }
+      ],
+      "reading_glosses": [
+        { "text": "révise", "lemma": "réviser", "gloss": "revise" },
+        { "text": "pourtant", "lemma": "pourtant", "gloss": "yet" },
+        { "text": "Même s'il", "lemma": "même si", "gloss": "even if it" }
+      ],
+      "mastery_distractors": { "B1-11-mastery-1": ["comprends", "comprendre"] },
+      "subtopics": {
+        "B1-11-1": {
+          "passage": "L'examen a lieu dans deux semaines. Je révise pour réussir l'examen. Je fais des exercices tous les soirs pour progresser.",
+          "english": "The exam takes place in two weeks. I am revising to pass the exam. I do exercises every evening to improve.",
+          "glosses": [
+            { "text": "révise", "lemma": "réviser", "gloss": "am revising" },
+            { "text": "réussir", "lemma": "réussir", "gloss": "pass" },
+            { "text": "progresser", "lemma": "progresser", "gloss": "improve" }
+          ],
+          "distractors": ["que", "réussisse"]
+        },
+        "B1-11-2": {
+          "passage": "Bonjour, nous avons réservé une chambre pour deux nuits. Nous écrivons afin de confirmer la réservation. Merci de nous indiquer si le parking est disponible.",
+          "english": "Hello, we booked a room for two nights. We are writing to confirm the booking. Please let us know whether parking is available.",
+          "glosses": [
+            { "text": "afin de", "lemma": "afin de", "gloss": "in order to" },
+            { "text": "indiquer", "lemma": "indiquer", "gloss": "let (us) know" },
+            { "text": "disponible", "lemma": "disponible", "gloss": "available" }
+          ],
+          "distractors": ["que", "confirmons"]
+        },
+        "B1-11-3": {
+          "passage": "Je vais au travail en train tous les jours. Le trajet est long. Cependant, il est agréable, car je peux lire.",
+          "english": "I go to work by train every day. The journey is long. However, it is pleasant, because I can read.",
+          "glosses": [
+            { "text": "trajet", "lemma": "trajet", "gloss": "journey" },
+            { "text": "Cependant", "lemma": "cependant", "gloss": "however" },
+            { "text": "agréable", "lemma": "agréable", "gloss": "pleasant" }
+          ],
+          "distractors": ["donc", "longue"]
+        },
+        "B1-11-4": {
+          "passage": "Thomas a passé son permis de conduire hier. Il avait étudié, pourtant il a échoué. Il le repassera le mois prochain.",
+          "english": "Thomas took his driving test yesterday. He had studied, yet he failed. He will take it again next month.",
+          "glosses": [
+            { "text": "permis de conduire", "lemma": "permis de conduire", "gloss": "driving test, driving licence" },
+            { "text": "pourtant", "lemma": "pourtant", "gloss": "yet" },
+            { "text": "échoué", "lemma": "échouer", "gloss": "failed" },
+            { "text": "repassera", "lemma": "repasser", "gloss": "will retake" }
+          ],
+          "distractors": ["donc", "réussi"]
+        },
+        "B1-11-5": {
+          "passage": "Nous avons prévu une promenade au parc. Même s'il pleut, nous sortirons. Nous prendrons des parapluies.",
+          "english": "We have planned a walk in the park. Even if it rains, we will go out. We will take umbrellas.",
+          "glosses": [
+            { "text": "prévu", "lemma": "prévoir", "gloss": "planned" },
+            { "text": "Même s'il", "lemma": "même si", "gloss": "even if it" },
+            { "text": "parapluies", "lemma": "parapluie", "gloss": "umbrellas" }
+          ],
+          "distractors": ["pleuve", "sortions"]
+        },
+        "B1-11-6": {
+          "passage": "Clara apprend le japonais depuis un an. Bien que ce soit difficile, elle persévère. Elle étudie un peu chaque jour.",
+          "english": "Clara has been learning Japanese for a year. Although it is difficult, she perseveres. She studies a little every day.",
+          "glosses": [
+            { "text": "Bien que", "lemma": "bien que", "gloss": "although" },
+            { "text": "persévère", "lemma": "persévérer", "gloss": "perseveres" },
+            { "text": "étudie", "lemma": "étudier", "gloss": "studies" }
+          ],
+          "distractors": ["est", "persévérer"]
+        }
+      }
+    },
+    "B1-12": {
+      "common_mistakes": [
+        { "wrong": "Nous avons retourné à l'hôtel.", "right": "Nous sommes retournés à l'hôtel.", "why": "Retourner (to go back) takes être in the passé composé, and the participle agrees with the subject." },
+        { "wrong": "Il faisait beau, puis il pleuvait.", "right": "Il faisait beau, puis il a plu.", "why": "Puis introduces the next event in the story, so the change takes the passé composé." },
+        { "wrong": "Après manger, nous sommes partis.", "right": "Après avoir mangé, nous sommes partis.", "why": "Après + verb takes the past infinitive: après avoir or après être + past participle." }
+      ],
+      "reading_glosses": [
+        { "text": "D'abord", "lemma": "d'abord", "gloss": "first" },
+        { "text": "raté", "lemma": "rater", "gloss": "missed" },
+        { "text": "Pendant ce temps", "lemma": "pendant ce temps", "gloss": "meanwhile" }
+      ],
+      "mastery_distractors": { "B1-12-mastery-1": ["sommes", "demandions"] },
+      "subtopics": {
+        "B1-12-1": {
+          "passage": "Nous campions au bord du lac. Tout était calme, puis nous avons entendu un cri. C'était seulement un oiseau.",
+          "english": "We were camping by the lake. Everything was quiet, then we heard a shout. It was only a bird.",
+          "glosses": [
+            { "text": "campions", "lemma": "camper", "gloss": "were camping" },
+            { "text": "au bord du", "lemma": "au bord de", "gloss": "by, on the edge of" },
+            { "text": "cri", "lemma": "cri", "gloss": "shout, cry" }
+          ],
+          "distractors": ["entendions", "calmes"]
+        },
+        "B1-12-2": {
+          "passage": "À midi, nous avons déjeuné dans un petit restaurant. Après le repas, nous sommes retournés au bureau. L'après-midi est passé très vite.",
+          "english": "At noon, we had lunch in a small restaurant. After the meal, we returned to the office. The afternoon went by very quickly.",
+          "glosses": [
+            { "text": "avons déjeuné", "lemma": "déjeuner", "gloss": "had lunch" },
+            { "text": "retournés", "lemma": "retourner", "gloss": "went back" },
+            { "text": "est passé", "lemma": "passer", "gloss": "went by" }
+          ],
+          "distractors": ["avons", "retournions"]
+        },
+        "B1-12-3": {
+          "passage": "Je suis entré dans la vieille maison. La porte, qui était entrouverte, donnait sur le jardin. Des fleurs poussaient partout.",
+          "english": "I went into the old house. The door, which was ajar, opened onto the garden. Flowers were growing everywhere.",
+          "glosses": [
+            { "text": "entrouverte", "lemma": "entrouvert", "gloss": "ajar" },
+            { "text": "donnait sur", "lemma": "donner sur", "gloss": "opened onto" },
+            { "text": "poussaient", "lemma": "pousser", "gloss": "were growing" }
+          ],
+          "distractors": ["que", "donne"]
+        },
+        "B1-12-4": {
+          "passage": "L'année dernière, j'ai voyagé seul en Asie. Les trains étaient souvent en retard. Ce voyage m'a appris à être plus patient.",
+          "english": "Last year, I travelled alone in Asia. The trains were often late. That trip taught me to be more patient.",
+          "glosses": [
+            { "text": "seul", "lemma": "seul", "gloss": "alone" },
+            { "text": "en retard", "lemma": "en retard", "gloss": "late" },
+            { "text": "m'a appris", "lemma": "apprendre", "gloss": "taught me" }
+          ],
+          "distractors": ["apprenait", "de"]
+        }
+      }
+    },
+    "B1-13": {
+      "common_mistakes": [
+        { "wrong": "Je vous conseille de réservez tôt.", "right": "Je vous conseille de réserver tôt.", "why": "After de, the verb stays in the infinitive." },
+        { "wrong": "Tu devrais de partir maintenant.", "right": "Tu devrais partir maintenant.", "why": "Devoir is followed directly by the infinitive, with no de." },
+        { "wrong": "Je te recommande que tu prends le train.", "right": "Je te recommande de prendre le train.", "why": "The usual pattern is recommander à quelqu'un de + infinitive; with que, the verb would need the subjunctive." }
+      ],
+      "reading_glosses": [
+        { "text": "prévenir", "lemma": "prévenir", "gloss": "let … know, warn" },
+        { "text": "déplacer", "lemma": "déplacer", "gloss": "move" },
+        { "text": "horaire commun", "lemma": "horaire", "gloss": "a time that suits everyone" }
+      ],
+      "mastery_distractors": { "B1-13-mastery-1": ["pouvons", "retrouvons"] },
+      "subtopics": {
+        "B1-13-1": {
+          "passage": "Ce restaurant est très populaire le week-end. Je vous recommande de réserver à l'avance. Sinon, vous risquez d'attendre longtemps.",
+          "english": "This restaurant is very popular at the weekend. I recommend that you book in advance. Otherwise, you risk waiting a long time.",
+          "glosses": [
+            { "text": "à l'avance", "lemma": "à l'avance", "gloss": "in advance" },
+            { "text": "Sinon", "lemma": "sinon", "gloss": "otherwise" },
+            { "text": "risquez", "lemma": "risquer", "gloss": "risk" }
+          ],
+          "distractors": ["réservez", "que"]
+        },
+        "B1-13-2": {
+          "passage": "Bienvenue au bureau des passeports. Vous devez présenter une pièce d'identité. Vous devez aussi remplir ce formulaire.",
+          "english": "Welcome to the passport office. You must show identification. You also have to fill in this form.",
+          "glosses": [
+            { "text": "pièce d'identité", "lemma": "pièce d'identité", "gloss": "identity document" },
+            { "text": "remplir", "lemma": "remplir", "gloss": "fill in" },
+            { "text": "formulaire", "lemma": "formulaire", "gloss": "form" }
+          ],
+          "distractors": ["devriez", "présentez"]
+        },
+        "B1-13-3": {
+          "passage": "L'essence coûte de plus en plus cher. Pour réduire les frais, nous pourrions partager le trajet. Chacun conduirait une semaine sur deux.",
+          "english": "Petrol is getting more and more expensive. To reduce costs, we could share the journey. Each of us would drive every other week.",
+          "glosses": [
+            { "text": "essence", "lemma": "essence", "gloss": "petrol, gas" },
+            { "text": "frais", "lemma": "frais", "gloss": "costs" },
+            { "text": "une semaine sur deux", "lemma": "une semaine sur deux", "gloss": "every other week" }
+          ],
+          "distractors": ["pouvons", "réduisons"]
+        },
+        "B1-13-4": {
+          "passage": "Votre proposition m'intéresse, mais le 3 mai ne me convient pas. Je peux accepter si nous modifions la date. Le 10 mai serait parfait pour moi.",
+          "english": "Your proposal interests me, but 3 May does not suit me. I can agree if we change the date. 10 May would be perfect for me.",
+          "glosses": [
+            { "text": "proposition", "lemma": "proposition", "gloss": "proposal" },
+            { "text": "convient", "lemma": "convenir", "gloss": "suits" },
+            { "text": "modifions", "lemma": "modifier", "gloss": "change" }
+          ],
+          "distractors": ["modifierions", "accepte"]
+        }
+      }
+    },
+    "B1-14": {
+      "common_mistakes": [
+        { "wrong": "Je manque mes amis.", "right": "Mes amis me manquent.", "why": "Manquer works the other way round: the person you miss is the subject. Je manque de means I lack." },
+        { "wrong": "Je suis intéressé dans ce poste.", "right": "Je suis intéressé par ce poste.", "why": "Intéressé takes par, not dans." },
+        { "wrong": "Je travaille ici pour trois ans.", "right": "Je travaille ici depuis trois ans.", "why": "For something that started in the past and is still going on, French uses the present with depuis." }
+      ],
+      "reading_glosses": [
+        { "text": "inquiète", "lemma": "inquiet", "gloss": "worried" },
+        { "text": "J'ai du mal à", "lemma": "avoir du mal à", "gloss": "I am having trouble" },
+        { "text": "plan", "lemma": "plan", "gloss": "map" }
+      ],
+      "mastery_distractors": { "B1-14-mastery-1": ["déçue", "cette"] },
+      "subtopics": {
+        "B1-14-1": {
+          "passage": "Bonjour, monsieur. Mon train a été annulé. Puis-je changer mon billet ? Je dois être à Lyon avant ce soir.",
+          "english": "Hello, sir. My train was cancelled. Can I change my ticket? I need to be in Lyon before this evening.",
+          "glosses": [
+            { "text": "a été annulé", "lemma": "annuler", "gloss": "was cancelled" },
+            { "text": "Puis-je", "lemma": "pouvoir", "gloss": "may I, can I" },
+            { "text": "billet", "lemma": "billet", "gloss": "ticket" }
+          ],
+          "distractors": ["Peux", "annulée"]
+        },
+        "B1-14-2": {
+          "passage": "Merci pour votre message. Je vous enverrai le dossier avant vendredi. N'hésitez pas à me contacter si vous avez des questions.",
+          "english": "Thank you for your message. I will send you the file before Friday. Do not hesitate to contact me if you have any questions.",
+          "glosses": [
+            { "text": "enverrai", "lemma": "envoyer", "gloss": "will send" },
+            { "text": "dossier", "lemma": "dossier", "gloss": "file" },
+            { "text": "N'hésitez pas", "lemma": "hésiter", "gloss": "do not hesitate" }
+          ],
+          "distractors": ["envoie", "envoyais"]
+        },
+        "B1-14-3": {
+          "passage": "Je travaille dans le commerce depuis cinq ans. J'ai choisi cette formation pour améliorer mes compétences. Je souhaite devenir responsable d'équipe.",
+          "english": "I have worked in retail for five years. I chose this course to improve my skills. I wish to become a team leader.",
+          "glosses": [
+            { "text": "formation", "lemma": "formation", "gloss": "training course" },
+            { "text": "améliorer", "lemma": "améliorer", "gloss": "improve" },
+            { "text": "compétences", "lemma": "compétence", "gloss": "skills" },
+            { "text": "responsable d'équipe", "lemma": "responsable", "gloss": "team leader" }
+          ],
+          "distractors": ["choisis", "que"]
+        },
+        "B1-14-4": {
+          "passage": "Dans notre quartier, certains habitants manquent de transports. Le bus passe seulement deux fois par jour. Nous avons écrit à la mairie pour demander une nouvelle ligne.",
+          "english": "In our neighbourhood, some residents lack transport. The bus only comes twice a day. We wrote to the town hall to ask for a new line.",
+          "glosses": [
+            { "text": "habitants", "lemma": "habitant", "gloss": "residents" },
+            { "text": "manquent de", "lemma": "manquer de", "gloss": "lack" },
+            { "text": "mairie", "lemma": "mairie", "gloss": "town hall" }
+          ],
+          "distractors": ["manque", "certaines"]
+        },
+        "B1-14-5": {
+          "passage": "J'attendais les résultats de mon entretien depuis deux semaines. Je me sens soulagé depuis que j'ai reçu la réponse. J'ai obtenu le poste !",
+          "english": "I had been waiting for the results of my interview for two weeks. I have felt relieved since receiving the reply. I got the job!",
+          "glosses": [
+            { "text": "entretien", "lemma": "entretien", "gloss": "interview" },
+            { "text": "soulagé", "lemma": "soulagé", "gloss": "relieved" },
+            { "text": "poste", "lemma": "poste", "gloss": "job, position" }
+          ],
+          "distractors": ["sentais", "reçois"]
+        }
+      }
+    },
+    "B1-15": {
+      "common_mistakes": [
+        { "wrong": "En conclusion, pour conclure, ce projet est utile.", "right": "En conclusion, ce projet est utile.", "why": "En conclusion and pour conclure mean the same thing; use one." },
+        { "wrong": "D'abord, je présente le problème, deuxièmement les solutions.", "right": "D'abord, je présente le problème, puis les solutions.", "why": "Keep to one series of connectors: d'abord, puis, enfin, or premièrement, deuxièmement." },
+        { "wrong": "Je soutiens ce projet parce que c'est bien.", "right": "Je soutiens ce projet parce qu'il réduira la pollution.", "why": "A B1 argument gives a concrete reason or example, not a vague word like bien." }
+      ],
+      "reading_glosses": [
+        { "text": "Par exemple", "lemma": "par exemple", "gloss": "for example" },
+        { "text": "En conclusion", "lemma": "en conclusion", "gloss": "in conclusion" },
+        { "text": "faciliterait", "lemma": "faciliter", "gloss": "would make easier" }
+      ],
+      "mastery_distractors": { "B1-15-mastery-1": ["consultent", "habitent"] },
+      "subtopics": {
+        "B1-15-1": {
+          "passage": "La ville propose une nouvelle ligne de tramway. Je soutiens ce projet, car il facilitera les déplacements. De plus, il réduira la pollution.",
+          "english": "The city is proposing a new tram line. I support this project because it will make travel easier. What is more, it will reduce pollution.",
+          "glosses": [
+            { "text": "soutiens", "lemma": "soutenir", "gloss": "support" },
+            { "text": "facilitera", "lemma": "faciliter", "gloss": "will make easier" },
+            { "text": "déplacements", "lemma": "déplacement", "gloss": "getting around, travel" },
+            { "text": "De plus", "lemma": "de plus", "gloss": "what is more" }
+          ],
+          "distractors": ["soutient", "facilite"]
+        },
+        "B1-15-2": {
+          "passage": "Mon exposé dure dix minutes. Je présenterai d'abord le problème, puis les solutions. Enfin, je répondrai à vos questions.",
+          "english": "My presentation lasts ten minutes. I will first present the problem, then the solutions. Finally, I will answer your questions.",
+          "glosses": [
+            { "text": "exposé", "lemma": "exposé", "gloss": "presentation" },
+            { "text": "d'abord", "lemma": "d'abord", "gloss": "first" },
+            { "text": "Enfin", "lemma": "enfin", "gloss": "finally" }
+          ],
+          "distractors": ["présente", "problèmes"]
+        },
+        "B1-15-3": {
+          "passage": "À la radio, une responsable de la mairie parle des travaux. L'intervenante explique que le service fermera lundi. Elle précise qu'il rouvrira dans un mois.",
+          "english": "On the radio, an official from the town hall talks about the works. The speaker explains that the service will close on Monday. She specifies that it will reopen in a month.",
+          "glosses": [
+            { "text": "intervenante", "lemma": "intervenant", "gloss": "speaker" },
+            { "text": "précise", "lemma": "préciser", "gloss": "specifies" },
+            { "text": "rouvrira", "lemma": "rouvrir", "gloss": "will reopen" }
+          ],
+          "distractors": ["ferme", "fermerait"]
+        },
+        "B1-15-4": {
+          "passage": "Merci pour votre présentation. Quand vous dites coûteux, parlez-vous du prix initial ? Ou pensez-vous aussi à l'entretien ?",
+          "english": "Thank you for your presentation. When you say costly, are you referring to the initial price? Or are you also thinking of maintenance?",
+          "glosses": [
+            { "text": "coûteux", "lemma": "coûteux", "gloss": "costly" },
+            { "text": "initial", "lemma": "initial", "gloss": "initial, starting" },
+            { "text": "entretien", "lemma": "entretien", "gloss": "maintenance, upkeep" }
+          ],
+          "distractors": ["dit", "de"]
+        }
+      }
+    }
+  }
+}

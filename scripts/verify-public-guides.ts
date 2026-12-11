@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { publicRoutes, publicOrigin, renderPublicRoute } from './public-routes';
+import { publicRoutes, publicOrigin, renderLlmsTxt, renderPublicRoute, renderSitemap, routeStructuredData } from './public-routes';
 
 const base = process.argv[2] || 'http://127.0.0.1:4173';
 function get(path: string) {
@@ -22,15 +22,18 @@ for (const route of publicRoutes.filter(route => route.path !== '/')) {
   assert.equal(document.title, route.title);
   assert.equal(document.querySelector('meta[name="description"]')?.getAttribute('content'), route.description);
   assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), publicOrigin + route.path);
-  assert.deepEqual(JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent || 'null'), {
-    '@context': 'https://schema.org', '@type': 'WebPage', '@id': publicOrigin + route.path,
-    url: publicOrigin + route.path, name: route.title, description: route.description,
-  });
+  assert.deepEqual(JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!), routeStructuredData(route));
+  const bodyOffset = response.html.indexOf('<body');
+  assert.ok(bodyOffset < 60000, `${route.path}: article starts at byte ${bodyOffset}; keep inline CSS scoped`);
   assert.equal(document.getElementById('root'), null);
-  console.log(`PASS curl 200 + full text/h1/meta/canonical/WebPage: ${route.path}`);
+  console.log(`PASS curl 200 + full text/h1/meta/canonical/JSON-LD graph, body at byte ${bodyOffset}: ${route.path}`);
 }
 const sitemap = get('/sitemap.xml');
 assert.equal(sitemap.status, 200);
+assert.equal(sitemap.html, renderSitemap(publicRoutes));
+const llms = get('/llms.txt');
+assert.equal(llms.status, 200);
+assert.equal(llms.html, renderLlmsTxt(publicRoutes));
 const sitemapDocument = new JSDOM(sitemap.html, { contentType: 'text/xml' }).window.document;
 assert.deepEqual([...sitemapDocument.querySelectorAll('loc')].map(loc => loc.textContent), publicRoutes.map(route => publicOrigin + route.path));
 const robots = get('/robots.txt');

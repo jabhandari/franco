@@ -28,6 +28,9 @@ On-request only (never auto-invoke; `allow_implicit_invocation: false`):
 **multi-approach** (option comparisons) and **bug-investigation**
 (systematic debugging wrapper).
 
+Task-triggered: **franco-design** loads for any design, redesign or mockup
+request. Designs compose only the catalog in `docs/design-system.md`.
+
 ## Orchestration
 
 Split work that is genuinely parallel or mixed-difficulty into a small DAG
@@ -124,6 +127,8 @@ Operating rules:
   primitives `Box`, `Text`, `TextInput` accept `className`, to carry
   existing `styles.css` hooks. Import components from the barrel
   (`src/components/ui/index.js`). Full contract: `src/components/ui/README.md`.
+  Every barrel export has a row in the catalog `docs/design-system.md`
+  (status, use, plan); `npm run lint:ui` fails when they drift.
 - **Presenters.** Reusable display logic lives in `src/presenters/` as pure
   functions — `<name>.presenter.js` with a colocated
   `<name>.presenter.test.js`, wired into `npm test`. Presenters never render
@@ -217,7 +222,7 @@ shared/                 logic shared by client and server (speech)
 schemas/                content item JSON schema
 scripts/                dev runner, tests, linters, content import pipeline
 supabase/               schema.sql + data model docs
-docs/                   API contract, feature plans
+docs/                   API contract, feature plans, design-system catalog
 .agents/skills/         workspace skills (see Always-on skills)
 ```
 
@@ -257,8 +262,10 @@ changes even when one screenshot is enough to document them.
   `main.jsx` (`viewPaths` + render switch + nav item if it belongs in the
   sidebar).
 - **New UI element** → `src/components/ui/` first (new component or new
-  semantic prop on an existing one) + its CSS class in `styles.css`;
-  consume it via the barrel import. Never style from the caller.
+  semantic prop on an existing one) + its CSS class in `styles.css` + its
+  catalog row in `docs/design-system.md`; consume it via the barrel import.
+  Never style from the caller. Delete a component (and its CSS and row)
+  in the PR that leaves it unused.
 - **Reused display logic** → `src/presenters/<name>.presenter.js` +
   colocated test, and add the test to the `npm test` chain.
 - **New exercise type** → component in `src/components/exercises/`,

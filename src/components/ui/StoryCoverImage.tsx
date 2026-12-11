@@ -1,28 +1,20 @@
-import React from 'react';
+import type { CefrLevel } from '../../types';
+import { StoryCover } from './StoryCard';
 
-// Decorative cover art for a story card / reader header. The image is keyed
-// deterministically to the story id (`public/stories/<id>.webp`); when the
-// file is missing the image removes itself and the caller's icon/gradient
-// fallback underneath shows through unchanged. The `is-loaded` class is set
-// on successful load so the caller's `:has()` rules only swap the fallback
-// for the image once it has actually arrived (never a blank cover).
 export type StoryCoverImageProps = {
+  // Keys the illustration: `public/stories/<id>.webp`.
   storyId: string;
+  level: CefrLevel;
+  // The French title, set on the cover.
+  title: string;
 };
 
-export function StoryCoverImage({storyId}: StoryCoverImageProps) {
-  const [missing, setMissing] = React.useState(false);
-  const [loaded, setLoaded] = React.useState(false);
-  if (missing) return null;
+// A story's illustration for the reader header (FRA-282): the shared story
+// cover at 16:10. Decorative: the page heading names the story.
+export function StoryCoverImage({ storyId, level, title }: StoryCoverImageProps) {
   return (
-    <img
-      className={loaded ? 'story-cover-img is-loaded' : 'story-cover-img'}
-      src={`${import.meta.env.BASE_URL}stories/${storyId}.webp`}
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      onLoad={() => setLoaded(true)}
-      onError={() => setMissing(true)}
-    />
+    <span className="v2-story-art" aria-hidden="true">
+      <StoryCover level={level} title={title} size="art" artId={storyId} />
+    </span>
   );
 }

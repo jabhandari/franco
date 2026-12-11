@@ -105,8 +105,8 @@ export function ReadAloud({ text, onSentence }: ReadAloudProps) {
   if (!sentences.length) return null;
 
   return (
-    <div className="story-read-aloud">
-      <Button variant="primary" icon={status === 'playing' ? Pause : Play} onClick={toggle} aria-label={status === 'playing' ? 'Pause read aloud' : status === 'paused' ? 'Resume read aloud' : 'Read story aloud'}>
+    <div className="v2-read-aloud">
+      <Button variant="secondary" icon={status === 'playing' ? Pause : Play} onClick={toggle} aria-label={status === 'playing' ? 'Pause read aloud' : status === 'paused' ? 'Resume read aloud' : 'Read story aloud'}>
         {status === 'playing' ? 'Pause' : status === 'paused' ? 'Resume' : 'Read aloud'}
       </Button>
       {current !== null && <Text variant="muted" size="sm">Sentence {current + 1} of {sentences.length}</Text>}

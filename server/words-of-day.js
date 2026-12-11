@@ -208,10 +208,8 @@ export function createWordsOfDayService(pool, loadBank = null) {
     return rows;
   }
 
-  // Load today's frozen set, or create + freeze it (set + history in one
-  // transaction, learner row locked so concurrent first requests agree).
-  async function todaySet(client, userId, timeZone) {
-    const today = localDateString(new Date(), normalizeTimeZone(timeZone));
+  // Today's frozen set, or null before the day's first request.
+  async function frozenSet(client, userId, today) {
     const existing = (await client.query(
       'SELECT local_date, level, word_ids FROM daily_word_sets WHERE user_id=$1 AND local_date=$2',
       [userId, today],
@@ -237,6 +235,15 @@ export function createWordsOfDayService(pool, loadBank = null) {
           .map((w) => ({ id: w.id, word: w.word, level: w.level, gloss: w.gloss, part_of_speech: w.part_of_speech, example_fr: w.example_fr, example_en: w.example_en, is_recycled: Boolean(w.is_recycled) })),
       };
     }
+    return null;
+  }
+
+  // Load today's frozen set, or create + freeze it (set + history in one
+  // transaction, learner row locked so concurrent first requests agree).
+  async function todaySet(client, userId, timeZone) {
+    const today = localDateString(new Date(), normalizeTimeZone(timeZone));
+    const existing = await frozenSet(client, userId, today);
+    if (existing) return existing;
     const profile = (await client.query('SELECT current_level FROM learner_profiles WHERE user_id=$1', [userId])).rows[0];
     const level = LEVELS.includes(profile?.current_level) ? profile.current_level : 'A1';
     const pool = await bankRows(client, level);
@@ -293,30 +300,37 @@ export function createWordsOfDayService(pool, loadBank = null) {
 
     // GET /api/me/words/today?tz=...
     async today(userId, timeZone) {
-      return withTransaction({
-        userId,
-        run: async (client) => {
-          const set = await todaySet(client, userId, timeZone);
-          const questions = buildQuestions(set.words.map((word) => ({ word })));
-          const answers = set.words.length
-            ? (await client.query(
-              'SELECT question_id, word_id, question_type, correct FROM word_practice_answers WHERE user_id=$1 AND local_date=$2',
-              [userId, set.date],
-            )).rows
-            : [];
-          return {
-            status: 200,
-            body: {
-              date: set.date, level: set.level, words: set.words,
-              questions: questions.map((q) => ({ ...q, choices: shuffledChoices(q.choices) })),
-              answered: Object.fromEntries(answers.map((a) => [a.question_id, { correct: a.correct }])),
-              total_questions: questions.length,
-              answered_count: answers.length,
-              completed: questions.length > 0 && answers.length >= questions.length,
-            },
-          };
-        },
-      });
+      const respond = async (client, set) => {
+        const questions = buildQuestions(set.words.map((word) => ({ word })));
+        const answers = set.words.length
+          ? (await client.query(
+            'SELECT question_id, word_id, question_type, correct FROM word_practice_answers WHERE user_id=$1 AND local_date=$2',
+            [userId, set.date],
+          )).rows
+          : [];
+        return {
+          status: 200,
+          body: {
+            date: set.date, level: set.level, words: set.words,
+            questions: questions.map((q) => ({ ...q, choices: shuffledChoices(q.choices) })),
+            answered: Object.fromEntries(answers.map((a) => [a.question_id, { correct: a.correct }])),
+            total_questions: questions.length,
+            answered_count: answers.length,
+            completed: questions.length > 0 && answers.length >= questions.length,
+          },
+        };
+      };
+      // Once the day's set is frozen it never changes, so reading it needs no
+      // row lock and no commit. Every Today page load comes through here: the
+      // locked transaction (a durable commit each time) is only for creating it.
+      const reader = await pool.connect();
+      try {
+        const set = await frozenSet(reader, userId, localDateString(new Date(), normalizeTimeZone(timeZone)));
+        if (set) return await respond(reader, set);
+      } finally {
+        reader.release();
+      }
+      return withTransaction({ userId, run: async (client) => respond(client, await todaySet(client, userId, timeZone)) });
     },
 
     // GET /api/me/words/history?tz=... — the learner's sets from the last

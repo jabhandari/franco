@@ -1,32 +1,36 @@
+import { MockExam } from './views/MockExam.js';
+import { ExamReports } from './views/ExamReports';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   BookOpen,
-  BookOpenText,
+  ChartLine,
   ChevronRight,
+  Gamepad2,
   GraduationCap,
-  Home as HomeIcon,
+  Library as LibraryIcon,
   Lock,
-  LogOut,
   Mail,
-  Mic,
-  Shapes,
-  Sun,
-  Moon,
+  Route,
+  Sunrise,
   UserRound,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import './styles.css';
-import { authViewFromPath, authPaths, viewFromPath, navigateView } from './routing';
+import { authViewFromPath, authPaths, viewFromPath, navigateHref, navigateView, viewPaths } from './routing';
 import { ApiError, apiGet, apiPost, getErrorMessage } from './api/client.js';
-import type { AuthResponse, MeResponse, StreakResponse } from './api/client.js';
+import type { AuthResponse, LearnerProfile, MeResponse } from './api/client.js';
 import type { AuthMode, UserPayload, ViewId } from './types';
 import { ThemeProvider, useTheme } from 'next-themes';
-import { LoadingScreen, NavButton, Brand, Button, Field, ErrorMessage, Box, Text, TextInput, UserMenu, PronunciationSpikePanel } from './components/ui';
-import { streakPath } from './presenters/streak.presenter.js';
-import { Home } from './views/Home.js';
+import { AppMain, AppNav, AppShell, Button, LoadingScreen, PronunciationSpikePanel, Text } from './components/ui';
+import type { AppNavItem } from './components/ui';
+import { NAV_ENTRIES, activeNavId, visibleNavEntries } from './presenters/navigation.presenter';
+import type { NavId } from './presenters/navigation.presenter';
+import { Today } from './views/Today';
+import { Onboarding } from './views/Onboarding';
+import { onboardingStage } from './presenters/onboarding.presenter';
 import { Session } from './views/Session.js';
-import { Learn } from './views/Learn';
+import { MyPath } from './views/MyPath';
 import { Practice } from './views/Practice';
 import { Progress } from './views/Progress.js';
 import { Conversation } from './views/Conversation.js';
@@ -35,11 +39,12 @@ import { ReviewQueue } from './views/ReviewQueue.js';
 import { AuthScreen } from './views/Auth';
 
 import { LanguageTools } from './components/LanguageTools';
+import { NotebookProvider } from './hooks/useNotebook';
 import { Profile } from './views/Profile.js';
 import { QuestionTypes } from './views/QuestionTypes.js';
 import { Puzzles } from './views/Puzzles.js';
-import { StoriesPage } from './views/StoriesPage';
-import { WordsOfDay } from './views/WordsOfDay.js';
+import { Library } from './views/Library';
+import { ExamPrep } from './views/ExamPrep';
 
 const Race = React.lazy(() => import('./views/Race.js').then(({ Race: RaceView }) => ({ default: RaceView })));
 
@@ -57,11 +62,6 @@ declare module 'next-themes' {
   }
 }
 
-type NavItem = {
-  id: ViewId;
-  label: string;
-  icon: LucideIcon;
-};
 
 const TOKEN_KEY = 'franco_auth_token';
 const googleCallback=new URLSearchParams(window.location.hash.slice(1));
@@ -80,27 +80,35 @@ if(matchesCallback) sessionStorage.removeItem('franco_oauth_return_state');
 if(returnedCode || googleError || returnedState) window.history.replaceState({},'',window.location.pathname+window.location.search);
 
 
-const navItems: NavItem[] = [
-  { id: 'home', label: 'Home', icon: HomeIcon },
-  { id: 'learn', label: 'Learn', icon: GraduationCap },
-  { id: 'practice', label: 'Practice', icon: BookOpen },
-  { id: 'conversation', label: 'Conversation', icon: Mic },
-  { id: 'puzzles', label: 'Puzzles', icon: Shapes },
-  { id: 'stories', label: 'Stories', icon: BookOpenText },
-];
+// FRA-245 navigation: entries and order come from the navigation presenter.
+const NAV_ICONS: Record<NavId, LucideIcon> = {
+  home: Sunrise, path: Route, practice: BookOpen, library: LibraryIcon, play: Gamepad2, exam: GraduationCap, progress: ChartLine,
+};
+// Goal-gated entries (Exam prep) follow the learner's saved goal (FRA-268).
+function navItemsFor(goal: string | null): AppNavItem[] {
+  return visibleNavEntries(NAV_ENTRIES, goal).map(entry => ({
+    id: entry.id, label: entry.label, icon: NAV_ICONS[entry.id], href: viewPaths[entry.id], phone: entry.phone,
+  }));
+}
+const NAV_VIEWS: ReadonlySet<string> = new Set<ViewId>([...NAV_ENTRIES.map(entry => entry.id), 'profile']);
+function isNavView(id: string): id is NavId | 'profile' { return NAV_VIEWS.has(id); }
 
 function App(): React.JSX.Element {
   const [authView, setAuthMode] = React.useState<AuthMode>(authViewFromPath);
   const [session, setSession] = React.useState<UserPayload | null>(null);
   const [authToken, setAuthToken] = React.useState<string | null>(() => sessionStorage.getItem(TOKEN_KEY));
   const [userData, setUserData] = React.useState<MeResponse | AuthResponse | null>(null);
-  const [streak, setStreak] = React.useState<StreakResponse | null>(null);
   const latestAuthToken=React.useRef(authToken);
   const latestMeRequest=React.useRef(0);
   const profileRevision=React.useRef(0);
   const latestSavedProfile=React.useRef<UserPayload|null>(null);
   React.useLayoutEffect(()=>{latestAuthToken.current=authToken;},[authToken]);
   const [view, setView] = React.useState<ViewId>(() => viewFromPath(window.location.pathname));
+  React.useLayoutEffect(()=>{
+    const examMode=view==='mock-exam';
+    document.documentElement.lang=examMode?'fr':'en';
+    document.title=examMode?'Franco — Examen blanc':'Franco - French Learning MVP';
+  },[view]);
   const [sessionLevel, setSessionLevel] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState<boolean>(Boolean(authToken) || Boolean(pendingGoogleCode));
   const [error, setError] = React.useState<string>(googleError==='google_cancelled' ? 'Google sign-in was cancelled. Please try again or use email.' : googleError==='email_taken' ? 'An account with this email already exists. Please log in with your password instead.' : googleError ? 'Google sign-in could not be completed. Please try again or use email.' : '');
@@ -150,9 +158,6 @@ function App(): React.JSX.Element {
     apiGet<MeResponse>('/api/me', authToken).then(payload => {
       if (!cancelled) applyUserSnapshot(payload, request, revision, authToken);
     }).catch(() => {});
-    apiGet<StreakResponse>(streakPath(), authToken).then(payload => {
-      if (!cancelled) setStreak(payload);
-    }).catch(() => {});
     return () => { cancelled = true; };
   }, [view, authToken]);
 
@@ -180,7 +185,6 @@ function App(): React.JSX.Element {
         setSession(null);
         setUserData(null);
       });
-    apiGet<StreakResponse>(streakPath(), authToken).then(payload=>{if(authToken===latestAuthToken.current) setStreak(payload);}).catch(() => {});
   }
 
   React.useEffect(() => {
@@ -210,24 +214,6 @@ function App(): React.JSX.Element {
     };
   }, [authToken]);
 
-  // FRA-44: streak read model for the sidebar chip and the Home hero.
-  React.useEffect(() => {
-    if (!authToken) {
-      setStreak(null);
-      return;
-    }
-    let cancelled = false;
-    apiGet<StreakResponse>(streakPath(), authToken)
-      .then((payload) => {
-        if (!cancelled) setStreak(payload);
-      })
-      .catch(() => {
-        if (!cancelled) setStreak(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [authToken]);
 
   async function handleAuthSubmit(event: React.FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
@@ -267,13 +253,15 @@ function App(): React.JSX.Element {
     }
   }
 
+  // Today's cards link by href. A session started from there runs at the
+  // learner's level, as Home's session button did.
+  function openHref(href: string): void {
+    if (new URL(href, window.location.origin).pathname === viewPaths.session) setSessionLevel(userData?.profile?.current_level || 'A1');
+    navigateHref(href);
+  }
+
   function logout(): void {
     latestAuthToken.current=null;latestMeRequest.current++;latestSavedProfile.current=null;profileRevision.current++;
-    // FRA-176: a fresh sign-in is a first dashboard load — forget the entrance
-    // gate so the Home stagger plays again on the next login. In-app
-    // back-navigation still never replays it (the flag is only cleared here).
-    const exitingId=session?.id;
-    if(exitingId){try{sessionStorage.removeItem(`franco-home-enter:v2:${exitingId}`);}catch{/* storage unavailable */}}
     setSession(null);
     setAuthToken(null);
     setUserData(null);
@@ -293,11 +281,20 @@ function App(): React.JSX.Element {
       .catch(() => {});
   }
 
+  // A profile row saved by onboarding or My path's accent picker. In-flight
+  // /api/me snapshots predate it, so they are dropped rather than undo it.
+  // Guard the originating token like handleProfileSaved: a save started
+  // under a previous session must not overwrite the next account's profile
+  // (or bump latestMeRequest and discard its pending /api/me read) when its
+  // response lands after a logout + sign-in.
+  function handleLearnerProfile(profile: LearnerProfile): void {
+    if(!authToken || authToken!==latestAuthToken.current) return;
+    latestMeRequest.current++;
+    setUserData(prev => (prev && !('token' in prev) ? { ...prev, profile } : prev));
+  }
+
   function handlePasswordReset(): void {
     latestAuthToken.current=null;latestMeRequest.current++;
-    // FRA-176: same as logout — the next sign-in is a first dashboard load.
-    const exitingId=session?.id;
-    if(exitingId){try{sessionStorage.removeItem(`franco-home-enter:v2:${exitingId}`);}catch{/* storage unavailable */}}
     setSession(null);setAuthToken(null);setUserData(null);
     sessionStorage.removeItem(TOKEN_KEY);
     setAuthMode('login');setError('');
@@ -306,7 +303,11 @@ function App(): React.JSX.Element {
 
   if (view === 'race') {
     const code = window.location.pathname.match(/^\/app\/race\/([A-Za-z0-9]{8})\/?$/)?.[1] ?? null;
-    return <React.Suspense fallback={<LoadingScreen />}><Race code={code} token={authToken} onExit={() => navigate('puzzles')} /></React.Suspense>;
+    return <React.Suspense fallback={<LoadingScreen />}><Race code={code} token={authToken} onExit={() => navigate('play')} /></React.Suspense>;
+  }
+
+  if (view === 'mock-exam') {
+    return authToken ? <MockExam token={authToken} onExit={() => navigate('home')} /> : <AppMain><Text>Veuillez vous reconnecter pour retrouver votre examen. Le chronomètre continue pendant votre absence.</Text><Button onClick={() => navigate('home')}>Revenir à l’accueil</Button></AppMain>;
   }
 
   if (loading && authToken && !session) {
@@ -317,66 +318,50 @@ function App(): React.JSX.Element {
     return <AuthScreen mode={authView} onModeChange={(mode) => {setAuthMode(mode);setError(''); const path = authPaths[mode]; window.history.pushState({},'',path); }} onSubmit={handleAuthSubmit} loading={loading} error={error} onPasswordReset={handlePasswordReset} />;
   }
 
+  // FRA-250: onboarding stands in for the shell until it is done. The login
+  // payload (it carries the token) has no profile, so wait for /api/me.
+  const learner = userData && !('token' in userData) ? userData : null;
+  if (!learner) return <LoadingScreen />;
+  if (onboardingStage(learner.profile) !== 'done') {
+    return <Onboarding token={authToken} profile={learner.profile} onProfile={handleLearnerProfile} onDone={() => navigate('home', true)} onLogout={logout} />;
+  }
+
   return (
-    <Box className="app-shell language-tools-enabled">
-      <LanguageTools key={session.id} userId={session.id} token={authToken} page={view}/>
-      <Box as="aside" className="sidebar">
-        <Brand onClick={() => navigate('home')} />
+    <NotebookProvider key={session.id} userId={session.id} token={authToken}>
+    <AppShell>
+      <LanguageTools token={authToken} page={view}/>
+      <AppNav
+        items={navItemsFor(learner.profile?.learning_goal ?? null)}
+        activeId={activeNavId(view)}
+        onNavigate={id => { if (isNavView(id)) navigate(id); }}
+        homeHref={viewPaths.home}
+        user={{ name: session.name, level: userData?.profile?.current_level }}
+        profileHref={viewPaths.profile}
+        profileActive={view === 'profile'}
+        theme={theme === 'dark' ? 'dark' : 'light'}
+        onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        onLogout={logout}
+      />
 
-        <Box as="nav" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <NavButton
-              key={item.id}
-              icon={item.icon}
-              active={view === item.id}
-              onClick={() => navigate(item.id)}
-            >
-              {item.label}
-            </NavButton>
-          ))}
-        </Box>
-
-        <Box className="sidebar-actions">
-          <Box as="button" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-            {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-            <Text as="span">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</Text>
-          </Box>
-          <Button variant="nav" aria-label="Log out" onClick={logout} icon={LogOut} iconSize={18}>
-            <Text as="span">Log out</Text>
-          </Button>
-        </Box>
-        <UserMenu active={view === 'profile'} name={session.name} level={userData?.profile?.current_level} onClick={() => navigate('profile')} />
-      </Box>
-
-      <Box as="nav" className="phone-tabs" aria-label="Phone navigation">
-        {navItems.map((item) => <NavButton key={item.id} icon={item.icon} active={view === item.id} onClick={() => navigate(item.id)}>{item.label}</NavButton>)}
-      </Box>
-
-      <Box as="main" className="main-content">
-        {view === 'home' && <Home token={authToken} userData={userData} streak={streak}
-          onStart={() => { setSessionLevel(userData?.profile?.current_level || 'A1'); navigate('session'); }}
-          onPlacement={() => navigate('placement')}
-          onContinue={(lesson) => navigate('learn', false, new URLSearchParams({ level:lesson.level_code,topic:lesson.slug }))}
-          onLesson={(lesson) => navigate('learn', false, new URLSearchParams({ level:lesson.level_code || 'A1',topic:lesson.slug }))}
-          onExplore={() => navigate('learn', false, new URLSearchParams({ level:userData?.profile?.current_level || 'A1' }))}
-          onConversation={() => navigate('conversation')} onPuzzles={() => navigate('puzzles')}
-          onWords={() => navigate('words')}
-        />}
-        {view === 'learn' && <Learn token={authToken} currentLevel={userData?.profile?.current_level || 'A1'} onPractice={(level) => { setSessionLevel(level); navigate('session'); }} />}
+      <AppMain>
+        {view === 'home' && <Today token={authToken} placementPending={userData?.profile?.placement_status === 'not_started'} onNavigate={openHref} />}
+        {view === 'path' && <MyPath token={authToken} profile={learner.profile} onProfile={handleLearnerProfile} />}
         {view === 'placement' && <Placement token={authToken} onPlaced={() => refreshUserData()} />}
         {view === 'session' && <Session key={sessionLevel || 'default'} token={authToken} initialLevel={sessionLevel} />}
-        {view === 'practice' && <Practice token={authToken} />}
-        {view === 'progress' && <Progress token={authToken} />}
-        {view === 'conversation' && <Conversation token={authToken} />}
+        {view === 'practice' && <Practice token={authToken} onNavigate={openHref} onLocation={(params, replace) => navigate('practice', replace, params)} />}
+        {view === 'exam-reports' && <ExamReports token={authToken} />}
+        {view === 'progress' && <Progress token={authToken} onNavigate={openHref} />}
+        {view === 'conversation' && <Conversation token={authToken} onNavigate={openHref} />}
         {view === 'review' && <ReviewQueue reviewerName={session.name} />}
-        {view === 'profile' && <Profile token={authToken} user={session} userData={userData} streak={streak} onSaved={handleProfileSaved} onLogout={logout} onRoadmap={() => navigate('learn')} />}
+        {view === 'profile' && <Profile token={authToken} user={session} profile={learner.profile} onSaved={handleProfileSaved} onProfile={handleLearnerProfile} onNavigate={openHref} onLogout={logout} />}
         {view === 'question-types' && <QuestionTypes token={authToken} />}
-        {view === 'puzzles' && <Puzzles token={authToken} onRace={() => navigate('race')} />}
-        {view === 'stories' && <StoriesPage token={authToken} />}
+        {view === 'play' && <Puzzles token={authToken} onNavigate={openHref} />}
+        {view === 'library' && <Library token={authToken} onLocation={params => navigate('library', false, params)} />}
+        {view === 'exam' && <ExamPrep token={authToken} goal={learner.profile?.learning_goal ?? null} onNavigate={openHref} onLocation={(params, replace) => navigate('exam', replace, params)} />}
         {view === 'pronunciation-spike' && <PronunciationSpikePanel />}
-        {view === 'words' && <WordsOfDay token={authToken} onHome={() => navigate('home')} />}
-      </Box>
-    </Box>
+      </AppMain>
+    </AppShell>
+    </NotebookProvider>
   );
 }
 

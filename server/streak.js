@@ -45,7 +45,8 @@ export function shiftDate(dateStr, days) {
   return shifted.toISOString().slice(0, 10);
 }
 
-function dayNumber(dateStr) {
+// Days since 1970-01-01 for a YYYY-MM-DD date string (UTC math).
+export function dayNumber(dateStr) {
   const [year, month, day] = dateStr.split('-').map(Number);
   return Date.UTC(year, month - 1, day) / 86400000;
 }

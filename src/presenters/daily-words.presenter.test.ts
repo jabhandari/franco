@@ -1,5 +1,5 @@
 // Unit checks for the FRA-155 daily-words presenter.
-import { dailyWordsPath, wordMeta, questionHeading, practiceProgress, nextQuestion, wordsTeaser, wordsHistoryPath, historyDayLabel } from './daily-words.presenter.ts';
+import { dailyWordsPath, wordMeta, questionHeading, practiceProgress, nextQuestion, wordsCardAction, wordsHistoryPath, historyDayLabel } from './daily-words.presenter.ts';
 import type { DailyWord, WordQuestion } from '../api/client.ts';
 
 function assert(cond: boolean, message: string) {
@@ -27,16 +27,31 @@ assert(nextQuestion(questions, { q1: { correct: true }, q2: { correct: false } }
 
 console.log('daily-words.presenter checks passed');
 
-// wordsTeaser: Home card copy.
-const teaserFresh = wordsTeaser({ level: 'A2', answered_count: 0, total_questions: 10, completed: false });
-assert(teaserFresh.title === 'Five new words for today', 'teaser: fresh title');
-assert(teaserFresh.kicker === 'WORDS OF THE DAY · A2', 'teaser: kicker carries the level');
-assert(teaserFresh.progressLabel === '0 of 10 answered', 'teaser: progress label');
-assert(teaserFresh.done === false, 'teaser: not done');
-const teaserDone = wordsTeaser({ level: 'B1', answered_count: 10, total_questions: 10, completed: true });
-assert(teaserDone.done === true && teaserDone.title.includes('done'), 'teaser: completed state');
+// wordsCardAction: the Today card's link.
+assert(wordsCardAction({ answered_count: 0, total_questions: 10, completed: false }) === 'Quiz me on these →', 'card action: fresh');
+assert(wordsCardAction({ answered_count: 3, total_questions: 10, completed: false }) === 'Keep going: 3 of 10 answered →', 'card action: in progress');
+assert(wordsCardAction({ answered_count: 10, total_questions: 10, completed: true }) === 'See them again →', 'card action: done');
 
 // History: path + day labels.
 assert(wordsHistoryPath('UTC') === '/api/me/words/history?tz=UTC', 'history path carries tz');
 assert(historyDayLabel('2026-10-16', '2026-10-17') === 'Yesterday', 'history label: the day before is Yesterday');
 assert(historyDayLabel('2026-10-15', '2026-10-17') === 'Thu, Oct 15', 'history label: older days show weekday + date');
+
+// wordOfTheDay (FRA-271): one bank word a day, the same for every visitor.
+{
+  const { wordOfTheDay, FALLBACK_WORD_OF_DAY } = await import('./daily-words.presenter.ts');
+  const bank = [
+    { id: 'b1', word: 'la flânerie', level: 'B2', gloss: 'strolling', part_of_speech: 'noun', example_fr: 'Vive la flânerie.', example_en: 'Long live strolling.' },
+    { id: 'b2', word: 'davantage', level: 'B2', gloss: 'more', part_of_speech: 'adverb', example_fr: '', example_en: '' },
+  ];
+  const first = wordOfTheDay(bank, '2026-12-08');
+  const next = wordOfTheDay(bank, '2026-12-09');
+  assert(first.word !== next.word, 'wordOfTheDay: the word changes the next day');
+  assert(wordOfTheDay(bank, '2026-12-08').word === first.word, 'wordOfTheDay: same date, same word');
+  assert(wordOfTheDay(bank, '2026-12-10').word === first.word, 'wordOfTheDay: wraps around the bank');
+  const plain = first.word === 'davantage' ? first : next;
+  assert(plain.meta === 'adverb · B2 · more', 'wordOfTheDay: meta is part of speech, level, gloss');
+  assert(plain.example === undefined, 'wordOfTheDay: no empty example');
+  assert(wordOfTheDay([], '2026-12-08') === FALLBACK_WORD_OF_DAY, 'wordOfTheDay: empty bank falls back');
+  assert(wordOfTheDay(bank, 'not-a-date') === FALLBACK_WORD_OF_DAY, 'wordOfTheDay: bad date falls back');
+}

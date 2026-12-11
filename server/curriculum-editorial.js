@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { commonMistakeErrors, readingErrors, wordBankErrors } from './curriculum-contract.js';
 export const EDITORIAL_STATES = ['draft','generated','factual_review','language_review','license_check','approved','published','revision_needed'];
 const nonempty = value => typeof value === 'string' && Boolean(value.trim());
 export function provenanceErrors(pack) {
@@ -33,6 +34,11 @@ export function lessonErrors(pack, subtopic = false) {
     if (q.choices && (!q.correct_answers.every(a=>q.choices.some(c=>c.id===a)) || new Set(q.choices.map(c=>c.id)).size!==q.choices.length)) errors.push('Invalid choice answer key');
   }
   if (!['french','english','prompt'].every(key=>nonempty(pack.reading?.[key]))) errors.push('Missing bilingual reading activity');
+  // FRA-249: glossed passages, structured word banks and common mistakes.
+  errors.push(...readingErrors(pack.reading));
+  for (const q of pack.mastery || []) errors.push(...wordBankErrors(q).map(error=>`${q.id}: ${error}`));
+  if (subtopic && pack.common_mistakes !== undefined) errors.push('common_mistakes belong to the topic, not a subtopic lesson');
+  else errors.push(...commonMistakeErrors(pack.common_mistakes));
   if (!nonempty(pack.realistic_use?.prompt) || !pack.realistic_use?.rubric?.length || !nonempty(pack.realistic_use?.model) || !nonempty(pack.realistic_use?.model_translation)) errors.push('Missing realistic task or model');
   if (!['rule','error','remediation'].every(key=>nonempty(pack.feedback?.[key]))) errors.push('Missing repair feedback');
   if (!(pack.review_due_policy?.initial_days>0) || !pack.review_due_policy?.subsequent_days?.length || !pack.review_due_policy?.subsequent_days?.every(n=>Number.isFinite(n)&&n>0)) errors.push('Missing review scheduling policy');

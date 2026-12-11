@@ -27,14 +27,21 @@ export function skillAggregatesSql(variant) {
     SELECT 'content_item'::text, i.id, i.cefr_level, 'parler'::text
     FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
     WHERE i.status='published' AND i.item_type IN ('listen_repeat','free_text') AND ${dialect}),
+  -- Done counts every answered question. Right and graded count graded
+  -- answers only: speaking prompts, spoken repeats, free text and rubric
+  -- items record correct=true with score NULL for completion, which says
+  -- nothing about accuracy (the same rule as Today and Progress).
   answered AS (
-    SELECT item_kind, COALESCE(item_id,legacy_ref) AS target_id, skill_id, BOOL_OR(correct) AS correct
+    SELECT item_kind, COALESCE(item_id,legacy_ref) AS target_id, skill_id,
+           BOOL_OR(correct) FILTER (WHERE score IS NOT NULL) AS correct,
+           BOOL_OR(score IS NOT NULL) AS graded
     FROM learning_attempts WHERE user_id=$1
     GROUP BY item_kind, COALESCE(item_id,legacy_ref), skill_id
   )
   SELECT c.skill, c.level, COUNT(*)::int AS exercises_total,
          COUNT(a.target_id)::int AS exercises_done,
-         COUNT(*) FILTER (WHERE a.correct)::int AS exercises_correct
+         COUNT(*) FILTER (WHERE a.correct)::int AS exercises_correct,
+         COUNT(*) FILTER (WHERE a.graded)::int AS exercises_graded
   FROM catalog c
   LEFT JOIN answered a ON a.item_kind=c.item_kind AND a.target_id=c.id AND (a.skill_id IS NULL OR a.skill_id=c.skill)
   WHERE c.skill IS NOT NULL AND c.level IN ('A1','A2','B1','B2','C1','C2')
@@ -71,7 +78,7 @@ export function completeSkillAggregates(rows) {
       const total = Number(row?.exercises_total || 0);
       const done = Number(row?.exercises_done || 0);
       return { skill,level,exercises_total:total,exercises_done:done,
-        exercises_correct:Number(row?.exercises_correct || 0),percent:total ? Math.round(done/total*100) : 0 };
+        exercises_correct:Number(row?.exercises_correct || 0),exercises_graded:Number(row?.exercises_graded || 0),percent:total ? Math.round(done/total*100) : 0 };
     }));
 }
 

@@ -20,6 +20,11 @@ export type TextInputProps = {
   minLength?: number;
   disabled?: boolean;
   className?: string;
+  // bare (default): no box, for legacy wrappers like Field. outlined: the v2
+  // bordered input (FRA-244), usable on its own.
+  variant?: 'bare' | 'outlined';
+  // For controls bound to the input, such as AccentKeys.
+  ref?: React.Ref<HTMLInputElement>;
   key?: React.Key;
   // Only aria-* attributes pass through from any extra props.
   [ariaProp: `aria-${string}`]: AriaValue;
@@ -38,6 +43,8 @@ export function TextInput({
   minLength,
   disabled = false,
   className,
+  variant = 'bare',
+  ref,
   ...rest
 }: TextInputProps) {
   // Explicit allowlist: only aria-* passes through from the rest props.
@@ -59,7 +66,8 @@ export function TextInput({
       required={required}
       minLength={minLength}
       disabled={disabled}
-      className={className}
+      className={[variant === 'outlined' ? 'v2-input' : '', className ?? ''].filter(Boolean).join(' ') || undefined}
+      ref={ref}
       {...ariaProps}
     />
   );

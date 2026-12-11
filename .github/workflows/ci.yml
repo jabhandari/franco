@@ -147,6 +147,51 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
         run: node scripts/test-learn-progress-api.mjs
 
+      - name: Today API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-today-api.mjs
+
+      - name: Exam overview API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-exam-overview-api.mjs
+
+      - name: Mistakes API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-mistakes-api.mjs
+
+      - name: Progress summary API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-progress-summary-api.mjs
+
+      - name: Conversation turn API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-conversation-turn-api.mjs
+
+      - name: Checkpoint API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-checkpoints-api.mjs
+
+      - name: Exam tags API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-exam-tags-api.mjs
+
+      - name: Password API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-password-api.mjs
+
+      - name: Notebook API integration
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-notebook-api.mjs
+
       - name: Race lifecycle integration
         env:
           DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable

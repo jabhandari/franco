@@ -13,10 +13,10 @@ for(const colorScheme of ['light','dark']) {
   const page=await context.newPage(); const requests=[]; page.on('request',r=>requests.push(r.url()));
   const response=await page.goto(base+'/');
   assert.equal(response.status(),200);
-  assert.match(await response.text(),/DELF and DALF exam-style practice/);
+  assert.match(await response.text(),/Independent practice\. Not an official exam/);
   assert.equal(await page.locator('form').count(), 0);
   assert.equal(await page.locator('script:not([type="application/ld+json"])').count(), 0);
-  assert.equal(await page.locator('h1').innerText(),'Make French\npart of your life.');
+  assert.equal(await page.locator('h1').innerText(),'Learn French for the exam. Or for life.');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.equal(requests.some(url=>url.includes('/api/')||url.endsWith('.js')),false);
   await page.evaluate(() => document.fonts.ready);
@@ -26,10 +26,10 @@ for(const colorScheme of ['light','dark']) {
 }
 const context=await previewContext(browser, base); const page=await context.newPage();
 const learnerRequests=[];page.on('request',r=>{if(/\/api\/(me|streak|practice|progress|exam|stories)/.test(r.url()))learnerRequests.push(r.url());});
-for(const path of ['/app','/app/learn','/app/practice','/app/progress','/app/profile','/app/session','/app/conversation','/app/past-questions','/app/review','/app/puzzles','/app/stories','/app/words','/app/placement','/app/question-types','/app/content','/app/pronunciation-spike']) {
+for(const path of ['/app','/app/learn','/app/practice','/app/progress','/app/profile','/app/session','/app/conversation','/app/past-questions','/app/review','/app/puzzles','/app/stories','/app/words','/app/placement','/app/question-types','/app/content','/app/pronunciation-spike','/app/path','/app/library','/app/play','/app/exam']) {
  await page.goto(base+path,{waitUntil:'domcontentloaded'});await page.getByRole('heading',{name:'Welcome back',exact:true}).waitFor();
  assert.equal(await page.locator('.app-shell, .auth-b-rail, .auth-landing, .product-tour, .welcome-highlights').count(),0);
- assert.equal(await page.getByText('French that goes places', {exact:true}).count(),0);console.log('GATED',path);
+ assert.equal(await page.getByText('Learn French for the exam.', {exact:false}).count(),0);console.log('GATED',path);
 }
 await page.goto(base+'/app/signup',{waitUntil:'domcontentloaded'});await page.getByRole('heading',{name:'Create your account',exact:true}).waitFor();
 assert.deepEqual(learnerRequests,[]);

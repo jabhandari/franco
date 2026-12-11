@@ -1,0 +1,1143 @@
+[
+  {
+    "topic_id": "A1-01",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_speaking_t1",
+      "tcf_speaking_t2",
+      "tef_listening",
+      "tef_speaking_a",
+      "delf_listening",
+      "delf_speaking"
+    ],
+    "rationale": "Greetings, introductions and tu/vous open the guided interview, and vous is expected in the formal question task (TEF Section A). Hearing French sounds and accents supports early listening items."
+  },
+  {
+    "topic_id": "A1-02",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Short, complete subject-verb-object sentences are what the short message and the self-presentation reward at A1-A2."
+  },
+  {
+    "topic_id": "A1-03",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Talking about yourself and others in the guided interview and the short message depends on the right subject pronoun."
+  },
+  {
+    "topic_id": "A1-04",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t1",
+      "tef_reading",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Gender is marked on every noun phrase: it is scored for accuracy in short messages and helps decode who or what a reading text is about."
+  },
+  {
+    "topic_id": "A1-05",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t1",
+      "tef_reading",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Article choice is a core accuracy point in short written messages, and contracted articles (au, du) recur in early reading items."
+  },
+  {
+    "topic_id": "A1-06",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "delf_writing"
+    ],
+    "rationale": "Plural endings are mostly silent, so they are marked in writing: the short message is where they show."
+  },
+  {
+    "topic_id": "A1-07",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "The guided interview and the short message are told mostly in the present, so its conjugation carries both."
+  },
+  {
+    "topic_id": "A1-08",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "tef_listening",
+      "delf_listening",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Être, avoir, aller and faire appear in almost every self-presentation and short message, and in early listening items."
+  },
+  {
+    "topic_id": "A1-09",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Describing yourself, people and places with agreeing adjectives is what the first writing and speaking tasks ask for."
+  },
+  {
+    "topic_id": "A1-10",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tcf_speaking_t1",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading",
+      "delf_speaking"
+    ],
+    "rationale": "Spotting ne…pas, jamais or plus decides many early listening and reading answers; saying what you don’t do is part of presenting yourself."
+  },
+  {
+    "topic_id": "A1-11",
+    "version": 1,
+    "exam_tags": [
+      "tcf_speaking_t2",
+      "tef_speaking_a",
+      "delf_speaking"
+    ],
+    "rationale": "The question task (TCF speaking task 2, TEF Section A) is scored on the questions you ask; this topic starts those forms."
+  },
+  {
+    "topic_id": "A1-12",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tcf_writing_t1",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Numbers, dates, times, prices and places answer the first listening and reading items and fill short practical messages."
+  },
+  {
+    "topic_id": "A1-13",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Routine, frequency and hobbies are the content of the guided interview and of messages about your week."
+  },
+  {
+    "topic_id": "A1-14",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t1",
+      "tef_listening",
+      "delf_listening",
+      "delf_writing"
+    ],
+    "rationale": "Location, directions and il y a are what a message arranging a meeting needs, and what short announcements in listening test."
+  },
+  {
+    "topic_id": "A1-15",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "tcf_speaking_t2",
+      "tef_listening",
+      "tef_speaking_a",
+      "delf_listening",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Introductions, ordering, messages and the futur proche rehearse the first writing and speaking tasks and everyday listening."
+  },
+  {
+    "topic_id": "A2-01",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Irregular and spelling-change present forms are accuracy points in the guided interview and short messages."
+  },
+  {
+    "topic_id": "A2-02",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tcf_speaking_t1",
+      "tef_writing_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "An experience (TCF writing task 2) or a news story (TEF Section A) is told in the passé composé; the interview also asks what you have done."
+  },
+  {
+    "topic_id": "A2-03",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tef_writing_a",
+      "delf_writing"
+    ],
+    "rationale": "Background and habits in the past set the scene in the experience text and in a continued news story."
+  },
+  {
+    "topic_id": "A2-04",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "tcf_speaking_t2",
+      "tef_speaking_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Plans and invitations in messages, future projects in the interview and questions about arrangements use the futur proche or futur simple."
+  },
+  {
+    "topic_id": "A2-05",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tcf_speaking_t1",
+      "tef_writing_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Daily routine in the interview and past events with être in narratives both use reflexive verbs."
+  },
+  {
+    "topic_id": "A2-06",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t1",
+      "tcf_speaking_t2",
+      "tef_reading",
+      "tef_speaking_a",
+      "delf_reading",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Le, la, lui and leur keep follow-up questions and messages free of repetition, and reading items ask what a pronoun refers to."
+  },
+  {
+    "topic_id": "A2-07",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Comparing two viewpoints (TCF writing task 3) and weighing options when you convince someone (TEF Section B) both need plus, moins and meilleur."
+  },
+  {
+    "topic_id": "A2-08",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "How often and how well you do things is the detail that lifts a self-presentation or a short message."
+  },
+  {
+    "topic_id": "A2-09",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t1",
+      "tef_reading",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Possessives, demonstratives and y/en track who and what a text is about in reading, and avoid repetition in writing."
+  },
+  {
+    "topic_id": "A2-10",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t1",
+      "tcf_speaking_t2",
+      "tef_listening",
+      "tef_speaking_a",
+      "delf_listening",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Travel and directions are typical question-task scenarios, message content and listening announcements."
+  },
+  {
+    "topic_id": "A2-11",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_speaking_t2",
+      "tef_listening",
+      "tef_speaking_a",
+      "delf_listening",
+      "delf_speaking"
+    ],
+    "rationale": "Varied question forms are what the question task scores; rien, personne and jamais change listening answers."
+  },
+  {
+    "topic_id": "A2-12",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t1",
+      "tcf_speaking_t2",
+      "tef_listening",
+      "tef_speaking_a",
+      "delf_listening",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Shopping, appointments and asking for help are the scenarios of the question task, practical messages and everyday listening."
+  },
+  {
+    "topic_id": "A2-13",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tcf_speaking_t1",
+      "tef_writing_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Memories, holidays and feelings told in order are the experience text (TCF writing task 2) and the story you continue (TEF Section A)."
+  },
+  {
+    "topic_id": "A2-14",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Giving and justifying a preference is the core of the point-of-view tasks in writing and speaking."
+  },
+  {
+    "topic_id": "A2-15",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t1",
+      "tcf_writing_t2",
+      "tef_listening",
+      "tef_writing_a",
+      "delf_listening",
+      "delf_writing"
+    ],
+    "rationale": "Basic connectors, short emails and narratives are what the first two writing tasks grade for cohesion; dialogues mirror listening items."
+  },
+  {
+    "topic_id": "B1-01",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tef_writing_a",
+      "delf_writing"
+    ],
+    "rationale": "Choosing the passé composé or the imparfait is the central accuracy point of the experience text and the story continuation."
+  },
+  {
+    "topic_id": "B1-02",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t1",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Plans, promises and predictions in the interview and in messages use the futur simple."
+  },
+  {
+    "topic_id": "B1-03",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t1",
+      "tcf_speaking_t2",
+      "tef_speaking_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Polite requests (je voudrais, pourriez-vous) are expected in the formal question task and in written requests; advice and wishes follow."
+  },
+  {
+    "topic_id": "B1-04",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Arguing a position means weighing outcomes: si clauses carry the point-of-view tasks in writing and speaking."
+  },
+  {
+    "topic_id": "B1-05",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_reading",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Justifying an opinion needs parce que, donc and grâce à: the argument tasks score these links, and reading questions ask why."
+  },
+  {
+    "topic_id": "B1-06",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Stating, supporting and nuancing a view is the whole of the point-of-view tasks (TCF task 3, TEF Section B)."
+  },
+  {
+    "topic_id": "B1-07",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t2",
+      "tef_reading",
+      "tef_writing_a",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Qui, que, où and dont pack details into one sentence: reading texts use them, and the experience text rewards them."
+  },
+  {
+    "topic_id": "B1-08",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tcf_speaking_t2",
+      "tef_writing_a",
+      "tef_speaking_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Y, en and pronoun order keep the interaction and narratives fluent and free of repetition."
+  },
+  {
+    "topic_id": "B1-09",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Il faut que, je souhaite que and emotions with que are expected when you argue or advise in the point-of-view tasks."
+  },
+  {
+    "topic_id": "B1-10",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_listening",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_listening",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Reporting what someone said is how you sum up the two viewpoints in TCF writing task 3, and listening and reading items report speech."
+  },
+  {
+    "topic_id": "B1-11",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Cependant, pourtant and même si build the concession the argument tasks ask for."
+  },
+  {
+    "topic_id": "B1-12",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tcf_speaking_t1",
+      "tef_writing_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Storytelling with sequence and detail is the experience text and the story continuation; the interview asks about your experiences."
+  },
+  {
+    "topic_id": "B1-13",
+    "version": 1,
+    "exam_tags": [
+      "tcf_speaking_t2",
+      "tcf_speaking_t3",
+      "tef_speaking_a",
+      "tef_speaking_b",
+      "delf_speaking"
+    ],
+    "rationale": "Negotiating solutions and recommending are the moves of the interaction and of convincing a friend (TEF Section B)."
+  },
+  {
+    "topic_id": "B1-14",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tcf_speaking_t1",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading",
+      "delf_speaking"
+    ],
+    "rationale": "Work, study, travel and social themes are the subjects of B1 listening and reading items and of the interview."
+  },
+  {
+    "topic_id": "B1-15",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_listening",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_listening",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Opinion paragraphs and short presentations are the point-of-view tasks; summarising what you heard mirrors listening."
+  },
+  {
+    "topic_id": "B2-01",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t2",
+      "tef_reading",
+      "tef_writing_a",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "The plus-que-parfait orders events in a continued news story and in narrative reading texts."
+  },
+  {
+    "topic_id": "B2-02",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Lequel, auquel and duquel appear in B2 reading texts and give argued writing its complex sentences."
+  },
+  {
+    "topic_id": "B2-03",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Doubt, emotion and concession with the subjunctive are expected in B2 argued writing and speaking."
+  },
+  {
+    "topic_id": "B2-04",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Regrets and counterfactuals (si j’avais su) argue consequences in the point-of-view tasks."
+  },
+  {
+    "topic_id": "B2-05",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Speculating about outcomes and likelihood is how you defend a position against objections."
+  },
+  {
+    "topic_id": "B2-06",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Claims, evidence, counterarguments and conclusions are the marking criteria of the argument tasks (TCF task 3, TEF Section B, DELF B2 writing)."
+  },
+  {
+    "topic_id": "B2-07",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Toutefois, en revanche and par conséquent are scored under cohesion in argued writing and signal structure in reading."
+  },
+  {
+    "topic_id": "B2-08",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_listening",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_listening",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Reported opinions and indirect questions fill B2 listening and reading documents and the summary part of TCF writing task 3."
+  },
+  {
+    "topic_id": "B2-09",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t2",
+      "tef_writing_b",
+      "tef_speaking_a",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "TEF writing Section B is a formal letter and speaking Section A a formal call: register is assessed in both."
+  },
+  {
+    "topic_id": "B2-10",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t2",
+      "tef_reading",
+      "tef_writing_a",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "News-style passives and c’est…qui are common in reading texts and in the news story you continue in TEF Section A."
+  },
+  {
+    "topic_id": "B2-11",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Double pronouns keep extended writing and speaking fluent, which B2 grids reward."
+  },
+  {
+    "topic_id": "B2-12",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Hedging, certainty and restriction lift an argued answer to B2 and above."
+  },
+  {
+    "topic_id": "B2-13",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Subordinate clauses of cause, purpose and opposition are the range B2 writing grids look for and B2 texts use."
+  },
+  {
+    "topic_id": "B2-14",
+    "version": 1,
+    "exam_tags": [
+      "tcf_speaking_t3",
+      "tef_speaking_b",
+      "delf_speaking"
+    ],
+    "rationale": "Defending a view against objections is TCF speaking task 3, TEF Section B and the DELF B2 debate."
+  },
+  {
+    "topic_id": "B2-15",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_listening",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_listening",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Argued essays and reports are B2 written production; authentic texts and interviews are B2 reading and listening documents."
+  },
+  {
+    "topic_id": "C1-01",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Cohesive transitions are scored in C1 argued writing and track the logic of long reading texts."
+  },
+  {
+    "topic_id": "C1-02",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading"
+    ],
+    "rationale": "Attributing and nuancing other people’s words runs through C1 listening and reading documents (interviews, press)."
+  },
+  {
+    "topic_id": "C1-03",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_writing_t3",
+      "tcf_speaking_t2",
+      "tef_listening",
+      "tef_writing_b",
+      "tef_speaking_a",
+      "delf_listening",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Register is assessed in the formal tasks (TEF Section A call, Section B letter) and tells you a speaker’s attitude in listening."
+  },
+  {
+    "topic_id": "C1-04",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Precise vocabulary is the lexical criterion of C1 writing and decides close-reading answers."
+  },
+  {
+    "topic_id": "C1-05",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Embedded structures give C1 writing its grammatical range and appear in C1 reading texts."
+  },
+  {
+    "topic_id": "C1-06",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Modal nuance (il se peut que, à supposer que) qualifies claims in C1 argument."
+  },
+  {
+    "topic_id": "C1-07",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Sophisticated argument and rebuttal are the C1 point-of-view tasks and the DALF essay."
+  },
+  {
+    "topic_id": "C1-08",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading"
+    ],
+    "rationale": "Inferring stance, irony and implied meaning is what the hardest listening and reading items test."
+  },
+  {
+    "topic_id": "C1-09",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading"
+    ],
+    "rationale": "Idioms in authentic speech and press are where C1 listening and reading items catch candidates out."
+  },
+  {
+    "topic_id": "C1-10",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Organising a long explanation is scored in extended writing and in the point-of-view monologue."
+  },
+  {
+    "topic_id": "C1-11",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tcf_speaking_t3",
+      "tef_listening",
+      "tef_reading",
+      "tef_speaking_b",
+      "delf_listening",
+      "delf_reading",
+      "delf_speaking"
+    ],
+    "rationale": "Meetings, reports and lectures are C1 listening and reading documents; presentations mirror the DALF oral."
+  },
+  {
+    "topic_id": "C1-12",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tef_reading",
+      "delf_reading"
+    ],
+    "rationale": "Editorials, bias and author stance are the C1-C2 reading items."
+  },
+  {
+    "topic_id": "C1-13",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tef_listening",
+      "delf_listening"
+    ],
+    "rationale": "Debates, lectures and fast speech with varied accents are the top listening items."
+  },
+  {
+    "topic_id": "C1-14",
+    "version": 1,
+    "exam_tags": [
+      "tcf_speaking_t3",
+      "tef_speaking_b",
+      "delf_speaking"
+    ],
+    "rationale": "Debate, negotiation and extended presentation are the C1 speaking tasks."
+  },
+  {
+    "topic_id": "C1-15",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tef_writing_b",
+      "delf_writing"
+    ],
+    "rationale": "Synthesis, analytical essays and editing are C1 written production (TCF writing task 3, TEF Section B, DALF)."
+  },
+  {
+    "topic_id": "C2-01",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tcf_speaking_t3",
+      "tef_writing_b",
+      "tef_speaking_b",
+      "delf_writing",
+      "delf_speaking"
+    ],
+    "rationale": "Layered reasoning and rebuttal are what C2 argued writing and speaking are marked on."
+  },
+  {
+    "topic_id": "C2-02",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading"
+    ],
+    "rationale": "Figurative and regional expressions appear in C2 listening and reading documents, Canadian French included."
+  },
+  {
+    "topic_id": "C2-03",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading"
+    ],
+    "rationale": "Subtext and hidden assumptions are what the top listening and reading items ask you to infer."
+  },
+  {
+    "topic_id": "C2-04",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tef_writing_b",
+      "delf_writing"
+    ],
+    "rationale": "Precise, unambiguous wording is the C2 criterion for argued writing."
+  },
+  {
+    "topic_id": "C2-05",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Irony, understatement and satire must be read in C2 texts and used with control in C2 argument."
+  },
+  {
+    "topic_id": "C2-06",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Near-synonyms and connotation decide C2 reading answers and the lexical score of C2 writing."
+  },
+  {
+    "topic_id": "C2-07",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tef_reading",
+      "delf_reading"
+    ],
+    "rationale": "Literary passages and narrative technique appear in the hardest reading items."
+  },
+  {
+    "topic_id": "C2-08",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading"
+    ],
+    "rationale": "Framing and rhetorical strategy are analysed in C2 listening and reading documents."
+  },
+  {
+    "topic_id": "C2-09",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_speaking_t3",
+      "tef_listening",
+      "tef_speaking_b",
+      "delf_listening",
+      "delf_speaking"
+    ],
+    "rationale": "Humour, politeness conventions and indirect cues decide C2 listening items and natural spoken argument."
+  },
+  {
+    "topic_id": "C2-10",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tcf_reading",
+      "tef_listening",
+      "tef_reading",
+      "delf_listening",
+      "delf_reading"
+    ],
+    "rationale": "Academic, professional and technical documents make up the top listening and reading items."
+  },
+  {
+    "topic_id": "C2-11",
+    "version": 1,
+    "exam_tags": [
+      "tcf_listening",
+      "tef_listening",
+      "delf_listening"
+    ],
+    "rationale": "Fast, overlapping conversation and implicit stance are the hardest listening items."
+  },
+  {
+    "topic_id": "C2-12",
+    "version": 1,
+    "exam_tags": [
+      "tcf_speaking_t2",
+      "tcf_speaking_t3",
+      "tef_speaking_a",
+      "tef_speaking_b",
+      "delf_speaking"
+    ],
+    "rationale": "Rapid reformulation and complex debate are what top-band speaking is marked on."
+  },
+  {
+    "topic_id": "C2-13",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t3",
+      "tef_writing_b",
+      "delf_writing"
+    ],
+    "rationale": "Critical analyses and syntheses are C2 written production (DALF C2, TCF writing task 3 at the top band)."
+  },
+  {
+    "topic_id": "C2-14",
+    "version": 1,
+    "exam_tags": [
+      "tcf_reading",
+      "tcf_writing_t3",
+      "tef_reading",
+      "tef_writing_b",
+      "delf_reading",
+      "delf_writing"
+    ],
+    "rationale": "Reconciling sources is TCF writing task 3 (two documents compared) and the DALF synthesis."
+  },
+  {
+    "topic_id": "C2-15",
+    "version": 1,
+    "exam_tags": [
+      "tcf_writing_t2",
+      "tcf_writing_t3",
+      "tef_writing_a",
+      "tef_writing_b",
+      "delf_writing"
+    ],
+    "rationale": "Self-editing for accuracy is the linguistic-control criterion of every written task."
+  }
+]

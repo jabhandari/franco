@@ -10,6 +10,6 @@ assert.deepEqual(parseLearnRoute('?level=A1&topic=french-basics&subtopic=A1-01-2
 assert.deepEqual(parseLearnRoute('?level=bad&topic=no&subtopic=no',concepts),{level:'A1'});
 assert.deepEqual(parseLearnRoute('?level=A1&topic=french-basics&subtopic=no',concepts),{level:'A1',topic:'french-basics'});
 assert.deepEqual(parseLearnRoute('?level=A2&topic=french-basics',concepts),{level:'A2'});
-assert.equal(legacyLearnUrl('?level=A1&concept=french-basics&section=theory'),'/app/learn?level=A1&topic=french-basics');
+assert.equal(legacyLearnUrl('?level=A1&concept=french-basics&section=theory'),'/app/path?level=A1&topic=french-basics');
 const parsed=parseLearnRoute('?level=A1&concept=french-basics&subtopic=A1-01-2',concepts);assert.deepEqual(parseLearnRoute(learnUrl(parsed).split('?')[1],concepts),parsed);
 console.log('Learn route presenter checks passed');

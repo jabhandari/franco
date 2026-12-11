@@ -204,9 +204,11 @@ function BoardScene({ points, cy, viewBox, id, step, trail, complete, result, re
 
 export function ExpeditionMap({ step, trail, complete, place, score, livesLeft, livesTotal, combo, timeOfDay, result, resultKey, summit, children, sheet }: Props) {
   const [expanded, setExpanded] = React.useState(false);
-  // Empty conditional children must not pull the flowing fork sheet over the map.
-  // Keep the existing encounter layout for every state without a sheet.
-  const hasEncounter = sheet ? React.Children.toArray(children).length > 0 : Boolean(children);
+  // The encounter slot pulls itself up over the board (negative margin), so
+  // render it only when a child actually renders: an empty slot (children
+  // that are all false/null) would pull the fork sheet or the caption over
+  // the map.
+  const hasEncounter = React.Children.toArray(children).length > 0;
   const mobileFocus = projectY(mobile[Math.min(step, 9)][1], 560) / 1120 * 100;
   return <div className={`expedition-map is-${timeOfDay}${step >= 5 ? ' is-late' : ''}${expanded ? ' is-expanded' : ''}${summit ? ' is-summit' : ''}`}
     role="region" aria-label={`Expedition map: ${step} of 10 encounters completed. ${complete ? 'Journey complete.' : `Current location: ${place}.`}`}>

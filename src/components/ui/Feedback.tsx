@@ -13,6 +13,8 @@ export type FeedbackProps = {
   onRetry?: () => void;
   retryLabel?: string;
   children?: React.ReactNode;
+  // A next step beside the message (a game's Next question).
+  action?: React.ReactNode;
   key?: React.Key;
 };
 
@@ -27,6 +29,7 @@ export function Feedback({
   onRetry,
   retryLabel = 'Try again',
   children,
+  action,
 }: FeedbackProps) {
   const toneClass = tone === 'correct' || tone === 'incorrect' ? ` ${tone}` : '';
   return (
@@ -48,6 +51,7 @@ export function Feedback({
           {retryLabel}
         </Button>
       ) : null}
+      {action ? <span className="mcq-feedback-action">{action}</span> : null}
     </div>
   );
 }

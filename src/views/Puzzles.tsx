@@ -1,37 +1,72 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Clock3, Flame, Heart, Map, RotateCcw, Sparkles, Swords, Trophy, X, Zap } from 'lucide-react';
+import { ArrowRight, Clock3, Flame, Heart, Mountain, RotateCcw, Zap } from 'lucide-react';
 import { apiGet, apiPost } from '../api/client.js';
 import { getErrorMessage } from '../presenters/format.presenter.js';
+import {
+  RUSH_LIVES, RUSH_MINUTES, expeditionRunState, personalBests, pointsLabel, raceCodeProblem, rushBest, rushLivesLabel, rushMinutesLabel,
+  rushModeNote, rushOptionValue,
+} from '../presenters/play.presenter';
+import type { RushLives, RushMinutes } from '../presenters/play.presenter';
+import { viewPaths } from '../routing';
 import type { PuzzleAnswer, PuzzleQuestion, PuzzleRun, PuzzleState, PuzzleSummary } from '../types';
-import { AudioPlayer, Box, Button, ErrorMessage, GameArtImage, Text } from '../components/ui';
+import {
+  AudioPlayer, BestsStrip, Box, Button, CardGrid, ErrorMessage, ExerciseShell, Feedback, GameCard, GameHero, GameResult, GameRun, LivesLeft,
+  Meter, OptionList, PageHeader, PageSkeleton, RaceJoin, RequestStatus, SegmentedControl, StatTile, Text, WordBank,
+} from '../components/ui';
+import type { GameConfirm } from '../components/ui';
+import type { NavigateHandler } from '../components/ui/AppLink';
 import { VerbSprint } from './VerbSprint';
 import { FrenchExpedition } from './FrenchExpedition';
 
-type Stage = 'gallery' | 'setup' | 'playing' | 'over' | 'verb' | 'expedition';
-type Feedback = { correct: boolean; reveal: string; next: PuzzleQuestion | null; selected: string | null };
-type Props = { token: string | null; onRace: () => void };
+type Stage = 'gallery' | 'playing' | 'over' | 'verb' | 'expedition';
+type Autostart = 'resume' | 'new';
+type Answered = { correct: boolean; reveal: string; next: PuzzleQuestion | null; selected: string | null };
+type Props = { token: string | null; onNavigate: NavigateHandler };
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const KIND_LABELS: Record<string, string> = {
   multiple_choice: 'Choose the answer', word_order: 'Build the sentence', reading: 'Reading', listening: 'Listening',
 };
-const LIFE_OPTIONS: Array<1 | 3 | 5> = [1, 3, 5];
-const TIME_OPTIONS: Array<3 | 5 | null> = [3, 5, null];
+const LIFE_OPTIONS = RUSH_LIVES.map(lives => ({ value: rushOptionValue(lives), label: rushLivesLabel(lives), icon: Heart }));
+const CLOCK_OPTIONS = RUSH_MINUTES.map(minutes => ({ value: rushOptionValue(minutes), label: rushMinutesLabel(minutes), icon: Clock3 }));
+const BEST_ICONS = { rush: Zap, sprint: Flame, expedition: Mountain };
+const EXPEDITION_REWARDS = [
+  { label: 'the gentle trail', value: '+1' },
+  { label: 'the high road', value: '+3' },
+  { label: 'make camp', value: '+1 life' },
+];
+const SPRINT_FACTS = [
+  { value: '1 min', label: 'One round' },
+  { value: 'Present', label: 'Tense in play' },
+  { value: 'Streaks', label: 'A miss resets' },
+];
+const RACE_STEPS = [
+  'Create a room and pick the rules: lives or a timer.',
+  'Send the invite link or show the QR code. Friends join with a name.',
+  'First to the finish has bragging rights.',
+];
 
 function clockLabel(milliseconds: number) {
   const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function Puzzles({ token, onRace }: Props) {
+export function Puzzles({ token, onNavigate }: Props) {
   const [stage, setStage] = React.useState<Stage>('gallery');
   const [summary, setSummary] = React.useState<PuzzleSummary | null>(null);
   const [run, setRun] = React.useState<PuzzleRun | null>(null);
   const [question, setQuestion] = React.useState<PuzzleQuestion | null>(null);
-  const [lives, setLives] = React.useState<1 | 3 | 5>(3);
-  const [minutes, setMinutes] = React.useState<3 | 5 | null>(3);
+  const [summaryError, setSummaryError] = React.useState('');
+  const [lives, setLives] = React.useState<RushLives>(3);
+  const [minutes, setMinutes] = React.useState<RushMinutes>(3);
+  const [autostart, setAutostart] = React.useState<Autostart>('new');
+  const [confirming, setConfirming] = React.useState<'rush' | 'sprint' | 'expedition' | null>(null);
+  const [raceCode, setRaceCode] = React.useState('');
+  const [raceBusy, setRaceBusy] = React.useState<'create' | 'join' | null>(null);
+  const [joinError, setJoinError] = React.useState('');
+  const [createError, setCreateError] = React.useState('');
   const [selectedTokens, setSelectedTokens] = React.useState<string[]>([]);
-  const [feedback, setFeedback] = React.useState<Feedback | null>(null);
+  const [feedback, setFeedback] = React.useState<Answered | null>(null);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
   const [now, setNow] = React.useState(Date.now());
@@ -41,8 +76,8 @@ export function Puzzles({ token, onRace }: Props) {
 
   const refreshSummary = React.useCallback(async () => {
     if (!token) return;
-    try { setSummary(await apiGet<PuzzleSummary>('/api/me/puzzles', token)); }
-    catch (caught) { setError(getErrorMessage(caught)); }
+    try { setSummary(await apiGet<PuzzleSummary>('/api/me/puzzles', token)); setSummaryError(''); }
+    catch (caught) { setSummaryError(getErrorMessage(caught)); }
   }, [token]);
 
   React.useEffect(() => { void refreshSummary(); }, [refreshSummary]);
@@ -74,7 +109,7 @@ export function Puzzles({ token, onRace }: Props) {
 
   async function start() {
     if (!token || busy) return;
-    setBusy(true); setError('');
+    setBusy(true); setError(''); setConfirming(null);
     try {
       enterRun(await apiPost<PuzzleState>('/api/me/puzzles/runs', { lives, minutes }, token));
       void refreshSummary();
@@ -123,144 +158,212 @@ export function Puzzles({ token, onRace }: Props) {
     finally { setBusy(false); }
   }
 
-  const configBest = summary?.records.find((record) => record.lives === lives && record.minutes === minutes)?.best ?? 0;
+  // Verb Sprint and Expedition run in their own screens; the hub opens
+  // them straight into the run in progress or a new one.
+  function openGame(game: 'verb' | 'expedition', intent: Autostart) {
+    setConfirming(null); setError(''); setAutostart(intent); setStage(game);
+  }
+
+  async function createRace() {
+    if (!token || raceBusy) return;
+    setRaceBusy('create'); setCreateError('');
+    try {
+      const created = await apiPost<{ room: { code: string } }>('/api/races', {}, token);
+      onNavigate(`${viewPaths.race}/${encodeURIComponent(created.room.code)}`);
+    } catch (caught) { setCreateError(getErrorMessage(caught)); setRaceBusy(null); }
+  }
+
+  // Joins with the learner's account name, as the host's room is named;
+  // the server's message explains a code that is wrong, full or started.
+  async function joinRace() {
+    if (!token || raceBusy) return;
+    const code = raceCode.trim();
+    const problem = raceCodeProblem(code);
+    if (problem) { setJoinError(problem); return; }
+    setRaceBusy('join'); setJoinError('');
+    try {
+      await apiPost(`/api/races/${encodeURIComponent(code)}/join`, {}, token);
+      onNavigate(`${viewPaths.race}/${encodeURIComponent(code)}`);
+    } catch (caught) { setJoinError(getErrorMessage(caught)); setRaceBusy(null); }
+  }
+
   const remaining = run?.expires_at ? Math.max(0, Date.parse(run.expires_at) - now - clockOffset) : null;
   const priorBest = run ? summary?.records.find((record) => record.lives === run.lives && record.minutes === run.minutes)?.best ?? 0 : 0;
   const newBest = Boolean(summary && run && run.score > 0 && run.score >= priorBest);
   const currentLevel = question?.level || LEVELS[Math.min(5, Math.floor((run?.score || 0) / 4))];
   const levelIndex = Math.max(0, LEVELS.indexOf(currentLevel));
 
-  return <Box as="section" className="puzzles-page">
-    {stage === 'gallery' && <>
-      <Box className="puzzles-hero">
-        <Box className="puzzles-hero-copy">
-          <Text className="puzzles-kicker"><Sparkles size={16} aria-hidden="true" /> A NEW WAY TO PRACTICE</Text>
-          <Text as="h1">Make every answer count.</Text>
-          <Text>Quick French puzzles, rising difficulty, and just enough pressure to keep you sharp.</Text>
-          <Box className="puzzles-hero-facts"><Text as="span">One question at a time</Text><Text as="span">Your pace, your rules</Text></Box>
-        </Box>
-        <Box className="puzzles-best" aria-label={`Your best French Rush score is ${summary?.best ?? 0}`}>
-          <Trophy size={26} aria-hidden="true" />
-          <Text as="span">BEST FRENCH RUSH</Text>
-          <Text as="strong">{summary?.best ?? '—'}</Text>
-          <Text as="small">correct answers</Text>
-        </Box>
-      </Box>
+  if (stage === 'gallery') {
+    return <PlayHub
+      summary={summary} summaryError={summaryError} onRetry={() => void refreshSummary()}
+      lives={lives} minutes={minutes} onLives={setLives} onMinutes={setMinutes}
+      busy={busy} error={error} confirming={confirming} onConfirming={setConfirming}
+      onStartRush={() => void start()} onResumeRush={() => void resume()} onOpen={openGame}
+      race={{ code: raceCode, onCode: (code) => { setRaceCode(code); setJoinError(''); }, busy: raceBusy, joinError, createError, onCreate: () => void createRace(), onJoin: () => void joinRace(), onRooms: () => onNavigate(viewPaths.race) }}
+    />;
+  }
 
-      <Box className="puzzles-gallery-layout"><Box className="puzzles-solo-games">
-      <Box className="puzzles-section-heading"><Box><Text className="puzzles-kicker">CHOOSE A PUZZLE</Text><Text as="h2">Ready when you are</Text></Box><Text>3 games available</Text></Box>
-      <Box className="puzzles-game-card">
-        <Box className="puzzles-game-art" aria-hidden="true"><Box className="puzzles-art-ring"><GameArtImage game="rush" /><Zap size={46} /></Box><Text as="span">A1 → C2</Text></Box>
-        <Box className="puzzles-game-copy">
-          <Text className="puzzles-kicker">THE ENDURANCE GAME</Text>
-          <Text as="h3">French Rush</Text>
-          <Text>Build a streak of correct answers. Miss a question, lose a life. How far can you climb?</Text>
-          <Box className="puzzles-pills"><Text as="span"><Heart size={15} /> 1, 3 or 5 lives</Text><Text as="span"><Clock3 size={15} /> Timed or unlimited</Text><Text as="span"><Zap size={15} /> Gets harder</Text></Box>
-          <Box className="puzzles-card-actions">
-            {summary?.active && <Button variant="primary" onClick={() => void resume()} disabled={busy} icon={ArrowRight} iconPosition="after">Resume run</Button>}
-            <Button variant={summary?.active ? 'text' : 'primary'} onClick={() => { setError(''); setStage('setup'); }} icon={ChevronRight} iconPosition="after">{summary?.active ? 'Start a new run' : 'Choose your challenge'}</Button>
-          </Box>
-        </Box>
-      </Box>
-      <Box className="puzzles-game-card puzzles-verb-card">
-        <Box className="puzzles-game-art puzzles-verb-art" aria-hidden="true"><Box className="puzzles-art-ring"><GameArtImage game="sprint" /><Flame size={46} /></Box><Text as="span">60 SECONDS</Text></Box>
-        <Box className="puzzles-game-copy">
-          <Text className="puzzles-kicker">THE SPEED GAME</Text>
-          <Text as="h3">Verb Sprint</Text>
-          <Text>Race through present-tense conjugations. Correct answers build your streak; a miss resets it, but the clock keeps running.</Text>
-          <Box className="puzzles-pills"><Text as="span"><Clock3 size={15} /> One minute</Text><Text as="span"><Flame size={15} /> Streaks</Text><Text as="span"><Trophy size={15} /> Best {summary?.verb_best ?? '—'}</Text></Box>
-          <Box className="puzzles-card-actions"><Button variant="primary" onClick={() => { setError(''); setStage('verb'); }} icon={ChevronRight} iconPosition="after">{summary?.verb_active ? 'Resume or restart' : 'Play Verb Sprint'}</Button></Box>
-        </Box>
-      </Box>
-      <Box className="puzzles-game-card puzzles-expedition-card">
-        <Box className="puzzles-game-art puzzles-expedition-art" aria-hidden="true"><Box className="puzzles-art-ring"><Map size={46} /></Box><Text as="span">10 ENCOUNTERS</Text></Box>
-        <Box className="puzzles-game-copy">
-          <Text className="puzzles-kicker">THE CHOOSE-YOUR-PATH GAME</Text>
-          <Text as="h3">French Expedition</Text>
-          <Text>Cross a changing trail of French challenges. Take the safe path, risk a harder climb for more points, or rest at camp to regain a life.</Text>
-          <Box className="puzzles-pills"><Text as="span"><Heart size={15} /> 3 lives</Text><Text as="span"><Map size={15} /> Your route, your run</Text><Text as="span"><Trophy size={15} /> Best {summary?.expedition_best ?? '—'}</Text></Box>
-          <Box className="puzzles-card-actions"><Button variant="primary" onClick={() => { setError(''); setStage('expedition'); }} icon={ChevronRight} iconPosition="after">{summary?.expedition_active ? 'Resume or restart' : 'Explore the trail'}</Button></Box>
-        </Box>
-      </Box>
-      </Box>
-      <Box className="puzzles-friend-promo">
-        <Box className="puzzles-game-art" aria-hidden="true"><Box className="puzzles-art-ring"><GameArtImage game="race" /><Swords size={46} /></Box><Text as="span">TWO PLAYERS</Text></Box>
-        <Box className="puzzles-friend-copy">
-          <Text className="puzzles-kicker">PLAY TOGETHER</Text>
-          <Text as="h3">Race a friend</Text>
-          <Text>Create a room, send its invite link or QR code, then answer the same French questions at your own pace. First to the finish has bragging rights.</Text>
-          <Box className="puzzles-pills"><Text as="span"><Swords size={15} /> Head to head</Text><Text as="span"><Clock3 size={15} /> Your rules</Text><Text as="span"><Heart size={15} /> Lives or timer</Text></Box>
-          <Box className="puzzles-card-actions"><Button variant="primary" onClick={onRace} icon={ChevronRight} iconPosition="after">Invite a friend</Button></Box>
-        </Box>
-      </Box>
-      </Box>
-    </>}
+  const backToGames = () => { setStage('gallery'); setError(''); void refreshSummary(); };
+  if (stage === 'expedition') return <FrenchExpedition token={token} summary={summary} autostart={autostart} onBack={backToGames} onUpdated={refreshSummary} />;
+  if (stage === 'verb') return <VerbSprint token={token} summary={summary} autostart={autostart} onBack={backToGames} onUpdated={refreshSummary} />;
 
-    {stage === 'expedition' && <FrenchExpedition token={token} summary={summary} onBack={() => { setStage('gallery'); void refreshSummary(); }} onUpdated={refreshSummary} />}
-
-    {stage === 'verb' && <VerbSprint token={token} summary={summary} onBack={() => { setStage('gallery'); void refreshSummary(); }} onUpdated={refreshSummary} />}
-
-    {stage === 'setup' && <>
-      <Button variant="text" icon={ArrowLeft} onClick={() => { setStage('gallery'); setError(''); }}>All puzzles</Button>
-      <Box className="puzzles-setup-heading"><Text className="puzzles-kicker">FRENCH RUSH · SET YOUR RULES</Text><Text as="h1">Your run, your rules.</Text><Text>Pick your safety net and set the clock. You can always try again.</Text></Box>
-      <Box className="puzzles-setup-grid">
-        <Box className="puzzles-setting-card">
-          <Box className="puzzles-setting-icon"><Heart size={22} aria-hidden="true" /></Box>
-          <Text as="h2">How many lives?</Text><Text>Every wrong answer costs one life.</Text>
-          <Box className="puzzles-option-grid" role="group" aria-label="Number of lives">
-            {LIFE_OPTIONS.map((count) => <Box as="button" type="button" key={count} className={`puzzles-option${lives === count ? ' is-selected' : ''}`} aria-pressed={lives === count} onClick={() => setLives(count)}><Heart size={17} aria-hidden="true" /><Text as="strong">{count}</Text><Text as="small">{count === 1 ? 'Sudden death' : count === 3 ? 'Classic' : 'Room to learn'}</Text></Box>)}
-          </Box>
-        </Box>
-        <Box className="puzzles-setting-card">
-          <Box className="puzzles-setting-icon"><Clock3 size={22} aria-hidden="true" /></Box>
-          <Text as="h2">Race the clock?</Text><Text>Your run ends when time runs out.</Text>
-          <Box className="puzzles-option-grid" role="group" aria-label="Time limit">
-            {TIME_OPTIONS.map((duration) => <Box as="button" type="button" key={duration ?? 'none'} className={`puzzles-option${minutes === duration ? ' is-selected' : ''}`} aria-pressed={minutes === duration} onClick={() => setMinutes(duration)}><Clock3 size={17} aria-hidden="true" /><Text as="strong">{duration ?? '∞'}</Text><Text as="small">{duration ? `${duration} minutes` : 'No timer'}</Text></Box>)}
-          </Box>
-        </Box>
-      </Box>
-      <Box className="puzzles-launch-bar"><Box><Text as="strong">Best with these rules: {configBest}</Text><Text>Start easy. Questions get harder as you score.</Text></Box><Button variant="primary" onClick={() => void start()} disabled={busy} icon={ArrowRight} iconPosition="after">{busy ? 'Starting…' : 'Start French Rush'}</Button></Box>
-    </>}
-
+  const placed = question?.kind === 'word_order' ? selectedTokens.map((id) => question.tokens.findIndex((item) => item.id === id)) : [];
+  return <GameRun onBack={backToGames}>
     {stage === 'playing' && run && question && <>
-      <Box className="puzzles-run-head"><Box><Text className="puzzles-kicker">FRENCH RUSH · QUESTION {run.answered + (feedback ? 0 : 1)}</Text><Text as="h1">Keep going.</Text></Box><Button variant="text" onClick={() => void leave()} disabled={busy}>End run</Button></Box>
-      <Box className="puzzles-scoreboard">
-        <Box><Text as="small">SCORE</Text><Text as="strong">{run.score}</Text></Box>
-        <Box><Text as="small">LIVES LEFT</Text><Box className="puzzles-hearts" aria-label={`${run.lives_left} of ${run.lives} lives left`}>{Array.from({ length: run.lives }, (_, index) => <Heart key={index} size={24} className={index >= run.lives_left ? 'is-lost' : ''} fill="currentColor" aria-hidden="true" />)}</Box></Box>
-        <Box className={remaining !== null && remaining < 30000 ? 'is-urgent' : ''}><Text as="small">TIME LEFT</Text><Text as="strong">{remaining === null ? '∞' : clockLabel(remaining)}</Text></Box>
-      </Box>
-      <Box className="puzzles-level-track" aria-label={`Current level ${currentLevel}`}><Text as="span">A1</Text><Box className="puzzles-track-line"><Box className={`puzzles-track-fill level-${levelIndex}`} /></Box><Text as="span">C2</Text><Text as="strong">{currentLevel}</Text></Box>
-      <Box className="puzzles-question-card">
-        <Box className="puzzles-question-top"><Text className="puzzles-kicker">{KIND_LABELS[question.type] || (question.kind === 'word_order' ? 'Build the sentence' : 'Choose the answer')}</Text><Text as="span">{question.level}</Text></Box>
+      <PageHeader variant="v2" eyebrow={`French Rush · question ${run.answered + (feedback ? 0 : 1)}`} title="Keep going."
+        aside={<Button variant="secondary" onClick={() => void leave()} disabled={busy}>End run</Button>} />
+      <CardGrid min="xs" aria-label="Your run">
+        <StatTile label="Score" value={run.score} />
+        <StatTile label="Lives left" value={<LivesLeft left={run.lives_left} total={run.lives} />} />
+        <StatTile label="Time left" value={remaining === null ? '∞' : clockLabel(remaining)} tone={remaining !== null && remaining < 30000 ? 'alert' : 'plain'} />
+      </CardGrid>
+      <Meter label="Level" value={(levelIndex + 1) / LEVELS.length * 100} valueLabel={currentLevel} />
+      <ExerciseShell eyebrow={`${KIND_LABELS[question.type] || (question.kind === 'word_order' ? 'Build the sentence' : 'Choose the answer')} · ${question.level}`}>
         <Text as="h2">{question.prompt}</Text>
-        {question.context && <Text className="puzzles-context">{question.context}</Text>}
-        {question.instructions && <Text className="puzzles-instructions">{question.instructions}</Text>}
-        {question.audio_url && <Box className="puzzles-audio"><AudioPlayer src={question.audio_url} /></Box>}
-        {question.kind === 'choice' && <Box className="puzzles-choices">
-          {question.choices.map((choice, index) => <Box as="button" type="button" key={choice.id} disabled={busy || Boolean(feedback)} className={`puzzles-choice${feedback?.selected === choice.id ? feedback.correct ? ' is-correct' : ' is-wrong' : ''}`} onClick={() => void submit(choice.id, choice.id)}><Text as="span">{String.fromCharCode(65 + index)}</Text><Text as="strong">{choice.text}</Text><ChevronRight size={20} aria-hidden="true" /></Box>)}
-        </Box>}
+        {question.context && <Text variant="muted">{question.context}</Text>}
+        {question.instructions && <Text variant="note">{question.instructions}</Text>}
+        {question.audio_url && <AudioPlayer src={question.audio_url} />}
+        {question.kind === 'choice' && <OptionList
+          options={question.choices.map((choice) => ({ key: choice.id, label: choice.text }))}
+          selectedKey={feedback?.selected ?? undefined} answered={Boolean(feedback)} correct={feedback?.correct ?? false}
+          disabled={busy || Boolean(feedback)} onSelect={(choiceId) => void submit(choiceId, choiceId)} />}
         {question.kind === 'word_order' && <>
-          <Box className="puzzles-assembled" aria-label="Your sentence">{selectedTokens.length ? selectedTokens.map((id) => { const token = question.tokens.find((item) => item.id === id); return <Box as="button" type="button" key={id} disabled={busy || Boolean(feedback)} onClick={() => setSelectedTokens((previous) => previous.filter((item) => item !== id))}>{token?.text}</Box>; }) : <Text>Tap the words below to build your sentence.</Text>}</Box>
-          {selectedTokens.length < question.tokens.length && <Box className="puzzles-token-bank">{question.tokens.filter((token) => !selectedTokens.includes(token.id)).map((token) => <Box as="button" type="button" key={token.id} disabled={busy || Boolean(feedback)} onClick={() => setSelectedTokens((previous) => [...previous, token.id])}>{token.text}</Box>)}</Box>}
-          {!feedback && <Box className="puzzles-order-actions"><Button variant="text" disabled={!selectedTokens.length || busy} onClick={() => setSelectedTokens((previous) => previous.slice(0, -1))}>Undo last</Button><Button variant="primary" disabled={busy || selectedTokens.length !== question.tokens.length} onClick={() => void submit(selectedTokens.map((id) => question.tokens.find((token) => token.id === id)?.text || ''))}>{busy ? 'Checking…' : 'Check answer'}</Button></Box>}
+          <WordBank tokens={question.tokens.map((item) => item.text)} placed={placed}
+            onPlace={(index) => { if (!busy) setSelectedTokens((previous) => [...previous, question.tokens[index].id]); }}
+            onRemove={(index) => { if (!busy) setSelectedTokens((previous) => previous.filter((id) => id !== question.tokens[index].id)); }}
+            state={feedback ? feedback.correct ? 'correct' : 'incorrect' : 'idle'} hint="Tap the words below to build your sentence." />
+          {!feedback && <Box display="flex" gap="md" wrap>
+            <Button variant="ghost" disabled={!selectedTokens.length || busy} onClick={() => setSelectedTokens((previous) => previous.slice(0, -1))}>Undo last</Button>
+            <Button variant="solid" disabled={busy || selectedTokens.length !== question.tokens.length} onClick={() => void submit(selectedTokens.map((id) => question.tokens.find((item) => item.id === id)?.text || ''))}>{busy ? 'Checking…' : 'Check answer'}</Button>
+          </Box>}
         </>}
-        {feedback && <Box className={`puzzles-feedback ${feedback.correct ? 'is-correct' : 'is-wrong'}`} role="status">
-          <Box className="puzzles-feedback-icon">{feedback.correct ? <Check size={22} aria-hidden="true" /> : <X size={22} aria-hidden="true" />}</Box>
-          <Box><Text as="strong">{feedback.correct ? 'That’s right! +1 point' : 'Not quite. One life lost.'}</Text><Text>Answer: {feedback.reveal}</Text></Box>
-          <Button variant="primary" onClick={advance} icon={ArrowRight} iconPosition="after">{run.status === 'active' ? 'Next question' : 'See results'}</Button>
-        </Box>}
-      </Box>
+        {feedback && <Feedback tone={feedback.correct ? 'correct' : 'incorrect'} title={feedback.correct ? 'That’s right! +1 point' : 'Not quite. One life lost.'}
+          revealLabel="Answer:" reveal={feedback.reveal}
+          action={<Button variant="solid" onClick={advance} icon={ArrowRight} iconPosition="after">{run.status === 'active' ? 'Next question' : 'See results'}</Button>} />}
+      </ExerciseShell>
     </>}
 
-    {stage === 'over' && run && <Box className="puzzles-over">
-      <Box className="puzzles-over-icon"><Trophy size={38} aria-hidden="true" /></Box>
-      <Text className="puzzles-kicker">FRENCH RUSH · RUN COMPLETE</Text>
-      <Text as="h1">{run.end_reason === 'time' ? 'Time’s up.' : run.end_reason === 'lives' ? 'No lives left.' : run.end_reason === 'questions_exhausted' ? 'You cleared the board!' : 'Run ended.'}</Text>
-      <Text>You got {run.score} question{run.score === 1 ? '' : 's'} right. Every attempt helps you get sharper.</Text>
-      <Box className="puzzles-over-score"><Text as="strong">{run.score}</Text><Text as="span">CORRECT ANSWERS</Text>{newBest && <Text as="small"><Sparkles size={16} /> Your best with these rules</Text>}</Box>
-      <Box className="puzzles-over-stats"><Text><Check size={17} /> {run.score} correct</Text><Text><X size={17} /> {run.answered - run.score} missed</Text><Text><Heart size={17} /> {run.lives} lives</Text><Text><Clock3 size={17} /> {run.minutes ? `${run.minutes} min` : 'Unlimited'}</Text></Box>
-      <Box className="puzzles-over-actions"><Button variant="primary" icon={RotateCcw} onClick={() => { setStage('setup'); setError(''); }}>Play again</Button><Button variant="text" onClick={() => { setStage('gallery'); setError(''); }}>All puzzles</Button></Box>
-    </Box>}
+    {stage === 'over' && run && <GameResult
+      eyebrow="French Rush · run complete"
+      title={run.end_reason === 'time' ? 'Time’s up.' : run.end_reason === 'lives' ? 'No lives left.' : run.end_reason === 'questions_exhausted' ? 'You cleared the board!' : 'Run ended.'}
+      line={`You got ${run.score} question${run.score === 1 ? '' : 's'} right. Every attempt helps you get sharper.`}
+      score={run.score} scoreLabel="correct answers" best={newBest ? 'Your best with these rules' : null}
+      stats={[
+        { label: 'Correct', value: run.score }, { label: 'Missed', value: run.answered - run.score },
+        { label: 'Lives', value: run.lives }, { label: 'Clock', value: run.minutes ? `${run.minutes} min` : 'Unlimited' },
+      ]}
+      actions={<>
+        <Button variant="solid" icon={RotateCcw} onClick={() => void start()} disabled={busy}>{busy ? 'Starting…' : 'Play again'}</Button>
+        <Button variant="ghost" onClick={() => { setStage('gallery'); setError(''); }}>All games</Button>
+      </>}
+    />}
     {error && <ErrorMessage message={error} />}
+  </GameRun>;
+}
+
+type ConfirmGame = 'rush' | 'sprint' | 'expedition';
+type RaceHub = {
+  code: string; onCode: (code: string) => void; busy: 'create' | 'join' | null; joinError: string; createError: string;
+  onCreate: () => void; onJoin: () => void; onRooms: () => void;
+};
+type PlayHubProps = {
+  summary: PuzzleSummary | null; summaryError: string; onRetry: () => void;
+  lives: RushLives; minutes: RushMinutes; onLives: (lives: RushLives) => void; onMinutes: (minutes: RushMinutes) => void;
+  busy: boolean; error: string;
+  confirming: ConfirmGame | null; onConfirming: (game: ConfirmGame | null) => void;
+  onStartRush: () => void; onResumeRush: () => void; onOpen: (game: 'verb' | 'expedition', intent: Autostart) => void;
+  race: RaceHub;
+};
+
+// FRA-265: the Play page. Expedition leads; Rush and Sprint sit side by
+// side; Race closes. A run in progress offers Continue, and a new run asks
+// before it replaces one.
+function PlayHub({
+  summary, summaryError, onRetry, lives, minutes, onLives, onMinutes, busy, error, confirming, onConfirming, onStartRush, onResumeRush, onOpen, race,
+}: PlayHubProps) {
+  const header = <PageHeader
+    variant="v2"
+    title="Play"
+    lede="Short games that keep your French moving. Each one starts easy and gets harder as you score."
+    aside={summary ? <BestsStrip label="Your personal bests" items={personalBests(summary).map(entry => ({ label: entry.label, value: entry.value, icon: BEST_ICONS[entry.game] }))} /> : null}
+  />;
+  if (!summary) {
+    return <Box as="section" direction="column" gap="lg">
+      {header}
+      {summaryError ? <RequestStatus label="Games" error={summaryError} onRetry={onRetry} /> : <PageSkeleton label="Loading games…" />}
+    </Box>;
+  }
+  const confirm = (game: ConfirmGame, text: string, confirmLabel: string, cancelLabel: string, onConfirm: () => void): GameConfirm | null =>
+    confirming === game ? { text, confirmLabel, cancelLabel, onConfirm, onCancel: () => onConfirming(null), busy } : null;
+  const trail = summary.expedition_active ? expeditionRunState(summary.expedition_active) : null;
+  const rush = summary.active;
+  const sprint = summary.verb_active;
+  const best = rushBest(summary.records, lives, minutes);
+  return <Box as="section" direction="column" gap="lg">
+    {header}
+    <GameHero
+      eyebrow="The choose-your-path game"
+      status={trail ? 'Run in progress' : null}
+      title="French Expedition"
+      text="Ten encounters stand between you and the summit. Take the gentle trail, risk the high road for more points, or make camp to win back a life."
+      run={trail ? { heading: trail.heading, livesLeft: trail.livesLeft, lives: trail.lives, combo: trail.combo, points: trail.points, done: trail.encounter - 1, total: trail.total } : null}
+      idle={summary.expedition_best > 0 ? `Your best: ${pointsLabel(summary.expedition_best)}` : 'Three lives, ten encounters, one summit.'}
+      rewardsLabel="At each fork:"
+      rewards={EXPEDITION_REWARDS}
+      map={trail ? { step: trail.encounter - 1, label: `You · The ${trail.place}` } : null}
+      primary={trail
+        ? { label: `Continue from the ${trail.place}`, onClick: () => onOpen('expedition', 'resume'), icon: ArrowRight }
+        : { label: 'Start the trail', onClick: () => onOpen('expedition', 'new'), icon: ArrowRight }}
+      secondary={trail ? { label: 'Start a new trail', onClick: () => onConfirming('expedition') } : null}
+      confirm={trail ? confirm('expedition', `Your trail at the ${trail.place} (${trail.points}) ends if you start a new one.`, 'Start a new trail', 'Keep my trail', () => onOpen('expedition', 'new')) : null}
+    />
+    <CardGrid min="lg">
+      <GameCard
+        art={{ kind: 'rush', lives, clock: minutes === null ? 'No clock' : `${minutes}:00` }}
+        eyebrow="The endurance game"
+        title="French Rush"
+        text="Quick questions, one after another: pick the word, listen, put words in order. Miss one and you lose a life. It starts easy and gets trickier the longer you last."
+        note={rushModeNote(lives)}
+        best={{ label: 'Best with these rules', value: best === null ? 'No runs yet' : `${best} correct` }}
+        primary={rush
+          ? { label: 'Continue run', onClick: onResumeRush, icon: ArrowRight, disabled: busy }
+          : { label: busy ? 'Starting…' : 'Start French Rush', onClick: onStartRush, icon: ArrowRight, disabled: busy }}
+        secondary={rush ? { label: 'Start a new run', onClick: () => onConfirming('rush'), disabled: busy } : null}
+        confirm={rush ? confirm('rush', `Your run in progress (${rush.score} correct) ends if you start a new one with these rules.`, 'Start a new run', 'Keep my run', onStartRush) : null}
+      >
+        <SegmentedControl label="Lives" showLabel size="sm" options={LIFE_OPTIONS} value={rushOptionValue(lives)}
+          onChange={value => { const index = RUSH_LIVES.findIndex(option => rushOptionValue(option) === value); if (index >= 0) onLives(RUSH_LIVES[index]); }} />
+        <SegmentedControl label="Clock" showLabel size="sm" options={CLOCK_OPTIONS} value={rushOptionValue(minutes)}
+          onChange={value => { const index = RUSH_MINUTES.findIndex(option => rushOptionValue(option) === value); if (index >= 0) onMinutes(RUSH_MINUTES[index]); }} />
+      </GameCard>
+      <GameCard
+        art={{ kind: 'sprint' }}
+        eyebrow="The speed game"
+        title="Verb Sprint"
+        text="Race through present-tense conjugations. Correct answers build your streak; a miss resets it, but the clock keeps running."
+        facts={SPRINT_FACTS}
+        best={{ label: 'Your best', value: summary.verb_best > 0 ? `${summary.verb_best} correct` : 'No rounds yet' }}
+        primary={sprint
+          ? { label: 'Continue round', onClick: () => onOpen('verb', 'resume'), icon: ArrowRight }
+          : { label: 'Play Verb Sprint', onClick: () => onOpen('verb', 'new'), icon: ArrowRight }}
+        secondary={sprint ? { label: 'Start a new round', onClick: () => onConfirming('sprint') } : null}
+        confirm={sprint ? confirm('sprint', `Your round in progress (${sprint.score} correct) ends if you start a new one.`, 'Start a new round', 'Keep my round', () => onOpen('verb', 'new')) : null}
+      />
+    </CardGrid>
+    <RaceJoin
+      eyebrow="Play together · up to 5 players"
+      title="Race a friend"
+      steps={RACE_STEPS}
+      caption="Same questions for everyone, each at their own pace"
+      create={{ label: race.busy === 'create' ? 'Creating…' : 'Create a race', onClick: race.onCreate, disabled: Boolean(race.busy) }}
+      rooms={{ label: 'Your race rooms', onClick: race.onRooms }}
+      createError={race.createError || null}
+      code={race.code}
+      onCodeChange={race.onCode}
+      onJoin={race.onJoin}
+      joining={race.busy === 'join'}
+      error={race.joinError || null}
+    />
+    {error ? <ErrorMessage message={error} /> : null}
   </Box>;
 }

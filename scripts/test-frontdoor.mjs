@@ -5,9 +5,14 @@ const read = path => readFile(path, 'utf8');
 const redirects = (await read('public/_redirects')).split('\n').filter(line => line && !line.startsWith('#')).map(line => line.trim().split(/\s+/));
 const exact = (path, destination, status) => assert.deepEqual(redirects.find(rule => rule[0] === path), [path, destination, String(status)]);
 for (const path of ['/welcome', '/welcome/', '/welcome.html']) exact(path, '/', 301);
-for (const path of 'learn practice past-questions progress conversation review profile question-types puzzles stories race pronunciation-spike words placement session content signup login forgot-password reset-password verify-email'.split(' ')) {
+for (const path of 'practice past-questions progress conversation review profile question-types race pronunciation-spike placement session content signup login forgot-password reset-password verify-email'.split(' ')) {
   exact('/'+path, '/app/'+path, 301);
   exact('/'+path+'/', '/app/'+path, 301);
+}
+// FRA-245: bookmarks for moved screens go straight to the new paths.
+for (const [path, destination] of [['learn', '/app/path'], ['puzzles', '/app/play'], ['stories', '/app/library?tab=stories'], ['words', '/app/library?tab=words']]) {
+  exact('/'+path, destination, 301);
+  exact('/'+path+'/', destination, 301);
 }
 exact('/race/*', '/app/race/:splat', 301);
 exact('/app/*', '/app', 200);

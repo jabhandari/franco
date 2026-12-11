@@ -1,5 +1,6 @@
 import React from 'react';
 import { Keyboard, Mic } from 'lucide-react';
+import { SegmentedControl } from './SegmentedControl';
 
 export type AnswerMode = 'spoken' | 'typed';
 
@@ -11,10 +12,16 @@ type Props = {
   disabled?: boolean;
 };
 
-// Both exercise types use the same two input choices and visual hierarchy.
+// Speak or type, on SegmentedControl (FRA-244). Public props are unchanged;
+// choosing "spoken" runs onSpokenAction instead of onChange when given.
 export function AnswerModePicker({ value, onChange, onSpokenAction, spokenLabel = 'Record yourself', disabled = false }: Props) {
-  return <div className="answer-mode-picker" role="group" aria-label="How to answer">
-    <button type="button" aria-pressed={value === 'spoken'} disabled={disabled} onClick={() => onSpokenAction ? onSpokenAction() : onChange('spoken')}><Mic size={16} aria-hidden="true" /> {spokenLabel}</button>
-    <button type="button" aria-pressed={value === 'typed'} disabled={disabled} onClick={() => onChange('typed')}><Keyboard size={16} aria-hidden="true" /> Type answer</button>
-  </div>;
+  return (
+    <SegmentedControl<AnswerMode>
+      label="How to answer"
+      options={[{ value: 'spoken', label: spokenLabel, icon: Mic }, { value: 'typed', label: 'Type answer', icon: Keyboard }]}
+      value={value}
+      onChange={next => (next === 'spoken' && onSpokenAction ? onSpokenAction() : onChange(next))}
+      disabled={disabled}
+    />
+  );
 }

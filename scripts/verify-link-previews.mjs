@@ -13,7 +13,7 @@ try {
   const response = await page.goto(`${base}/`);
   assert.equal(response.status(), 200);
   const html = await response.text();
-  assert.match(html, /<h1[^>]*>Make French/);
+  assert.match(html, /<h1[^>]*>Learn French for the exam/);
   // The only script on the landing page is JSON-LD data (FRA-223), not code.
   const htmlWithoutJsonLd = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   assert.doesNotMatch(htmlWithoutJsonLd, /<script\b|noindex|franco_auth_token|\/api\//);
@@ -55,7 +55,7 @@ try {
   const app = await appContext.newPage();
   const learnerRequests = [];
   app.on('request', request => { if (/\/api\/(me|streak|practice|progress|exam|stories)/.test(request.url())) learnerRequests.push(request.url()); });
-  for (const path of ['/app', '/app/learn', '/app/practice', '/app/progress', '/app/profile', '/app/session', '/app/conversation', '/app/past-questions', '/app/review', '/app/puzzles', '/app/stories', '/app/words', '/app/placement', '/app/question-types', '/app/content', '/app/pronunciation-spike']) {
+  for (const path of ['/app', '/app/learn', '/app/practice', '/app/progress', '/app/profile', '/app/session', '/app/conversation', '/app/past-questions', '/app/review', '/app/puzzles', '/app/stories', '/app/words', '/app/placement', '/app/question-types', '/app/content', '/app/pronunciation-spike', '/app/path', '/app/library', '/app/play', '/app/exam']) {
     await app.goto(base + path, { waitUntil: 'domcontentloaded' });
     await app.getByRole('heading', { name: 'Welcome back', exact: true }).waitFor();
     assert.equal(await app.locator('.app-shell').count(), 0);

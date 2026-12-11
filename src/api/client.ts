@@ -1,4 +1,4 @@
-import type { DialectVariant, CurriculumLesson } from '../types';
+import type { DialectVariant, CurriculumLesson, DiaryEntry, LearnerGoals, ProgressSummary, TodayResponse, ConversationLine, ConversationTurnResponse } from '../types';
 // Canonical API boundary types for the franco backend (server/index.js).
 // FRA-61 owns these: every view consumes the API through the helpers at the
 // bottom of this file. Other wave-2 tickets may define local copies of these
@@ -19,7 +19,7 @@ export { sanitizeEntry } from '../presenters/entry.presenter.js';
 import { safeText } from '../presenters/format.presenter.js';
 import { browserTimeZone } from '../presenters/streak.presenter.js';
 import type { LessonPosition, LessonSection } from '../types';
-import type { UserPayload, ContentItemStatus, EvaluationMode, ContentItemType, CefrMeta, ConceptProgress, SkillProgress } from '../types';
+import type { UserPayload, ContentItemStatus, EvaluationMode, ContentItemType, CefrMeta, ConceptProgress, SkillId, SkillProgress } from '../types';
 
 // ---------------------------------------------------------------------------
 // JSON wire types
@@ -74,11 +74,10 @@ export type HealthResponse = {
 
 /** Learner profile row (learner_profiles, SELECT *). Timestamps arrive as
  *  ISO strings after JSON serialization. */
-export type LearnerProfile = {
+export type LearnerProfile = LearnerGoals & {
   dialect_variant: DialectVariant;
   user_id: string;
   current_level: string | null;
-  learning_goal: string | null;
   placement_status: string;
   created_at: string;
   updated_at: string;
@@ -125,16 +124,28 @@ export type MeResponse = {
 export type RecentMistake = LearningAttempt & { prompt: string | null; level: string | null };
 export type LessonPositionResponse = { lesson: LessonPosition | null };
 
-export type UpdateProfileRequest = {
+/** POST /api/me/profile. Every field is optional; names travel as a pair.
+ *  null clears a goal field. Changing learning_goal clears goal_detail and,
+ *  away from exam, the exam fields, unless the same request sets them
+ *  (FRA-246). onboarding_completed stamps the first completion only. */
+export type UpdateProfileRequest = Partial<Omit<LearnerGoals, 'onboarding_completed_at'>> & {
   dialect_variant?: DialectVariant;
-  first_name: string;
-  last_name: string;
+  first_name?: string;
+  last_name?: string;
+  onboarding_completed?: true;
+  /** FRA-250: start at A1 without the placement quiz (kept if already placed). */
+  placement_skipped?: true;
 };
 
-/** POST /api/me/profile (FRA-56). */
+/** POST /api/me/profile (FRA-56, FRA-246). */
 export type UpdateProfileResponse = {
   user: UserPayload;
+  profile: LearnerProfile | null;
 };
+
+/** POST /api/me/password (FRA-259). */
+export type ChangePasswordRequest = { current_password: string; new_password: string };
+export type ChangePasswordResponse = { message: string; signed_out_sessions: number };
 
 export type PlacementRequest = {
   level: string;
@@ -299,6 +310,29 @@ export type SessionPlanResponse = {
   message: string;
 };
 
+/** GET /api/me/mistakes (FRA-51): due items the learner has answered wrong. */
+export type MistakeTopic = { slug: string; title: string; level: string | null };
+export type MistakeItem = {
+  entry: ContentItemEntry;
+  skill: SkillId | null;
+  topic: MistakeTopic | null;
+  /** The latest wrong answer; null when its attempt is gone. */
+  missed_at: string | null;
+  /** That answer as text: the chosen option, the built sentence or what was typed. */
+  missed_answer: string | null;
+  last_result: 'correct' | 'incorrect' | null;
+  due_at: string;
+};
+/** Due mistakes by the item's primary concept; null fields for items without one. */
+export type MistakeTopicCount = { slug: string | null; title: string | null; level: string | null; count: number };
+export type MistakesResponse = {
+  /** Every due mistake; `skills` and `topics` count them all, `items` follows ?skill= and ?limit=. */
+  total: number;
+  skills: { skill: SkillId; count: number }[];
+  topics: MistakeTopicCount[];
+  items: MistakeItem[];
+};
+
 /** One learner_item_state row (SM-2 scheduling state per item). */
 export type LearnerItemState = {
   user_id: string;
@@ -330,7 +364,7 @@ export type LearnerConceptMastery = {
   last_incorrect_at: string | null;
 };
 
-/** GET /api/me/progress. */
+/** GET /api/me/progress. @deprecated FRA-258: use GET /api/me/progress/summary; removed in M5 (FRA-282). */
 export type ProgressResponse = {
   variant_exposure: { variant: 'shared' | 'france' | 'quebec'; attempts: number }[];
   items: LearnerItemState[];
@@ -626,6 +660,8 @@ export type ConceptMetadata = {
   lesson?: CurriculumLesson;
   review_status?: string;
   subtopics?: {subtopic_id: string; title: string}[];
+  /** FRA-248: exam tasks the topic serves ("tcf_writing_t2"). Not in the data yet. */
+  exam_tags?: string[];
   theory: string[][];
   vocabulary: string[];
   examples: string[][];
@@ -705,6 +741,11 @@ export function requestContentFeedback(input: {
   response: string; prompt: string; context?: string; targets?: string[]; level?: string; language?: 'en' | 'fr';
 }, token?: string | null): Promise<ContentFeedbackResult> {
   return apiPost<ContentFeedbackResult>('/api/me/content-feedback', input, token);
+}
+
+/** POST /api/me/conversation/turn (FRA-287): the partner's reply to one learner turn. */
+export function requestConversationTurn(input: { pick: number; text: string; history: ConversationLine[] }, token?: string | null): Promise<ConversationTurnResponse> {
+  return apiPost<ConversationTurnResponse>('/api/me/conversation/turn', input, token);
 }
 
 /** The speaking-completion token reportAttempt sends back for speaking items. */
@@ -842,6 +883,11 @@ export type Tv5ExercisesResponse = {
  * Every endpoint success-response shape defined in this module, as one
  * union. FRA-68 constrains `useApiResource<T extends ApiResponse>` with it.
  */
+/** GET and POST /api/me/notebook (FRA-263): the learner's saved phrases, newest first. POST returns the stored row for each entry sent. */
+export type NotebookResponse = { entries: DiaryEntry[] };
+/** DELETE /api/me/notebook/:id (FRA-263). */
+export type NotebookDeleteResponse = { deleted: string };
+
 export type ApiResponse =
   | HealthResponse
   | AuthResponse
@@ -870,7 +916,12 @@ export type ApiResponse =
   | ConversationTargetsResponse
   | ContentSectionsResponse
   | ContentTopicsResponse
-  | Tv5ExercisesResponse;
+  | Tv5ExercisesResponse
+  | TodayResponse
+  | ProgressSummary
+  | ChangePasswordResponse
+  | NotebookResponse
+  | NotebookDeleteResponse;
 
 // ---------------------------------------------------------------------------
 // Client helpers
@@ -926,7 +977,8 @@ async function parseApiResponse<T = ApiResponse>(response: Response): Promise<T>
 // Build-time API base URL. Set VITE_API_URL in the host's env vars
 // (e.g. Cloudflare Pages) to point the frontend at the API origin.
 // Falls back to same-origin relative URLs, which is what local dev uses.
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+// import.meta.env exists only under Vite; tests import this module with tsx.
+const API_BASE = (import.meta.env?.VITE_API_URL || '').replace(/\/+$/, '');
 
 export function startGoogleSignIn(dialectVariant?: DialectVariant): void {
   const state=Array.from(crypto.getRandomValues(new Uint8Array(32)),value=>value.toString(16).padStart(2,'0')).join('');
@@ -963,8 +1015,31 @@ export function saveLessonBookmark(slug: string, section: LessonSection, token: 
   return request;
 }
 
+// Lesson saves share a write queue too (saveLearnProgress). Completion is
+// sticky on the server, so reads that reflect lesson progress (My path, its
+// reviews, Today's "continue" and review counts) wait for the queued saves
+// instead of recommending a lesson that was just finished.
+let learnWrites: Promise<void> = Promise.resolve();
+// Reads that count lesson progress (My path, Today, Progress) wait for queued lesson saves.
+const waitsForLearnWrites = (path: string) =>
+  path.startsWith('/api/me/learn/') || path.startsWith('/api/me/today') || path.startsWith('/api/me/progress/summary');
+// Reads that reflect profile settings wait for queued profile saves: Today
+// (goal, time budget, accent), Progress (level, accent-filtered review count),
+// Mistakes (accent-filtered deck) and Exam prep (the exam goal picks the
+// overview's default exam, target and level). Each is built from the profile
+// server-side, so a read that slips out before a pending save lands shows
+// the previous settings — and nothing refetches it when the save settles,
+// because the view's request key doesn't change. (profileWrites is declared
+// below with saveProfile; apiGet only reads it when called, after the module
+// has initialised.)
+const waitsForProfileWrites = (path: string) =>
+  path.startsWith('/api/me/today') || path.startsWith('/api/me/progress/summary') || path.startsWith('/api/me/mistakes')
+  || path.startsWith('/api/me/exam/overview');
+
 export async function apiGet<T = ApiResponse>(path: string, token?: string | null, options: ApiRequestOptions = {}): Promise<T> {
   if (path === '/api/me/lesson-position') await bookmarkWrites;
+  if (waitsForLearnWrites(path)) await learnWrites;
+  if (waitsForProfileWrites(path)) await profileWrites;
   const headers: Record<string, string> = {};
   if (token) headers.authorization = `Bearer ${token}`;
   if (options.apiKey) headers['x-api-key'] = options.apiKey;
@@ -985,7 +1060,7 @@ export async function apiPost<T = ApiResponse>(path: string, body?: JsonValue, t
 }
 
 /** Shared JSON transport for feature endpoints with PATCH or guest seat tokens. */
-export async function apiRequest<T = ApiResponse>(path: string, method: 'GET' | 'POST' | 'PATCH', body?: object,
+export async function apiRequest<T = ApiResponse>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', body?: object,
   token?: string | null, options: ApiRequestOptions = {}): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['content-type'] = 'application/json';
@@ -1044,14 +1119,53 @@ export function reportAttempt(entry: ReportAttemptEntry, response: AttemptRespon
   return apiPost<AttemptResult>('/api/me/attempts', payload, token);
 }
 
-// Completion is sticky on the server; serialize writes and reads so a return
-// to the list observes the last accepted mastery write.
-let learnWrites:Promise<void> = Promise.resolve();
+// Lesson saves run one at a time; reads wait for them (learnWrites, above).
 export function saveLearnProgress(input:import('../types').LearnProgressInput, token:string) {
- const write=learnWrites.then(()=>apiPost<{saved:boolean}>('/api/me/learn/progress',input,token));
+ const write=learnWrites.then(()=>apiPost<import('../types').LearnProgressSaveResponse>('/api/me/learn/progress',{time_zone:browserTimeZone(),...input},token));
  learnWrites=write.then(()=>{},()=>{}); return write;
 }
-export async function getLearnProgress(level:string, token:string) {
- await learnWrites;
+// Profile saves share a write queue too (saveProfile). Every response
+// carries the full profile row, so two saves in flight can land out of
+// order and the older snapshot would overwrite the newer change in shared
+// state (goal saved, then the accent changed, goal response arriving last).
+// One at a time, the server applies them in issue order, so each snapshot
+// already includes every earlier save.
+let profileWrites: Promise<void> = Promise.resolve();
+export function saveProfile(body: UpdateProfileRequest, token: string | null): Promise<UpdateProfileResponse> {
+  const write = profileWrites.then(() => apiPost<UpdateProfileResponse>('/api/me/profile', body, token));
+  profileWrites = write.then(() => {}, () => {});
+  return write;
+}
+// FRA-257: the level checkpoint. Finishing marks lessons done, so it joins
+// the lesson write queue: My path and Today reads wait for it.
+export function startCheckpoint(level:string, token:string) {
+ return apiPost<import('../types').CheckpointStart>('/api/me/checkpoints',{level},token);
+}
+export function answerCheckpoint(id:string, input:{ item_id:string; response:string }, token:string) {
+ return apiPost<import('../types').CheckpointAnswer>(`/api/me/checkpoints/${encodeURIComponent(id)}/answer`,input,token);
+}
+export function finishCheckpoint(id:string, token:string) {
+ const write=learnWrites.then(()=>apiPost<import('../types').CheckpointFinish>(`/api/me/checkpoints/${encodeURIComponent(id)}/finish`,{},token));
+ learnWrites=write.then(()=>{},()=>{}); return write;
+}
+/** FRA-251: GET /api/me/today in the learner's time zone. */
+export function getToday(token:string, timeZone:string) {
+ return apiGet<TodayResponse>(`/api/me/today?tz=${encodeURIComponent(timeZone)}`,token);
+}
+export function getLearnProgress(level:string, token:string) {
  return apiGet<import('../types').LearnProgressResponse>(`/api/me/learn/progress?level=${encodeURIComponent(level)}`,token);
+}
+
+// FRA-255: one French word's English for the lesson reader, through the
+// rate-limited translator, cached for the session: a word looked up again
+// costs no call. A failed lookup is not cached, so a later tap retries.
+const wordTranslations=new Map<string,Promise<string>>();
+export function translateWord(word:string, token:string):Promise<string> {
+ const key=word.normalize('NFC').toLocaleLowerCase('fr');
+ const cached=wordTranslations.get(key);
+ if(cached) return cached;
+ const request=apiPost<import('../types').TranslationResult>('/api/me/translate',{text:word,source:'fr'},token).then(result=>result.translation);
+ wordTranslations.set(key,request);
+ request.catch(()=>wordTranslations.delete(key));
+ return request;
 }

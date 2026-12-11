@@ -21,6 +21,7 @@ CREATE TABLE public.users (
   last_name text,
   email_verified boolean NOT NULL DEFAULT false,
   google_sub text UNIQUE,
+  password_set boolean NOT NULL DEFAULT true,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT users_pkey PRIMARY KEY (id)
 );
@@ -65,12 +66,34 @@ CREATE TABLE public.learner_profiles (
   dialect_variant text NOT NULL DEFAULT 'both' CHECK (dialect_variant IN ('france', 'quebec', 'both')),
   user_id text NOT NULL,
   current_level text,
-  learning_goal text,
+  learning_goal text CONSTRAINT learner_profiles_learning_goal_check CHECK (learning_goal IN ('exam', 'everyday')),
   placement_status text NOT NULL DEFAULT 'not_started'::text,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  -- FRA-246: goal detail, exam timing and target, daily plan
+  -- (supabase/migrations/20261207000000_learner_goals.sql).
+  goal_detail text CHECK (goal_detail IN ('tcf_canada', 'tef_canada', 'delf_dalf', 'travel', 'move', 'fun')),
+  exam_window text CHECK (exam_window IN ('lt_1m', '1_3m', '3_6m', 'none')),
+  exam_date date,
+  target_score smallint CHECK (target_score BETWEEN 1 AND 12),
+  daily_minutes smallint CHECK (daily_minutes IN (5, 10, 20, 30)),
+  onboarding_completed_at timestamp with time zone,
   CONSTRAINT learner_profiles_pkey PRIMARY KEY (user_id),
-  CONSTRAINT learner_profiles_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id)
+  CONSTRAINT learner_profiles_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id),
+  CONSTRAINT learner_profiles_goal_detail_fits_goal CHECK (
+    goal_detail IS NULL
+    OR (COALESCE(learning_goal, '') = 'exam' AND goal_detail IN ('tcf_canada', 'tef_canada', 'delf_dalf'))
+    OR (COALESCE(learning_goal, '') = 'everyday' AND goal_detail IN ('travel', 'move', 'fun'))
+  ),
+  CONSTRAINT learner_profiles_exam_fields_need_exam CHECK (
+    (exam_window IS NULL AND exam_date IS NULL AND target_score IS NULL)
+    OR COALESCE(learning_goal, '') = 'exam'
+  ),
+  CONSTRAINT learner_profiles_target_score_scale CHECK (
+    target_score IS NULL
+    OR (COALESCE(goal_detail, '') IN ('tcf_canada', 'tef_canada') AND target_score BETWEEN 1 AND 12)
+    OR (COALESCE(goal_detail, '') = 'delf_dalf' AND target_score BETWEEN 1 AND 6)
+  )
 );
 CREATE TABLE public.user_skill_estimates (
   id text NOT NULL,
@@ -605,8 +628,20 @@ CREATE TABLE IF NOT EXISTS public.learner_subtopic_progress (
  subtopic_id TEXT NOT NULL,
  status TEXT NOT NULL CHECK(status IN ('in_progress','completed')),
  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ -- FRA-247: step scores and the lesson review schedule
+ -- (supabase/migrations/20261208000000_lesson_reviews.sql).
+ step_scores JSONB NOT NULL DEFAULT '{}'::jsonb,
+ best_score REAL CHECK (best_score BETWEEN 0 AND 1),
+ attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+ completed_at TIMESTAMPTZ,
+ review_step SMALLINT NOT NULL DEFAULT 0 CHECK (review_step >= 0),
+ next_review_at TIMESTAMPTZ,
+ -- FRA-257: who marked it (supabase/migrations/20261209000000_level_checkpoints.sql).
+ source TEXT NOT NULL DEFAULT 'lesson' CHECK (source IN ('lesson','checkpoint')),
  PRIMARY KEY(user_id,topic_id,subtopic_id)
 );
+CREATE INDEX IF NOT EXISTS learner_subtopic_progress_due_idx
+ ON public.learner_subtopic_progress (user_id, next_review_at) WHERE next_review_at IS NOT NULL;
 -- Franco uses opaque sessions through the API, not Supabase Auth. Direct Data
 -- API access has no policy; the trusted server scopes every query to user_id.
 ALTER TABLE public.learner_subtopic_progress ENABLE ROW LEVEL SECURITY;
@@ -614,6 +649,29 @@ REVOKE ALL ON public.learner_subtopic_progress FROM PUBLIC;
 DO $$ BEGIN
  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN REVOKE ALL ON public.learner_subtopic_progress FROM anon; END IF;
  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN REVOKE ALL ON public.learner_subtopic_progress FROM authenticated; END IF;
+END $$;
+
+-- FRA-257: level checkpoints (supabase/migrations/20261209000000_level_checkpoints.sql).
+CREATE TABLE IF NOT EXISTS public.learner_checkpoints (
+ id TEXT PRIMARY KEY,
+ user_id TEXT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+ level_code TEXT NOT NULL CHECK (level_code IN ('A1','A2','B1','B2','C1','C2')),
+ status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','finished','abandoned')),
+ choice_secret TEXT NOT NULL,
+ topics JSONB NOT NULL,
+ items JSONB NOT NULL,
+ answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+ result JSONB,
+ started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ finished_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS learner_checkpoints_user_idx ON public.learner_checkpoints (user_id, started_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS learner_checkpoints_active_idx ON public.learner_checkpoints (user_id) WHERE status='active';
+ALTER TABLE public.learner_checkpoints ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.learner_checkpoints FROM PUBLIC;
+DO $$ BEGIN
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN REVOKE ALL ON public.learner_checkpoints FROM anon; END IF;
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN REVOKE ALL ON public.learner_checkpoints FROM authenticated; END IF;
 END $$;
 
 -- AI-assisted content review and indexed duplicate candidate search.
@@ -736,3 +794,140 @@ CREATE INDEX IF NOT EXISTS content_fix_proposals_version_idx
 CREATE INDEX IF NOT EXISTS content_fix_proposals_accepted_idx
   ON public.content_fix_proposals(target_kind,target_id,accepted_version) WHERE status='accepted';
 ALTER TABLE public.content_fix_proposals ENABLE ROW LEVEL SECURITY;
+
+-- FRA-248: exam relevance tags per curriculum topic (supabase/migrations/20261210000000_curriculum_exam_tags.sql).
+CREATE TABLE IF NOT EXISTS public.curriculum_exam_tags (
+  topic_id TEXT PRIMARY KEY REFERENCES public.concepts(slug) ON DELETE CASCADE,
+  version INTEGER NOT NULL CHECK (version > 0),
+  exam_tags JSONB NOT NULL CHECK (jsonb_typeof(exam_tags) = 'array'),
+  rationale TEXT NOT NULL,
+  review_status TEXT NOT NULL DEFAULT 'pending_review'
+    CHECK (review_status IN ('pending_review','published','revision_needed')),
+  published_exam_tags JSONB CHECK (published_exam_tags IS NULL OR jsonb_typeof(published_exam_tags) = 'array'),
+  published_version INTEGER CHECK (published_version IS NULL OR published_version > 0),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Every review action, with the tags it judged: the audit trail.
+CREATE TABLE IF NOT EXISTS public.curriculum_exam_tag_reviews (
+  id TEXT PRIMARY KEY,
+  topic_id TEXT NOT NULL REFERENCES public.curriculum_exam_tags(topic_id) ON DELETE CASCADE,
+  version INTEGER NOT NULL,
+  action TEXT NOT NULL CHECK (action IN ('publish','return')),
+  exam_tags JSONB NOT NULL,
+  reviewer TEXT NOT NULL,
+  note TEXT NOT NULL,
+  key_id TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS curriculum_exam_tag_reviews_topic_idx
+  ON public.curriculum_exam_tag_reviews (topic_id, created_at);
+
+-- Only the trusted API reads or writes these (content keys, not Supabase Auth).
+ALTER TABLE public.curriculum_exam_tags ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.curriculum_exam_tag_reviews ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.curriculum_exam_tags FROM PUBLIC;
+REVOKE ALL ON public.curriculum_exam_tag_reviews FROM PUBLIC;
+DO $$ BEGIN
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN
+    REVOKE ALL ON public.curriculum_exam_tags FROM anon;
+    REVOKE ALL ON public.curriculum_exam_tag_reviews FROM anon;
+  END IF;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN
+    REVOKE ALL ON public.curriculum_exam_tags FROM authenticated;
+    REVOKE ALL ON public.curriculum_exam_tag_reviews FROM authenticated;
+  END IF;
+END $$;
+
+-- FRA-263: the synced notebook (supabase/migrations/20261212000000_learner_notebook.sql).
+CREATE TABLE IF NOT EXISTS public.learner_notebook_entries (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  text TEXT NOT NULL CHECK (char_length(text) BETWEEN 1 AND 240),
+  translation TEXT NOT NULL CHECK (char_length(translation) BETWEEN 1 AND 1200),
+  source TEXT NOT NULL CHECK (source IN ('fr', 'en')),
+  target TEXT NOT NULL CHECK (target IN ('fr', 'en') AND target <> source),
+  saved_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS learner_notebook_entries_phrase_idx
+  ON public.learner_notebook_entries (user_id, lower(text), source);
+CREATE INDEX IF NOT EXISTS learner_notebook_entries_recent_idx
+  ON public.learner_notebook_entries (user_id, saved_at DESC);
+
+-- Franco uses opaque server sessions, not Supabase Auth JWTs. Only the trusted
+-- backend connection reads or writes this table.
+ALTER TABLE public.learner_notebook_entries ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.learner_notebook_entries FROM PUBLIC;
+DO $$ BEGIN
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN
+    REVOKE ALL ON public.learner_notebook_entries FROM anon;
+  END IF;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN
+    REVOKE ALL ON public.learner_notebook_entries FROM authenticated;
+  END IF;
+END $$;
+
+-- FRA-287: speaking-partner reply quota (supabase/migrations/20261213000000_conversation_turn_requests.sql).
+CREATE TABLE IF NOT EXISTS public.conversation_turn_requests (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  model TEXT NOT NULL DEFAULT 'pending',
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS conversation_turn_requests_user_time_idx
+  ON public.conversation_turn_requests (user_id, created_at DESC);
+
+-- Franco uses opaque server sessions, not Supabase Auth JWTs. Only the trusted
+-- backend connection reads or writes this table.
+ALTER TABLE public.conversation_turn_requests ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.conversation_turn_requests FROM PUBLIC;
+DO $$ BEGIN
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN
+    REVOKE ALL ON public.conversation_turn_requests FROM anon;
+  END IF;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN
+    REVOKE ALL ON public.conversation_turn_requests FROM authenticated;
+  END IF;
+END $$;
+CREATE TABLE IF NOT EXISTS public.exam_sessions (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  state JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS exam_sessions_user_idx ON public.exam_sessions(user_id, created_at DESC);
+ALTER TABLE public.exam_sessions ENABLE ROW LEVEL SECURITY;
+-- Learner access is exclusively through the API's owner-scoped transaction.
+CREATE TABLE IF NOT EXISTS public.exam_recordings (
+  session_id TEXT NOT NULL REFERENCES public.exam_sessions(id) ON DELETE CASCADE,
+  task_id TEXT NOT NULL,
+  chunk_id TEXT NOT NULL,
+  mime_type TEXT NOT NULL,
+  audio BYTEA NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY(session_id,task_id,chunk_id)
+);
+ALTER TABLE public.exam_recordings ENABLE ROW LEVEL SECURITY;
+-- Capture order: a take's segments (recording_id) decode only together, in
+-- sequence order; captured_at (client ms) orders takes. Upload order and
+-- created_at don't: a retry after a dropped connection sends them late.
+ALTER TABLE public.exam_recordings ADD COLUMN IF NOT EXISTS recording_id TEXT;
+ALTER TABLE public.exam_recordings ADD COLUMN IF NOT EXISTS sequence INTEGER;
+ALTER TABLE public.exam_recordings ADD COLUMN IF NOT EXISTS captured_at BIGINT;
+-- Independent of FRA-188 deployment: no reference to its unmerged table.
+CREATE TABLE IF NOT EXISTS public.exam_reports (
+  session_id TEXT NOT NULL,
+  user_id TEXT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  report JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (user_id, session_id)
+);
+CREATE INDEX IF NOT EXISTS exam_reports_history_idx ON public.exam_reports(user_id, created_at DESC);
+ALTER TABLE public.exam_reports ENABLE ROW LEVEL SECURITY;
+-- Custom Bearer sessions: Node enforces ownership. No direct Data API access.
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN REVOKE ALL ON public.exam_reports FROM anon; END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN REVOKE ALL ON public.exam_reports FROM authenticated; END IF;
+END $$;

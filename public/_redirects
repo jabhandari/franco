@@ -2,8 +2,8 @@
 /welcome / 301
 /welcome/ / 301
 /welcome.html / 301
-/learn /app/learn 301
-/learn/ /app/learn 301
+/learn /app/path 301
+/learn/ /app/path 301
 /practice /app/practice 301
 /practice/ /app/practice 301
 /past-questions /app/past-questions 301
@@ -18,16 +18,16 @@
 /profile/ /app/profile 301
 /question-types /app/question-types 301
 /question-types/ /app/question-types 301
-/puzzles /app/puzzles 301
-/puzzles/ /app/puzzles 301
-/stories /app/stories 301
-/stories/ /app/stories 301
+/puzzles /app/play 301
+/puzzles/ /app/play 301
+/stories /app/library?tab=stories 301
+/stories/ /app/library?tab=stories 301
 /race /app/race 301
 /race/ /app/race 301
 /pronunciation-spike /app/pronunciation-spike 301
 /pronunciation-spike/ /app/pronunciation-spike 301
-/words /app/words 301
-/words/ /app/words 301
+/words /app/library?tab=words 301
+/words/ /app/library?tab=words 301
 /placement /app/placement 301
 /placement/ /app/placement 301
 /session /app/session 301
@@ -45,4 +45,18 @@
 /verify-email /app/verify-email 301
 /verify-email/ /app/verify-email 301
 /race/* /app/race/:splat 301
+# FRA-245: app paths that moved (mirrors legacyAppPaths in src/routing.ts).
+# The SPA also redirects them client-side, keeping the query string.
+/app/learn /app/path 301
+/app/learn/ /app/path 301
+/app/learn/* /app/path 301
+/app/puzzles /app/play 301
+/app/puzzles/ /app/play 301
+/app/puzzles/* /app/play 301
+/app/stories /app/library?tab=stories 301
+/app/stories/ /app/library?tab=stories 301
+/app/stories/* /app/library?tab=stories 301
+/app/words /app/library?tab=words 301
+/app/words/ /app/library?tab=words 301
+/app/words/* /app/library?tab=words 301
 /app/* /app 200

@@ -1,141 +1,234 @@
-import { streakPath } from '../presenters/streak.presenter';
-import { useApiResource } from '../hooks/useApi';
-import { DialectPicker } from '../components/ui';
-import type { DialectVariant } from '../types';
 import React from 'react';
-import { Flame, LogOut, ArrowRight } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { skillCompletion } from '../presenters/progress.presenter';
-import { clbForCefr } from '../presenters/levels.presenter';
-import type { AuthResponse, MeResponse, StreakResponse } from '../api/client';
-import type { SkillId } from '../types';
-import { apiPost, type UpdateProfileResponse } from '../api/client.js';
-import type { UserPayload } from '../types';
-import { getErrorMessage } from '../presenters/format.presenter.js';
-import { Box, Button, PageSkeleton, CardSkeleton, RequestStatus, ActionStatus, CheckRow, ErrorMessage, Field, Text, TextInput, StreakHeatmap, ProgressRing } from '../components/ui';
+import {
+  apiPost, saveProfile, type ChangePasswordRequest, type ChangePasswordResponse, type LearnerProfile, type UpdateProfileRequest,
+  type UpdateProfileResponse,
+} from '../api/client';
+import { GoalChoices } from '../components/GoalChoices';
+import { Box, Button, DialectPicker, Field, PageHeader, SegmentedControl, SettingRow, SettingsSection } from '../components/ui';
+import { getErrorMessage } from '../presenters/format.presenter';
+import { draftFromProfile, draftReady, goalRequest, type GoalDraft } from '../presenters/onboarding.presenter';
+import {
+  EMPTY_PASSWORD, MINUTES_OPTIONS, THEME_OPTIONS, goalValue, headerLede, levelValue, minutesChoice, minutesFromChoice,
+  minutesValue, nameError, passwordDraftError, passwordValue, themeChoice, type MinutesChoice, type PasswordDraft,
+} from '../presenters/profile.presenter';
+import { viewPaths } from '../routing';
+import type { DialectVariant, UserPayload } from '../types';
 
 export type ProfileProps = {
   token: string | null;
-  user: UserPayload | null;
-  userData: MeResponse | AuthResponse | null;
-  streak: StreakResponse | null;
+  user: UserPayload;
+  profile: LearnerProfile | null;
+  // Saved names, so the shell's sidebar and header update.
+  onSaved: (user: UserPayload) => void;
+  // A saved profile row: Today's mode and the Exam prep nav item follow the goal.
+  onProfile: (profile: LearnerProfile) => void;
+  onNavigate: (href: string) => void;
   onLogout: () => void;
-  onRoadmap: () => void;
-  onSaved?: (user: UserPayload) => void;
   key?: React.Key;
 };
 
-// FRA-56: profile page — shows the signed-in user's email (read-only) and
-// lets them edit the first/last name collected at signup.
-export function Profile({ token, user, userData, streak:initialStreak, onSaved, onLogout, onRoadmap }: ProfileProps) {
-  const [firstName, setFirstName] = React.useState(user?.first_name || '');
-  const [lastName, setLastName] = React.useState(user?.last_name || '');
-  const [variant, setVariant] = React.useState<DialectVariant>('both');
-  const dialectEdited=React.useRef(false);
-  const [saving, setSaving] = React.useState(false);
-  const [error, setError] = React.useState('');
-  const [saved, setSaved] = React.useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
-  // No notification-preferences API exists yet. These are session-only controls.
-  const [reminder, setReminder] = React.useState(false);
-  const [emailUpdates, setEmailUpdates] = React.useState(false);
-  const streakResource=useApiResource<StreakResponse>(streakPath(),token,initialStreak);
-  const streak=streakResource.data;
-  const resource=useApiResource<MeResponse>('/api/me',token,userData && 'skill_progress' in userData ? userData : null);
-  const learner=resource.data || (userData && 'skill_progress' in userData ? userData : null);
-  React.useEffect(()=>{if(!dialectEdited.current && learner?.profile)setVariant(learner.profile.dialect_variant || 'both');},[learner?.profile?.dialect_variant]);
-  const level = learner?.profile?.current_level;
-  const clb = clbForCefr(level);
-  const skills: { id: SkillId; label: string }[] = [{id:'lire',label:'Lire'},{id:'ecouter',label:'Écouter'},{id:'ecrire',label:'Écrire'},{id:'parler',label:'Parler'}];
-  const done = learner?.skill_progress.reduce((sum, row) => sum + row.exercises_done, 0) || 0;
-  const correct = learner?.skill_progress.reduce((sum, row) => sum + row.exercises_correct, 0) || 0;
-  const completed = learner?.progress.filter(row => row.state === 'completed').length || 0;
+type RowKey = 'goal' | 'minutes' | 'accent' | 'name' | 'password';
+type RowState = { status: string; error: string };
+const IDLE: RowState = { status: '', error: '' };
+const errorText = (error: Error | null, fallback: string) => (error ? getErrorMessage(error) : fallback);
 
+// FRA-268: Profile is settings. Your learning (goal, level, daily time,
+// accent), account (name, password) and appearance. Progress lives on the
+// Progress page. Each setting saves on its own and reports it on its row.
+export function Profile({ token, user, profile, onSaved, onProfile, onNavigate, onLogout }: ProfileProps) {
+  const { theme, setTheme } = useTheme();
+  const [rows, setRows] = React.useState<Partial<Record<RowKey, RowState>>>({});
+  const latest = React.useRef<Partial<Record<RowKey, number>>>({});
+  const row = (key: RowKey) => rows[key] ?? IDLE;
+  const setRow = (key: RowKey, state: RowState) => setRows(current => ({ ...current, [key]: state }));
 
-  async function save(event: React.FormEvent): Promise<void> {
-    event.preventDefault();
-    const first = firstName.trim();
-    const last = lastName.trim();
-    if (!first || !last) {
-      setError('Please enter your first and last name.');
-      return;
-    }
-    setSaving(true);
-    setError('');
-    setSaved(false);
+  const [goalOpen, setGoalOpen] = React.useState(false);
+  const [draft, setDraft] = React.useState<GoalDraft>(() => draftFromProfile(profile));
+  const [pendingMinutes, setPendingMinutes] = React.useState<MinutesChoice | null>(null);
+  const [pendingAccent, setPendingAccent] = React.useState<DialectVariant | null>(null);
+  const [firstName, setFirstName] = React.useState(user.first_name ?? '');
+  const [lastName, setLastName] = React.useState(user.last_name ?? '');
+  const [passwordOpen, setPasswordOpen] = React.useState(false);
+  const [password, setPassword] = React.useState<PasswordDraft>(EMPTY_PASSWORD);
+
+  // One POST /api/me/profile per change, serialized with every other
+  // profile save (client saveProfile): each response carries the full row,
+  // so an older snapshot landing last would overwrite a newer change.
+  // Only the latest request of a row reports, so a slow earlier save
+  // never overwrites a newer choice on the same row.
+  async function saveRow(key: RowKey, body: UpdateProfileRequest): Promise<UpdateProfileResponse | null> {
+    if (!token) return null;
+    const request = (latest.current[key] ?? 0) + 1;
+    latest.current[key] = request;
+    setRow(key, { status: 'Saving…', error: '' });
     try {
-      const payload = await apiPost<UpdateProfileResponse>(
-        '/api/me/profile',
-        { first_name: first, last_name: last, dialect_variant: variant },
-        token,
-      );
-      setFirstName(payload.user.first_name || '');
-      setLastName(payload.user.last_name || '');
-      setSaved(true);
-      onSaved?.(payload.user);
-    } catch (requestError) {
-      setError(requestError instanceof Error ? getErrorMessage(requestError) : 'Could not save your name. Please try again.');
-    } finally {
-      setSaving(false);
+      const saved = await saveProfile(body, token);
+      if (latest.current[key] !== request) return null;
+      if (saved.profile) onProfile(saved.profile);
+      setRow(key, { status: 'Saved', error: '' });
+      return saved;
+    } catch (error) {
+      if (latest.current[key] === request) setRow(key, { status: '', error: errorText(error instanceof Error ? error : null, 'Could not save. Please try again.') });
+      return null;
     }
   }
 
+  function openGoal() {
+    setDraft(draftFromProfile(profile));
+    setRow('goal', IDLE);
+    setGoalOpen(true);
+  }
+  async function saveGoal() {
+    const body = goalRequest(draft);
+    if (!body) return;
+    if (await saveRow('goal', body)) setGoalOpen(false);
+  }
+  async function chooseMinutes(choice: MinutesChoice) {
+    setPendingMinutes(choice);
+    await saveRow('minutes', { daily_minutes: minutesFromChoice(choice) });
+    setPendingMinutes(current => (current === choice ? null : current));
+  }
+  async function chooseAccent(accent: DialectVariant) {
+    setPendingAccent(accent);
+    await saveRow('accent', { dialect_variant: accent });
+    setPendingAccent(current => (current === accent ? null : current));
+  }
+  async function saveName(event: React.FormEvent) {
+    event.preventDefault();
+    const invalid = nameError(firstName, lastName);
+    if (invalid) { setRow('name', { status: '', error: invalid }); return; }
+    const saved = await saveRow('name', { first_name: firstName.trim(), last_name: lastName.trim() });
+    if (!saved) return;
+    setFirstName(saved.user.first_name ?? '');
+    setLastName(saved.user.last_name ?? '');
+    onSaved(saved.user);
+  }
+  async function savePassword(event: React.FormEvent) {
+    event.preventDefault();
+    const invalid = passwordDraftError(password);
+    if (invalid) { setRow('password', { status: '', error: invalid }); return; }
+    if (!token) return;
+    setRow('password', { status: 'Saving…', error: '' });
+    const body: ChangePasswordRequest = { current_password: password.current, new_password: password.next };
+    try {
+      const changed = await apiPost<ChangePasswordResponse>('/api/me/password', body, token);
+      setPassword(EMPTY_PASSWORD);
+      setPasswordOpen(false);
+      setRow('password', { status: changed.message, error: '' });
+    } catch (error) {
+      setRow('password', { status: '', error: errorText(error instanceof Error ? error : null, 'Could not change your password. Please try again.') });
+    }
+  }
+  const editPassword = (field: keyof PasswordDraft) => (event: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(current => ({ ...current, [field]: event.target.value }));
+    setRow('password', IDLE);
+  };
+
+  const saving = (key: RowKey) => row(key).status === 'Saving…';
   return (
-    <Box as="section" className="profile-page">
-      <Box className="profile-header">
-        <Box className="profile-avatar" aria-hidden="true">{Array.from(user?.name.trim() || 'F')[0].toUpperCase()}</Box>
-        <Box><Text as="h1">{user?.name || 'Your profile'}</Text><Text>{user?.email}</Text>
-          <Text className="profile-facts">{!learner ? (resource.loading ? 'Loading your learning profile…' : 'Learning profile unavailable') : `${level ? `Level ${level}${clb ? ` · CLB ${clb}` : ''}` : 'Not placed yet'} · ${learner.profile?.placement_status === 'complete' ? 'Placement complete' : 'Placement pending'}`}</Text>
-        </Box>
-      </Box>
-      <Box className="profile-columns">
-        <Box className="profile-account-settings">
-          <Box as="section" aria-label="Account" className="profile-account">
-            <Text as="h2" className="profile-section-title">Account</Text>
-            <Box className="profile-email"><Text as="span">Email</Text><Text>{user?.email || '—'}</Text></Box>
-            <Box as="form" onSubmit={save}>
-              <Box className="profile-name-fields">
-                <Field label="First name"><TextInput name="first_name" value={firstName} onChange={event => {setFirstName(event.target.value);setSaved(false);}} autoComplete="given-name" required /></Field>
-                <Field label="Last name"><TextInput name="last_name" value={lastName} onChange={event => {setLastName(event.target.value);setSaved(false);}} autoComplete="family-name" required /></Field>
-              </Box>
-              <DialectPicker value={variant} onChange={value => { dialectEdited.current=true; setVariant(value); setSaved(false); }} disabled={saving || !learner}/>
-              {error && <ErrorMessage message={error} />}
-              <Box className="profile-save"><Button variant="primary" type="submit" disabled={saving || !learner}>{saving ? <ActionStatus label="Saving…"/> : 'Save changes'}</Button><Box as="span" role="status">{saved && !error ? 'Saved' : ''}</Box></Box>
-            </Box>
-          </Box>
-          <Box as="section" aria-label="Settings" className="profile-settings">
-            <Text as="h2" className="profile-section-title">Settings</Text>
-            <Box className="profile-theme"><Text as="span">Theme</Text>
-              <Box className="theme-segments" role="group" aria-label="Theme">
-                <Box as="button" type="button" aria-pressed={resolvedTheme === 'light'} onClick={() => setTheme('light')}>Light</Box>
-                <Box as="button" type="button" aria-pressed={resolvedTheme === 'dark'} onClick={() => setTheme('dark')}>Dark</Box>
+    <Box as="section" direction="column" gap="lg" aria-label="Profile">
+      <PageHeader variant="v2" avatar={user.name} title={user.name || 'Your profile'} lede={headerLede(user, profile)} />
+
+      <SettingsSection title="Your learning" description="What Today plans for you, and how it sounds.">
+        <SettingRow
+          label="Goal"
+          value={goalValue(profile)}
+          control={goalOpen ? null : <Button variant="secondary" size="sm" onClick={openGoal}>Change</Button>}
+          status={goalOpen ? '' : row('goal').status}
+          error={row('goal').error}
+        >
+          {goalOpen ? (
+            <Box direction="column" gap="md">
+              <GoalChoices draft={draft} onDraft={next => { setDraft(next); setRow('goal', IDLE); }} disabled={saving('goal')} />
+              <Box direction="row" gap="sm" align="center" wrap>
+                <Button variant="solid" disabled={!draftReady(draft) || saving('goal')} onClick={() => void saveGoal()}>Save goal</Button>
+                <Button variant="ghost" disabled={saving('goal')} onClick={() => { setGoalOpen(false); setRow('goal', IDLE); }}>Cancel</Button>
               </Box>
             </Box>
-            <CheckRow label="Daily reminder" checked={reminder} onChange={() => setReminder(value => !value)} />
-            <CheckRow label="Email updates" checked={emailUpdates} onChange={() => setEmailUpdates(value => !value)} />
-            <Text className="profile-preferences-note">Notification preferences are a preview and reset when you leave this page.</Text>
+          ) : null}
+        </SettingRow>
+        <SettingRow
+          label="Level"
+          value={levelValue(profile)}
+          control={<Button variant="secondary" size="sm" onClick={() => onNavigate(viewPaths.placement)}>Retake placement</Button>}
+        />
+        <SettingRow
+          label="Daily time"
+          value={minutesValue(profile)}
+          control={(
+            <SegmentedControl
+              label="Daily time"
+              size="sm"
+              options={MINUTES_OPTIONS}
+              value={pendingMinutes ?? minutesChoice(profile?.daily_minutes)}
+              onChange={choice => void chooseMinutes(choice)}
+            />
+          )}
+          status={row('minutes').status}
+          error={row('minutes').error}
+        />
+        <SettingRow
+          label="Accent"
+          value="Shared French is always included. Your progress stays together."
+          control={<DialectPicker bare label="Accent" value={pendingAccent ?? profile?.dialect_variant ?? 'both'} onChange={accent => void chooseAccent(accent)} />}
+          status={row('accent').status}
+          error={row('accent').error}
+        />
+      </SettingsSection>
+
+      <SettingsSection title="Account">
+        <SettingRow label="Email" value={user.email} />
+        <SettingRow label="Name" status={row('name').status} error={row('name').error}>
+          <Box as="form" direction="column" gap="md" onSubmit={saveName}>
+            <Box direction="row" gap="md" wrap>
+              <Field variant="v2" label="First name" name="first_name" value={firstName} autoComplete="given-name" required
+                onChange={event => { setFirstName(event.target.value); setRow('name', IDLE); }} />
+              <Field variant="v2" label="Last name" name="last_name" value={lastName} autoComplete="family-name" required
+                onChange={event => { setLastName(event.target.value); setRow('name', IDLE); }} />
+            </Box>
+            <Box direction="row" gap="sm"><Button variant="solid" type="submit" disabled={saving('name')}>Save name</Button></Box>
           </Box>
-          <Button variant="text" icon={LogOut} onClick={onLogout}>Log out</Button>
-        </Box>
-        <Box as="section" aria-label="Your progress" className="profile-progress">
-          <Text as="h2" className="profile-section-title">Your progress</Text>
-          <RequestStatus label="Learning progress" {...resource} onRetry={resource.retry}/>{!learner && resource.loading && <PageSkeleton label="Loading progress…" layout="profile" count={6}/>}
-          {learner && <Box className="profile-stats">
-            <Box><Text as="strong">{streak ? <><Flame size={18} aria-hidden="true" /> {streak.currentStreak}</> : '—'}</Text><Text>Day streak · best {streak?.longestStreak ?? '—'}</Text></Box>
-            <Box><Text as="strong">{completed}</Text><Text>Lessons completed</Text></Box>
-            <Box><Text as="strong">{done}</Text><Text>Exercises done</Text></Box>
-            <Box><Text as="strong">{done ? `${Math.round(correct / done * 100)}%` : '—'}</Text><Text>Accuracy</Text></Box>
-            <Box><Text as="strong">{streak?.activeDays ?? '—'}</Text><Text>Active days</Text></Box>
-          </Box>}
-          <RequestStatus label="Activity" {...streakResource} onRetry={streakResource.retry}/><Text as="h3" className="profile-section-title">Activity · last 16 weeks</Text>
-          {!streak && streakResource.loading ? <CardSkeleton kind="activity" label="Loading activity…"/> : streak?.today ? <Box className="profile-heatmap"><StreakHeatmap days={streak.days} today={streak.today} weeks={16} /><Text className="profile-activity-summary">Any day with an exercise counts toward your streak.</Text></Box> : <Text variant="muted">Activity is currently unavailable.</Text>}
-          <Text as="h3" className="profile-section-title">Skills</Text>
-          <Box className="profile-skills">{skills.map(skill => {
-            const progress = skillCompletion(learner?.skill_progress || [], skill.id);
-            return <Box key={skill.id}>{learner && <ProgressRing percent={progress.percent} size={62} label={`${skill.label}: ${progress.done} of ${progress.total} exercises done`} />}<Text>{skill.label}</Text></Box>;
-          })}</Box>
-          <Button variant="text" icon={ArrowRight} iconPosition="after" onClick={onRoadmap}>Explore topics</Button>
-        </Box>
+        </SettingRow>
+        <SettingRow
+          label="Password"
+          value={passwordValue(user)}
+          control={user.has_password && !passwordOpen
+            ? <Button variant="secondary" size="sm" onClick={() => { setPasswordOpen(true); setRow('password', IDLE); }}>Change password</Button>
+            : null}
+          status={row('password').status}
+          error={row('password').error}
+        >
+          {passwordOpen ? (
+            <Box as="form" direction="column" gap="md" onSubmit={savePassword}>
+              <Field variant="v2" type="password" label="Current password" name="current_password" value={password.current}
+                autoComplete="current-password" required onChange={editPassword('current')} />
+              <Box direction="row" gap="md" wrap>
+                <Field variant="v2" type="password" label="New password" name="new_password" value={password.next}
+                  autoComplete="new-password" minLength={8} required onChange={editPassword('next')} />
+                <Field variant="v2" type="password" label="Repeat new password" name="confirm_password" value={password.confirm}
+                  autoComplete="new-password" minLength={8} required onChange={editPassword('confirm')} />
+              </Box>
+              <Box direction="row" gap="sm" align="center" wrap>
+                <Button variant="solid" type="submit" disabled={saving('password')}>Save password</Button>
+                <Button variant="ghost" disabled={saving('password')} onClick={() => { setPasswordOpen(false); setPassword(EMPTY_PASSWORD); setRow('password', IDLE); }}>Cancel</Button>
+              </Box>
+            </Box>
+          ) : null}
+        </SettingRow>
+      </SettingsSection>
+
+      <SettingsSection title="Appearance">
+        <SettingRow
+          label="Theme"
+          value="Match device follows your system setting."
+          control={<SegmentedControl label="Theme" size="sm" options={THEME_OPTIONS} value={themeChoice(theme)} onChange={setTheme} />}
+        />
+      </SettingsSection>
+
+      <Box>
+        <Button variant="ghost" icon={LogOut} onClick={onLogout}>Log out</Button>
       </Box>
     </Box>
   );

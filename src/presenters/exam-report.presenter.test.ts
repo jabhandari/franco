@@ -1,0 +1,20 @@
+import { criterionStatus, remediationType, remediationUrl, reportScore, reportTarget } from './exam-report.presenter';
+import type { ExamReport, ReportCriterion, ReportSection } from '../types';
+import { readPracticeLocation } from './practice.presenter';
+function check(condition: boolean, message: string) { if (!condition) throw new Error(message); }
+const criterion: ReportCriterion = { id: 'pe:cohesion', label: 'Cohésion', score: 0.5, max: 3, weak: true, status: 'graded', feedback: 'Reliez vos idées.' };
+const section: ReportSection = { key: 'PE', label: 'Production écrite', skill: 'ecrire', status: 'graded', score: 0.5, max: 3, criteria: [criterion] };
+const report: ExamReport = { sessionId: 'fixture', version: 1, createdAt: '2026-10-28', identity: 'DELF', variant: 'quebec', targetLevel: 'B1', assessedLevel: null, mapping: 'CEFR', disclaimer: 'Fixture', sections: [section] };
+check(reportScore(criterion) === '0.5 / 3', 'fraction retains rubric denominator');
+check(reportScore({ score: null, max: 3 }) === 'Non noté', 'null is never zero');
+check(criterionStatus({ ...criterion, status: 'low_confidence' }).includes('à confirmer'), 'low confidence explicit');
+check(reportTarget(report, section).startsWith('Objectif B1'), 'target not attainment');
+check(reportTarget({ ...report, identity: 'TCF Canada', mapping: 'CLB' }, section).includes('Aucune conversion'), 'no invented CLB equivalence');
+const url = new URL(remediationUrl(report, section, criterion), 'http://localhost');
+check(url.pathname === '/app/practice' && url.searchParams.get('skill') === 'ecrire' && url.searchParams.get('level') === 'B1', 'remediation opens the app Practice route on skill and level');
+check(url.searchParams.get('type') === 'word_order' && [...url.searchParams.keys()].join() === 'skill,level,type', 'remediation preselects the exercise type, nothing Practice ignores');
+check(JSON.stringify(readPracticeLocation(url.search)) === JSON.stringify({ skill: 'ecrire', level: 'B1', type: 'word_order' }), 'Practice reads the remediation link as an initial type selection');
+check(remediationType('ecrire', 'pe:spelling') === 'spelling', 'spelling maps to spelling');
+check(remediationType('parler', 'po:pronunciation') === 'listen_repeat', 'pronunciation maps to listen_repeat');
+check(remediationType('ecouter', 'co-1') === 'listening' && remediationType('lire', 'ce-1') === 'reading', 'comprehension maps by skill');
+console.log('Exam report presenter tests passed');

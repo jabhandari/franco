@@ -48,18 +48,18 @@ const {identifier}=await send('Page.addScriptToEvaluateOnNewDocument',{source:`
  window.reviewFixture=${JSON.stringify(fixture)};window.emptyQueue=false;window.actionRequests=[];
  window.fetch=async(url,options)=>{
   if(options?.method==='POST'){window.actionRequests.push({url,body:JSON.parse(options.body)});if(window.actionSuccess)return new Response('{}',{headers:{'Content-Type':'application/json'}});return new Response(JSON.stringify({error:'Version changed. Reload the review queue.'}),{status:409,headers:{'Content-Type':'application/json'}});}
-  const payload=String(url).includes('/api/me')?{user:{id:'fixture',name:window.sessionReviewer || ''},profile:{current_level:'A1'},attempts:[],concepts:[]}:window.emptyQueue?{total:0,items:[]}:{total:1,items:[window.reviewFixture]};
+  const payload=String(url).includes('/api/me')?{user:{id:'fixture',name:window.sessionReviewer || ''},profile:{current_level:'A1',onboarding_completed_at:'2026-11-29T09:00:00Z'},attempts:[],concepts:[]}:window.emptyQueue?{total:0,items:[]}:{total:1,items:[window.reviewFixture]};
   return new Response(JSON.stringify(payload),{headers:{'Content-Type':'application/json'}});
  };`});
 try {
   await send('Page.navigate',{url:`${baseUrl}/app/review?stage=needs_fixes`});
-  await until(`document.querySelector('.review-stage-card')`);
+  await until(`document.querySelector('article.v2-review-entry')`);
   for(const [name,width,height] of [['desktop',1440,1080],['mobile',390,844]])for(const theme of ['light','dark']){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:name==='mobile'});
     await evaluate(`document.documentElement.dataset.theme=${JSON.stringify(theme)}`);await delay();
     assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'),'No document overflow');
-    const color=await evaluate(`getComputedStyle(document.querySelector('[aria-label="Reviewer name"]')).color`);
-    assert.equal(color,theme==='dark'?'rgb(255, 253, 248)':'rgb(18, 36, 56)');
+    const input=await evaluate(`(()=>{const s=getComputedStyle(document.querySelector('[aria-label="Reviewer name"]'));return [s.color,s.backgroundColor];})()`);
+    assert.notEqual(input[0],input[1],'Reviewer name text is visible on its field');
     await screenshot(`${name}-${theme}`);
   }
   assert.equal(await evaluate(`document.querySelector('[aria-label="Reviewer name"]').value`),'Samyak','Stored reviewer name is prefilled');
@@ -81,7 +81,7 @@ try {
     await click('Refresh');await until(`!document.querySelector('[role="alert"]')`);
   }
   await expectError('Return for revision','/return');
-  await evaluate(`document.querySelector('.review-resolution details:last-child').open=true`);
+  await evaluate(`[...document.querySelectorAll('details.v2-disclosure')].at(-1).open=true`);
   await expectError('Force publish this version','/force-publish');
   await type('Review evidence','Verified the answer and context.');
   await evaluate('window.actionSuccess=true');
@@ -94,8 +94,8 @@ try {
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Backspace',code:'Backspace',windowsVirtualKeyCode:8});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Backspace',code:'Backspace',windowsVirtualKeyCode:8});
   await evaluate(`window.reviewFixture.status='revision_needed';window.reviewFixture.audit=[{version:window.reviewFixture.version,action:'return',reviewer:'Samyak',note:'Returned for revision: Clarify the beginning of the conversation.',created_at:'2026-11-15T12:00:00Z',overridden_reviews:window.reviewFixture.reviews}];window.reviewFixture.reviews=[];`);
-  await click('Refresh');await until(`document.querySelector('.review-audit')`);
-  await evaluate(`document.querySelector('.review-resolution details:first-child').open=true`);
+  await click('Refresh');await until(`document.body.innerText.includes('Review history')`);
+  await evaluate(`document.querySelector('details.v2-disclosure').open=true`);
   await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1080,deviceScaleFactor:1,mobile:false});
   await screenshot('revision-editor-dark');
   await expectError('Resubmit revised question','/resubmit');
@@ -104,8 +104,8 @@ try {
   await click('Refresh');await until(`document.body.innerText.includes('Proposed fix')`);
   const acceptLabel='Send to AI review — restart AI review 1 → AI review 2 → Final from scratch';
   assert.ok(await evaluate(`document.body.innerText.includes('By Muse') && document.body.innerText.includes('addressed') && document.body.innerText.includes('fixing agent excluded')`));
-  assert.equal(await evaluate(`document.querySelector('.review-proposed-fix textarea')`),null,'Proposal diff is read-only');
-  await evaluate(`document.querySelector('.review-resolution details:first-child').open=false`);
+  assert.equal(await evaluate(`[...document.querySelectorAll('article .v2-surface')].find(e=>e.textContent.includes('Proposed fix'))?.querySelector('textarea') ?? null`),null,'Proposal diff is read-only');
+  await evaluate(`document.querySelector('details.v2-disclosure').open=false`);
   for(const [name,width,height] of [['desktop',1440,1080],['mobile',390,844]])for(const theme of ['light','dark']){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:name==='mobile'});
     await evaluate(`document.documentElement.dataset.theme=${JSON.stringify(theme)}`);await delay();
@@ -120,7 +120,7 @@ try {
   await evaluate(`window.actionSuccess=false;window.reviewFixture.status='revision_needed';window.reviewFixture.fix_proposal={...${JSON.stringify(proposal)},type:'assessment',fixed_by:'codex',findings:[{finding:${JSON.stringify(reviews[1].findings[0])},verdict:'disputed',reason:'The original wording is correct French; recommend force publish.'}]};`);
   await click('Refresh');await until(`document.body.innerText.includes('This assessment recommends')`);
   assert.ok(await evaluate(`document.body.innerText.includes('By Codex') && document.body.innerText.includes('disputed')`));
-  assert.equal(await evaluate(`document.querySelector('.review-fix-comparison')`),null);
+  assert.equal(await evaluate(`document.querySelector('.v2-review-diff')`),null);
   assert.equal(await evaluate(`[...document.querySelectorAll('button')].some(button=>button.textContent.startsWith('Send to AI review'))`),false);
   for(const theme of ['light','dark']){
     await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1080,deviceScaleFactor:1,mobile:false});

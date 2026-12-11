@@ -1,11 +1,11 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import { apiPost } from '../api/client.js';
 import type { DailyWordsResponse, WordAnswerResponse, WordQuestion } from '../api/client.js';
 import { useApiResource } from '../hooks/useApi.js';
 import { browserTimeZone } from '../presenters/streak.presenter.js';
 import { dailyWordsPath, practiceProgress, questionHeading, wordMeta, nextQuestion } from '../presenters/daily-words.presenter.js';
-import { Box, Text, Button, OptionList, Feedback, ErrorMessage, SpeakButton } from './ui';
+import { Button, CardGrid, ErrorMessage, ExerciseShell, Feedback, OptionList, Panel, PhraseCard, QuestionPrompt, SectionHeader } from './ui';
 
 type DailyWordsSectionProps = {
   token?: string | null;
@@ -13,11 +13,10 @@ type DailyWordsSectionProps = {
 
 type LastResult = { question_id: string; correct: boolean; correct_choice_id: string; choice_id: string };
 
-// FRA-155: Words of the Day body — rendered on the words page, which is
-// reached from the compact teaser card on Home (no menu item).
-// The day's 5 words plus the 10-question practice block. Practice state
-// comes from the server (refresh-safe); answers post to the words endpoint
-// only, never to attempts, so the streak is untouched (FRA-154).
+// FRA-155: Words of the Day body, in the Library's words tab (FRA-264; on
+// library v2 in FRA-282): the day's 5 words plus the 10-question practice.
+// Practice state comes from the server (refresh-safe); answers post to the
+// words endpoint only, never to attempts, so the streak is untouched (FRA-154).
 export function DailyWordsSection({ token }: DailyWordsSectionProps) {
   const { data, error } = useApiResource<DailyWordsResponse>(dailyWordsPath(), token);
   const [answeredLocal, setAnsweredLocal] = React.useState<Record<string, { correct: boolean }>>({});
@@ -26,16 +25,15 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
   const [retryingQuestionId, setRetryingQuestionId] = React.useState<string | null>(null);
   const [pending, setPending] = React.useState(false);
   const [answerError, setAnswerError] = React.useState('');
+  const headingId = React.useId();
 
   if (!token) return null;
   if (!data) {
-    if (error) return null; // Home stays usable if today's words fail to load.
+    if (error) return null; // The page stays usable if today's words fail to load.
     return (
-      <Box as="section" className="daily-words-card">
-        <Text className="home-kicker">WORDS OF THE DAY</Text>
-        <Text as="h2">Five new words for today</Text>
-        <Text>Loading today&apos;s words…</Text>
-      </Box>
+      <Panel tone="plain" aria-labelledby={headingId}>
+        <SectionHeader id={headingId} eyebrow="Words of the day" title="Five new words for today" meta="Loading today's words…" />
+      </Panel>
     );
   }
   if (!Array.isArray(data.words) || !data.words.length || !Array.isArray(data.questions)) return null;
@@ -81,62 +79,45 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
   }
 
   return (
-    <Box as="section" className="daily-words-card">
-      <Box className="daily-words-head">
-        <Box>
-          <Text className="home-kicker">WORDS OF THE DAY · {data.level}</Text>
-          <Text as="h2">Five new words for today</Text>
-        </Box>
-        <Text as="span" className="daily-words-progress">{practiceProgress(answeredCount, data.total_questions)}</Text>
-      </Box>
-
-      <Box className="daily-words-grid">
+    <Panel tone="plain" aria-labelledby={headingId}>
+      <SectionHeader id={headingId} eyebrow={`Words of the day · ${data.level}`} title="Five new words for today" meta={practiceProgress(answeredCount, data.total_questions)} />
+      <CardGrid min="2xs" stretch aria-label="Today's words">
         {data.words.map((word) => (
-          <Box className="daily-word" key={word.id}>
-            <Text className="daily-word-fr">{word.word}<SpeakButton text={word.word} /></Text>
-            <Text as="small" className="daily-word-meta">{wordMeta(word)}</Text>
-            <Text className="daily-word-gloss">{word.gloss}</Text>
-            <Text as="small" className="daily-word-example">{word.example_fr}</Text>
-            <Text as="small" className="daily-word-example-en">{word.example_en}</Text>
-          </Box>
+          <PhraseCard key={word.id} layout="stacked" label={wordMeta(word)} french={word.word} english={word.gloss} example={{ french: word.example_fr, english: word.example_en }} />
         ))}
-      </Box>
-
-      <Box className="daily-words-practice">
-        {completed && !showFeedback && !retryingQuestionId ? (
-          <Feedback tone="correct" title="Done for today" message="You finished today's words. Come back tomorrow for five new ones." />
-        ) : current ? (
-          <Box className="daily-words-question">
-            <Text className="home-kicker">{questionHeading(current)}</Text>
-            <Text className="daily-words-prompt">{current.prompt}</Text>
-            {current.hint ? <Text as="small" className="daily-words-hint">{current.hint}</Text> : null}
-            <OptionList
-              options={current.choices.map((c) => ({ key: c.id, label: c.text }))}
-              selectedKey={showFeedback && lastResult ? lastResult.choice_id : undefined}
-              answered={showFeedback}
-              correct={showFeedback && lastResult ? lastResult.correct : false}
-              disabled={pending || showFeedback}
-              onSelect={choose}
+      </CardGrid>
+      {completed && !showFeedback && !retryingQuestionId ? (
+        <Feedback tone="correct" title="Done for today" message="You finished today's words. Come back tomorrow for five new ones." />
+      ) : current ? (
+        <ExerciseShell variant="v2" eyebrow={questionHeading(current)}>
+          <QuestionPrompt text={current.prompt} lang={current.type === 'word' ? 'en' : 'fr'} meaning={current.hint} />
+          <OptionList
+            options={current.choices.map((c) => ({ key: c.id, label: c.text }))}
+            selectedKey={showFeedback && lastResult ? lastResult.choice_id : undefined}
+            answered={showFeedback}
+            correct={showFeedback && lastResult ? lastResult.correct : false}
+            disabled={pending || showFeedback}
+            onSelect={choose}
+          />
+          {answerError && <ErrorMessage message={answerError} />}
+          {showFeedback && lastResult ? (
+            <Feedback
+              tone={lastResult.correct ? 'correct' : 'incorrect'}
+              title={lastResult.correct ? 'Correct!' : 'Not quite.'}
+              reveal={lastResult.correct ? undefined : correctChoiceText}
+              revealLabel="Correct answer:"
+              action={(
+                <>
+                  {lastResult.correct ? null : <Button variant="secondary" icon={RotateCcw} onClick={retry}>Retry</Button>}
+                  <Button variant="solid" icon={ArrowRight} iconPosition="after" onClick={advance}>
+                    {answeredCount >= data.total_questions ? 'Finish' : 'Next question'}
+                  </Button>
+                </>
+              )}
             />
-            {answerError && <ErrorMessage message={answerError} />}
-            {showFeedback && lastResult ? (
-              <>
-                <Feedback
-                  tone={lastResult.correct ? 'correct' : 'incorrect'}
-                  title={lastResult.correct ? 'Correct!' : 'Not quite.'}
-                  reveal={lastResult.correct ? undefined : correctChoiceText}
-                  revealLabel="Correct answer:"
-                  onRetry={lastResult.correct ? undefined : retry}
-                  retryLabel="Retry"
-                />
-                <Button variant="text" icon={ArrowRight} iconPosition="after" onClick={advance}>
-                  {answeredCount >= data.total_questions ? 'Finish' : 'Next question'}
-                </Button>
-              </>
-            ) : null}
-          </Box>
-        ) : null}
-      </Box>
-    </Box>
+          ) : null}
+        </ExerciseShell>
+      ) : null}
+    </Panel>
   );
 }

@@ -62,7 +62,7 @@ await until('window.ready');
 if(before){
  for(const theme of ['light','dark'])for(const width of [1280,360]){
   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
-  for(const view of ['Home','Learn','Practice','Profile','Placement']){
+  for(const view of ['Today','Learn','Practice','Profile','Placement']){
    await evaluate(`window.theme='${theme}';window.mode='hold';window.renderView('${view}')`);
    await delay();
    if(view==='Placement')for(let i=0;i<10;i++){await evaluate('document.querySelector(".mcq-options button").click()');await delay();}
@@ -75,7 +75,7 @@ if(before){
 for(const theme of ['light','dark'])for(const width of [1280,360]){
  await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
- for(const view of ['Home','Learn','Practice','Profile']){
+ for(const view of ['Today','Learn','Practice','Profile']){
   await evaluate(`window.theme='${theme}';window.mode='hold';window.renderView('${view}')`);
   await until('document.querySelector("[aria-busy=true]")');
   assert.equal(await evaluate('document.documentElement.dataset.theme'),theme);
@@ -92,18 +92,18 @@ for(const theme of ['light','dark'])for(const width of [1280,360]){
   await screenshot(`${view.toLowerCase()}-${theme}-${width}-failed`);
   await evaluate('window.mode="success";document.querySelector(".retry-button").click()');
   await until('!document.querySelector("[aria-busy=true]")');
-  // Home has independent operations; retry each failed card.
+  // Retry any other failed card.
   await evaluate('document.querySelectorAll(".retry-button").forEach(b=>b.click())');
   await until('!document.querySelector("[role=alert]")');
   if(view==='Profile')assert.equal(await evaluate('document.querySelector("[name=first_name]").value'),'Camille edited','Retry preserves edited name');
   await screenshot(`${view.toLowerCase()}-${theme}-${width}-data`);
-  // A mounted profile/home with an accepted parent snapshot remains visible
+  // A mounted profile with an accepted parent snapshot remains visible
   // while the independent resource revalidates.
-  if(view==='Profile'||view==='Home'){
+  if(view==='Profile'){
    await evaluate(`window.mode='hold';window.renderView('${view}',true)`);
-   await until('document.querySelector(".profile-stats,.home-skill-grid")');
+   await until('document.querySelector(".profile-stats")');
    await evaluate('window.release("fail")');await until('document.querySelector("[role=alert]")');
-   assert.equal(await evaluate('Boolean(document.querySelector(".profile-stats,.home-skill-grid"))'),true,'Cached data survives failed read');
+   assert.equal(await evaluate('Boolean(document.querySelector(".profile-stats"))'),true,'Cached data survives failed read');
   }
  }
  // Inventory failures and pagination must preserve the actual exercise tree.
@@ -155,7 +155,7 @@ await screenshot('learn-dark-360-empty');
 await evaluate('window.fixtureFetch=window.fetch;window.fetch=(...args)=>window.offline?Promise.reject(new TypeError("Failed to fetch")):window.fixtureFetch(...args)');
 for(const theme of ['light','dark'])for(const width of [1280,360]){
  await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
- for(const view of ['Home','Learn','Practice','Profile']){
+ for(const view of ['Today','Learn','Practice','Profile']){
   await evaluate(`window.theme='${theme}';window.mode='success';window.offline=true;window.renderView('${view}',true)`);
   await until('document.querySelector("[role=alert]")');
   assert.equal(await evaluate('Boolean(document.querySelector(".retry-button"))'),true);

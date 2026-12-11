@@ -47,15 +47,16 @@ try {
  console.log('API resource: idle, cold, empty, refresh, retained errors, retry, token isolation, stale responses and unmount passed');
 } finally {globalThis.fetch=originalFetch;dom.window.close();}
 
-const ui=await build({stdin:{contents:"export {PageSkeleton,CardSkeleton,RequestStatus} from './src/components/ui/LoadingState';export {LearnTopic} from './src/components/ui/LearnTopics';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm',platform:'node',mainFields:['module','main'],plugins:[{name:'react',setup(builder){builder.onResolve({filter:/^react(?:\/.*)?$/},args=>({path:import.meta.resolve(args.path),external:true}));}}]});
-const {PageSkeleton,CardSkeleton,RequestStatus,LearnTopic}=await import(`data:text/javascript;base64,${Buffer.from(ui.outputFiles[0].text).toString('base64')}`);
-for(const Component of [PageSkeleton,CardSkeleton]){
+const ui=await build({stdin:{contents:"export {PageSkeleton,RequestStatus} from './src/components/ui/LoadingState';export {TopicRow} from './src/components/ui/TopicRow';export {topicMeta,topicLessons} from './src/presenters/path.presenter';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm',platform:'node',mainFields:['module','main'],plugins:[{name:'react',setup(builder){builder.onResolve({filter:/^react(?:\/.*)?$/},args=>({path:import.meta.resolve(args.path),external:true}));}}]});
+const {PageSkeleton,RequestStatus,TopicRow,topicMeta,topicLessons}=await import(`data:text/javascript;base64,${Buffer.from(ui.outputFiles[0].text).toString('base64')}`);
+for(const Component of [PageSkeleton]){
  const markup=renderToStaticMarkup(React.createElement(Component,{label:'Loading your progress'}));
  assert.match(markup,/aria-busy="true"/);assert.match(markup,/aria-hidden="true"/);assert.match(markup,/role="status"/);assert.match(markup,/aria-label="Loading your progress"/);
 }
 const errorMarkup=renderToStaticMarkup(React.createElement(RequestStatus,{error:'Offline',label:'Progress',onRetry:()=>{}}));
 assert.match(errorMarkup,/role="alert"/);assert.match(errorMarkup,/<button type="button"/);assert.match(errorMarkup,/Retry/);
-const card={slug:'topic',topicId:'topic',title:'Greetings',description:'',subtopicCount:3,doneCount:0,state:'not_started',colour:'#000',icon:'BookOpen',subtopics:[]};
-const topicMarkup=renderToStaticMarkup(React.createElement(LearnTopic,{card,index:0,expanded:false,onToggle:()=>{},onOpen:()=>{},progressState:'unavailable'}));
-assert.match(topicMarkup,/Progress unavailable/);assert.doesNotMatch(topicMarkup,/0 of 3 done/);assert.doesNotMatch(topicMarkup,/<progress/);
+// My path (FRA-252): a topic row whose progress failed shows lesson counts, never "0 of 3 done".
+const card={slug:'topic',topicId:'topic',title:'Greetings',description:'',examTags:[],subtopicCount:3,doneCount:0,state:'not_started',subtopics:[{subtopicId:'topic-1',title:'Hello',state:'not_started'}]};
+const topicMarkup=renderToStaticMarkup(React.createElement(TopicRow,{slug:card.slug,number:1,title:card.title,mark:'todo',meta:topicMeta(card,'unavailable'),expanded:true,onToggle:()=>{},lessons:topicLessons(card,'A1',null,'unavailable')}));
+assert.match(topicMarkup,/3 lessons/);assert.doesNotMatch(topicMarkup,/0 of 3 done|Done|Up next/);
 console.log('Loading semantics: labeled busy regions, hidden shapes, announced errors, focusable Retry and no invented progress passed');

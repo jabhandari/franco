@@ -1,25 +1,33 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Clock3, Flame, RotateCcw, Sparkles, Trophy, Zap } from 'lucide-react';
+import { ArrowRight, Clock3, Flame, RotateCcw, Sparkles, Zap } from 'lucide-react';
 import { apiGet, apiPost } from '../api/client.js';
 import { getErrorMessage } from '../presenters/format.presenter.js';
 import type { PuzzleAnswer, PuzzleQuestion, PuzzleRun, PuzzleState, PuzzleSummary } from '../types';
-import { Box, Button, ErrorMessage, Text } from '../components/ui';
+import {
+  Button, CardGrid, ErrorMessage, ExerciseShell, Feedback, GameIntro, GameResult, GameRun, OptionList, PageHeader, StatTile, Text,
+} from '../components/ui';
+import type { GameFact } from '../components/ui';
 
-type Props = { token: string | null; summary: PuzzleSummary | null; onBack: () => void; onUpdated: () => void };
+// autostart: the Play page opens the screen straight into the run in
+// progress ('resume') or a new one ('new'); the intro shows only if that fails.
+type Props = { token: string | null; summary: PuzzleSummary | null; autostart?: 'resume' | 'new' | null; onBack: () => void; onUpdated: () => void };
 type Stage = 'intro' | 'playing' | 'over';
-type Feedback = { correct: boolean; reveal: string; selected: string };
+type Answered = { correct: boolean; reveal: string; selected: string };
 const ROOT = '/api/me/puzzles/verb-sprint/runs';
+const INTRO_FACTS: GameFact[] = [
+  { icon: Clock3, label: '60 seconds' }, { icon: Flame, label: 'Build a streak' }, { icon: Sparkles, label: 'Gets harder' },
+];
 
 function clock(milliseconds: number) {
   const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function VerbSprint({ token, summary, onBack, onUpdated }: Props) {
+export function VerbSprint({ token, summary, autostart = null, onBack, onUpdated }: Props) {
   const [stage, setStage] = React.useState<Stage>('intro');
   const [run, setRun] = React.useState<PuzzleRun | null>(null);
   const [question, setQuestion] = React.useState<PuzzleQuestion | null>(null);
-  const [feedback, setFeedback] = React.useState<Feedback | null>(null);
+  const [feedback, setFeedback] = React.useState<Answered | null>(null);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
   const [now, setNow] = React.useState(Date.now());
@@ -75,6 +83,16 @@ export function VerbSprint({ token, summary, onBack, onUpdated }: Props) {
     finally { setBusy(false); }
   }
 
+  const launched = React.useRef(false);
+  const [launching, setLaunching] = React.useState(Boolean(autostart));
+  React.useEffect(() => {
+    // Once per mount (the ref survives StrictMode's second effect run).
+    if (!autostart || launched.current) return;
+    launched.current = true;
+    const launch = autostart === 'resume' && summary?.verb_active ? resume : start;
+    void launch().finally(() => setLaunching(false));
+  }, []);
+
   async function answer(choiceId: string) {
     if (!token || !run || !question || busy || feedback) return;
     setBusy(true); setError('');
@@ -107,48 +125,49 @@ export function VerbSprint({ token, summary, onBack, onUpdated }: Props) {
   const remaining = run?.expires_at ? Math.max(0, Date.parse(run.expires_at) - now - clockOffset) : 60000;
   const isBest = Boolean(run && run.score > 0 && run.score >= (summary?.verb_best ?? 0));
 
-  return <Box className="verb-sprint">
-    <Button variant="text" icon={ArrowLeft} onClick={onBack}>All puzzles</Button>
-    {stage === 'intro' && <>
-      <Box className="verb-sprint-intro">
-        <Box className="verb-sprint-intro-copy">
-          <Text className="puzzles-kicker"><Zap size={16} /> THE ONE-MINUTE GAME</Text>
-          <Text as="h1">Think fast. Conjugate faster.</Text>
-          <Text>Choose the right present-tense verb form before the clock runs out. Keep a streak alive and beat your best score.</Text>
-          <Box className="puzzles-pills"><Text as="span"><Clock3 size={15} /> 60 seconds</Text><Text as="span"><Flame size={15} /> Build a streak</Text><Text as="span"><Sparkles size={15} /> Gets harder</Text></Box>
-          <Box className="puzzles-card-actions">
-            {summary?.verb_active && <Button variant="primary" icon={ArrowRight} iconPosition="after" onClick={() => void resume()} disabled={busy}>Resume sprint</Button>}
-            <Button variant={summary?.verb_active ? 'text' : 'primary'} icon={Zap} onClick={() => void start()} disabled={busy}>{busy ? 'Loading…' : 'Start sprint'}</Button>
-          </Box>
-        </Box>
-        <Box className="verb-sprint-intro-record"><Trophy size={30} /><Text as="span">PERSONAL BEST</Text><Text as="strong">{summary?.verb_best ?? '—'}</Text><Text as="small">correct in one minute</Text></Box>
-      </Box>
-      <Text className="verb-sprint-help">A wrong answer breaks your streak, but the sprint keeps going. Answers and time are checked by the server.</Text>
-    </>}
+  return <GameRun onBack={onBack}>
+    {stage === 'intro' && !launching && <GameIntro
+      eyebrow="The one-minute game" icon={Zap} title="Think fast. Conjugate faster."
+      line="Choose the right present-tense verb form before the clock runs out. Keep a streak alive and beat your best score."
+      facts={INTRO_FACTS}
+      actions={<>
+        {summary?.verb_active && <Button variant="solid" icon={ArrowRight} iconPosition="after" onClick={() => void resume()} disabled={busy}>Resume sprint</Button>}
+        <Button variant={summary?.verb_active ? 'secondary' : 'solid'} icon={Zap} onClick={() => void start()} disabled={busy}>{busy ? 'Loading…' : 'Start sprint'}</Button>
+      </>}
+      aside={<StatTile tone="navy" size="lg" label="Personal best" value={summary?.verb_best ?? '—'} note="correct in one minute" />}
+      note="A wrong answer breaks your streak, but the sprint keeps going. Answers and time are checked by the server."
+    />}
     {stage === 'playing' && run && question && <>
-      <Box className="verb-sprint-run-head"><Box><Text className="puzzles-kicker">VERB SPRINT · PRESENT TENSE</Text><Text as="h1">Find the right form.</Text></Box><Button variant="text" onClick={() => void end()} disabled={busy}>End sprint</Button></Box>
-      <Box className="verb-sprint-scoreboard">
-        <Box><Text as="small">CORRECT</Text><Text as="strong">{run.score}</Text></Box>
-        <Box><Text as="small">STREAK</Text><Text as="strong"><Flame size={23} /> {run.combo}</Text></Box>
-        <Box className={remaining < 15000 ? 'is-urgent' : ''}><Text as="small">TIME LEFT</Text><Text as="strong">{clock(remaining)}</Text></Box>
-      </Box>
-      <Box className="verb-sprint-question" aria-live="polite">
-        <Box className="verb-sprint-question-label"><Text as="span">QUESTION {run.answered + (feedback ? 0 : 1)}</Text><Text as="span">{question.level}</Text></Box>
+      <PageHeader variant="v2" eyebrow="Verb Sprint · present tense" title="Find the right form."
+        aside={<Button variant="secondary" onClick={() => void end()} disabled={busy}>End sprint</Button>} />
+      <CardGrid min="xs" aria-label="Your sprint">
+        <StatTile label="Correct" value={run.score} />
+        <StatTile label="Streak" value={<><Flame size={22} aria-hidden="true" /> {run.combo}</>} />
+        <StatTile label="Time left" value={clock(remaining)} tone={remaining < 15000 ? 'alert' : 'plain'} />
+      </CardGrid>
+      <ExerciseShell eyebrow={`Question ${run.answered + (feedback ? 0 : 1)} · ${question.level}`}>
         <Text as="h2">{question.prompt}</Text>
-        <Text>Which form completes this pairing?</Text>
-        {question.kind === 'choice' && <Box className="verb-sprint-choices">{question.choices.map((choice, index) => <Box as="button" type="button" key={choice.id} disabled={busy || Boolean(feedback)} className={`verb-sprint-choice${feedback?.selected === choice.id ? feedback.correct ? ' is-correct' : ' is-wrong' : ''}`} onClick={() => void answer(choice.id)}><Text as="span">{index + 1}</Text><Text as="strong">{choice.text}</Text><ArrowRight size={17} aria-hidden="true" /></Box>)}</Box>}
-        {feedback && <Box className={`verb-sprint-feedback ${feedback.correct ? 'is-correct' : 'is-wrong'}`} role="status">{feedback.correct ? 'Correct! Keep the streak going.' : `Not quite. The right form is ${feedback.reveal}.`}</Box>}
-      </Box>
+        <Text variant="muted">Which form completes this pairing?</Text>
+        {question.kind === 'choice' && <OptionList
+          options={question.choices.map((choice) => ({ key: choice.id, label: choice.text }))}
+          selectedKey={feedback?.selected} answered={Boolean(feedback)} correct={feedback?.correct ?? false}
+          disabled={busy || Boolean(feedback)} onSelect={(choiceId) => void answer(choiceId)} />}
+        {feedback && (feedback.correct
+          ? <Feedback tone="correct" title="Correct!" message="Keep the streak going." />
+          : <Feedback tone="incorrect" title="Not quite." revealLabel="The right form is" reveal={feedback.reveal} />)}
+      </ExerciseShell>
     </>}
-    {stage === 'over' && run && <Box className="verb-sprint-over">
-      <Box className="verb-sprint-over-icon"><Trophy size={38} /></Box>
-      <Text className="puzzles-kicker">VERB SPRINT · RUN COMPLETE</Text>
-      <Text as="h1">{run.end_reason === 'time' ? 'Time’s up!' : run.end_reason === 'questions_exhausted' ? 'You cleared the deck!' : 'Sprint ended.'}</Text>
-      <Text>You got {run.score} right in one minute. Ready to beat it?</Text>
-      <Box className="verb-sprint-over-score"><Text as="strong">{run.score}</Text><Text as="span">CORRECT ANSWERS</Text>{isBest && <Text as="small"><Sparkles size={16} /> Personal best</Text>}</Box>
-      <Box className="puzzles-over-stats"><Text><Flame size={17} /> Best streak {run.best_combo}</Text><Text><Zap size={17} /> {run.answered} attempted</Text></Box>
-      <Box className="puzzles-over-actions"><Button variant="primary" icon={RotateCcw} onClick={() => { setStage('intro'); setError(''); }}>Try again</Button><Button variant="text" onClick={onBack}>All puzzles</Button></Box>
-    </Box>}
+    {stage === 'over' && run && <GameResult
+      eyebrow="Verb Sprint · run complete"
+      title={run.end_reason === 'time' ? 'Time’s up!' : run.end_reason === 'questions_exhausted' ? 'You cleared the deck!' : 'Sprint ended.'}
+      line={`You got ${run.score} right in one minute. Ready to beat it?`}
+      score={run.score} scoreLabel="correct answers" best={isBest ? 'Personal best' : null}
+      stats={[{ label: 'Best streak', value: run.best_combo }, { label: 'Attempted', value: run.answered }]}
+      actions={<>
+        <Button variant="solid" icon={RotateCcw} onClick={() => { setStage('intro'); setError(''); }}>Try again</Button>
+        <Button variant="ghost" onClick={onBack}>All games</Button>
+      </>}
+    />}
     {error && <ErrorMessage message={error} />}
-  </Box>;
+  </GameRun>;
 }

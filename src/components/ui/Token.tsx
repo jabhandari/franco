@@ -3,6 +3,9 @@ import React from 'react';
 export type WordTokenProps = {
   placed?: boolean;
   disabled?: boolean;
+  // An accessible name when the word alone is not enough ("Remove veux").
+  label?: string;
+  lang?: string;
   onClick?: () => void;
   onSwipe?: () => void;
   children?: React.ReactNode;
@@ -10,13 +13,15 @@ export type WordTokenProps = {
 };
 
 // Tappable word token: button.word-token (+ .placed when in the answer tray).
-export function WordToken({ placed = false, disabled = false, onClick, onSwipe, children }: WordTokenProps) {
+export function WordToken({ placed = false, disabled = false, label, lang, onClick, onSwipe, children }: WordTokenProps) {
   const start = React.useRef<{ x: number; y: number; id: number } | null>(null);
   const swiped = React.useRef(false);
   return (
     <button
       type="button"
       className={`word-token${placed ? ' placed' : ''}${onSwipe ? ' swipeable' : ''}`}
+      aria-label={label}
+      lang={lang}
       onPointerDown={event => {
         swiped.current = false;
         if (!onSwipe || disabled || !event.isPrimary || event.button !== 0) return;
@@ -53,20 +58,20 @@ export type TokenTrayProps = {
   key?: React.Key;
 };
 
-// Token drop zone. variant picks the tray class:
+// Token drop zone, a labelled group. variant picks the tray class:
 //   answer -> .word-order-answer (shows emptyHint when no children)
 //   bank   -> .word-order-bank
 export function TokenTray({ variant = 'bank', label, emptyHint, children }: TokenTrayProps) {
   const hasChildren = React.Children.count(children) > 0;
   if (variant === 'answer') {
     return (
-      <div className="word-order-answer" aria-label={label}>
+      <div className="word-order-answer" role="group" aria-label={label}>
         {hasChildren ? children : <span className="muted">{emptyHint}</span>}
       </div>
     );
   }
   return (
-    <div className="word-order-bank" aria-label={label}>
+    <div className="word-order-bank" role="group" aria-label={label}>
       {children}
     </div>
   );

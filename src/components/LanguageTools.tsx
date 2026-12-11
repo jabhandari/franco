@@ -1,13 +1,13 @@
 import React from 'react';
 import { apiPost } from '../api/client';
 import type { TranslationResult } from '../types';
-import { useNotebook } from '../hooks/useNotebook';
+import { useSharedNotebook } from '../hooks/useNotebook';
 import { LanguageTools as Tools } from './ui';
 
 type SelectionState = {result:TranslationResult|null;x:number;y:number;loading:boolean;error:string;saved:boolean};
-type LanguageToolsProps = {userId:string;token:string|null;page:string;key?:React.Key};
-export function LanguageTools({userId,token,page}:LanguageToolsProps) {
-  const notebook=useNotebook(userId);
+type LanguageToolsProps = {token:string|null;page:string;key?:React.Key};
+export function LanguageTools({token,page}:LanguageToolsProps) {
+  const notebook=useSharedNotebook();
   const [menu,setMenu]=React.useState(false);
   const [panel,setPanel]=React.useState<'translator'|'diary'|null>(null);
   const [mode,setMode]=React.useState<'translate'|'diary'|null>(null);
@@ -25,9 +25,12 @@ export function LanguageTools({userId,token,page}:LanguageToolsProps) {
   React.useEffect(()=>{generation.current++;setSelection(null);lastSelection.current='';},[page,mode]);
   React.useEffect(()=>()=>{generation.current++;panelGeneration.current++;window.speechSynthesis?.cancel();},[]);
   function remember(value:TranslationResult) {setRecents(rows=>[value,...rows.filter(row=>row.text!==value.text || row.source!==value.source)].slice(0,6));}
-  function save(value:TranslationResult) {
-    const saved=notebook.save(value);setStatus(saved ? 'Saved to diary' : 'Your diary could not be saved.');
-    if(saved) setSelection(current=>current && current.result===value ? {...current,saved:true} : current);
+  // FRA-263: saving goes to the server, so the confirmation waits for it.
+  function markSaved(value:TranslationResult) {setSelection(current=>current && current.result===value ? {...current,saved:true} : current);}
+  async function save(value:TranslationResult) {
+    setStatus('Saving…');
+    const saved=await notebook.save(value);setStatus(saved ? 'Saved to notebook' : 'Your notebook could not be saved.');
+    if(saved) markSaved(value);
   }
   function translateAt(text:string,x:number,y:number) {
     if(!text || text.length>240 || text===lastSelection.current) return;
@@ -35,8 +38,8 @@ export function LanguageTools({userId,token,page}:LanguageToolsProps) {
     setMenu(false);setSelection({result:null,x,y:y+8,loading:true,error:'',saved:false});
     apiPost<TranslationResult>('/api/me/translate',{text,source:'auto'},token).then(value=>{
       if(request!==generation.current) return;
-      const saved=mode==='diary' ? notebook.save(value) : false;
-      remember(value);setSelection({result:value,x,y:y+8,loading:false,error:'',saved});
+      remember(value);setSelection({result:value,x,y:y+8,loading:false,error:'',saved:false});
+      if(mode==='diary') void notebook.save(value).then(saved=>{if(saved) markSaved(value);});
     }).catch(error=>{if(request===generation.current) setSelection({result:null,x,y:y+8,loading:false,error:error instanceof Error ? error.message : 'Could not translate this selection.',saved:false});});
   }
   function wordAt(x:number,y:number) {
@@ -99,8 +102,8 @@ export function LanguageTools({userId,token,page}:LanguageToolsProps) {
   return <Tools menu={menu} panel={panel} mode={mode} selection={selection} input={input} source={source} result={result} loading={loading} error={error || notebook.error} status={status} diary={notebook.entries} recents={recents}
     onMenu={()=>{generation.current++;panelGeneration.current++;setLoading(false);setSelection(null);setMenu(value=>!value);setPanel(null);}} onClose={close}
     onMode={next=>{generation.current++;lastSelection.current='';setSelection(null);setMode(value=>value===next ? null : next);setStatus('');}}
-    onPanel={next=>{generation.current++;setMenu(false);setSelection(null);setPanel(next);setStatus('');setError('');}}
-    onInput={changeInput} onSwap={swap} onTranslate={translate} onSave={save} onSpeak={speak} onRemove={notebook.remove}
+    onPanel={next=>{generation.current++;setMenu(false);setSelection(null);setPanel(next);setStatus('');setError('');if(next==='diary') void notebook.refresh();}}
+    onInput={changeInput} onSwap={swap} onTranslate={translate} onSave={value=>void save(value)} onSpeak={speak} onRemove={id=>void notebook.remove(id)}
     onRecent={value=>{changeInput(value.text);setSource(value.source);setResult(value);}}/>
   ;
 }

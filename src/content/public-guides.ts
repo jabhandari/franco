@@ -1,6 +1,7 @@
 import type { GuideParagraph, GuideSource, PublicGuide } from '../types';
 
-// Every load-bearing claim cites the official page that states it (checked 2026-12-06).
+// Every load-bearing claim cites the official page that states it (per-skill
+// guides checked 2026-12-06; the comparison guides 2026-11-28).
 const sources = {
   b2: { label: 'FEI: DELF B2 tout public', href: 'https://www.france-education-international.fr/diplome/delf-tout-public/niveau-b2' },
   b2Manual: { label: 'FEI: DELF B2 candidate manual (July 2026)', href: 'https://www.france-education-international.fr/document/manuel-candidat-delf-b2' },
@@ -28,22 +29,181 @@ const sources = {
   tefQuebec: { label: 'CCI: TEF Québec (TEFAQ)', href: 'https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-quebec/presentation/' },
   tefChoice: { label: 'CCI: choose the right TEF', href: 'https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/choix-motivation/' },
   cciNetwork: { label: 'CCI: Le français des affaires partners', href: 'https://www.lefrancaisdesaffaires.fr/partenaire/' },
+  fei: { label: 'FEI: diplomas and tests', href: 'https://www.france-education-international.fr/hub/diplomes-tests?langue=fr' },
+  diploma: { label: 'FEI: diploma validity', href: 'https://www.france-education-international.fr/article/droits-et-devoirs-des-candidats-delf-dalf' },
+  rules: { label: 'Official DELF/DALF examination rules', href: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042382849/' },
+  tcfManualEn: { label: 'FEI: TCF candidate manual', href: 'https://www.france-education-international.fr/document/manuel-candidat-tcf-en' },
+  tcfPrice: { label: 'FEI: TCF fees guidance', href: 'https://www.france-education-international.fr/document/manuel-candidat-tcf-es' },
+  tcfTP: { label: 'FEI: TCF tout public', href: 'https://france-education-international.fr/en/test/tcf-tout-public?langue=fr' },
+  tefFormat: { label: 'CCI: TEF Canada format', href: 'https://www.lefrancaisdesaffaires.fr/en/candidate/test-evaluation-francais/tef-canada/presentation/' },
+  tefBook: { label: 'CCI: registration and fees', href: 'https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/inscription/' },
+  crs: { label: 'IRCC: CRS additional points', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html' },
+  category: { label: 'IRCC: category-based selection', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html' },
+  citizenship: { label: 'IRCC: citizenship language requirement', href: 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=569&top=5' },
+  expired: { label: 'IRCC: adult citizenship application guide', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/cit0002.html' },
+  feesExample: { label: 'Université Clermont Auvergne: centre fees', href: 'https://www.uca.fr/formation/nos-formations/service-commun-des-langues-vivantes/certifications/delf-dalf' },
 } satisfies Record<string, GuideSource>;
 type SourceKey = keyof typeof sources;
 const p = (text: string, ...keys: SourceKey[]): GuideParagraph => ({ text, sources: keys.map(key => sources[key]) });
 const s = (...keys: SourceKey[]) => keys.map(key => sources[key]);
 const reviewed = '2026-12-06';
+const comparisonReviewed = '2026-11-28';
 const practice = (text: string) => ({ href: '/app/practice', label: 'Start free practice in Franco', text });
 
 export const publicGuides: PublicGuide[] = [
   {
+    path: '/guides/tef-vs-tcf-vs-delf-vs-dalf',
+    title: 'TEF vs TCF vs DELF vs DALF: which French exam? | Franco',
+    description: 'Compare French exam purposes, formats, scoring, validity and booking costs, with official sources for France, Canada and Québec.',
+    heading: 'TEF vs TCF vs DELF vs DALF: which exam should you take?',
+    region: 'France · Canada · Québec | French: fr-FR / fr-CA contexts', reviewed: comparisonReviewed,
+    answer: p('Choose the exam your destination accepts. TEF and TCF measure your current French level; DELF certifies A1–B2 and DALF certifies C1–C2 through lifelong diplomas. For Express Entry, choose TEF Canada or TCF Canada. For studies or Québec, check the institution or programme’s required variant and skills before booking.', 'fei', 'diploma', 'irccTests', 'quebecFrench'),
+    facts: [
+      { label: 'Exam families', value: '4' }, { label: 'For Express Entry', value: 'TEF or TCF Canada' },
+      { label: 'DELF and DALF diplomas', value: 'Valid for life' }, { label: 'TEF Canada and TCF results', value: '2 years' },
+    ],
+    practice: practice('Whichever exam you choose, Franco’s free practice covers listening, reading, writing and speaking from A1 to C2.'),
+    sections: [
+      { id: 'choose', question: 'Which exam fits my goal?', paragraphs: [
+        p('Start with the receiving authority, then choose the exam. A diploma’s lifetime validity does not make it interchangeable with an immigration test. The comparison below describes exam families; “Canada”, “Québec” and “IRN” identify different administrative uses.', 'fei', 'tefChoice'),
+      ], table: { caption: 'Exam families and intended use', headers: ['Exam', 'Who is it for?', 'Result'], rows: [
+        ['TEF — CCI Paris Île-de-France', 'Choose a variant for studies, Canada, Québec or French administrative purposes.', 'A measured level; Canada results include NCLC per ability.'],
+        ['TCF — France Éducation international', 'Tout public for academic/personal/professional purposes; Canada, Québec and IRN have distinct purposes.', 'A measured level with a time-limited attestation.'],
+        ['DELF tout public — FEI', 'Adults and older teenagers seeking a diploma at A1, A2, B1 or B2.', 'Pass/fail at the chosen level.'],
+        ['DALF — FEI', 'Learners seeking an advanced diploma at C1 or C2.', 'Pass/fail at the chosen level.'],
+      ], sources: [sources.fei, sources.tefChoice, sources.tcfTP, sources.tefResults] } },
+      { id: 'format', question: 'How do the formats and scoring systems differ?', paragraphs: [
+        p('Do not compare raw numbers across exams. CCI reports TEF scores from 0 to 699 per ability; TCF comprehension uses a 100–699 scale, while speaking and writing are marked out of 20. These are different scales, not percentages of correct answers.', 'tefResults', 'tcfManualEn'),
+      ], table: { caption: 'Format and scoring: variants are explicit', headers: ['Exam or variant', 'Format', 'Scoring / pass rule'], rows: [
+        ['TEF Canada — immigration', 'Reading, listening, writing and speaking; 175 minutes in total (sum of component times).', 'Each ability has its own calibrated score and NCLC level.'],
+        ['TCF Canada', 'Four compulsory abilities; 167 minutes in total.', 'Comprehension scores plus speaking/writing marks; NCLC conversion per ability.'],
+        ['TCF tout public', 'Listening, language structures and reading; complementary speaking/writing according to purpose.', 'Level test; confirm the required components with the receiving institution.'],
+        ['DELF A1–B2 / DALF C1', 'Four skills; task lengths depend on the level.', '50/100 overall AND at least 5/25 in each test.'],
+        ['DALF C2', 'Two integrated tests: comprehension/production, oral and written.', '50/100 overall AND at least 10/50 in each test.'],
+      ], sources: [sources.tefFormat, sources.tcf, sources.tcfTP, sources.rules] } },
+      { id: 'validity', question: 'How long are the results valid?', paragraphs: [
+        p('FEI describes the DELF/DALF credential as a “diplôme, valable à vie” — a diploma valid for life. TCF attestations and TEF Canada results last two years. For Express Entry, IRCC requires test results under two years old both when completing the profile and when applying for permanent residence.', 'diploma', 'tcfManualEn', 'tefValidity', 'irccTests'),
+      ] },
+      { id: 'regions', question: 'What changes between France, Québec and federal Canada?', paragraphs: [
+        p('France: TCF tout public supports academic, professional and personal assessment. For French residence or nationality procedures, check the IRN route and the current requirements of the authority processing your application; do not assume a Canada booking covers a French procedure.', 'tcfTP', 'tefChoice'),
+        p('Québec: the PSTQ evidence list includes TCF Québec, TCF Canada, TCF, TEFAQ, TEF Canada, TEF, DELF and DALF. TCF Québec offers one to four modules; TEFAQ modules can be taken separately. Choose the abilities required by your Québec programme, not by a generic “Canada” checklist.', 'quebecFrench', 'tcfQuebecPresentation', 'tefChoice'),
+        p('Federal Canada: Express Entry lists TEF Canada and TCF Canada as its French tests. DELF, DALF and Québec-specific variants are not substitutes on that list. Citizenship has separate evidence rules; the speaking/listening benchmark is level 4 for applicants aged 18–54.', 'irccTests', 'citizenship'),
+      ] },
+      { id: 'booking', question: 'How much does each exam cost, and where can I take it?', paragraphs: [
+        p('Ask an approved centre for a dated quote with the exact variant, all required components, currency and any administrative charges. CCI says TEF fees depend on the centre and number of tests. FEI says TCF prices vary by variant and location. There is no single price quoted here for either family.', 'tefBook', 'tcfPrice'),
+        p('France-only example, checked on 28 November 2026: Université Clermont Auvergne lists DELF B2 at €200 and DALF C1 at €220. These are that centre’s listed fees, not prices for all of France or Québec. Confirm the fee and availability before paying.', 'feesExample'),
+        p('Use CCI’s registration page to find a TEF centre, and FEI’s diploma/test pages to locate the relevant examination centre. Ask whether it offers your precise version and level; an exam family name alone is not a booking specification.', 'tefBook', 'fei'),
+      ] },
+    ],
+    faq: [
+      { question: 'Is DELF B2 automatically NCLC 7?', answer: p('No automatic substitution is available for Express Entry: IRCC requires results from its approved tests. A DELF diploma and a TEF/TCF score report serve different purposes. Use the NCLC guide for the test-specific tables.', 'irccTests') },
+      { question: 'Which exam is easiest?', answer: p('This guide makes no universal difficulty claim. Try the official sample tasks for the exact variant, then compare your performance, local availability and required evidence. A shorter component does not by itself establish an easier exam.', 'fei', 'tefFormat') },
+    ],
+  },
+  {
+    path: '/guides/tef-vs-tcf-canada',
+    title: 'TEF Canada vs TCF Canada: formats and immigration | Franco',
+    description: 'Choose between TEF Canada and TCF Canada using official format, score, validity and fee guidance for Express Entry, Québec and citizenship.',
+    heading: 'TEF Canada vs TCF Canada: which should you choose?',
+    region: 'Canada · Québec | French: fr-CA context', reviewed: comparisonReviewed,
+    answer: p('TEF Canada and TCF Canada are both accepted French tests for Express Entry. Choose between them by task format, available test dates and the centre’s total fee. Immigration requires results in all four abilities. Québec and Canadian citizenship have different evidence rules, so confirm your application’s requirements before booking.', 'irccTests', 'quebecFrench', 'citizenship'),
+    facts: [
+      { label: 'Abilities for Express Entry', value: 'All 4' }, { label: 'Total test time', value: 'TEF 175 min · TCF 167 min' },
+      { label: 'Express Entry', value: 'Both accepted' }, { label: 'Results valid for', value: '2 years' },
+    ],
+    practice: practice('Practise all four abilities that TEF Canada and TCF Canada test, with free exercises at your level.'),
+    sections: [
+      { id: 'format', question: 'What will I do in each test?', paragraphs: [
+        p('The table compares the four-skill immigration versions. TEF’s total is 175 minutes, calculated from its component times; FEI gives TCF Canada’s total as 167 minutes. Allow additional time for the centre’s check-in and scheduling. Speaking is assessed separately from the written and listening components.', 'tefFormat', 'tcf'),
+      ], table: { caption: 'TEF Canada versus TCF Canada: four-skill format', headers: ['Ability', 'TEF Canada', 'TCF Canada'], rows: [
+        ['Listening', '40 multiple-choice questions · 40 minutes', '39 multiple-choice questions · 35 minutes'],
+        ['Reading', '40 multiple-choice questions · 60 minutes', '39 multiple-choice questions · 60 minutes'],
+        ['Writing', '2 sections · 60 minutes', '3 tasks · 60 minutes'],
+        ['Speaking', '2 sections · 15 minutes', '3 tasks · 12 minutes, including 2 minutes of preparation'],
+      ], sources: [sources.tefFormat, sources.tcf] } },
+      { id: 'scores', question: 'How are scores reported for Express Entry?', paragraphs: [
+        p('TEF reports a score out of 699 for each ability, alongside level information. For Express Entry, IRCC explicitly directs applicants to the “Équivalence ancien score” column, not “Score / 699”. Copy the correct column from your report; do not calculate it as a percentage.', 'tefResults', 'irccTests'),
+        p('TCF comprehension scores run from 100 to 699; speaking and writing are marked out of 20. Use the official ability-by-ability conversion. See the linked NCLC 7 guide below for the exact ranges, including the separate TEF /699 context.', 'tcfManualEn', 'irccTables'),
+      ] },
+      { id: 'quebec', question: 'Can I use these tests for Québec instead?', paragraphs: [
+        p('Québec’s PSTQ accepts both Canada tests and also lists TCF Québec and TEFAQ among its evidence options. TCF Québec is modular; TEFAQ components can be taken independently. Check the required abilities and Québec’s programme-specific level rules before choosing modules.', 'quebecFrench', 'tcfQuebecPresentation', 'tefChoice'),
+        p('A Québec-specific variant is not interchangeable with a Canada variant for Express Entry. If you may need both provincial and federal evidence, check both authorities’ requirements before choosing a booking.', 'irccTests', 'quebecFrench'),
+      ] },
+      { id: 'citizenship', question: 'Do I need all four skills for Canadian citizenship?', paragraphs: [
+        p('Applicants aged 18–54 must demonstrate speaking and listening at CLB/NCLC 4 or higher. CCI offers the two oral TEF Canada tests for citizenship. TCF Canada still has four compulsory tests: the citizenship evidence requirement does not change the provider’s test format.', 'citizenship', 'tefFormat', 'tcf'),
+        p('You may already have acceptable evidence. IRCC’s adult citizenship guide says previous test results completed for immigration or citizenship can be accepted even after expiry. Check its evidence list before paying for a new test.', 'expired'),
+      ] },
+      { id: 'book', question: 'How should I compare prices, centres and validity?', paragraphs: [
+        p('CCI states: “Les droits d’inscription sont fixés par le centre de test.” Fees are set by the test centre. FEI likewise directs candidates to compare local TCF fees. Request a quote for the full required test, with the date, currency, taxes and any additional charges specified.', 'tefBook', 'tcfPrice'),
+        p('Book through the official provider’s centre network. Compare a sample writing and speaking task before deciding; this guide does not claim one test is universally easier. Keep your application deadline beside your proposed test date when planning.', 'tefBook', 'tcf'),
+        p('Express Entry results must remain under two years old at profile completion and permanent-residence application. That rule differs from the citizenship treatment of expired results.', 'irccTests', 'expired'),
+      ] },
+    ],
+    faq: [
+      { question: 'Does one test give more immigration points?', answer: p('CRS French-language bonuses depend on the NCLC levels achieved and your English results, not a preference for the TEF or TCF brand. NCLC 7 in all four French skills is the key French threshold for those bonus points.', 'crs') },
+      { question: 'Can a strong reading score offset weak speaking?', answer: p('For the French-language Express Entry category, the threshold applies to each of the four abilities. Do not average your scores. Check the category rules and the exact instructions for the invitation round.', 'category') },
+      { question: 'Are TEFAQ and TCF Québec the same tests as TEF Canada and TCF Canada?', answer: p('No. They are distinct variants. Québec accepts a broader evidence list for PSTQ, while Express Entry names the Canada tests. Confirm the full test name on your booking confirmation.', 'quebecFrench', 'irccTests') },
+    ],
+  },
+  {
+    path: '/guides/clb-7-nclc-7',
+    title: 'CLB 7 / NCLC 7: exact TEF and TCF Canada scores | Franco',
+    description: 'Find NCLC 7 scores for each TEF and TCF Canada ability, distinguish TEF score columns, and understand Express Entry eligibility and French bonus points.',
+    heading: 'CLB 7 / NCLC 7: what scores do you need?',
+    region: 'Federal Canada · Québec distinction | French: fr-CA context', reviewed: comparisonReviewed,
+    answer: p('For French, the Canadian benchmark is NCLC; CLB is used for English. NCLC 7 means reaching level 7 separately in listening, reading, writing and speaking when all four are required. TEF Canada and TCF Canada have different score ranges. For Express Entry, use TEF’s previous-score-equivalency column, not its /699 scores.', 'irccTests'),
+    facts: [
+      { label: 'Abilities at level 7', value: 'All 4, separately' }, { label: 'TCF listening', value: '458–502' },
+      { label: 'TEF speaking, Express Entry', value: '310–348' }, { label: 'Extra CRS points', value: '25 or 50' },
+    ],
+    practice: practice('Work toward level 7 in each ability with free listening, reading, writing and speaking practice.'),
+    sections: [
+      { id: 'meaning', question: 'What does NCLC 7 mean in each ability?', paragraphs: [
+        p('A benchmark level is not a percentage or an average. Read each ability separately: listening (compréhension orale), reading (compréhension écrite), writing (expression écrite) and speaking (expression orale). The lower endpoint in each table is the minimum for level 7; scores above the upper endpoint may represent a higher level.', 'irccTables'),
+        p('For example, TCF listening 458, reading 453, writing 10 and speaking 9 does not meet an all-four NCLC 7 requirement: speaking remains at NCLC 6. Improving one already-strong skill does not compensate for the missing speaking threshold.', 'irccTables'),
+      ] },
+      { id: 'express-entry', question: 'What TEF and TCF scores equal NCLC 7 for Express Entry?', paragraphs: [
+        p('IRCC’s instruction is explicit: “Only enter the scores for each language ability from that column.” For TEF, that means Équivalence ancien score. The table below is not a table of TEF scores out of 699.', 'irccTests'),
+      ], table: { caption: 'NCLC 7 bands — Express Entry score columns', headers: ['Ability', 'TEF Canada: Équivalence ancien score', 'TCF Canada'], rows: [
+        ['Listening', '249–279', '458–502'], ['Reading', '207–232', '453–498'], ['Writing', '310–348', '10–11'], ['Speaking', '310–348', '10–11'],
+      ], sources: [sources.irccTests] } },
+      { id: 'new-tef', question: 'Why do other TEF tables show 434 instead of 249?', paragraphs: [
+        p('They use a different score column. IRCC’s post-graduation work permit table gives these /699 bands for TEF tests taken after 10 December 2023. Use this table only where your programme directs you to that scale. Do not paste these values into Express Entry’s previous-score fields.', 'irccTables', 'irccTests'),
+      ], table: { caption: 'TEF Canada /699 — NCLC 7, tests after 10 December 2023; IRCC PGWP table', headers: ['Ability', 'NCLC 7 band on /699 scale'], rows: [
+        ['Listening', '434–461'], ['Reading', '434–461'], ['Writing', '428–471'], ['Speaking', '456–493'],
+      ], sources: [sources.irccTables, sources.tefResults] } },
+      { id: 'unlocks', question: 'What does NCLC 7 unlock?', paragraphs: [
+        p('A language threshold satisfies one condition, not the whole immigration programme. Eligibility, ranking and invitation requirements still apply. In particular, meeting the French category’s language threshold does not guarantee an invitation.', 'category'),
+      ], table: { caption: 'Federal pathways and points: what level 7 changes', headers: ['Context', 'Role of NCLC 7'], rows: [
+        ['Federal Skilled Worker — French as first official language', 'Minimum language level in all four abilities; other programme criteria still apply.'],
+        ['Canadian Experience Class — TEER 0 or 1', 'Minimum French level in all four abilities. TEER 2 or 3 uses NCLC 5.'],
+        ['Express Entry French-language category', 'At least NCLC 7 in all four abilities, plus Express Entry eligibility and the round’s requirements.'],
+        ['Additional CRS French points', '25 points with NCLC 7+ in all four French skills and English CLB 4 or lower (or no English test).'],
+        ['Additional CRS French + English points', '50 points with NCLC 7+ in all four French skills and CLB 5+ in all four English skills.'],
+      ], sources: [sources.irccTests, sources.category, sources.crs] } },
+      { id: 'boundaries', question: 'Is NCLC 7 also the citizenship or Québec requirement?', paragraphs: [
+        p('Canadian citizenship uses a different threshold: applicants aged 18–54 need speaking and listening at CLB/NCLC 4 or higher. NCLC 7 in four skills is not the citizenship language requirement.', 'citizenship'),
+        p('Québec selects under its own programme rules and accepts additional tests and diplomas for PSTQ. Do not relabel a federal NCLC table as Québec’s selection scale. Check the provincial programme, required abilities and accepted evidence separately.', 'quebecFrench'),
+      ] },
+    ],
+    faq: [
+      { question: 'Is NCLC 7 the same as a DELF B2 diploma?', answer: p('Use the actual test-to-benchmark mapping for your application. FEI awards DELF diplomas by CEFR level, while IRCC’s Express Entry list requires TEF Canada or TCF Canada for French. A diploma alone is not an Express Entry score report.', 'fei', 'irccTests') },
+      { question: 'Can I convert my number of correct answers directly to NCLC?', answer: p('Not reliably. CCI explains that correct answers are converted to a calibrated score accounting for question difficulty. Use the official score report and the appropriate equivalency table, rather than a percentage calculation.', 'tefResults') },
+      { question: 'Where can I check the test format before booking?', answer: p('Read FEI’s TCF Canada description and CCI’s TEF Canada description, then compare the four-skill formats in our Canada guide. Confirm the required variant and modules with your centre.', 'tcf', 'tefFormat') },
+    ],
+  },
+  {
     path: '/guides/delf-b2-writing',
     title: 'DELF B2 writing: the 250-word argumentative essay | Franco',
     description: 'DELF B2 writing explained from official FEI sources: 1 hour, 250 words minimum, five marking criteria out of 25, common mistakes and a worked sample.',
-    heading: 'DELF B2 writing: how to pass the 250-word argumentative essay',
+    heading: 'DELF B2 writing: how do you pass the 250-word argumentative essay?',
     region: 'France Éducation international · DELF tout public, junior and scolaire · sample in France French (fr-FR)',
     reviewed,
     answer: p('DELF B2 writing is a one-hour paper with one task: a personal, argued position of at least 250 words, such as a contribution to a debate, a formal letter or a critical article. It is marked out of 25; you need 50/100 across the four papers and at least 5/25 in each.', 'b2', 'b2Manual'),
+    facts: [
+      { label: 'Tasks', value: '1' }, { label: 'Time', value: '1 hour' },
+      { label: 'Minimum length', value: '250 words' }, { label: 'Marked out of', value: '25' },
+    ],
     practice: practice('Practise argued writing and B2 grammar with Franco’s free practice sessions, then come back to the checklist below.'),
     sections: [
       { id: 'task', question: 'What does the DELF B2 writing task ask you to do?', paragraphs: [
@@ -134,12 +294,16 @@ export const publicGuides: PublicGuide[] = [
   },
   {
     path: '/guides/tef-canada-speaking',
-    title: 'TEF Canada speaking: Section A and B tasks explained | Franco',
+    title: 'TEF Canada speaking: Sections A and B explained | Franco',
     description: 'TEF Canada speaking from official CCI and IRCC sources: 15 minutes, Section A and B tasks, scoring, the NCLC tables, common mistakes and a worked sample.',
-    heading: 'TEF Canada speaking: what Section A and Section B ask you to do',
+    heading: 'TEF Canada speaking: what do Section A and Section B ask you to do?',
     region: 'CCI Paris Île-de-France · Canada federal immigration, citizenship and Québec · sample in Canadian French (fr-CA)',
     reviewed,
     answer: p('TEF Canada speaking lasts 15 minutes, face to face with an examiner, in two role plays. Section A (5 minutes): phone about an everyday advertisement and ask about ten questions to get information. Section B (10 minutes): present an advertisement to a friend and argue to convince them. It is recorded and scored 0–699.', 'tef', 'tefSpeaking', 'tefTestDay', 'tefResults'),
+    facts: [
+      { label: 'Sections', value: '2 role plays' }, { label: 'Total time', value: '15 min' },
+      { label: 'Scored on', value: '0–699' }, { label: 'Format', value: 'Face to face' },
+    ],
     practice: practice('Build speaking confidence with Franco’s free practice — questions, opinions and everyday role-play vocabulary.'),
     sections: [
       { id: 'sections', question: 'What do you do in TEF Canada Section A and Section B?', paragraphs: [
@@ -232,10 +396,14 @@ export const publicGuides: PublicGuide[] = [
     path: '/guides/tcf-canada-listening',
     title: 'TCF Canada listening: 699 scale to CEFR and NCLC | Franco',
     description: 'TCF Canada listening from official sources: 39 questions in 35 minutes, the 100–699 score to CEFR bands, the IRCC NCLC table and a worked sample question.',
-    heading: 'TCF Canada listening: how the 699 scale maps to CEFR levels',
+    heading: 'TCF Canada listening: how does the 699 scale map to CEFR levels?',
     region: 'France Éducation international · Canada federal immigration and Québec · sample in Canadian French (fr-CA)',
     reviewed,
     answer: p('TCF Canada listening has 39 multiple-choice questions in 35 minutes, each recording played once, in order of increasing difficulty. Scores run from 100 to 699: 100–199 is A1, 200–299 A2, 300–399 B1, 400–499 B2, 500–599 C1 and 600–699 C2. Speaking and writing are marked out of 20 instead.', 'tcf', 'tcfManual'),
+    facts: [
+      { label: 'Questions', value: '39' }, { label: 'Time', value: '35 min' },
+      { label: 'Scored on', value: '100–699' }, { label: 'Each recording', value: 'Played once' },
+    ],
     practice: practice('Train your ear with Franco’s free listening and comprehension practice before you book.'),
     sections: [
       { id: 'format', question: 'What is the TCF Canada listening test format?', paragraphs: [

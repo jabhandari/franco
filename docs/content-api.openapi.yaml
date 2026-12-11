@@ -78,18 +78,130 @@ paths:
                   scoreDisclaimer: { type: string }
         '400': { description: Invalid examVariant }
         '401': { description: Authentication required }
+  /api/exam/sessions:
+    post:
+      summary: Create a private practice exam snapshot from published French content
+      security: [{ LearnerSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [level, variant]
+              properties:
+                level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+                variant: { type: string, enum: [france, quebec, mixed] }
+      responses:
+        '201': { description: Ready session with database-persisted content snapshot; no future tasks or grades returned }
+        '400': { description: Invalid level or variant, in French }
+        '401': { description: Authentication required, in French }
+        '409': { description: Complete reviewed French subject unavailable, in French }
+  /api/exam/sessions/{sessionId}:
+    get:
+      summary: Resume an owned exam with server deadline and current section tasks
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema: { type: string }
+          description: Session ID, or latest for the most recent unfinished attempt
+      responses:
+        '200':
+          description: Exam session, or null for latest when none exists. Includes serverNow/deadline in epoch milliseconds, status, sectionIndex, sections, current tasks and saved answers. No score.
+        '401': { description: Authentication required, in French }
+        '404': { description: Session missing or owned by someone else, in French }
+  /api/exam/sessions/{sessionId}/{action}:
+    post:
+      summary: Start or finish a section, check a between-section pause, save a response or authorize playback
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema: { type: string }
+        - in: path
+          name: action
+          required: true
+          schema: { type: string, enum: [start, finish, pause, answer, recording, playback, next-task] }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: >-
+                answer needs taskId and answer. recording needs every one of taskId, audio, mimeType, chunkId,
+                recordingId, sequence and capturedAt (any missing or invalid field is a 400). A recording is accepted
+                for the live oral task, or for that task during the 15 s after the oral section's deadline (its last
+                segment); otherwise 409.
+              properties:
+                taskId: { type: string, description: The current task (answer) or the oral task being recorded (recording) }
+                answer: { type: string, maxLength: 50000 }
+                audio: { type: string, maxLength: 1000000, pattern: '^[A-Za-z0-9+/]+={0,2}$', description: Base64 microphone segment; recording action only }
+                mimeType: { type: string, enum: ['audio/webm', 'audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'], description: Recording action only }
+                chunkId: { type: string, format: uuid, description: This segment's id; a repeat upload of the same chunkId is ignored. Recording action only }
+                recordingId: { type: string, format: uuid, description: One id per recorder start, shared by all of its segments. Recording action only }
+                sequence: { type: integer, minimum: 0, maximum: 100000, description: The segment's position within its recording, from 0. Recording action only }
+                capturedAt: { type: integer, minimum: 1, maximum: 9007199254740991, description: When the segment was captured, epoch milliseconds (client clock). Recording action only }
+      responses:
+        '200': { description: Updated owned session; paused only at section boundaries. Server clock continues offline. }
+        '400': { description: Invalid answer or recording payload (a recording missing any required field included), in French }
+        '401': { description: Authentication required, in French }
+        '404': { description: Session missing or owned by someone else, in French }
+        '405': { description: Unknown action or method, in French }
+        '409': { description: Late write, mid-section pause, exhausted playback allowance or invalid transition, in French }
+        '413': { description: Audio storage allowance exhausted, in French }
+        '503': { description: Unexpected server failure, in French }
+  /api/me/exam-reports:
+    get:
+      summary: Latest 100 practice report attempts owned by the signed-in learner
+      security: [{ LearnerSession: [] }]
+      responses:
+        '200':
+          description: Newest attempts first; no official score or certified level
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reports]
+                properties:
+                  reports:
+                    type: array
+                    items: { $ref: '#/components/schemas/PracticeExamReport' }
+        '401': { description: Authentication required }
+  /api/me/exam-reports/{sessionId}:
+    post:
+      summary: Build or refresh a practice report from an owned completed stored exam
+      description: No client grades or answers accepted. Does not invoke graders. One persisted history entry per attempt.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { name: sessionId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Persisted practice feedback, with explicit missing and uncertain grades
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PracticeExamReport' }
+        '401': { description: Authentication required }
+        '404': { description: Attempt absent or owned by another learner }
+        '409': { description: Exam not completed }
+        '503': { description: FRA-188 engine not deployed }
   /api/me/learn/progress:
     get:
-      summary: Read this learner's subtopic progress for one level
+      summary: Read this learner's subtopic progress for one level, or all levels
+      description: >-
+        FRA-252: level=all returns the rows of every level in one read (My
+        path's level rail). The response echoes the requested level.
       security: [{ LearnerSession: [] }]
       parameters:
         - in: query
           name: level
           required: true
-          schema: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+          schema: { type: string, enum: [A1, A2, B1, B2, C1, C2, all] }
       responses:
         '200':
-          description: Only the authenticated user's rows in the requested level
+          description: Only the authenticated user's rows in the requested level (or every level)
           content:
             application/json:
               schema:
@@ -99,18 +211,24 @@ paths:
                   level: { type: string }
                   subtopics:
                     type: array
-                    items:
-                      type: object
-                      required: [topic_id, subtopic_id, status, updated_at]
-                      properties:
-                        topic_id: { type: string }
-                        subtopic_id: { type: string }
-                        status: { type: string, enum: [in_progress, completed] }
-                        updated_at: { type: string, format: date-time }
+                    items: { $ref: '#/components/schemas/LearnProgressRow' }
         '400': { description: Missing or invalid level }
         '401': { description: Authentication required }
     post:
       summary: Save subtopic progress; completion cannot be downgraded
+      description: >-
+        FRA-247. A completion schedules the lesson's reviews from the pack's
+        review_due_policy (default 1, 3, 7, 14, 30 days). The first
+        completion is due after the first gap. A completion once the review
+        is due counts as that review and moves to the next gap; after the
+        last gap nothing more is scheduled. A completion before it is due is
+        practice and leaves the schedule alone. Completions recorded before
+        FRA-247 start their schedule at the next completion. "Due" means due
+        before the end of the learner's day in time_zone (UTC when omitted),
+        the same cutoff as GET /api/me/learn/reviews?due=today, so a review
+        listed today counts when it is completed today. The row is locked
+        while it updates, so a double submit counts once. Clients that send
+        only status keep working.
       security: [{ LearnerSession: [] }]
       requestBody:
         required: true
@@ -123,6 +241,10 @@ paths:
                 topic_id: { type: string }
                 subtopic_id: { type: string }
                 status: { type: string, enum: [in_progress, completed] }
+                step_scores:
+                  description: Replaces the stored scores; send every step so far. At most 12 steps.
+                  allOf: [{ $ref: '#/components/schemas/LessonStepScores' }]
+                time_zone: { type: string, description: 'IANA time zone for the end of the learner''s day; unknown names fall back to UTC' }
       responses:
         '200':
           description: Progress saved
@@ -130,11 +252,382 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [saved]
+                required: [saved, progress, reviewed, review_days, topic_progress]
                 properties:
                   saved: { type: boolean, const: true }
-        '400': { description: Unknown topic, mismatched subtopic or invalid status }
+                  progress: { $ref: '#/components/schemas/LearnProgressRow' }
+                  reviewed: { type: boolean, description: This completion counted as a due review }
+                  review_days: { type: array, items: { type: number }, description: 'The gaps in days, e.g. [1, 3, 7, 14, 30]' }
+                  topic_progress:
+                    type: object
+                    description: FRA-256. The topic's lessons this learner has completed, in lesson order, for the lesson results screen.
+                    required: [completed, total]
+                    properties:
+                      completed: { type: array, items: { type: string }, description: Completed subtopic ids }
+                      total: { type: integer, description: Lessons in the topic }
+        '400': { description: Unknown topic, mismatched subtopic, invalid status or invalid step_scores (the error names the step) }
         '401': { description: Authentication required }
+  /api/me/learn/reviews:
+    get:
+      summary: Lesson reviews due by the end of the learner's day, soonest first
+      description: FRA-247. Lesson reviews only; SM-2 item reviews are a separate queue.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { in: query, name: due, required: false, schema: { type: string, enum: [today], default: today } }
+        - { in: query, name: tz, required: false, description: 'IANA time zone for "today"; unknown names fall back to UTC', schema: { type: string } }
+      responses:
+        '200':
+          description: Due lesson reviews
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [due, time_zone, reviews]
+                properties:
+                  due: { type: string, enum: [today] }
+                  time_zone: { type: string }
+                  reviews:
+                    type: array
+                    items: { $ref: '#/components/schemas/DueLessonReview' }
+        '400': { description: due is not today }
+        '401': { description: Authentication required }
+  /api/me/checkpoints:
+    post:
+      summary: Start a level checkpoint
+      description: >-
+        FRA-257. 2 questions per topic (3 for topics of 4+ lessons), drawn from the level's published lesson packs:
+        one typed, the rest multiple choice. Topics already done and topics without a published pack aren't asked.
+        Answer keys stay on the server; choices come shuffled under opaque ids. Any checkpoint in progress is abandoned.
+      security: [{ LearnerSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [level], properties: { level: { type: string, enum: [A1, A2, B1, B2, C1, C2] } } }
+      responses:
+        '201':
+          description: The checkpoint, its topics and its questions
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CheckpointStart' }
+        '400': { description: Not a CEFR level }
+        '401': { description: Authentication required }
+        '409': { description: Nothing to check in this level (every topic done, or no published lessons), or a start already in flight }
+  /api/me/checkpoints/{checkpointId}/answer:
+    post:
+      summary: Answer one checkpoint question
+      description: FRA-257. Graded on the server. One answer per question; sending it again returns the first grade.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { in: path, name: checkpointId, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [item_id, response]
+              properties:
+                item_id: { type: string }
+                response: { type: string, maxLength: 500, description: A choice id for multiple choice, the typed answer otherwise }
+      responses:
+        '200':
+          description: The grade
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CheckpointAnswer' }
+        '400': { description: Not one of the choices shown, or an empty typed answer }
+        '401': { description: Authentication required }
+        '404': { description: No such checkpoint for this learner, or no such question }
+        '409': { description: The checkpoint is over }
+  /api/me/checkpoints/{checkpointId}/finish:
+    post:
+      summary: Finish a checkpoint
+      description: >-
+        FRA-257. Topics with every question right are mastered: their remaining lessons are marked completed with
+        source checkpoint and no review scheduled. Completed lessons are never changed. Unanswered questions count as
+        not right. Finishing again returns the same result.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { in: path, name: checkpointId, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: The outcome
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [checkpoint, result]
+                properties:
+                  checkpoint: { $ref: '#/components/schemas/Checkpoint' }
+                  result: { $ref: '#/components/schemas/CheckpointResult' }
+        '401': { description: Authentication required }
+        '404': { description: No such checkpoint for this learner }
+        '409': { description: The checkpoint was replaced by a newer one }
+  /api/me/exam/overview:
+    get:
+      summary: Everything the Exam prep hub shows, in one call
+      description: >-
+        FRA-274. Aggregates the learner's mock attempts (exam_sessions, FRA-188; every completed attempt is
+        in the history), their score reports where generated (exam_reports, FRA-192; an attempt without one
+        is listed with status pending) and the practice-grade NCLC estimate (FRA-269, same model as Today) for
+        one exam: the learner's exam goal, or ?exam=. Empty history returns empty lists, never an error.
+        NCLC is given only for a section scored on the exam's own scale; DELF/DALF report CEFR.
+        Blocks whose source failed (e.g. an undeployed table) are listed in `unavailable`.
+        Practice-grade, not official.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { name: exam, in: query, required: false, schema: { type: string, enum: [tcf_canada, tef_canada, delf_dalf] } }
+      responses:
+        '200':
+          description: The hub's data
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [exam, exam_label, exam_source, exams, level, target, next_mock, sections, estimates, history, history_total, guides, scoring_guide, disclaimer, unavailable]
+                properties:
+                  exam: { type: string, enum: [tcf_canada, tef_canada, delf_dalf] }
+                  exam_label: { type: string }
+                  exam_source: { type: string, enum: [query, profile, default] }
+                  exams:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        kind: { type: string }
+                        label: { type: string }
+                        selected: { type: boolean }
+                        goal: { type: boolean, description: The learner's saved exam goal }
+                  level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+                  target:
+                    nullable: true
+                    type: object
+                    properties:
+                      score: { type: integer }
+                      scale: { type: string, enum: [nclc, cefr] }
+                  next_mock:
+                    type: object
+                    properties:
+                      status: { type: string, enum: [in_progress, ready, unavailable], description: ready only when a whole paper at the level passes the mock engine's own checks (createExam's gate) in at least one variant }
+                      reason: { type: string, enum: [no_paper_for_level, no_papers_for_exam] }
+                      session_id: { type: string, nullable: true }
+                      level: { type: string }
+                      section: { type: string, nullable: true }
+                      section_label: { type: string, nullable: true }
+                      started_at: { type: string, format: date-time, nullable: true }
+                      minutes: { type: integer, description: Total minutes of a full mock (ready only) }
+                      link: { type: string, nullable: true }
+                  sections:
+                    type: array
+                    description: Listening, reading, writing, speaking, in exam order
+                    items:
+                      type: object
+                      properties:
+                        skill: { type: string, enum: [ecouter, lire, ecrire, parler] }
+                        key: { type: string, enum: [CO, CE, PE, PO] }
+                        label: { type: string }
+                        format: { type: string }
+                        minutes: { type: integer }
+                        estimate:
+                          nullable: true
+                          type: object
+                          properties:
+                            low: { oneOf: [{ type: integer }, { type: string, const: below_4 }], nullable: true }
+                            high: { oneOf: [{ type: integer }, { type: string, const: below_4 }], nullable: true }
+                            point: { oneOf: [{ type: integer }, { type: string, const: below_4 }] }
+                            confidence: { type: string, enum: [low, fair] }
+                            attempts: { type: integer }
+                        last_attempt: { $ref: '#/components/schemas/ExamOverviewAttempt' }
+                        drill_link: { type: string }
+                  estimates:
+                    nullable: true
+                    type: object
+                    description: Null for DELF/DALF
+                    properties:
+                      basis: { type: string, const: tcf_canada }
+                      source: { type: object }
+                      window_days: { type: integer }
+                  history:
+                    type: array
+                    description: Newest first, one row per attempted section, at most 20
+                    items: { $ref: '#/components/schemas/ExamOverviewAttempt' }
+                  history_total: { type: integer }
+                  guides:
+                    type: array
+                    items: { type: object, properties: { title: { type: string }, href: { type: string } } }
+                  scoring_guide: { type: string }
+                  disclaimer: { type: string }
+                  unavailable: { type: array, items: { type: string, enum: [profile, history, next_mock, estimates] } }
+        '400': { description: Unknown exam }
+        '401': { description: Authentication required }
+  /api/me/today:
+    get:
+      summary: Everything the Today page shows, in one call
+      description: >-
+        FRA-251. Composes the streak, minutes today, a plan, the lesson to continue, words of the day,
+        the next story, a speaking prompt, due reviews, the weakest skill and, in exam mode, the exam block.
+        Every block degrades to null; blocks whose source failed are listed in `unavailable`.
+        Fetching it freezes today's words of the day, as GET /api/me/words/today does.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { in: query, name: tz, required: false, description: 'IANA time zone for "today"; unknown names fall back to UTC', schema: { type: string } }
+      responses:
+        '200':
+          description: The Today page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TodayResponse' }
+        '401': { description: Authentication required }
+  /api/me/mistakes:
+    get:
+      summary: The learner's mistakes that are due again
+      description: >-
+        FRA-51. Due items (learner_item_state.due_at has passed) the learner has answered wrong at any point: an
+        SM-2 lapse, or a first-try miss, which SM-2 does not count as a lapse. A right answer since does not
+        remove it — it comes back when due again, at a longer gap. Same eligibility as the session queue
+        (published, in the learner's accent). Counts by skill and topic cover every due mistake; `skill` narrows
+        only the items. Each item is an entry shaped as the session's are, so answering it through
+        POST /api/me/attempts updates its schedule as any review does. Items are ordered by due time.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { in: query, name: skill, required: false, schema: { type: string, enum: [ecouter, lire, ecrire, parler] } }
+        - { in: query, name: limit, required: false, description: Items to return; 0 returns the counts alone, schema: { type: integer, minimum: 0, maximum: 100, default: 100 } }
+      responses:
+        '200':
+          description: The mistake review deck
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MistakesResponse' }
+        '400': { description: Unknown skill, or limit outside 0–100 }
+        '401': { description: Authentication required }
+  /api/me/progress/summary:
+    get:
+      summary: The Progress page's numbers for a range
+      description: >-
+        FRA-258. Counted in SQL for the range, so totals hold for any number of attempts.
+        Range-bound: answers, first-try accuracy, skills, weak concepts and the heatmap (at most 12 weeks).
+        Snapshots, the same in every range: level and topics mastered, streak, reviews due and items learned.
+        Skills map item types as Today and Practice do. Weak concepts merge practice answers on items tagged
+        with the concept and lesson step scores saved in the range; a concept needs 5 answers and under 80 % right.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { in: query, name: range, required: false, schema: { type: string, enum: [7d, 12w, all], default: 7d } }
+        - { in: query, name: tz, required: false, description: 'IANA time zone for local days; unknown names fall back to UTC', schema: { type: string } }
+      responses:
+        '200':
+          description: Progress for the range
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProgressSummary' }
+        '400': { description: range is not 7d, 12w or all }
+        '401': { description: Authentication required }
+  /api/me/password:
+    post:
+      summary: Change the password while signed in
+      description: >-
+        FRA-259. Verifies the current password (constant time), stores the new one with a fresh salt,
+        signs out every other session of the account (this one stays) and voids unused reset links.
+        Limited to 5 attempts an hour per account and IP; wrong passwords count.
+      security: [{ LearnerSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [current_password, new_password]
+              properties:
+                current_password: { type: string, minLength: 1 }
+                new_password: { type: string, minLength: 8 }
+      responses:
+        '200':
+          description: Changed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, signed_out_sessions]
+                properties:
+                  message: { type: string }
+                  signed_out_sessions: { type: integer, minimum: 0, description: Other sessions signed out }
+        '400': { description: 'code invalid_password: current password missing or new password under 8 characters' }
+        '401': { description: 'No session, or code wrong_password: the current password is wrong (the session stays signed in)' }
+        '409': { description: 'code no_password: a Google-created account, which has no password (Google and password accounts are separate)' }
+        '429': { description: Too many attempts }
+  /api/me/notebook:
+    get:
+      summary: The learner's notebook
+      description: FRA-263. Phrases saved from the language tools, newest first. Synced across devices.
+      security: [{ LearnerSession: [] }]
+      responses:
+        '200':
+          description: Entries
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entries]
+                properties:
+                  entries: { type: array, items: { $ref: '#/components/schemas/NotebookEntry' } }
+        '401': { description: No session }
+    post:
+      summary: Save notebook entries
+      description: >-
+        FRA-263. Upserts each entry on (learner, lower(text), source): saving a phrase again, in any letter case,
+        updates it instead of adding a row, so importing the same entries twice adds nothing. A live save omits
+        saved_at and is stamped now. An import sends saved_at (a future time is clamped to now); a stored row only
+        changes when the incoming entry is at least as recent, so an old copy never overwrites a newer save.
+        Returns the stored row for each entry, in request order.
+      security: [{ LearnerSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [entries]
+              properties:
+                entries:
+                  type: array
+                  minItems: 1
+                  maxItems: 500
+                  items:
+                    type: object
+                    required: [text, translation, source, target]
+                    properties:
+                      text: { type: string, minLength: 1, maxLength: 240 }
+                      translation: { type: string, minLength: 1, maxLength: 1200 }
+                      source: { type: string, enum: [fr, en] }
+                      target: { type: string, enum: [fr, en], description: The other language }
+                      saved_at: { type: string, format: date-time, description: Imports only }
+      responses:
+        '200':
+          description: Stored rows
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entries]
+                properties:
+                  entries: { type: array, items: { $ref: '#/components/schemas/NotebookEntry' } }
+        '400': { description: 'code invalid_notebook_entry: a missing or too long field, languages not fr and en, a bad saved_at, or not 1 to 500 entries' }
+        '401': { description: No session }
+  /api/me/notebook/{id}:
+    delete:
+      summary: Remove a notebook entry
+      description: FRA-263. Removes one of the learner's own entries. Another learner's entry reads as missing.
+      security: [{ LearnerSession: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Removed
+          content:
+            application/json:
+              schema: { type: object, required: [deleted], properties: { deleted: { type: string } } }
+        '401': { description: No session }
+        '404': { description: No such entry for this learner }
   /api/content/v1/curriculum/review:
     get:
       description: Internal curriculum review queue with full lesson bodies and per-item provenance. Requires a content API key with content:review scope.
@@ -178,7 +671,7 @@ paths:
         '422': { description: Invalid request or target outside review }
   /api/content/v1/review/ai-verdict:
     post:
-description: Requires content:ai-review; content:review alone is insufficient. Identity is derived from the key. Stores a versioned AI check without publishing. Rejects known matching creators; lesson/drill creators are unknown in v1. Fixers are excluded for all three kinds (409); creator rules remain unchanged. Clears the claim on success.
+      description: Requires content:ai-review; content:review alone is insufficient. Identity is derived from the key. Stores a versioned AI check without publishing. Rejects known matching creators; lesson/drill creators are unknown in v1. Fixers are excluded for all three kinds (409); creator rules remain unchanged. Clears the claim on success.
       security: [{ ContentApiKey: [] }]
       requestBody:
         required: true
@@ -365,7 +858,7 @@ description: Requires content:ai-review; content:review alone is insufficient. I
   /api/content/v1/review/delete:
     post:
       summary: Permanently delete a content item and all review history
-      description: Human-only content:review scope; content:ai-review alone is rejected. The only supported way to remove an item with all history. One transaction under pg_advisory_xact_lock(194, 3) checks existence, refuses learner attempts, deletes the reference delete set, and verifies all counts before committing. Other FK dependencies are never deleted: a NO ACTION FK rolls the transaction back, and an ON DELETE SET NULL FK detaches its rows.
+      description: "Human-only content:review scope; content:ai-review alone is rejected. The only supported way to remove an item with all history. One transaction under pg_advisory_xact_lock(194, 3) checks existence, refuses learner attempts, deletes the reference delete set, and verifies all counts before committing. Other FK dependencies are never deleted: a NO ACTION FK rolls the transaction back, and an ON DELETE SET NULL FK detaches its rows."
       security: [{ ContentApiKey: [] }]
       requestBody:
         required: true
@@ -806,6 +1299,49 @@ description: Requires content:ai-review; content:review alone is insufficient. I
       responses:
         '200': { description: Abandoned run }
 
+  /api/content/v1/curriculum/exam-tags/review:
+    get:
+      description: FRA-248 exam relevance tag review queue. Each topic's filed tags (from npm run import:exam-tags), the rationale, the review state and the tags learners see now. Includes the tag vocabulary. Requires a content API key with content:review scope.
+      security: [{ ContentApiKey: [] }]
+      parameters:
+        - { in: query, name: status, schema: { type: string, enum: [pending_review, published, revision_needed] } }
+      responses:
+        '200':
+          description: The vocabulary and the topics, in topic order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExamTagQueue' }
+        '400': { description: Unknown status }
+        '401': { description: Missing or insufficiently scoped key }
+  /api/content/v1/curriculum/exam-tags/{topic_id}/review:
+    post:
+      description: Publish or return one topic's pending exam tags. Publishing makes them the topic's metadata.exam_tags in GET /api/content/v1/concepts; until then the last published version stays live. Every action is logged with the tags it judged.
+      security: [{ ContentApiKey: [] }]
+      parameters:
+        - { in: path, name: topic_id, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, version, reviewer, note]
+              properties:
+                action: { type: string, enum: [publish, return] }
+                version: { type: integer, minimum: 1, description: The filed version under review }
+                reviewer: { type: string, minLength: 1 }
+                note: { type: string, minLength: 1, maxLength: 2000, description: Why the tags fit, or what to change }
+      responses:
+        '200':
+          description: The topic's tags after the review
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExamTagReviewResult' }
+        '400': { description: Missing or invalid action, version, reviewer or note }
+        '401': { description: Missing or insufficiently scoped key }
+        '404': { description: No exam tags filed for the topic }
+        '409': { description: Stale version, or the tags are not pending review }
+        '422': { description: The filed tags are outside the vocabulary }
   /api/content/v1/curriculum/{topic_id}/review:
     post:
       description: Complete the next editorial stage. Approvals bind to exact content hash and version; publication validates all lesson sections and licensing. Revision invalidates earlier approvals.
@@ -847,6 +1383,56 @@ description: Requires content:ai-review; content:review alone is insufficient. I
         '200': { description: Scenario, message and suggestions with hint sentence/pointer; sentence is null for concepts without authored examples }
         '400': { description: Invalid pick }
         '401': { description: Missing or expired session }
+  /api/me/conversation/turn:
+    post:
+      security: [{ LearnerSession: [] }]
+      description: >-
+        FRA-287. The speaking partner's reply to one learner turn. The server rebuilds the scenario, partner and level
+        from `pick` and the learner's profile; the client's history is context only. A Groq chat model (primary, then
+        backup) answers in French at the learner's level, in two short sentences ending with a question. Capped per
+        learner per UTC day (`CONVERSATION_DAILY_TURNS`, default 40); failed replies don't count.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pick, text]
+              properties:
+                pick: { type: integer, minimum: 0, description: The scenario pick the page is showing }
+                text: { type: string, minLength: 1, maxLength: 2000, description: The learner's turn (transcript or typed) }
+                history:
+                  type: array
+                  description: The thread so far, oldest first. Context only - the last CONVERSATION_HISTORY_TURNS entries are read, a line over 2000 characters is cut to fit, and the oldest are dropped to stay within CONVERSATION_HISTORY_CHARS.
+                  items:
+                    type: object
+                    required: [role, text]
+                    properties:
+                      role: { type: string, enum: [partner, you] }
+                      text: { type: string, minLength: 1, description: Lines over 2000 characters are cut to 2000 }
+      responses:
+        '200':
+          description: The partner's reply
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reply, note, goals_used, turns_left, model]
+                properties:
+                  reply: { type: string, maxLength: 400 }
+                  note:
+                    type: [object, 'null']
+                    description: A natural rewrite of the learner's turn when it had a clear mistake
+                    properties:
+                      better: { type: string }
+                      why: { type: string }
+                  goals_used: { type: array, items: { type: string }, description: Ids of the scenario's targets the turn used }
+                  turns_left: { type: integer, minimum: 0 }
+                  model: { type: string }
+        '400': { description: 'Invalid pick, empty or too-long turn, or unreadable history (code conversation_invalid_input)' }
+        '401': { description: Missing or expired session }
+        '429': { description: 'Daily reply cap reached (code conversation_daily_limit)' }
+        '503': { description: 'No provider key, or every model failed or timed out (codes conversation_unavailable, conversation_provider_unavailable)' }
 
   /api/auth/signup:
     post:
@@ -1038,33 +1624,49 @@ description: Requires content:ai-review; content:review alone is insufficient. I
         answered items, including incorrect answers; exercises_correct counts
         distinct items with at least one correct attempt. Retries cannot
         inflate completion. Inventory includes published current-revision
-        content; pending/rejected content is excluded.
+        content; pending/rejected content is excluded. profile carries the
+        LearnerGoals fields (FRA-246); exam_date is YYYY-MM-DD.
       responses:
         '200': { description: Learner snapshot; empty inventories have zero counts and percent }
         '401': { description: Missing or expired learner session }
   /api/me/profile:
     post:
       security: [{ LearnerSession: [] }]
-      description: Updates names and optional saved French variant. Omission preserves the existing preference.
+      description: >-
+        Partial update of names, saved French variant and learner goals
+        (FRA-246). Every field is optional and omission keeps the stored
+        value; names travel as a pair; null clears a goal field. Changing
+        learning_goal clears goal_detail and, away from exam, the exam
+        fields, unless the same request sets them. Changing goal_detail
+        clears target_score unless it is sent too. onboarding_completed
+        stamps onboarding_completed_at once; later calls keep the first time.
+        placement_skipped ("I'm a complete beginner", FRA-250) sets
+        current_level A1 and placement_status skipped, unless the placement
+        quiz is already complete, in which case it changes nothing.
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              required: [first_name, last_name]
-              properties:
-                first_name: { type: string, minLength: 1 }
-                last_name: { type: string, minLength: 1 }
-                dialect_variant: { type: string, enum: [france, quebec, both] }
+              allOf:
+                - $ref: '#/components/schemas/LearnerGoals'
+                - type: object
+                  minProperties: 1
+                  properties:
+                    first_name: { type: string, minLength: 1 }
+                    last_name: { type: string, minLength: 1 }
+                    dialect_variant: { type: string, enum: [france, quebec, both] }
+                    onboarding_completed: { type: boolean, enum: [true] }
+                    placement_skipped: { type: boolean, enum: [true] }
       responses:
-        '200': { description: Updated public user payload }
-        '400': { description: Invalid names or dialect variant }
+        '200': { description: 'Updated public user payload and the profile row ({ user, profile })' }
+        '400': { description: 'Invalid value, a goal_detail that does not fit learning_goal, exam fields without the exam goal, a target_score off the exam scale, or nothing to update. The error names the field.' }
         '401': { description: Missing or expired learner session }
   /api/me/progress:
     get:
+      deprecated: true
       security: [{ LearnerSession: [] }]
-      description: Concept mastery, item states, recent attempts and variant_exposure (counts of attempts per dialect tag; multi-tagged attempts count toward each tag).
+      description: Deprecated by FRA-258 (use /api/me/progress/summary; responses carry `Deprecation true`, removed in M5 by FRA-282). Concept mastery, item states, recent attempts and variant_exposure (counts of attempts per dialect tag; multi-tagged attempts count toward each tag).
       responses:
         '200': { description: Progress snapshot; mastery remains concept-based }
         '401': { description: Missing or expired learner session }
@@ -1144,6 +1746,484 @@ components:
     BatchId: { name: id, in: path, required: true, schema: { type: string } }
     RaceCode: { name: code, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9]{8}$' } }
   schemas:
+    ExamOverviewAttempt:
+      type: object
+      nullable: true
+      properties:
+        session_id: { type: string }
+        date: { type: string, format: date-time, description: When the mock was completed (history is ordered by it, newest first), never when its report was generated }
+        level: { type: string, nullable: true }
+        section: { type: string, enum: [CO, CE, PE, PO] }
+        skill: { type: string }
+        label: { type: string }
+        status: { type: string, enum: [graded, partial, ungraded, pending], description: pending — the attempt is complete but its report has not been generated yet; review_link generates it }
+        score: { type: number, nullable: true }
+        max: { type: number, nullable: true }
+        estimated_nclc: { oneOf: [{ type: integer }, { type: string, const: below_4 }], nullable: true }
+        review_link: { type: string }
+    NotebookEntry:
+      type: object
+      description: A saved phrase (FRA-263).
+      required: [id, text, translation, source, target, saved_at]
+      properties:
+        id: { type: string }
+        text: { type: string }
+        translation: { type: string }
+        source: { type: string, enum: [fr, en] }
+        target: { type: string, enum: [fr, en] }
+        saved_at: { type: string, format: date-time }
+    ExamTag:
+      type: string
+      description: An exam task a topic serves (shared/exam-tags.js).
+      enum: [tcf_listening, tcf_reading, tcf_writing_t1, tcf_writing_t2, tcf_writing_t3, tcf_speaking_t1, tcf_speaking_t2, tcf_speaking_t3, tef_listening, tef_reading, tef_writing_a, tef_writing_b, tef_speaking_a, tef_speaking_b, delf_listening, delf_reading, delf_writing, delf_speaking]
+    ExamTagTopic:
+      type: object
+      required: [topic_id, title, level, version, review_status, exam_tags, rationale, published_exam_tags, published_version, updated_at]
+      properties:
+        topic_id: { type: string }
+        title: { type: string }
+        level: { type: string }
+        version: { type: integer }
+        review_status: { type: string, enum: [pending_review, published, revision_needed] }
+        exam_tags: { type: array, items: { $ref: '#/components/schemas/ExamTag' }, description: The filed version; may be empty }
+        rationale: { type: string }
+        published_exam_tags: { type: array, nullable: true, items: { $ref: '#/components/schemas/ExamTag' } }
+        published_version: { type: integer, nullable: true }
+        updated_at: { type: string, format: date-time }
+    ExamTagQueue:
+      type: object
+      required: [vocabulary, topics]
+      properties:
+        vocabulary: { type: object, additionalProperties: { type: string }, description: Tag to the exam task it names }
+        topics: { type: array, items: { $ref: '#/components/schemas/ExamTagTopic' } }
+    ExamTagReviewResult:
+      type: object
+      required: [topic_id, version, review_status, exam_tags, published_exam_tags, published_version]
+      properties:
+        topic_id: { type: string }
+        version: { type: integer }
+        review_status: { type: string, enum: [pending_review, published, revision_needed] }
+        exam_tags: { type: array, items: { $ref: '#/components/schemas/ExamTag' } }
+        published_exam_tags: { type: array, nullable: true, items: { $ref: '#/components/schemas/ExamTag' } }
+        published_version: { type: integer, nullable: true }
+    Checkpoint:
+      type: object
+      required: [id, level, status, started_at, finished_at, minutes, total, answered]
+      properties:
+        id: { type: string }
+        level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        status: { type: string, enum: [active, finished, abandoned] }
+        started_at: { type: string, format: date-time }
+        finished_at: { type: [string, 'null'], format: date-time }
+        minutes: { type: integer, description: The expected length, in minutes }
+        total: { type: integer }
+        answered: { type: integer }
+    CheckpointStart:
+      type: object
+      required: [checkpoint, topics, items]
+      properties:
+        checkpoint: { $ref: '#/components/schemas/Checkpoint' }
+        topics:
+          type: array
+          description: Every topic of the level, in path order
+          items:
+            type: object
+            required: [topic_id, title, state, questions]
+            properties:
+              topic_id: { type: string }
+              title: { type: string }
+              state: { type: string, enum: [checking, already_done, not_checked] }
+              questions: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, topic_id, kind, prompt]
+            properties:
+              id: { type: string }
+              topic_id: { type: string }
+              kind: { type: string, enum: [choice, typed] }
+              prompt: { type: string }
+              choices:
+                type: array
+                description: Multiple choice only, shuffled, with opaque ids
+                items: { type: object, required: [id, text], properties: { id: { type: string }, text: { type: string } } }
+    CheckpointAnswer:
+      type: object
+      required: [item_id, correct, accents_missed, answer, rule, answered, total]
+      properties:
+        item_id: { type: string }
+        correct: { type: boolean }
+        accents_missed: { type: [string, 'null'], description: The right spelling when only accents were off (still correct) }
+        answer: { type: string, description: The right answer }
+        rule: { type: string }
+        answered: { type: integer }
+        total: { type: integer }
+    CheckpointResult:
+      type: object
+      required: [level, asked, right, skipped, topics_done, topics_total, minutes, topics, next]
+      properties:
+        level: { type: string }
+        asked: { type: integer }
+        right: { type: integer }
+        skipped: { type: integer, description: Topics mastered in this checkpoint }
+        topics_done: { type: integer, description: Mastered now or done before }
+        topics_total: { type: integer }
+        minutes: { type: integer }
+        topics:
+          type: array
+          items:
+            type: object
+            required: [topic_id, title, state, asked, right]
+            properties:
+              topic_id: { type: string }
+              title: { type: string }
+              state: { type: string, enum: [skipped, not_yet, already_done, not_checked] }
+              asked: { type: integer }
+              right: { type: integer }
+        next:
+          description: The level's next playable lesson, or null when none is left
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [level, topic_id, topic_title, subtopic_id, title]
+              properties:
+                level: { type: string }
+                topic_id: { type: string }
+                topic_title: { type: string }
+                subtopic_id: { type: string }
+                title: { type: string }
+    DueLessonReview:
+      type: object
+      required: [topic_id, subtopic_id, level, topic_title, title, due_at, review_number, reviews_total]
+      properties:
+        topic_id: { type: string }
+        subtopic_id: { type: string }
+        level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        topic_title: { type: string }
+        title: { type: string, description: Subtopic title }
+        due_at: { type: string, format: date-time }
+        review_number: { type: integer, minimum: 1, description: 'This review, 1-based ("Review 2 of 5")' }
+        reviews_total: { type: integer, minimum: 1 }
+    TodayStep:
+      type: object
+      required: [kind, title, minutes, link]
+      properties:
+        kind: { type: string, enum: [drill, lesson, review, words, story, speak] }
+        title: { type: string }
+        minutes: { type: integer, minimum: 1 }
+        link: { type: string, description: 'App path, e.g. /app/practice?skill=lire' }
+    ProgressSummary:
+      type: object
+      required: [range, since, today, time_zone, level, topics_mastered, topics_total, streak, answers, first_tries, first_try_correct, first_try_accuracy, reviews_due, items_learned, heatmap, skills, weak_concepts]
+      properties:
+        range: { type: string, enum: [7d, 12w, all] }
+        since: { type: [string, 'null'], format: date, description: First local day in the range; null for all time }
+        today: { type: string, format: date }
+        time_zone: { type: string }
+        level: { type: string, enum: [A1, A2, B1, B2, C1, C2], description: From learner_profiles.current_level; A1 when unset }
+        topics_mastered: { type: integer, description: Curriculum topics at the level with every lesson completed }
+        topics_total: { type: integer }
+        streak:
+          type: object
+          required: [current, best, studied_today]
+          properties:
+            current: { type: integer }
+            best: { type: integer }
+            studied_today: { type: boolean }
+        answers: { type: integer, description: learning_attempts in the range }
+        first_tries: { type: integer, description: Attempts in the range with attempt_number 1 }
+        first_try_correct: { type: integer }
+        first_try_accuracy: { type: [number, 'null'], description: Rounded to 0.01; null without first tries }
+        reviews_due:
+          type: object
+          required: [total, items, lessons]
+          properties:
+            total: { type: integer }
+            items: { type: integer, description: SM-2 items due now (published only) }
+            lessons: { type: integer, description: Lesson reviews due by the end of the local day }
+        items_learned: { type: integer, description: SM-2 items with at least one successful repetition (published only) }
+        heatmap:
+          type: array
+          description: One entry per local day, oldest first, ending today; the range or the last 12 weeks, whichever is shorter
+          items:
+            type: object
+            required: [date, attempts]
+            properties:
+              date: { type: string, format: date }
+              attempts: { type: integer }
+        skills:
+          type: array
+          description: Listening, reading, writing, speaking, in exam section order
+          items:
+            type: object
+            required: [skill, label, answered, correct, accuracy]
+            properties:
+              skill: { type: string, enum: [ecouter, lire, ecrire, parler] }
+              label: { type: string }
+              answered: { type: integer, description: First tries in the range }
+              correct: { type: integer }
+              accuracy: { type: [number, 'null'] }
+        weak_concepts:
+          type: array
+          maxItems: 5
+          description: Lowest share right first; ties go to the concept with more answers
+          items:
+            type: object
+            required: [slug, title, level, right, total, accuracy, link]
+            properties:
+              slug: { type: string }
+              title: { type: string }
+              level: { type: [string, 'null'] }
+              right: { type: integer }
+              total: { type: integer }
+              accuracy: { type: number }
+              link: { type: [string, 'null'], description: The My path topic for curriculum topics; null otherwise }
+    MistakesResponse:
+      type: object
+      required: [total, skills, topics, items]
+      properties:
+        total: { type: integer, minimum: 0, description: Every due mistake }
+        skills:
+          type: array
+          description: One row per exam skill, in exam order; an item counts toward the first skill its type trains
+          items:
+            type: object
+            required: [skill, count]
+            properties:
+              skill: { type: string, enum: [ecouter, lire, ecrire, parler] }
+              count: { type: integer, minimum: 0 }
+        topics:
+          type: array
+          description: Due mistakes by the item's primary concept, most first; null for items without one
+          items:
+            type: object
+            required: [slug, title, level, count]
+            properties:
+              slug: { type: [string, 'null'] }
+              title: { type: [string, 'null'] }
+              level: { type: [string, 'null'] }
+              count: { type: integer, minimum: 1 }
+        items:
+          type: array
+          items:
+            type: object
+            required: [entry, skill, topic, missed_at, missed_answer, last_result, due_at]
+            properties:
+              entry: { type: object, description: 'The content item as the session plan shapes it (queue_kind: review)' }
+              skill: { type: [string, 'null'], enum: [ecouter, lire, ecrire, parler, null] }
+              topic:
+                type: [object, 'null']
+                required: [slug, title, level]
+                properties:
+                  slug: { type: string }
+                  title: { type: string }
+                  level: { type: [string, 'null'] }
+              missed_at: { type: [string, 'null'], format: date-time, description: The latest wrong answer }
+              missed_answer: { type: [string, 'null'], description: 'That answer as text: the chosen option, the built sentence or what was typed' }
+              last_result: { type: [string, 'null'], enum: [correct, incorrect, null] }
+              due_at: { type: string, format: date-time }
+    TodayResponse:
+      type: object
+      required: [mode, level, greeting, streak, minutes, plan, more, continue, words, story, speak, reviews, weakest_skill, exam, unavailable]
+      properties:
+        mode: { type: string, enum: [exam, everyday], description: From learner_profiles.learning_goal; everyday when unset }
+        level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        greeting:
+          type: object
+          required: [first_name, local_date, time_zone, part_of_day]
+          properties:
+            first_name: { type: [string, 'null'] }
+            local_date: { type: string, format: date }
+            time_zone: { type: string }
+            part_of_day: { type: string, enum: [morning, afternoon, evening] }
+        streak:
+          type: [object, 'null']
+          required: [current, best, studied_today]
+          properties:
+            current: { type: integer }
+            best: { type: integer }
+            studied_today: { type: boolean }
+        minutes:
+          type: [object, 'null']
+          description: done counts practice attempts' duration_ms (10 minutes at most each); word answers have no duration and are reported, not counted.
+          required: [done, goal, goal_source, sources]
+          properties:
+            done: { type: integer }
+            goal: { type: integer }
+            goal_source: { type: string, enum: [profile, default] }
+            sources:
+              type: object
+              properties:
+                practice: { type: object, properties: { counted: { const: true }, attempts: { type: integer }, minutes: { type: integer } } }
+                words_of_day: { type: object, properties: { counted: { const: false }, answers: { type: integer } } }
+        plan:
+          type: array
+          description: Exam mode, three steps (weakest-skill drill, a path lesson, reviews); everyday mode, steps that fit the daily goal.
+          items: { $ref: '#/components/schemas/TodayStep' }
+        more:
+          type: array
+          description: '"Got more time?": steps that did not make the plan.'
+          items: { $ref: '#/components/schemas/TodayStep' }
+        continue:
+          type: [object, 'null']
+          required: [state, topic_id, subtopic_id, level, topic_title, title, position, remaining_minutes, phrase, link]
+          properties:
+            state: { type: string, enum: [in_progress, next] }
+            topic_id: { type: string }
+            subtopic_id: { type: string }
+            level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+            topic_title: { type: string }
+            title: { type: string }
+            position: { type: object, properties: { index: { type: integer, minimum: 1 }, total: { type: integer } } }
+            remaining_minutes: { type: integer, minimum: 1, description: About a minute per lesson step not done }
+            phrase:
+              type: [object, 'null']
+              properties: { french: { type: string }, english: { type: [string, 'null'] } }
+            link: { type: string }
+        words:
+          type: [object, 'null']
+          properties:
+            date: { type: string, format: date }
+            level: { type: string }
+            words:
+              type: array
+              items:
+                type: object
+                properties: { id: { type: string }, word: { type: string }, gloss: { type: string }, part_of_speech: { type: string }, example_fr: { type: string }, example_en: { type: string } }
+            answered_count: { type: integer }
+            total_questions: { type: integer }
+            completed: { type: boolean }
+            link: { type: string }
+        story:
+          type: [object, 'null']
+          description: The next unread story at the learner's level.
+          properties: { id: { type: string }, title: { type: string }, title_en: { type: string }, level: { type: string }, answered: { type: integer }, link: { type: string } }
+        speak:
+          type: [object, 'null']
+          properties:
+            prompt: { type: string }
+            personalized: { type: boolean }
+            target:
+              type: [object, 'null']
+              properties: { title: { type: string }, sentence: { type: [string, 'null'] }, pointer: { type: string } }
+            link: { type: string }
+        reviews:
+          type: [object, 'null']
+          description: due = SM-2 items due now + lesson reviews due by the end of the local day.
+          properties:
+            due: { type: integer }
+            items: { type: integer }
+            lessons: { type: integer }
+            next_lesson: { oneOf: [{ $ref: '#/components/schemas/DueLessonReview' }, { type: 'null' }] }
+            link: { type: string, description: "/app/session when SM-2 items are due (or nothing is); otherwise the path link of next_lesson." }
+        weakest_skill:
+          type: [object, 'null']
+          description: Lowest first-try accuracy over 30 days among skills with at least 8 first tries.
+          properties:
+            skill: { type: string, enum: [ecouter, lire, ecrire, parler] }
+            label: { type: string }
+            accuracy: { type: number, minimum: 0, maximum: 1 }
+            attempts: { type: integer }
+        exam:
+          type: [object, 'null']
+          description: Exam mode only.
+          properties:
+            kind: { type: [string, 'null'], enum: [tcf_canada, tef_canada, delf_dalf, null] }
+            date: { type: [string, 'null'], format: date }
+            days_left: { type: [integer, 'null'], description: Null with no date or once it has passed }
+            passed: { type: boolean }
+            window: { type: [string, 'null'], enum: [lt_1m, 1_3m, 3_6m, none, null] }
+            target_score: { type: [integer, 'null'] }
+            target_scale: { type: [string, 'null'], enum: [nclc, cefr, null] }
+            estimates:
+              type: [object, 'null']
+              description: |
+                FRA-269. Practice-grade NCLC estimate per skill, for TCF Canada and TEF Canada goals only; null for
+                DELF/DALF, or when the first-try levels could not load. Practice-grade, not official: derived from the
+                learner's graded first tries by item CEFR level (last window_days days; completions with no score, such
+                as speaking prompts and free text, don't count), mapped to a TCF Canada score on FEI's CEFR bands and
+                then to NCLC with IRCC's TCF Canada equivalency chart, whatever the exam goal. Levels below the lowest
+                practised one count as passed when the learner shows some command of it.
+                (IRCC's TEF Express Entry chart is "tests taken before September 30, 2019"; the /699 TEF charts are not used.)
+              required: [basis, source, window_days, skills]
+              properties:
+                basis: { const: tcf_canada }
+                source:
+                  type: object
+                  required: [label, url, checked]
+                  properties:
+                    label: { type: string }
+                    url: { type: string, format: uri }
+                    checked: { type: string, format: date, description: Date the IRCC tables were last checked at the source }
+                window_days: { type: integer }
+                skills:
+                  type: array
+                  description: One per skill, in exam section order (listening, reading, writing, speaking)
+                  items:
+                    type: object
+                    required: [skill, label, low, high, point, confidence, attempts]
+                    properties:
+                      skill: { type: string, enum: [ecouter, lire, ecrire, parler] }
+                      label: { type: string }
+                      low: { type: [integer, string, 'null'], enum: [4, 5, 6, 7, 8, 9, 10, below_4, null], description: Bottom of the range; null until a CEFR level has 3 graded first tries, or when the lowest practised level is above A1 and shows no command }
+                      high: { type: [integer, string, 'null'], enum: [4, 5, 6, 7, 8, 9, 10, below_4, null] }
+                      point: { type: [integer, string, 'null'], enum: [4, 5, 6, 7, 8, 9, 10, below_4, null], description: Best single guess, between low and high }
+                      confidence: { type: string, enum: [low, fair], description: low under 40 first tries in the skill }
+                      attempts: { type: integer, description: First tries behind the estimate }
+            coming_up:
+              type: [object, 'null']
+              description: A suggested mock section (the one practised longest ago); nothing is scheduled.
+              properties:
+                kind: { const: mock_section }
+                skill: { type: string, enum: [ecouter, lire, ecrire, parler] }
+                label: { type: string }
+                last_practiced_at: { type: [string, 'null'], format: date-time }
+                link: { type: string }
+        unavailable:
+          type: array
+          items: { type: string, enum: [profile, streak, minutes, skills, levels, continue, reviews, words, story, speak] }
+    LessonStepScores:
+      type: object
+      description: 'Step id (lowercase, e.g. quick_check) -> { correct, total }, with 0 <= correct <= total and total >= 1.'
+      maxProperties: 12
+      propertyNames: { pattern: '^[a-z][a-z0-9_]{0,31}$' }
+      additionalProperties:
+        type: object
+        additionalProperties: false
+        required: [correct, total]
+        properties:
+          correct: { type: integer, minimum: 0 }
+          total: { type: integer, minimum: 1 }
+    LearnProgressRow:
+      type: object
+      required: [topic_id, subtopic_id, status, updated_at, step_scores, best_score, attempts, completed_at, review_step, next_review_at]
+      properties:
+        topic_id: { type: string }
+        subtopic_id: { type: string }
+        status: { type: string, enum: [in_progress, completed] }
+        updated_at: { type: string, format: date-time }
+        step_scores: { $ref: '#/components/schemas/LessonStepScores' }
+        best_score: { type: [number, 'null'], minimum: 0, maximum: 1, description: Best share correct across completed attempts }
+        attempts: { type: integer, minimum: 0, description: Completed attempts, reviews included }
+        completed_at: { type: [string, 'null'], format: date-time }
+        review_step: { type: integer, minimum: 0, description: Reviews done }
+        next_review_at: { type: [string, 'null'], format: date-time, description: Null before the first completion and after the last review }
+    LearnerGoals:
+      description: >-
+        FRA-246 learner goal fields on the profile. goal_detail must fit
+        learning_goal (exam → tcf_canada, tef_canada, delf_dalf; everyday →
+        travel, move, fun). exam_window, exam_date and target_score need
+        learning_goal exam. target_score is NCLC 1–12 for TCF/TEF Canada, or
+        a CEFR index 1–6 (A1–C2) for DELF/DALF.
+      type: object
+      properties:
+        learning_goal: { type: [string, 'null'], enum: [exam, everyday, null] }
+        goal_detail: { type: [string, 'null'], enum: [tcf_canada, tef_canada, delf_dalf, travel, move, fun, null] }
+        exam_window: { type: [string, 'null'], enum: [lt_1m, 1_3m, 3_6m, none, null] }
+        exam_date: { type: [string, 'null'], format: date, description: 'YYYY-MM-DD; not in the past' }
+        target_score: { type: [integer, 'null'], minimum: 1, maximum: 12 }
+        daily_minutes: { type: [integer, 'null'], enum: [5, 10, 20, 30, null] }
     ReviewFinding:
       type: object
       additionalProperties: false
@@ -1213,6 +2293,48 @@ components:
           type: array
           description: Server-computed field diff; empty for assessments
           items: { $ref: '#/components/schemas/FixDiff' }
+    PracticeExamReport:
+      type: object
+      required: [sessionId, version, createdAt, identity, variant, targetLevel, assessedLevel, mapping, disclaimer, sections]
+      properties:
+        sessionId: { type: string }
+        version: { type: integer, enum: [1] }
+        createdAt: { type: string, format: date-time }
+        identity: { type: string, description: Exam family; never derived from regional variant }
+        variant: { type: string }
+        targetLevel: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        assessedLevel: { type: 'null', description: Always null until calibrated mappings exist }
+        mapping: { type: string, enum: [CEFR, CLB] }
+        disclaimer: { type: string }
+        sections:
+          type: array
+          items:
+            type: object
+            required: [key, label, skill, status, score, max, criteria]
+            properties:
+              key: { type: string, enum: [CO, CE, PE, PO] }
+              label: { type: string }
+              skill: { type: string, enum: [ecouter, lire, ecrire, parler] }
+              status: { type: string, enum: [graded, partial, ungraded] }
+              score: { type: [number, 'null'] }
+              max: { type: [number, 'null'] }
+              criteria:
+                type: array
+                items:
+                  type: object
+                  required: [id, label, status, score, max, weak, feedback]
+                  properties:
+                    id: { type: string }
+                    label: { type: string }
+                    status: { type: string, enum: [graded, missing, pending, low_confidence] }
+                    score: { type: [number, 'null'] }
+                    max: { type: [number, 'null'] }
+                    weak: { type: boolean }
+                    feedback: { type: string }
+                    quote: { type: string }
+                    taskLabel: { type: string }
+                    rubricVersion: { type: string }
+                    calibration: { type: string }
     RaceConfig:
       type: object
       required: [source, level, question_count, lives, timer_seconds]

@@ -95,10 +95,11 @@ assert(gradeAnswer(questions, q0.id, 'not-a-word') === null, 'grading: foreign c
 // Minimal in-memory stand-in for the pg pool: pattern-matches the service's
 // SQL by table name and keeps rows in Maps. loadBank injection = seed bank.
 function fakePool() {
-  const sets = new Map(); const historyRows = new Map(); const answers = [];
+  const sets = new Map(); const historyRows = new Map(); const answers = []; const log = [];
   const key = (u, d) => `${u}::${d}`;
   const client = {
     async query(sql, params = []) {
+      log.push(sql);
       if (sql === 'BEGIN' || sql === 'COMMIT' || sql === 'ROLLBACK') return { rows: [] };
       if (sql.includes('FROM users')) return { rows: [{ id: params[0] }] };
       if (sql.includes('FROM learner_profiles')) return { rows: [{ current_level: 'A1' }] };
@@ -141,7 +142,7 @@ function fakePool() {
     },
     release() {},
   };
-  return { connect: async () => client, _answers: answers, _sets: sets };
+  return { connect: async () => client, _answers: answers, _sets: sets, _log: log };
 }
 
 const pool = fakePool();
@@ -149,8 +150,12 @@ const service = createWordsOfDayService(pool, loadSeedWordBank);
 const first = await service.today('learner-one', 'America/Toronto');
 assert(first.status === 200 && first.body.words.length === 5, 'service: today serves 5 words');
 assert(first.body.questions.length === 10, 'service: today serves 10 questions');
+assert(pool._log.includes('BEGIN') && pool._log.some((sql) => sql.includes('FOR UPDATE')), 'service: the day\'s first request creates the set under the learner lock');
+const beforeSecond = pool._log.length;
 const second = await service.today('learner-one', 'America/Toronto');
 assert(second.body.words.map((w) => w.id).join() === first.body.words.map((w) => w.id).join(), 'service: re-requesting never changes the frozen set');
+const secondSql = pool._log.slice(beforeSecond);
+assert(!secondSql.includes('BEGIN') && !secondSql.some((sql) => sql.includes('FOR UPDATE')), 'service: reading a frozen set takes no lock and commits nothing (Today loads it on every visit)');
 const q = first.body.questions[0];
 const graded = await service.answer('learner-one', { question_id: q.id, choice_id: q.word_id, tz: 'America/Toronto' });
 assert(graded.status === 200 && graded.body.correct === true, 'service: answer graded server-side');

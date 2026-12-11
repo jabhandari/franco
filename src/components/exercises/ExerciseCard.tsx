@@ -57,9 +57,12 @@ export type ExerciseItem = {
 
 // Attempt rows returned by POST /api/me/attempts (server/index.js):
 // { attempt, correct, score, reveal, next_due_at }. Renderers only read
-// correct/reveal; error is set locally when reportAttempt throws.
+// correct/reveal; error is set locally when reportAttempt throws. score is
+// null for an ungraded completion (free text, spoken repeats, speaking
+// prompts), whose correct=true records completion, not accuracy.
 export type AttemptResult = {
   correct?: boolean;
+  score?: number | null;
   reveal?: string | null;
   error?: string;
 };
@@ -140,7 +143,7 @@ export function ExerciseCard({ entry, token, onResult, compactListening = false,
 function ReportableExercise({ item, token, children }: { item: ExerciseItem; token?: string | null; children: React.ReactNode }) {
   const reportable = item.item_kind === 'content_item' && item.id && token;
   return (
-    <Box className="exercise-card-wrap">
+    <Box direction="column">
       {children}
       {reportable && <ReportButton itemId={item.id} token={token} />}
     </Box>

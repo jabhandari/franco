@@ -7,7 +7,6 @@ import {
 } from '../components/exercises/ExerciseCard';
 import type { Choice } from '../presenters/collections.presenter.js';
 import {
-  Box,
   Page,
   PageHeader,
   Tabs,
@@ -15,6 +14,7 @@ import {
 } from '../components/ui';
 import type { TabOption } from '../components/ui';
 import { Conversation } from './Conversation';
+import { LibraryGallery } from '../components/LibraryGallery';
 
 /**
  * Internal showcase of every distinct question type on the platform.
@@ -339,13 +339,17 @@ export const simulateSubmit: SimulateSubmit = (entry, response): AttemptResult =
   }
 };
 
+// The v2 component gallery (FRA-243) rides along as the last tab.
+const LIBRARY_TAB = 'library-v2';
+
 export function QuestionTypes({ token }: QuestionTypesProps): React.JSX.Element {
   const [activeId, setActiveId] = React.useState<string>(SAMPLE_ENTRIES[0].id);
 
-  const tabOptions: TabOption[] = SAMPLE_ENTRIES.map((def) => ({
-    id: def.id,
-    label: def.label,
-  }));
+  const tabOptions: TabOption[] = [
+    ...SAMPLE_ENTRIES.map((def) => ({ id: def.id, label: def.label })),
+    { id: LIBRARY_TAB, label: 'Library v2' },
+  ];
+  const showLibrary = activeId === LIBRARY_TAB;
 
   const active = SAMPLE_ENTRIES.find((def) => def.id === activeId) ?? SAMPLE_ENTRIES[0];
 
@@ -356,17 +360,15 @@ export function QuestionTypes({ token }: QuestionTypesProps): React.JSX.Element 
         title="Question Types"
         lede="Every distinct exercise type on the platform, one per tab. For review only — not in the sidebar."
       />
-      <Box className="question-types-tabs">
-        <Tabs
-          variant="section"
-          compact
-          options={tabOptions}
-          value={activeId}
-          onChange={setActiveId}
-          ariaLabel="Question types"
-        />
-      </Box>
-      <Box className={active.id === 'conversation' ? 'question-types-body question-types-conversation' : 'question-types-body'}>
+      <Tabs
+        variant="section"
+        compact
+        options={tabOptions}
+        value={activeId}
+        onChange={setActiveId}
+        ariaLabel="Question types"
+      />
+      {showLibrary ? <LibraryGallery /> : <Page width={active.id === 'conversation' ? 'wide' : 'narrow'}>
         <Text as="p" variant="lede">{active.description}</Text>
         <Text as="p" variant="note">Simulated submissions — answers are graded locally, nothing is saved.</Text>
         {active.id === 'conversation' ? <Conversation previewData={{
@@ -382,7 +384,7 @@ export function QuestionTypes({ token }: QuestionTypesProps): React.JSX.Element 
           token={token}
           simulateSubmit={simulateSubmit}
         />}
-      </Box>
+      </Page>}
     </Page>
   );
 }

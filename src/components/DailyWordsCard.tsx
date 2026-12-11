@@ -1,34 +1,26 @@
 import React from 'react';
-import { ArrowRight, Check } from 'lucide-react';
-import { useApiResource } from '../hooks/useApi.js';
-import type { DailyWordsResponse } from '../api/client.js';
-import { dailyWordsPath, wordsTeaser } from '../presenters/daily-words.presenter.js';
-import { Box, Text, CardSkeleton, RequestStatus } from './ui';
+import type { TodayWords } from '../types';
 
-// FRA-155: the Home entry point for Words of the Day — one compact,
-// whole-card-clickable teaser. The words and practice live on the words
-// page (views/WordsOfDay) so Home stays light; this card carries only
-// today's headline and progress. Renders nothing when logged out or
-// when the bank is empty.
-export function DailyWordsCard({ token, onOpen }: { token?: string | null; onOpen: () => void }) {
-  const resource = useApiResource<DailyWordsResponse>(dailyWordsPath(), token);
-  const {data}=resource;
-  if (!token) return null;
-  if(resource.loading) return <><RequestStatus {...resource} onRetry={resource.retry}/><CardSkeleton kind="words" label="Loading daily words…"/></>;
-  if(resource.error && !data) return <RequestStatus {...resource} onRetry={resource.retry}/>;
-  if (!data || !Array.isArray(data.words) || !data.words.length) return null;
-  const teaser = wordsTeaser(data);
+// What the card needs: Today's payload has it, and so has the Library's
+// words of the day with a link to its Words tab.
+type WordsCardData = Pick<TodayWords, 'answered_count' | 'total_questions' | 'completed' | 'link'> & {
+  words: { id: string; word: string; gloss: string }[];
+};
+import { wordsCardAction } from '../presenters/daily-words.presenter.js';
+import { Button, GlossList, Panel, SectionHeader } from './ui';
+
+// Words of the day on Today (FRA-155, restyled for FRA-254) and beside the
+// Library's stories (FRA-264): the five words with their glosses and a link
+// to the quiz on the Library's Words tab. Renders nothing when the bank is
+// empty.
+export function DailyWordsCard({ words, meta, onNavigate }: { words: WordsCardData | null; meta: string; onNavigate: (href: string) => void }) {
+  const headingId = React.useId();
+  if (!words?.words.length) return null;
   return (
-    <><RequestStatus {...resource} onRetry={resource.retry}/><Box as="button" type="button" className="daily-words-teaser" onClick={onOpen}>
-      <Box className="daily-words-teaser-copy">
-        <Text as="span" className="home-kicker">{teaser.kicker}</Text>
-        <Text as="span" className="daily-words-teaser-title">{teaser.title}</Text>
-        <Text as="span" className="daily-words-teaser-sub">{teaser.subtitle}</Text>
-      </Box>
-      <Box className="daily-words-teaser-side">
-        <Text as="span" className="daily-words-teaser-progress">{teaser.progressLabel}</Text>
-        {teaser.done ? <Check size={20} aria-hidden="true" /> : <ArrowRight size={20} aria-hidden="true" />}
-      </Box>
-    </Box></>
+    <Panel tone="plain" aria-labelledby={headingId}>
+      <SectionHeader id={headingId} title="Words of the day" meta={meta} />
+      <GlossList items={words.words.map(word => ({ id: word.id, term: word.word, gloss: word.gloss }))} />
+      <Button variant="link" href={words.link} onNavigate={onNavigate}>{wordsCardAction(words)}</Button>
+    </Panel>
   );
 }

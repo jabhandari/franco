@@ -1,4 +1,4 @@
-// FRA-155 presenter: pure shaping for the Home Words of the Day card.
+// FRA-155 presenter: pure shaping for the Words of the Day card and page.
 // No JSX, no hooks, no side effects. The server owns selection and grading
 // (server/words-of-day.js); this module owns how the payload reads.
 import type { DailyWord, WordQuestion } from '../api/client.js';
@@ -42,21 +42,46 @@ export function practiceProgress(answeredCount: number, totalQuestions: number):
   return `${answeredCount} of ${totalQuestions} answered`;
 }
 
-export type WordsTeaser = { kicker: string; title: string; subtitle: string; progressLabel: string; done: boolean };
-
-/** Home teaser card copy: headline + progress only — the words themselves
- * live on the words page so Home stays light. */
-export function wordsTeaser(data: { level: string; answered_count: number; total_questions: number; completed: boolean }): WordsTeaser {
-  return {
-    kicker: `WORDS OF THE DAY · ${data.level}`,
-    title: data.completed ? 'Words of the day — done' : 'Five new words for today',
-    subtitle: data.completed ? 'Come back tomorrow for five more.' : `${data.total_questions} quick questions · about 2 minutes`,
-    progressLabel: practiceProgress(data.answered_count, data.total_questions),
-    done: data.completed,
-  };
+/** The Today words card's link: start, carry on, or look again. */
+export function wordsCardAction(data: { answered_count: number; total_questions: number; completed: boolean }): string {
+  if (data.completed) return 'See them again →';
+  if (data.answered_count > 0) return `Keep going: ${practiceProgress(data.answered_count, data.total_questions)} →`;
+  return 'Quiz me on these →';
 }
 
 /** First question the learner has not answered yet (null when complete). */
 export function nextQuestion(questions: WordQuestion[], answered: Record<string, { correct: boolean }>): WordQuestion | null {
   return questions.find((q) => !answered[q.id]) || null;
+}
+
+/** A row of the public word bank (GET /api/content/v1/vocab-words). */
+export type BankWord = Omit<DailyWord, 'is_recycled'>;
+export type WordOfDayView = { word: string; meta: string; example?: string };
+
+/** The level the sign-up page's "Mot du jour" comes from. */
+export const AUTH_WORD_LEVEL = 'B2';
+
+/** The board's word, shown when the bank can't be reached or is empty. */
+export const FALLBACK_WORD_OF_DAY: WordOfDayView = {
+  word: 'la flânerie',
+  meta: 'noun · B2 · strolling with no destination',
+  example: 'Le dimanche, c’est le jour de la flânerie.',
+};
+
+/** Days since 1970-01-01 for a YYYY-MM-DD date, so every visitor sees the same word that day. */
+function dayNumber(date: string): number {
+  return Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
+}
+
+/**
+ * FRA-271: one published word a day for the sign-up page, the same for every
+ * visitor on a given date. Falls back to the board's word for an empty bank
+ * or a bad date.
+ */
+export function wordOfTheDay(words: readonly BankWord[], date: string): WordOfDayView {
+  const day = dayNumber(date);
+  if (!words.length || !Number.isFinite(day)) return FALLBACK_WORD_OF_DAY;
+  const pick = words[((day % words.length) + words.length) % words.length];
+  const meta = [pick.part_of_speech, pick.level, pick.gloss].filter(Boolean).join(' · ');
+  return { word: pick.word, meta, ...(pick.example_fr ? { example: pick.example_fr } : {}) };
 }

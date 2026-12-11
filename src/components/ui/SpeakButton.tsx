@@ -4,6 +4,9 @@ import { Volume2 } from 'lucide-react';
 export type SpeakButtonProps = {
   text: string;
   language?: 'fr' | 'en';
+  // A visible label ("Listen") beside the icon, for a whole passage; the
+  // label then names the button.
+  label?: string;
   key?: React.Key;
 };
 
@@ -14,7 +17,7 @@ export type SpeakButtonProps = {
 // Kokoro audio recorded in the ticket stays a follow-up, not this change.
 // While a word is playing the button shows its playing state; if speech
 // synthesis is unavailable or fails, a short inline error replaces it.
-export function SpeakButton({ text, language = 'fr' }: SpeakButtonProps) {
+export function SpeakButton({ text, language = 'fr', label }: SpeakButtonProps) {
   const [playing, setPlaying] = React.useState(false);
   const [error, setError] = React.useState(false);
   const generation = React.useRef(0);
@@ -62,11 +65,12 @@ export function SpeakButton({ text, language = 'fr' }: SpeakButtonProps) {
     <span className="word-speak">
       <button
         type="button"
-        className={`word-speak-button${playing ? ' is-playing' : ''}`}
-        aria-label={`Hear pronunciation of ${text}`}
+        className={`word-speak-button${label ? ' word-speak-button--labelled' : ''}${playing ? ' is-playing' : ''}`}
+        aria-label={label ? undefined : `Hear pronunciation of ${text}`}
         onClick={speak}
       >
-        <Volume2 size={16} aria-hidden="true" />
+        <Volume2 size={label ? 18 : 16} aria-hidden="true" />
+        {label}
       </button>
       {error && <span className="word-speak-error" role="status">Could not play.</span>}
     </span>

@@ -2,20 +2,28 @@ import { authenticateContentKey } from './content-key.js';
 import { DIALECT_VARIANTS, learnerVariant, dialectPredicate, variantExposure, attachContentTags } from './dialects.js';
 import { reviewContentItem } from './linked-audio-editorial.js';
 import { validExamVariant, examRegionWhere, loadExamVariant } from './exam-variant.js';
-import { getLearnProgress, saveLearnProgress } from './learn-progress.js';
+import { ExamError } from './exam-rules.js';
+import { createExam, accessExam } from './exam-sessions.js';
+import { createExamReportService, ReportError } from './exam-reports.js';
+import { getDueLessonReviews, getLearnProgress, saveLearnProgress } from './learn-progress.js';
 import { createStoryService } from './stories.js';
 import { createWordsOfDayService } from './words-of-day.js';
 import { curriculumConcepts } from './curriculum-contract.js';
-import { createHash, pbkdf2Sync, randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { changePassword, hashPassword as password, passwordChangeError, passwordMatches } from './passwords.js';
+import { deleteNotebookEntry, listNotebook, notebookBatch, saveNotebook } from './notebook.js';
 import { reviewCurriculum } from './curriculum-editorial.js';
+import { examTagReviewQueue, reviewExamTags } from './exam-tags.js';
 import { createServer } from 'node:http';
-import { query, pool, migrate, createProfileForUser } from './database.js';
+import { query, pool, migrate, createProfileForUser, transaction } from './database.js';
 import { CONTENT_SCHEMA_VERSION, normalizeItem, schemaDocument, validateBatch } from './content-contract.js';
 import { sm2Update, masteryDelta } from './sm2.js';
 import { localDateString, normalizeTimeZone, shiftDate, summarizeActivity } from './streak.js';
 import { evaluate, gradeExerciseItem, normalizeText } from './evaluate.js';
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
-import { conversationScenario } from './conversation.js';
+import { conversationConcepts, conversationScenario } from './conversation.js';
+import { conversationTurn, ConversationTurnError } from './conversation-turn.js';
+import { partnerForPick } from '../shared/conversation-partners.js';
 import { contentFeedback, ContentFeedbackError } from './content-feedback.js';
 import { deleteContentReview, proposeContentFix, acceptContentFix, rejectContentFix, reviewQueue, forcePublishContentReview, resubmitContentReview, finalizeContentReview, returnContentReview, runOneContentReview, aiReviewQueue, submitAiReview, claimAiReview } from './ai-content-review.js';
 import { ensureQuestionIndex, indexQuestions } from './question-search.js';
@@ -27,20 +35,31 @@ import { translateText, TranslationError } from './translation.js';
 import { getSpeakingLesson } from '../shared/speaking-lessons.js';
 import { getPort, getHost, corsOrigin, getEnforceEmailVerification } from './config.js';
 import { displayName, isNonEmptyName } from './user-names.js';
+import { profilePayload, saveProfile } from './learner-goals.js';
 import { getLearnerProgress } from './learner-progress.js';
 import { getLessonPosition,saveLessonPosition } from './lesson-positions.js';
+import { getToday } from './today.js';
+import { getExamOverview } from './exam-overview.js';
+import { shapeContentItem } from './content-entries.js';
+import { getMistakes } from './mistakes.js';
+import { getProgressSummary } from './progress-summary.js';
+import { CheckpointError, answerCheckpoint, finishCheckpoint, startCheckpoint } from './checkpoints.js';
 import { PuzzleError, puzzleSummary, startPuzzle, getPuzzle, answerPuzzle, endPuzzle, startVerbSprint, getVerbSprint, answerVerbSprint, endVerbSprint, startExpedition, getExpedition, answerExpedition, chooseExpeditionRoute, endExpedition, useExpeditionProvision } from './puzzles.js';
 import { RaceError, createRoom, getRoom, joinRoom, configureRoom, startRoom, answerRoom, finishRoom, closeRoom, listHostedRooms, pruneRaceRooms } from './races.js';
 import { allowAuthEmail, authClientIp, genericEmailResponse, hashEmailToken, sendAuthEmail, validEmailToken } from './auth-email.js';
 import { emailConfigured } from './email.js';
 
 const PORT = getPort(); const HOST = getHost(); const hashToken = (v) => createHash('sha256').update(v).digest('hex');
-const json = (res, status, body, headers = {}) => { res.writeHead(status, { 'content-type': 'application/json', 'access-control-allow-headers': 'content-type, authorization, x-api-key, x-race-player-token', 'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS', 'access-control-expose-headers': 'retry-after', ...headers }); res.end(JSON.stringify(body)); };
+const json = (res, status, body, headers = {}) => { res.writeHead(status, { 'content-type': 'application/json', 'access-control-allow-headers': 'content-type, authorization, x-api-key, x-race-player-token', 'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS', 'access-control-expose-headers': 'retry-after', ...headers }); res.end(JSON.stringify(body)); };
 const body = (req) => new Promise((resolve, reject) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { try { resolve(b ? JSON.parse(b) : {}) } catch (e) { reject(e) } }); });
-const password = (p, s = randomBytes(16).toString('hex')) => ({ salt: s, hash: pbkdf2Sync(p, s, 120000, 64, 'sha512').toString('hex') });
-async function user(req) { const h = req.headers.authorization || ''; if (!h.startsWith('Bearer ')) return null; const r = await query('SELECT u.id,u.email,u.name,u.first_name,u.last_name,s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?', [hashToken(h.slice(7))]); return r[0] && new Date(r[0].expires_at) > new Date() ? r[0] : null; }
+async function user(req) { const h = req.headers.authorization || ''; if (!h.startsWith('Bearer ')) return null; const r = await query('SELECT u.id,u.email,u.name,u.first_name,u.last_name,u.password_set,s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?', [hashToken(h.slice(7))]); return r[0] && new Date(r[0].expires_at) > new Date() ? r[0] : null; }
 // Public user payload shape shared by signup/login, /api/me, and /api/me/profile (FRA-56).
-const userPayload = (row) => ({ id: row.id, email: row.email, name: row.name, first_name: row.first_name ?? null, last_name: row.last_name ?? null });
+// FRA-259: a Google-created account has no password to change. Google and
+// password accounts are separate (FRA-57): "Forgot password" only points a
+// Google account back to Google sign-in, so there is nothing to send it to.
+const noPasswordError = { code: 'no_password', error: 'This account signs in with Google, so there is no password to change. Manage your sign-in in your Google account.' };
+// has_password (FRA-268): false for a Google-created account, which has no password to change.
+const userPayload = (row) => ({ id: row.id, email: row.email, name: row.name, first_name: row.first_name ?? null, last_name: row.last_name ?? null, has_password: row.password_set !== false });
 async function source(id) { const r = await query('SELECT name,url,license,attribution,imported_at FROM content_sources WHERE id=?', [id]); return r[0] || null; }
 // DEPRECATED (legacy track): served the UD-generated example_sentences /
 // exercise_items content. New UI reads the canonical content_items track via
@@ -98,30 +117,6 @@ async function sessionContentItems(where, params, orderBy, limit) {
     for (const m of media) { (mediaByItem[m.item_id] = mediaByItem[m.item_id] || []).push({ kind: m.kind, url: m.url, duration_seconds: m.duration_seconds, transcript: m.transcript }); }
   }
   return { items, mediaByItem };
-}
-
-function shapeContentItem(row, queueKind, mediaByItem) {
-  const ev = row.evaluation_json || {};
-  const resp = row.response_json || {};
-  const entry = {
-    external_id: row.external_id, queue_kind: queueKind, item_kind: 'content_item', id: row.id,
-    level: row.cefr_level, type: row.item_type,
-    tags: row.tags || [],
-    title: row.title, prompt: row.prompt, instructions: row.instructions, context: row.context,
-    media: mediaByItem[row.id] || [],
-    evaluation_mode: ev.mode || null,
-  };
-  if (row.item_type === 'multiple_choice' && Array.isArray(resp.choices)) entry.choices = resp.choices;
-  if (row.item_type === 'word_order' && Array.isArray(resp.tokens)) entry.tokens = resp.tokens;
-  if (ev.rubric) entry.rubric = ev.rubric;
-  if (ev.expected_points) entry.expected_points = ev.expected_points;
-  if (ev.follow_up_questions) entry.follow_up_questions = ev.follow_up_questions;
-  if (resp.expected !== undefined) entry.expected = resp.expected;
-  else if (ev.expected !== undefined) entry.expected = ev.expected;
-  else if (typeof resp.answer === 'string') entry.expected = resp.answer;
-  else if (typeof ev.answer === 'string') entry.expected = ev.answer;
-  if (row.item_type === 'free_text' && typeof resp.example === 'string') entry.example = resp.example;
-  return entry;
 }
 
 async function attachDrillChoices(drills, level) {
@@ -404,6 +399,20 @@ async function main() {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
               return json(res,409,{error:'Publish lessons through the final review queue after both AI reviews.'});
             }
+            // FRA-248: exam relevance tags. Before the lesson review route,
+            // whose pattern also matches /curriculum/exam-tags/review.
+            if (u.pathname === '/api/content/v1/curriculum/exam-tags/review' && req.method === 'GET') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              const result=await examTagReviewQueue(query,u.searchParams.get('status') ?? undefined);
+              return json(res,result.status,result.body);
+            }
+            const examTagReview=u.pathname.match(/^\/api\/content\/v1\/curriculum\/exam-tags\/([^/]+)\/review$/);
+            if (examTagReview && req.method === 'POST') {
+              if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
+              const keyId=createHash('sha256').update(req.headers['x-api-key']).digest('hex');
+              const result=await reviewExamTags(pool,examTagReview[1],await body(req),keyId);
+              return json(res,result.status,result.body);
+            }
             const curriculumReview=u.pathname.match(/^\/api\/content\/v1\/curriculum\/([^/]+)\/review$/);
             if (curriculumReview && req.method === 'POST') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});
@@ -422,6 +431,20 @@ async function main() {
               else if(req.method==='POST' && storyRoute[2]) result=await storyService.act(viewer.id,storyRoute[1],storyRoute[2],await body(req));
               else return json(res,405,{error:'Method not allowed.'});
               return json(res,result.status,result.body);
+            }
+            const reportRoute = u.pathname.match(/^\/api\/me\/exam-reports(?:\/([^/]+))?$/);
+            if (reportRoute) {
+              const viewer = await user(req);
+              if (!viewer) return json(res, 401, { error: 'Authentication required.' });
+              try {
+                const reports = createExamReportService(query);
+                if (req.method === 'GET' && !reportRoute[1]) return json(res, 200, await reports.history(viewer.id));
+                if (req.method === 'POST' && reportRoute[1]) return json(res, 200, await reports.generate(viewer.id, reportRoute[1]));
+                return json(res, 405, { error: 'Method not allowed.' });
+              } catch (error) {
+                if (error instanceof ReportError) return json(res, error.status, { error: error.message });
+                throw error;
+              }
             }
             // FRA-153: public read of the published word bank, by level.
             if (req.method === 'GET' && u.pathname === '/api/content/v1/vocab-words') {
@@ -582,7 +605,28 @@ async function main() {
             }
             if (u.pathname === '/api/me/learn/progress' && ['GET','POST'].includes(req.method)) {
               const x=await user(req); if(!x) return json(res,401,{error:'Authentication required.'});
-              const result=req.method==='GET' ? await getLearnProgress(query,x.id,u.searchParams.get('level')) : await saveLearnProgress(query,x.id,await body(req));
+              const result=req.method==='GET' ? await getLearnProgress(query,x.id,u.searchParams.get('level')) : await saveLearnProgress(transaction,x.id,await body(req));
+              return json(res,result.status,result.body);
+            }
+            // FRA-257: level checkpoints (server/checkpoints.js).
+            if (req.method === 'POST' && u.pathname.startsWith('/api/me/checkpoints')) {
+              const match=u.pathname.match(/^\/api\/me\/checkpoints(?:\/([^/]+)\/(answer|finish))?$/);
+              if (match) {
+                const x=await user(req); if(!x) return json(res,401,{error:'Authentication required.'});
+                try {
+                  const result=!match[1] ? await startCheckpoint(transaction,x.id,await body(req))
+                    : match[2]==='answer' ? await answerCheckpoint(transaction,x.id,match[1],await body(req))
+                    : await finishCheckpoint(transaction,x.id,match[1]);
+                  return json(res,result.status,result.body);
+                } catch (error) {
+                  if (error instanceof CheckpointError) return json(res,error.status,{error:error.message});
+                  throw error;
+                }
+              }
+            }
+            if (req.method === 'GET' && u.pathname === '/api/me/learn/reviews') {
+              const x=await user(req); if(!x) return json(res,401,{error:'Authentication required.'});
+              const result=await getDueLessonReviews(query,x.id,u.searchParams);
               return json(res,result.status,result.body);
             }
             if (u.pathname === '/api/me/lesson-position' && ['GET','POST'].includes(req.method)) {
@@ -593,7 +637,12 @@ async function main() {
               const result=await saveLessonPosition(query,x.id,b?.concept_slug,b?.section);
               return json(res,result.status,result.error ? {error:result.error} : {saved:true});
             }
-            if (req.method === 'GET' && u.pathname === '/api/me/progress') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); return json(res, 200, { variant_exposure: await variantExposure(query, x.id), items: await query('SELECT * FROM learner_item_state WHERE user_id=? ORDER BY due_at', [x.id]), concepts: await query('SELECT * FROM learner_concept_mastery WHERE user_id=? ORDER BY mastery', [x.id]), attempts: await query('SELECT * FROM learning_attempts WHERE user_id=? ORDER BY created_at DESC LIMIT 100', [x.id]) }); }
+            // Deprecated (FRA-258): the Progress page reads /api/me/progress/summary. Remove in M5 (FRA-282) once nothing calls it.
+            if (req.method === 'GET' && u.pathname === '/api/me/progress') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); return json(res, 200, { variant_exposure: await variantExposure(query, x.id), items: await query('SELECT * FROM learner_item_state WHERE user_id=? ORDER BY due_at', [x.id]), concepts: await query('SELECT * FROM learner_concept_mastery WHERE user_id=? ORDER BY mastery', [x.id]), attempts: await query('SELECT * FROM learning_attempts WHERE user_id=? ORDER BY created_at DESC LIMIT 100', [x.id]) }, { deprecation: 'true', link: '</api/me/progress/summary>; rel="successor-version"' }); }
+            if (req.method === 'GET' && u.pathname === '/api/me/progress/summary') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const summary = await getProgressSummary(query, x.id, u.searchParams); return json(res, summary.status, summary.body); }
+            if (req.method === 'GET' && u.pathname === '/api/me/mistakes') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const mistakes = await getMistakes(query, x.id, u.searchParams); return json(res, mistakes.status, mistakes.body); }
+            if (req.method === 'GET' && u.pathname === '/api/me/exam/overview') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); res.setHeader('cache-control', 'no-store'); const overview = await getExamOverview({ query }, x, u.searchParams); return json(res, overview.status, overview.body); }
+            if (req.method === 'GET' && u.pathname === '/api/me/today') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const today = await getToday({ query, words: wordsOfDayService, stories: storyService }, x, u.searchParams); return json(res, today.status, today.body); }
             if (req.method === 'GET' && u.pathname === '/api/me/streak') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const timeZone = normalizeTimeZone(u.searchParams.get('tz')); const today = localDateString(new Date(), timeZone); const rows = await query('SELECT activity_date, attempts_count FROM learner_activity_days WHERE user_id=? ORDER BY activity_date', [x.id]); const summary = summarizeActivity(rows, today); const windowStart = shiftDate(today, -370); return json(res, 200, { currentStreak: summary.currentStreak, longestStreak: summary.longestStreak, studiedToday: summary.studiedToday, activeDays: summary.activeDays, totalAttempts: summary.totalAttempts, today, days: summary.days.filter((day) => day.date >= windowStart) }); }
             if (u.pathname === '/api/me/puzzles' || u.pathname === '/api/me/puzzles/runs' || u.pathname.startsWith('/api/me/puzzles/runs/') || u.pathname.startsWith('/api/me/puzzles/verb-sprint/runs') || u.pathname.startsWith('/api/me/puzzles/expedition/runs')) {
               const x = await user(req);
@@ -768,7 +817,7 @@ async function main() {
             if (req.method === 'POST' && u.pathname === '/api/auth/login') {
               const b = await body(req) || {}, email = typeof b.email === 'string' ? b.email.trim().toLowerCase() : '';
               const row = (await query('SELECT * FROM users WHERE email=?',[email]))[0];
-              if (!row || password(typeof b.password === 'string' ? b.password : '',row.password_salt).hash !== row.password_hash) return json(res,401,{error:'Invalid email or password.'});
+              if (!passwordMatches(typeof b.password === 'string' ? b.password : '',row)) return json(res,401,{error:'Invalid email or password.'});
               if (getEnforceEmailVerification() && !row.email_verified) return json(res,403,{code:'email_not_verified',error:'Please verify your email before logging in. You can request a new verification link.'});
               const token = randomBytes(32).toString('hex');
               await query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,NOW()+INTERVAL '14 days')",[randomUUID(),row.id,hashToken(token)]);
@@ -806,7 +855,7 @@ async function main() {
                 const { rows } = await client.query("UPDATE email_tokens SET used_at=NOW() WHERE token_hash=$1 AND type='reset' AND used_at IS NULL AND expires_at>NOW() RETURNING user_id",[hashEmailToken(b.token)]);
                 if (!rows.length) { await client.query('ROLLBACK'); return json(res,400,{error:'This reset link is invalid or expired.'}); }
                 const p = password(b.password);
-                await client.query('UPDATE users SET password_hash=$1,password_salt=$2 WHERE id=$3',[p.hash,p.salt,rows[0].user_id]);
+                await client.query('UPDATE users SET password_hash=$1,password_salt=$2,password_set=TRUE WHERE id=$3',[p.hash,p.salt,rows[0].user_id]);
                 await client.query("UPDATE email_tokens SET used_at=NOW() WHERE user_id=$1 AND type='reset' AND used_at IS NULL",[rows[0].user_id]);
                 await client.query('DELETE FROM sessions WHERE user_id=$1',[rows[0].user_id]);
                 await client.query('COMMIT');
@@ -816,12 +865,72 @@ async function main() {
             }
             // FRA-56: update the signed-in user's first/last name. The display
             // name is derived ("First Last") so the sidebar never drifts.
-            if (req.method === 'POST' && u.pathname === '/api/me/profile') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const b = await body(req); if (b.dialect_variant !== undefined && !DIALECT_VARIANTS.has(b.dialect_variant)) return json(res,400,{error:'Choose France, Québec, or Both.'}); const firstName = String(b.first_name ?? '').trim(), lastName = String(b.last_name ?? '').trim(); if (!isNonEmptyName(firstName) || !isNonEmptyName(lastName)) return json(res, 400, { error: 'First name and last name are required.' }); const name = displayName(firstName, lastName); await query('UPDATE users SET first_name=?,last_name=?,name=? WHERE id=?', [firstName, lastName, name, x.id]); if (b.dialect_variant !== undefined) await query('UPDATE learner_profiles SET dialect_variant=?,updated_at=NOW() WHERE user_id=?', [b.dialect_variant, x.id]); return json(res, 200, { user: userPayload({ ...x, name, first_name: firstName, last_name: lastName }) }); }
+            if (req.method === 'POST' && u.pathname === '/api/me/profile') {
+              const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' });
+              const saved = await saveProfile(transaction, x.id, await body(req));
+              if (saved.error) return json(res, saved.status, { error: saved.error });
+              return json(res, 200, { user: userPayload({ ...x, ...(saved.names ?? {}) }), profile: saved.profile });
+            }
+            // FRA-259: change the password while signed in. Every other session
+            // is signed out; this one stays. Rate-limited per account and IP.
+            if (req.method === 'POST' && u.pathname === '/api/me/password') {
+              const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' });
+              const b = await body(req) || {};
+              const invalid = passwordChangeError(b);
+              if (invalid) return json(res, 400, { code: 'invalid_password', error: invalid });
+              const account = (await query('SELECT password_set FROM users WHERE id=?', [x.id]))[0];
+              if (account && !account.password_set) return json(res, 409, noPasswordError);
+              if (!await allowAuthEmail('password_change', x.id, authClientIp(req), 5)) return json(res, 429, { error: 'Too many password attempts. Please try again later.' });
+              const changed = await changePassword(transaction, { userId: x.id, keepTokenHash: hashToken(req.headers.authorization.slice(7)), currentPassword: b.current_password, newPassword: b.new_password });
+              if (changed.status === 'no_password') return json(res, 409, noPasswordError);
+              if (changed.status === 'wrong_password') return json(res, 401, { code: 'wrong_password', error: 'Your current password is not right.' });
+              if (changed.status !== 'changed') return json(res, 401, { error: 'Authentication required.' });
+              return json(res, 200, { message: 'Password changed. Other devices are signed out.', signed_out_sessions: changed.signedOut });
+            }
+            // FRA-263: the notebook, synced across devices (server/notebook.js).
+            if (u.pathname === '/api/me/notebook' && (req.method === 'GET' || req.method === 'POST')) {
+              const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' });
+              if (req.method === 'GET') return json(res, 200, { entries: await listNotebook(query, x.id) });
+              const batch = notebookBatch(await body(req));
+              if (batch.error) return json(res, 400, { code: 'invalid_notebook_entry', error: batch.error });
+              return json(res, 200, { entries: await transaction(tx => saveNotebook(tx, x.id, batch.entries)) });
+            }
+            if (req.method === 'DELETE' && u.pathname.startsWith('/api/me/notebook/')) {
+              const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' });
+              const id = decodeURIComponent(u.pathname.slice('/api/me/notebook/'.length));
+              if (!id || id.includes('/') || !await deleteNotebookEntry(query, x.id, id)) return json(res, 404, { error: 'That notebook entry was not found.' });
+              return json(res, 200, { deleted: id });
+            }
             // DEPRECATED (legacy track): UD example/exercise browsing. See sections().
             if (req.method === 'GET' && u.pathname === '/api/content/sections') return json(res, 200, await sections());
             if (req.method === 'GET' && u.pathname.startsWith('/api/content/sections/')) return json(res, 200, await section(decodeURIComponent(u.pathname.split('/').pop())));
             if (req.method === 'GET' && u.pathname === '/api/content/topics') { const t = (u.searchParams.get('section') || 'A1').toUpperCase(); return json(res, 200, { section: t, topics: await query('SELECT * FROM learning_topics WHERE cefr_section=? ORDER BY category,title', [t]) }); }
             if (req.method === 'GET' && u.pathname === '/api/content/tv5-exercises') return json(res, 200, { section: u.searchParams.get('section') || 'all', exercises: await query('SELECT * FROM tv5_exercises WHERE ($1 IS NULL OR cefr_section=$1) ORDER BY cefr_section,title', [u.searchParams.get('section')?.toUpperCase() || null]) });
+            if (u.pathname === '/api/exam/sessions' || u.pathname.startsWith('/api/exam/sessions/')) {
+              const viewer = await user(req);
+              if (!viewer) return json(res, 401, { error: 'Veuillez vous connecter.' });
+              res.setHeader('cache-control', 'no-store');
+              try {
+                if (u.pathname === '/api/exam/sessions' && req.method === 'POST') {
+                  return json(res, 201, await createExam(pool, viewer.id, await body(req) || {}));
+                }
+                let id = u.pathname.split('/')[4];
+                const action = u.pathname.split('/')[5];
+                if (id === 'latest' && req.method === 'GET') {
+                  id = (await query("SELECT id FROM exam_sessions WHERE user_id=? AND state->>'status'<>'completed' ORDER BY created_at DESC LIMIT 1", [viewer.id]))[0]?.id;
+                  if (!id) return json(res, 200, null);
+                }
+                if (req.method === 'GET' && !action) return json(res, 200, await accessExam(pool, viewer.id, id));
+                if (req.method === 'POST' && ['start','pause','finish','answer','recording','playback','next-task'].includes(action)) {
+                  return json(res, 200, await accessExam(pool, viewer.id, id, action, await body(req) || {}));
+                }
+                return json(res, 405, { error: 'Action non autorisée.' });
+              } catch (error) {
+                if (error instanceof ExamError) return json(res, error.status, { error: error.message });
+                console.error('Exam session request failed:', error);
+                return json(res, 503, { error: 'Service indisponible. Veuillez réessayer.' });
+              }
+            }
             if (u.pathname === '/api/races' && req.method === 'POST') {
               const viewer = await user(req);
               if (!viewer) return json(res, 401, { error: 'Sign in to create a race.' });
@@ -884,7 +993,22 @@ async function main() {
                 query('SELECT * FROM learner_profiles WHERE user_id=?',[x.id]),
                 getLearnerProgress(query,x.id),
               ]);
-              return json(res, 200, { user:userPayload(x),profile:profiles[0] || null,...progress });
+              return json(res, 200, { user:userPayload(x),profile:profilePayload(profiles[0]),...progress });
+            }
+            if (req.method === 'POST' && u.pathname === '/api/me/conversation/turn') {
+              const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' });
+              // The scenario comes from the pick and the learner's level, never from the client's text.
+              const scenarioFor = async (pick) => {
+                const profile = (await query('SELECT current_level FROM learner_profiles WHERE user_id=?', [x.id]))[0];
+                const level = (profile?.current_level || 'A1').toUpperCase();
+                const { concepts, personalized } = await conversationConcepts(query, x.id, level);
+                return { scenario: conversationScenario(concepts, pick, personalized), level };
+              };
+              try { return json(res, 200, await conversationTurn({ userId: x.id, input: await body(req), scenarioFor, partnerFor: partnerForPick })); }
+              catch (error) {
+                if (error instanceof ConversationTurnError) return json(res, error.status, { code: error.code, error: error.message });
+                throw error;
+              }
             }
             if (req.method === 'GET' && u.pathname === '/api/me/conversation-targets') {
               const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' });
@@ -892,9 +1016,8 @@ async function main() {
               const level = (u.searchParams.get('section') || profile?.current_level || 'A1').toUpperCase();
               const pick = Number(u.searchParams.get('pick') || 0);
               if (!Number.isSafeInteger(pick) || pick < 0) return json(res, 400, { error: 'Pick must be a non-negative integer.' });
-              const weak = await query("SELECT c.id,c.slug,c.title,c.description,c.level_code,c.metadata_json,m.mastery FROM learner_concept_mastery m JOIN concepts c ON c.id=m.concept_id WHERE m.user_id=? AND m.evidence_count>0 AND c.status='active' ORDER BY m.mastery ASC,c.id LIMIT 8", [x.id]);
-              const concepts = weak.length ? weak : await query("SELECT id,slug,title,description,level_code,metadata_json FROM concepts WHERE level_code=? AND status='active' ORDER BY list_order NULLS LAST,title,id LIMIT 8", [level]);
-              return json(res, 200, conversationScenario(concepts,pick,weak.length > 0));
+              const { concepts, personalized } = await conversationConcepts(query, x.id, level);
+              return json(res, 200, conversationScenario(concepts,pick,personalized));
             }
             if (req.method === 'GET' && (u.pathname === '/api/me/session-plan' || /^\/api\/me\/session-plan\/(A1|A2|B1|B2|C1|C2)$/i.test(u.pathname))) { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const pathSection = u.pathname.match(/session-plan\/(A1|A2|B1|B2|C1|C2)$/i)?.[1]; const profile = (await query('SELECT current_level FROM learner_profiles WHERE user_id=?', [x.id]))[0]; const level = (pathSection || u.searchParams.get('section') || profile?.current_level || 'A1').toUpperCase(); const examVariant = u.searchParams.get('examVariant'); if (examVariant !== null && !validExamVariant(examVariant)) return json(res, 400, { error: 'examVariant must be france, quebec, or mixed.' }); return json(res, 200, await buildSessionPlan(x.id, level, examVariant)); }
             return json(res, 404, { error: 'Not found.' });

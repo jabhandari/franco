@@ -98,9 +98,10 @@ export async function googleAccount(identity,{query,createProfileForUser,passwor
   if(existing) throw emailTakenError();
   // An inaccessible random password preserves the existing users contract;
   // password login cannot be guessed for a Google-created account.
+  // password_set FALSE: the learner has no password to change (FRA-259).
   const id=randomBytes(16).toString('hex'),p=password(randomBytes(32).toString('hex'));
   try {
-    await query('INSERT INTO users(id,email,name,first_name,last_name,password_hash,password_salt,email_verified,google_sub) VALUES(?,?,?,?,?,?,?,TRUE,?) ON CONFLICT(email) DO NOTHING',
+    await query('INSERT INTO users(id,email,name,first_name,last_name,password_hash,password_salt,email_verified,google_sub,password_set) VALUES(?,?,?,?,?,?,?,TRUE,?,FALSE) ON CONFLICT(email) DO NOTHING',
       [id,identity.email,[identity.firstName,identity.lastName].filter(Boolean).join(' '),identity.firstName,identity.lastName,p.hash,p.salt,identity.sub]);
   } catch(insertError) {
     // Concurrent first-login race on google_sub (23505): the winner's row

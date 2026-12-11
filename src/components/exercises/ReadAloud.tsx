@@ -4,8 +4,11 @@ import { getSpeechStatus, reportAttempt, uploadSpeech } from '../../api/client.j
 import type { SimulateSubmit } from './ExerciseCard';
 import { getErrorMessage } from '../../presenters/format.presenter.js';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
-import { Mic, RotateCcw, Square } from 'lucide-react';
-import { AudioPlayer, Box, Button, ErrorMessage, ExerciseEyebrow, ExerciseShell, Feedback, Text } from '../ui';
+import { Mic, RotateCcw } from 'lucide-react';
+import {
+  Button, ErrorMessage, ExerciseBody, ExerciseEyebrow, ExerciseShell, Feedback, RecordingActions, RecordingLive, RecordingReview,
+  RecordingStage, SpeechResult, Text,
+} from '../ui';
 
 type Entry = { id: string; item_kind: AttemptItemKind; level?: string; prompt?: string; expected?: string };
 type AttemptResult = { correct?: boolean; reveal?: string | null; error?: string };
@@ -55,35 +58,35 @@ export function ReadAloud({ entry, token, onResult, simulateSubmit }: Props) {
   }
 
   return <ExerciseShell>
-    <Box className="read-aloud-exercise">
+    <ExerciseBody kind="readAloud">
       <ExerciseEyebrow level={entry.level} kind="Read aloud" />
       <Text as="h2">Read this aloud</Text>
-      <Text className="read-aloud-phrase">{phrase}</Text>
-      <Text className="speaking-task-note">Say exactly the text shown. Hints describe what the recording sounded like, not a pronunciation grade.</Text>
+      <Text variant="phrase">{phrase}</Text>
+      <Text variant="taskNote">Say exactly the text shown. Hints describe what the recording sounded like, not a pronunciation grade.</Text>
       {!result && <>
-        {!heard && <Box className="practice-recording-stage">
+        {!heard && <RecordingStage>
           {simulateSubmit && <Button variant="primary" onClick={() => setHeard({
             transcription_id: 'preview', transcript: phrase, duration_seconds: 3,
             feedback: { mode: 'word_diff', expected: [], heard: [] },
             pronunciation: { mode: 'recording_hints', unclear_words: [{ word: 'français', start: 1, end: 2, reason: 'uncertain_audio' }] },
             quota: { user_requests_remaining_today: 0, user_audio_seconds_remaining_today: 0, resets_at: '' },
           })} icon={Mic}>Preview recording feedback</Button>}
-          {!available && !simulateSubmit && <Text className="speaking-task-note">Recording is unavailable right now. Please try again later.</Text>}
+          {!available && !simulateSubmit && <Text variant="taskNote">Recording is unavailable right now. Please try again later.</Text>}
           {available && recorder.browserSupported && recorder.phase === 'idle' && <Button variant="primary" icon={Mic} onClick={recorder.startRecording}>Record reading</Button>}
           {recorder.phase === 'requesting' && <Text role="status">Requesting microphone…</Text>}
-          {recorder.phase === 'recording' && <Box className="practice-recording-live"><Text role="status">Recording <Text as="span">{recorder.elapsed}s / 60s</Text></Text><Button variant="primary" icon={Square} onClick={recorder.stopRecording}>Finish recording</Button></Box>}
-          {recorder.phase === 'ready' && <><Box className="answer-recording"><Text as="strong">Listen to your recording</Text><AudioPlayer src={recorder.previewUrl} /></Box><Box className="practice-recording-actions"><Button variant="primary" disabled={busy} onClick={transcribe}>{busy ? 'Checking…' : 'Check reading'}</Button><Button variant="text" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button></Box></>}
-        </Box>}
-        {heard && <Box className="speech-feedback" aria-live="polite">
+          {recorder.phase === 'recording' && <RecordingLive elapsed={recorder.elapsed} onStop={recorder.stopRecording} />}
+          {recorder.phase === 'ready' && <><RecordingReview label="Listen to your recording" src={recorder.previewUrl} /><RecordingActions><Button variant="primary" disabled={busy} onClick={transcribe}>{busy ? 'Checking…' : 'Check reading'}</Button><Button variant="text" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button></RecordingActions></>}
+        </RecordingStage>}
+        {heard && <SpeechResult>
           <Text as="strong">What was heard</Text><Text>{heard.transcript}</Text>
           {heard.pronunciation.unclear_words.length > 0 && <><Text as="strong">These words sounded unclear — try again</Text><Text>{heard.pronunciation.unclear_words.map((word) => word.word).join(' · ')}</Text></>}
           <Button variant="primary" disabled={busy} onClick={save}>Save practice</Button>
           <Button variant="text" disabled={busy} onClick={recordAgain}>Try again</Button>
-        </Box>}
+        </SpeechResult>}
       </>}
       {result && <Feedback tone="correct" title="Reading saved." />}
       {recorder.recordingError && <ErrorMessage message={recorder.recordingError} />}
       {error && <ErrorMessage message={error} />}
-    </Box>
+    </ExerciseBody>
   </ExerciseShell>;
 }

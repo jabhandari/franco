@@ -114,7 +114,7 @@ for (const state of ['question', 'feedback']) {
   assert.equal(encounterMap.querySelector('.expedition-map-sheet'), null);
 }
 const resultMap = renderMap({ complete: true, children: [false, false] });
-assert.equal(resultMap.querySelector('.expedition-map-encounter')?.textContent, '', 'result keeps its existing stage layout');
+assert.equal(resultMap.querySelector('.expedition-map-encounter'), null, 'result renders no empty encounter: its negative margin would pull the caption under the board');
 assert.match(resultMap.querySelector('.expedition-map-caption').textContent, /Journey’s end/);
 
 const css = postcss.parse(readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'));
@@ -133,9 +133,9 @@ css.walkRules((rule) => {
 assert.ok(flowRule, 'fork sheet has an explicit flow position');
 
 const forkSource = readFileSync(new URL('../src/views/FrenchExpedition.tsx', import.meta.url), 'utf8');
-for (const label of ['Choose your path, voyageur.', 'THE GENTLE TRAIL', 'Take it easy', 'Lower difficulty · +1 point',
-  'THE HIGH ROAD', 'Push onward', 'Higher difficulty · +${wager ? 6 : 3} points',
-  'THE REST STOP', 'Make camp', 'Full hearts · next question +1 point', 'Restore one life · next question +1 point']) {
+for (const label of ['Choose your path, voyageur.', 'The gentle trail', 'Take it easy', 'Lower difficulty · +1 point',
+  'The high road', 'Push onward', 'Higher difficulty · +${wager ? 6 : 3} points',
+  'The rest stop', 'Make camp', 'Full hearts · next question +1 point', 'Restore one life · next question +1 point']) {
   assert.ok(forkSource.includes(label), `complete fork route label: ${label}`);
 }
 console.log('Expedition rules, complete fork labels and flow layout passed');

@@ -5,6 +5,7 @@ import {
   heatLevel,
   streakLabel,
   buildHeatmap,
+  heatmapWeeks,
   HEATMAP_DAY_LABELS,
 } from './streak.presenter.ts';
 
@@ -51,6 +52,18 @@ const yearGrid = buildHeatmap([], '2026-10-11', 53);
 assert(yearGrid.columns.length === 53 && yearGrid.startDate === '2025-10-12', 'buildHeatmap: 53-week default window');
 assert(yearGrid.months[0].label === 'Oct' && yearGrid.months[1].label === 'Nov', 'buildHeatmap: month labels advance');
 assert(yearGrid.columns.flat().every((cell) => cell.count === 0 && cell.level === 0), 'buildHeatmap: empty history is all level 0');
+
+// A range start (FRA-266): days before it are blank, and the grid needs
+// just enough week columns to reach it.
+assert(heatmapWeeks('2026-10-05', '2026-10-11') === 2, 'heatmapWeeks: 7 days from a Monday span two Sunday-first weeks');
+assert(heatmapWeeks('2026-10-11', '2026-10-11') === 1, 'heatmapWeeks: today alone is one column');
+assert(heatmapWeeks('2026-07-21', '2026-10-12') === 13, 'heatmapWeeks: 84 days from a Tuesday span 13 columns');
+assert(heatmapWeeks('2026-12-02', '2026-12-08') === 2, 'heatmapWeeks: a week ending on a Tuesday');
+const rangeGrid = buildHeatmap([{ date: '2026-10-04', attempts: 3 }, { date: '2026-10-06', attempts: 2 }], '2026-10-11', heatmapWeeks('2026-10-05', '2026-10-11'), '2026-10-05');
+const rangeCells = rangeGrid.columns.flat();
+assert(rangeCells[0].date === '2026-10-04' && rangeCells[0].isBefore && rangeCells.filter((cell) => cell.isBefore).length === 1, 'buildHeatmap: only days before from are flagged isBefore');
+assert(rangeCells.find((cell) => cell.date === '2026-10-06').count === 2 && !rangeCells.find((cell) => cell.date === '2026-10-06').isBefore, 'buildHeatmap: in-range days keep their counts');
+assert(yearGrid.columns.flat().every((cell) => !cell.isBefore), 'buildHeatmap: no range start, nothing is before it');
 
 assert(HEATMAP_DAY_LABELS.length === 7 && HEATMAP_DAY_LABELS[1] === 'Mon' && HEATMAP_DAY_LABELS[3] === 'Wed' && HEATMAP_DAY_LABELS[5] === 'Fri', 'HEATMAP_DAY_LABELS: Mon/Wed/Fri rows');
 

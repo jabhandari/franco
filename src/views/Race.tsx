@@ -1,7 +1,12 @@
 import React from 'react';
 import QRCode from 'qrcode';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock3, Copy, Flag, Heart, Link2, LockKeyhole, QrCode, RotateCcw, Share2, Sparkles, Trophy, Users, X } from 'lucide-react';
-import { AudioPlayer, Box, Button, ErrorMessage, RaceInviteCode, Text, TextInput } from '../components/ui';
+import { ArrowRight, Check, CheckCircle2, Clock3, Copy, Heart, LockKeyhole, QrCode, RotateCcw, Share2, Sparkles, Trophy, Users } from 'lucide-react';
+import {
+  AudioPlayer, Box, Button, Callout, CardGrid, ChipGroup, EmptyState, ErrorMessage, ExerciseShell, Feedback, Field, GameIntro, GameResult, GameRun,
+  GlossList, LivesLeft, LoadingSpinner, OptionList, PageHeader, Panel, RaceInviteCode, RaceLineup, RaceStandings, SectionHeader, SettingRow,
+  SettingsSection, SplitLayout, StatTile, Tag, Text, WordBank,
+} from '../components/ui';
+import type { GameFact, RaceSeat, RaceStanding, TagTone } from '../components/ui';
 import { useRaceRealtime } from '../hooks/useRaceRealtime';
 import { ApiError, apiRequest } from '../api/client.js';
 import { canStartWithSavedRules, createRaceConfigSaver } from '../race/configSaver';
@@ -63,7 +68,7 @@ type RaceState = {
 };
 type RaceAnswer = RaceState & { correct?: boolean; reveal?: string | null; selected?: string | null };
 type Props = { code: string | null; token: string | null; onExit: () => void };
-type Feedback = { correct: boolean; reveal: string; question: RaceQuestion; selected: string };
+type Answered = { correct: boolean; reveal: string; question: RaceQuestion; selected: string };
 type HostedRoom = {
   code: string;
   status: 'lobby' | 'live';
@@ -78,6 +83,17 @@ const LEVELS: RaceConfig['level'][] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const SOURCES: { id: RaceConfig['source']; label: string }[] = [{ id: 'lesson_exercises', label: 'Lesson exercises' }];
 const LIFE_OPTIONS: RaceConfig['lives'][] = [1, 3, 5, null];
 const TIME_OPTIONS: { seconds: number | null; label: string }[] = [{ seconds: 180, label: '3 min' }, { seconds: 300, label: '5 min' }, { seconds: null, label: 'No limit' }];
+const livesValue = (lives: RaceConfig['lives']) => lives === null ? 'unlimited' : String(lives);
+const timerValue = (seconds: number | null) => seconds === null ? 'none' : String(seconds);
+const SOURCE_CHOICES = SOURCES.map((item) => ({ value: item.id, label: item.label }));
+const LEVEL_CHOICES = LEVELS.map((level) => ({ value: level, label: level }));
+const COUNT_CHOICES = [10, 20, 30].map((count) => ({ value: String(count), label: String(count) }));
+const LIFE_CHOICES = LIFE_OPTIONS.map((lives) => ({ value: livesValue(lives), label: lives === null ? 'Unlimited' : String(lives) }));
+const TIME_CHOICES = TIME_OPTIONS.map((item) => ({ value: timerValue(item.seconds), label: item.label }));
+const INTRO_FACTS: GameFact[] = [{ icon: Users, label: '2–5 players' }, { icon: Clock3, label: 'Your pace' }, { icon: Trophy, label: 'Best score wins' }];
+function ordinal(place: number) {
+  return `${place}${place === 1 ? 'st' : place === 2 ? 'nd' : place === 3 ? 'rd' : 'th'}`;
+}
 
 function tokenKey(code: string) { return `franco_race_player_${code}`; }
 function timeLabel(ms: number) {
@@ -119,7 +135,7 @@ export function Race({ code, token, onExit }: Props) {
   const [config, setConfig] = React.useState<RaceConfig>(DEFAULT_CONFIG);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
-  const [feedback, setFeedback] = React.useState<Feedback | null>(null);
+  const [feedback, setFeedback] = React.useState<Answered | null>(null);
   const [selectedTokens, setSelectedTokens] = React.useState<string[]>([]);
   const [now, setNow] = React.useState(Date.now());
   const [clockOffset, setClockOffset] = React.useState(0);
@@ -346,91 +362,187 @@ export function Race({ code, token, onExit }: Props) {
   const answered = me?.current_index ?? 0;
   const maxQuestions = room?.config.question_count ?? config.question_count;
 
-  return <Box className="race-page">
-    <Box className="race-topline"><Button variant="text" icon={ArrowLeft} onClick={onExit}>All games</Button><Text as="span">FRANCO GAMES <ArrowRight size={13} aria-hidden="true" /> FRIEND RACE</Text></Box>
+  const roleOf = (player: RacePlayer) => player.seat === me?.seat ? 'You' : Number(player.seat) === 1 ? 'Host' : `Player ${player.seat}`;
+  const pointsOf = (player: RacePlayer) => player.final_score ?? player.correct_count;
+  const progressOf = (player: RacePlayer) => `${Math.min(player.current_index, maxQuestions)} of ${maxQuestions} answered · ${player.lives_left === null ? '∞ lives' : `${player.lives_left} ${player.lives_left === 1 ? 'life' : 'lives'}`}`;
+  const winners = room?.winner_seats ?? [];
+  const ranked = [...players].sort((a, b) => pointsOf(b) - pointsOf(a) || Number(a.seat) - Number(b.seat));
+  const liveRows: RaceStanding[] = players.map((player) => ({ key: String(player.seat), role: roleOf(player), name: player.display_name, line: progressOf(player), points: pointsOf(player), you: player.seat === me?.seat }));
+  const finalRows: RaceStanding[] = ranked.map((player) => {
+    const won = winners.includes(Number(player.seat));
+    return { key: String(player.seat), role: player.seat === me?.seat ? 'You' : won ? winners.length > 1 ? 'Joint winner' : 'Winner' : `Player ${player.seat}`,
+      name: player.display_name, line: progressOf(player), points: pointsOf(player), you: player.seat === me?.seat, winner: won };
+  });
+  const seats: RaceSeat[] = Array.from({ length: 5 }, (_, index) => {
+    const player = players.find((entry) => Number(entry.seat) === index + 1) ?? null;
+    return { key: String(index + 1), role: player && player.seat === me?.seat ? 'You' : index === 0 ? 'Host' : `Player ${index + 1}`,
+      name: player?.display_name ?? null, line: player ? `${maxQuestions} questions ahead` : 'Waiting for a challenger' };
+  });
+  const review = state?.review ?? me?.review ?? [];
+  const place = me ? 1 + players.filter((player) => pointsOf(player) > pointsOf(me)).length : 0;
+  const placed = shownQuestion?.kind === 'word_order' ? selectedTokens.map((id) => shownQuestion.tokens?.findIndex((item) => item.id === id) ?? -1) : [];
+  const statusTag: { tone: TagTone; label: string } | null = !room ? null : isOver ? { tone: 'lime', label: room.status === 'expired' ? 'Expired' : 'Finished' }
+    : room.status === 'live' ? { tone: 'coral', label: 'Live race' } : { tone: 'outline', label: 'Waiting room' };
+  const saveStatus = rulesError ? 'Rules not saved' : savingRules || rulesUnsaved ? 'Saving changes…' : 'Rules saved automatically';
+  const canStart = canStartWithSavedRules(players.length, !rulesUnsaved, configSaver.current?.saver.state() ?? { saving: savingRules, pending: rulesUnsaved, error: rulesError || null });
 
-    {!roomCode && <Box className="race-intro">
-      <Box className="race-intro-copy">
-        <Text className="race-kicker"><Sparkles size={15} /> NEW · RACE WITH FRIENDS</Text>
-        <Text as="h1">Your crew.<Text as="span">One finish line.</Text></Text>
-        <Text>Create a room, send a private link, then choose the rules together before the race starts. Every answer moves you closer to the finish.</Text>
-        <Box className="race-intro-pills"><Text as="span"><Users size={16} /> 2–5 players</Text><Text as="span"><Clock3 size={16} /> Your pace</Text><Text as="span"><Trophy size={16} /> Best score wins</Text></Box>
-        {!token && <Box className="race-signin-note"><LockKeyhole size={20} /><Text>Sign in to create a race. Friends can join your link without an account.</Text></Box>}
+  const lobbyMain = room && isLobby ? <Box display="flex" direction="column" gap="lg">
+    {canJoin && <Panel tone="plain">
+      <SectionHeader eyebrow="You’re invited" title="Enter your name to join" meta="Choose the name your friend will see, then select Join race. You won’t have a seat until you join." />
+      <Field variant="v2" label="Your display name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Your display name" autoComplete="nickname"
+        onKeyDown={(event) => { if (event.key === 'Enter') void join(); }} />
+      <Box display="flex" gap="md" wrap>
+        <Button variant="solid" icon={ArrowRight} iconPosition="after" disabled={busy || !displayName.trim()} onClick={() => void join()}>{busy ? 'Joining…' : error ? 'Retry joining' : 'Join race'}</Button>
       </Box>
-      <Box className="race-intro-art" aria-hidden="true"><Box className="race-art-track"><Box className="race-art-lane race-art-lane-one"><Text as="span">01</Text><Box /><Box /><Box className="race-art-runner">FR</Box></Box><Box className="race-art-lane race-art-lane-two"><Text as="span">02</Text><Box /><Box className="race-art-runner">VOUS</Box><Box /></Box></Box><Box className="race-art-finish"><Flag size={31} /><Text as="span">FINISH</Text></Box></Box>
-      {token && <Box className="race-create-panel">
-        <Box><Text className="race-kicker">ONE CLICK TO THE STARTING LINE</Text><Text as="h2">Create your race room.</Text><Text>Your invite link appears immediately. Set the level, question pool, lives and clock in the lobby before you start.</Text></Box>
-        <Button variant="primary" icon={ArrowRight} iconPosition="after" disabled={busy} onClick={() => void create()}>{busy ? 'Creating race…' : 'Create invite link'}</Button>
-        {error && <ErrorMessage message={error} />}
+    </Panel>}
+    <Panel tone="plain">
+      <SectionHeader eyebrow={`On your marks · ${players.length} of 5 players`} title={me ? 'You’re in the starting line-up.' : 'Join the starting line-up.'} />
+      <RaceLineup label="Starting line-up" seats={seats} />
+      {me && players.length >= 2 && <Callout tone="info" icon={CheckCircle2}>{players.length} players are here. The host can start {players.length === 5 ? 'now.' : 'now or wait for more.'}</Callout>}
+    </Panel>
+    {isHost && <Panel tone="plain">
+      <SectionHeader eyebrow="Race rules" title="Choose your challenge." meta="Each choice saves as you select it. At least two people must join before you start." />
+      <RaceRules value={config} onChange={(next) => void persistRules(next)} disabled={busy} />
+      <Box display="flex" gap="md" align="center" justify="space-between" wrap>
+        <Text variant="muted" role="status">{saveStatus}</Text>
+        <Button variant="solid" icon={ArrowRight} iconPosition="after" disabled={busy || !canStart} onClick={() => void act('/start')}>{busy ? 'Starting…' : 'Start race'}</Button>
+      </Box>
+      {rulesError && <Box display="flex" gap="md" align="center" wrap>
+        <ErrorMessage message={rulesError} />
+        <Button variant="ghost" onClick={() => void configSaver.current?.saver.retry()}>Retry saving</Button>
       </Box>}
-      {token && <Box className="race-hosted">
-        <Box><Text className="race-kicker">YOUR OPEN RACES</Text><Text as="h2">Rooms you’re hosting.</Text><Text>Pick up a race or close a lobby you no longer need. You can host three open rooms at a time.</Text></Box>
-        {hostedLoadError && <Box className="race-hosted-error">
-          <ErrorMessage message={hostedLoadError} />
-          <Button variant="text" onClick={() => void refreshHosted()}>Try again</Button>
-        </Box>}
-        {!hostedLoadError && hostedRooms.length === 0 && <Text className="race-hosted-empty">No open rooms yet. Create an invite to get started.</Text>}
-        {hostedRooms.map((hosted) => <Box className="race-hosted-row" key={hosted.code}>
-          <Box className="race-hosted-info">
-            <Text as="strong">Room {hosted.code}</Text>
-            <Text>{roomSummary(hosted.config)} · {hosted.player_count} of 5 players · opened {ageLabel(hosted.created_at)}</Text>
-          </Box>
-          <Box className="race-hosted-actions">
-            <Button variant="text" onClick={() => openHosted(hosted.code)}>{hosted.status === 'live' ? 'Resume race' : 'Open lobby'}</Button>
-            {hosted.status === 'lobby' && <Button variant="text" disabled={busy} onClick={() => void closeLobby(hosted.code)}>{closingCode === hosted.code ? 'Confirm close' : 'Close'}</Button>}
-          </Box>
-        </Box>)}
-      </Box>}
-    </Box>}
+    </Panel>}
+    {!isHost && <Panel tone="plain">
+      <SectionHeader eyebrow="Race rules" title="Your challenge." meta="The host can update the rules until the race starts." />
+      <Box display="flex" gap="sm" wrap>
+        <Tag>Lesson exercises · {room.config.level}</Tag>
+        <Tag>{room.config.question_count} questions</Tag>
+        <Tag icon={Heart}>{room.config.lives === null ? 'Unlimited lives' : `${room.config.lives} ${room.config.lives === 1 ? 'life' : 'lives'}`}</Tag>
+        <Tag icon={Clock3}>{room.config.timer_seconds === null ? 'No time limit' : `${Math.round(room.config.timer_seconds / 60)} min`}</Tag>
+      </Box>
+    </Panel>}
+    {!me && !canJoin && <EmptyState icon={LockKeyhole} title="This room is full." text="Five players have joined. Ask the host to create another race for you." />}
+    {!isHost && me && <EmptyState icon={Clock3} title="You’re in. Waiting for the host." text="This page will update when the race begins." />}
+  </Box> : null;
 
-    {roomCode && !room && !error && <Box className="race-loading"><Box className="race-loading-orbit" /><Text>Finding your race…</Text></Box>}
-    {roomCode && !room && error && <Box className="race-not-found"><QrCode size={42} /><Text as="h1">Race unavailable</Text><Text>{error}</Text><Button variant="primary" onClick={onExit}>Browse games</Button></Box>}
+  const invitePanel = <Panel tone="plain">
+    <SectionHeader eyebrow="Invite" title="Invite your friends" meta={`Share this link with up to four friends. ${5 - players.length} ${5 - players.length === 1 ? 'seat remains' : 'seats remain'}.`} />
+    <RaceInviteCode image={qrImage} url={inviteUrl} />
+    <Box display="flex" gap="md" wrap>
+      <Button variant="solid" icon={copied ? Check : Copy} onClick={() => void copyInvite()}>{copied ? 'Copied!' : 'Copy link'}</Button>
+      <Button variant="ghost" icon={Share2} onClick={() => void shareInvite()}>Share</Button>
+    </Box>
+    <Text variant="note">The link expires if no race begins. Share it only with people you want in this room.</Text>
+  </Panel>;
+
+  return <GameRun onBack={onExit} standalone>
+    {!roomCode && <>
+      <GameIntro eyebrow="New · Race with friends" icon={Sparkles} title="Your crew. One finish line."
+        line="Create a room, send a private link, then choose the rules together before the race starts. Every answer moves you closer to the finish."
+        facts={INTRO_FACTS} art="race"
+        actions={token ? <Button variant="solid" icon={ArrowRight} iconPosition="after" disabled={busy} onClick={() => void create()}>{busy ? 'Creating race…' : 'Create invite link'}</Button> : null}
+        note={token ? 'Your invite link appears immediately. Set the level, question pool, lives and clock in the lobby before you start.'
+          : <Callout tone="neutral" icon={LockKeyhole}>Sign in to create a race. Friends can join your link without an account.</Callout>} />
+      {error && <ErrorMessage message={error} />}
+      {token && <SettingsSection title="Rooms you’re hosting" description="Pick up a race or close a lobby you no longer need. You can host three open rooms at a time.">
+        {hostedLoadError && <Box display="flex" gap="md" align="center" wrap>
+          <ErrorMessage message={hostedLoadError} />
+          <Button variant="ghost" onClick={() => void refreshHosted()}>Try again</Button>
+        </Box>}
+        {!hostedLoadError && hostedRooms.length === 0 && <Text variant="muted">No open rooms yet. Create an invite to get started.</Text>}
+        {hostedRooms.map((hosted) => <SettingRow key={hosted.code} label={`Room ${hosted.code}`}
+          value={`${roomSummary(hosted.config)} · ${hosted.player_count} of 5 players · opened ${ageLabel(hosted.created_at)}`}
+          control={<Box display="flex" gap="sm" wrap>
+            <Button variant="secondary" size="sm" onClick={() => openHosted(hosted.code)}>{hosted.status === 'live' ? 'Resume race' : 'Open lobby'}</Button>
+            {hosted.status === 'lobby' && <Button variant="ghost" size="sm" disabled={busy} onClick={() => void closeLobby(hosted.code)}>{closingCode === hosted.code ? 'Confirm close' : 'Close'}</Button>}
+          </Box>} />)}
+      </SettingsSection>}
+    </>}
+
+    {roomCode && !room && !error && <LoadingSpinner label="Finding your race…" />}
+    {roomCode && !room && error && <EmptyState icon={QrCode} title="Race unavailable" text={error} action={<Button variant="solid" onClick={onExit}>Browse games</Button>} />}
 
     {room && <>
-      <Box className="race-room-head"><Box><Text className="race-kicker">FRIEND RACE · ROOM {room.code}</Text><Text as="h1">{isOver ? 'A race to remember.' : room.status === 'live' ? 'The race is on.' : 'The starting line.'}</Text><Text>{isOver ? 'Review the result below.' : room.status === 'live' ? 'The same questions. Your own pace.' : !me && canJoin ? 'Enter your name to join. The host can start with at least two players.' : isHost ? 'Share the link with up to four friends. Start whenever two or more are here.' : me ? 'You’ve joined the race. Wait for the host to start.' : 'You’ve been invited to this race.'}</Text></Box><Box className="race-room-badge"><Box /><Text>{isOver ? 'FINISHED' : room.status === 'live' ? 'LIVE RACE' : 'WAITING ROOM'}</Text></Box></Box>
+      <PageHeader variant="v2" eyebrow={`Friend race · Room ${room.code}`}
+        title={isOver ? 'A race to remember.' : room.status === 'live' ? 'The race is on.' : 'The starting line.'}
+        lede={isOver ? 'Review the result below.' : room.status === 'live' ? 'The same questions. Your own pace.' : !me && canJoin ? 'Enter your name to join. The host can start with at least two players.' : isHost ? 'Share the link with up to four friends. Start whenever two or more are here.' : me ? 'You’ve joined the race. Wait for the host to start.' : 'You’ve been invited to this race.'}
+        aside={statusTag && <Tag tone={statusTag.tone} size="lg">{statusTag.label}</Tag>} />
 
-      {isLobby && <Box className={isHost ? "race-lobby-grid" : "race-lobby-grid race-lobby-invited"}>
-        <Box className="race-lobby-main">
-          {canJoin && <Box className="race-join-panel"><Text className="race-kicker">YOU’RE INVITED</Text><Text as="h2">Enter your name to join</Text><Text>Choose the name your friend will see, then select Join race. You won’t have a seat until you join.</Text><TextInput value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Your display name" autoComplete="nickname" onKeyDown={(event) => { if (event.key === 'Enter') void join(); }} /><Button variant="primary" icon={ArrowRight} iconPosition="after" disabled={busy || !displayName.trim()} onClick={() => void join()}>{busy ? 'Joining…' : error ? 'Retry joining' : 'Join race'}</Button></Box>}
-          <Box className="race-lobby-card"><Text className="race-kicker">ON YOUR MARKS · {players.length} OF 5 PLAYERS</Text><Text as="h2">{me ? 'You’re in the starting line-up.' : 'Join the starting line-up.'}</Text><Box className="race-runners">{Array.from({ length: 5 }, (_, index) => { const player = players.find((entry) => entry.seat === index + 1) ?? null; return <RaceRunner key={index} player={player} label={player?.seat === me?.seat ? 'YOU' : index === 0 ? 'HOST' : `PLAYER ${index + 1}`} count={maxQuestions} />; })}</Box>{me && players.length >= 2 && <Box className="race-ready"><CheckCircle2 size={18} /> {players.length} players are here. The host can start {players.length === 5 ? 'now.' : 'now or wait for more.'}</Box>}</Box>
-          {isHost && <Box className="race-lobby-settings"><Box><Text className="race-kicker">RACE RULES</Text><Text as="h2">Choose your challenge.</Text></Box><RaceSettings value={config} onChange={(next) => void persistRules(next)} disabled={busy} /><Box className="race-lobby-actions"><Text as="span" className="race-save-status" role="status">{rulesError ? 'Rules not saved' : savingRules || rulesUnsaved ? 'Saving changes…' : 'Rules saved automatically'}</Text><Button variant="primary" icon={ArrowRight} iconPosition="after" disabled={busy || !canStartWithSavedRules(players.length, !rulesUnsaved, configSaver.current?.saver.state() ?? { saving: savingRules, pending: rulesUnsaved, error: rulesError || null })} onClick={() => void act('/start')}>{busy ? 'Starting…' : 'Start race'}</Button></Box>{rulesError && <Box className="race-save-error"><ErrorMessage message={rulesError} /><Button variant="text" onClick={() => void configSaver.current?.saver.retry()}>Retry saving</Button></Box>}<Text className="race-footnote">Each choice saves as you select it. At least two people must join before you start.</Text></Box>}
-          {!isHost && <Box className="race-lobby-settings"><Box><Text className="race-kicker">RACE RULES</Text><Text as="h2">Your challenge.</Text></Box><Box className="race-rule-summary"><Text>Lesson exercises · {room.config.level}</Text><Text>{room.config.question_count} questions · {room.config.lives === null ? 'Unlimited' : room.config.lives} lives · {room.config.timer_seconds === null ? 'No time limit' : `${Math.round(room.config.timer_seconds / 60)} min`}</Text></Box><Text className="race-footnote">The host can update the rules until the race starts.</Text></Box>}
-
-          {!me && !canJoin && <Box className="race-guest-wait"><LockKeyhole size={24} /><Text as="h2">This room is full.</Text><Text>Five players have joined. Ask the host to create another race for you.</Text></Box>}
-          {!isHost && me && <Box className="race-guest-wait"><Clock3 size={24} /><Text as="h2">You’re in. Waiting for the host.</Text><Text>This page will update when the race begins.</Text></Box>}
-        </Box>
-        {isHost && <Box className="race-invite-panel"><Box className="race-invite-heading"><Box className="race-invite-icon"><Link2 size={22} /></Box><Text as="h2">Invite your friends</Text><Text>Share this link with up to four friends. {5 - players.length} {5 - players.length === 1 ? 'seat remains' : 'seats remain'}.</Text></Box><RaceInviteCode image={qrImage} url={inviteUrl} /><Box className="race-invite-link"><Text as="small">PRIVATE INVITE LINK</Text><Text as="span">{inviteUrl}</Text></Box><Box className="race-invite-actions"><Button variant="primary" icon={copied ? Check : Copy} onClick={() => void copyInvite()}>{copied ? 'Copied!' : 'Copy link'}</Button><Button variant="text" icon={Share2} onClick={() => void shareInvite()}>Share</Button></Box><Text className="race-footnote">The link expires if no race begins. Share it only with people you want in this room.</Text></Box>}
-      </Box>}
+      {lobbyMain && (isHost ? <SplitLayout main={lobbyMain} aside={invitePanel} asideLabel="Invite your friends" /> : lobbyMain)}
 
       {(room.status === 'live' || Boolean(feedback)) && <>
-        <Box className="race-scoreboard"><Box className="race-scoreboard-clock"><Clock3 size={20} /><Text as="small">TIME LEFT</Text><Text as="strong">{remaining === null ? '∞' : timeLabel(remaining)}</Text></Box><Box className="race-score-list">{players.map((player) => <RaceScore key={player.seat} player={player} title={player.seat === me?.seat ? 'YOU' : player.seat === 1 ? 'HOST' : `PLAYER ${player.seat}`} count={maxQuestions} />)}</Box></Box>
-        {me && shownQuestion && (!me.finished_at || Boolean(feedback)) && <Box className="race-question"><Box className="race-question-top"><Text className="race-kicker">QUESTION {Math.min(maxQuestions, answered + (feedback ? 0 : 1))} OF {maxQuestions}</Text><Text as="span">{shownQuestion.level || room.config.level}</Text></Box><Text as="h2">{shownQuestion.prompt}</Text>{shownQuestion.context && <Text className="race-context">{shownQuestion.context}</Text>}{shownQuestion.audio_url && <AudioPlayer src={shownQuestion.audio_url} />}
-          {shownQuestion.kind === 'choice' && <Box className="race-choices">{shownQuestion.choices?.map((choice, index) => <Box as="button" type="button" key={choice.id} disabled={busy || Boolean(feedback)} className={`race-choice${feedback?.selected === choice.id ? feedback.correct ? ' is-correct' : ' is-wrong' : ''}`} onClick={() => void answer(shownQuestion, choice.id, choice.id)}><Text as="span">{String.fromCharCode(65 + index)}</Text><Text as="strong">{choice.text}</Text><ArrowRight size={18} aria-hidden="true" /></Box>)}</Box>}
-          {shownQuestion.kind === 'word_order' && <><Box className="race-word-answer">{selectedTokens.length ? selectedTokens.map((id) => { const item = shownQuestion.tokens?.find((tokenItem) => tokenItem.id === id); return <Box as="button" type="button" key={id} disabled={busy || Boolean(feedback)} onClick={() => setSelectedTokens((previous) => previous.filter((candidate) => candidate !== id))}>{item?.text}</Box>; }) : <Text>Tap words to build your answer.</Text>}</Box><Box className="race-word-bank">{shownQuestion.tokens?.filter((item) => !selectedTokens.includes(item.id)).map((item) => <Box as="button" type="button" key={item.id} disabled={busy || Boolean(feedback)} onClick={() => setSelectedTokens((previous) => [...previous, item.id])}>{item.text}</Box>)}</Box>{!feedback && <Button variant="primary" disabled={busy || selectedTokens.length !== shownQuestion.tokens?.length} onClick={() => void answer(shownQuestion, selectedTokens.map((id) => shownQuestion.tokens?.find((item) => item.id === id)?.text || ''), selectedTokens.join(','))}>Check answer</Button>}</>}
-          {feedback && <Box className={`race-feedback ${feedback.correct ? 'is-correct' : 'is-wrong'}`} role="status"><Box className="race-feedback-icon">{feedback.correct ? <Check size={22} /> : <X size={22} />}</Box><Box><Text as="strong">{feedback.correct ? 'Nicely done. Keep moving!' : 'Not this time. Keep racing!'}</Text>{feedback.reveal && <Text>Answer: {feedback.reveal}</Text>}</Box><Button variant="primary" onClick={() => setFeedback(null)} icon={ArrowRight} iconPosition="after">Continue</Button></Box>}
+        {me && <CardGrid min="xs" aria-label="Your race">
+          <StatTile label="Question" value={`${Math.min(maxQuestions, answered + (feedback ? 0 : 1))} of ${maxQuestions}`} />
+          <StatTile label="Lives left" value={me.lives_left === null || room.config.lives === null ? '∞' : <LivesLeft left={me.lives_left} total={room.config.lives} />} />
+          <StatTile label="Time left" value={remaining === null ? '∞' : timeLabel(remaining)} tone={remaining !== null && remaining < 30000 ? 'alert' : 'plain'} />
+        </CardGrid>}
+        {me && shownQuestion && (!me.finished_at || Boolean(feedback)) && <ExerciseShell eyebrow={`Question ${Math.min(maxQuestions, answered + (feedback ? 0 : 1))} of ${maxQuestions} · ${shownQuestion.level || room.config.level}`}>
+          <Text as="h2">{shownQuestion.prompt}</Text>
+          {shownQuestion.context && <Text variant="muted">{shownQuestion.context}</Text>}
+          {shownQuestion.audio_url && <AudioPlayer src={shownQuestion.audio_url} />}
+          {shownQuestion.kind === 'choice' && <OptionList options={(shownQuestion.choices ?? []).map((choice) => ({ key: choice.id, label: choice.text }))}
+            selectedKey={feedback?.selected} answered={Boolean(feedback)} correct={feedback?.correct ?? false}
+            disabled={busy || Boolean(feedback)} onSelect={(choiceId) => void answer(shownQuestion, choiceId, choiceId)} />}
+          {shownQuestion.kind === 'word_order' && <>
+            <WordBank tokens={(shownQuestion.tokens ?? []).map((item) => item.text)} placed={placed}
+              onPlace={(index) => { const id = shownQuestion.tokens?.[index]?.id; if (id && !busy && !feedback) setSelectedTokens((previous) => [...previous, id]); }}
+              onRemove={(index) => { const id = shownQuestion.tokens?.[index]?.id; if (id && !busy && !feedback) setSelectedTokens((previous) => previous.filter((candidate) => candidate !== id)); }}
+              state={feedback ? feedback.correct ? 'correct' : 'incorrect' : 'idle'} hint="Tap words to build your answer." />
+            {!feedback && <Box display="flex" gap="md" wrap>
+              <Button variant="solid" disabled={busy || selectedTokens.length !== shownQuestion.tokens?.length}
+                onClick={() => void answer(shownQuestion, selectedTokens.map((id) => shownQuestion.tokens?.find((item) => item.id === id)?.text || ''), selectedTokens.join(','))}>Check answer</Button>
+            </Box>}
+          </>}
+          {feedback && <Feedback tone={feedback.correct ? 'correct' : 'incorrect'} title={feedback.correct ? 'Nicely done. Keep moving!' : 'Not this time. Keep racing!'}
+            revealLabel="Answer:" reveal={feedback.reveal || undefined}
+            action={<Button variant="solid" icon={ArrowRight} iconPosition="after" onClick={() => setFeedback(null)}>Continue</Button>} />}
+        </ExerciseShell>}
+        {me?.finished_at && !feedback && room.status === 'live' && <EmptyState icon={Trophy} title="You crossed the finish line."
+          text={`Your score is in. Waiting for the others to finish…${room.config.timer_seconds === null ? ' If another player disconnects, the race ends after 10 minutes of inactivity.' : ''}`} />}
+        {!me && <EmptyState icon={LockKeyhole} title="This race has started." text="Only players who joined before the start can race. Ask for a new invite if you missed it." />}
+        {me && !shownQuestion && !me.finished_at && <LoadingSpinner label="Loading your next question…" />}
+        {players.length > 0 && <Panel tone="plain">
+          <SectionHeader level={2} size="sm" title="Live standings" />
+          <RaceStandings label="Live standings" rows={liveRows} />
+        </Panel>}
+        {me && !me.finished_at && !feedback && room.status === 'live' && <Box display="flex" justify="center">
+          <Button variant="ghost" onClick={() => void act('/finish')} disabled={busy}>Finish my race early</Button>
         </Box>}
-        {me?.finished_at && !feedback && room.status === 'live' && <Box className="race-finished-wait"><Trophy size={36} /><Text as="h2">You crossed the finish line.</Text><Text>Your score is in. Waiting for the others to finish…</Text>{room.config.timer_seconds === null && <Text>If another player disconnects, the race ends after 10 minutes of inactivity.</Text>}</Box>}
-        {!me && <Box className="race-finished-wait"><LockKeyhole size={34} /><Text as="h2">This race has started.</Text><Text>Only players who joined before the start can race. Ask for a new invite if you missed it.</Text></Box>}
-        {me && !shownQuestion && !me.finished_at && <Box className="race-finished-wait"><Clock3 size={28} /><Text as="h2">Loading your next question…</Text></Box>}
-        {me && !me.finished_at && !feedback && room.status === 'live' && <Box className="race-leave-action"><Button variant="text" onClick={() => void act('/finish')} disabled={busy}>Finish my race early</Button></Box>}
       </>}
 
-      {room.status === 'expired' && <Box className="race-not-found"><Clock3 size={42} /><Text as="h2">This invite has expired.</Text><Text>Race links last 24 hours. Start a fresh room to play again.</Text><Button variant="primary" onClick={onExit}>Browse games</Button></Box>}
-      {room.status === 'finished' && !me && <Box className="race-not-found"><LockKeyhole size={42} /><Text as="h2">This race has ended.</Text><Text>Only its participants can review the results. Ask for a new invite to play.</Text><Button variant="primary" onClick={onExit}>Browse games</Button></Box>}
-      {room.status === 'finished' && me && !feedback && <Box className="race-results"><Box className="race-results-hero"><Box className="race-trophy"><Trophy size={43} /></Box><Text className="race-kicker">RACE COMPLETE</Text><Text as="h2">{room.winner_seats?.includes(Number(me.seat)) ? room.winner_seats.length > 1 ? 'You tied for first!' : 'You won the race!' : room.winner_seats?.length === 1 ? `${players.find((player) => player.seat === room.winner_seats?.[0])?.display_name ?? 'Another player'} won this one.` : 'The leaders tied for first.'}</Text><Text>Same questions. Different journeys. Ready for a rematch?</Text></Box><Box className="race-result-cards">{[...players].sort((a, b) => (b.final_score ?? b.correct_count) - (a.final_score ?? a.correct_count) || Number(a.seat) - Number(b.seat)).map((player) => <RaceScore key={player.seat} player={player} title={player.seat === me.seat ? 'YOU' : room.winner_seats?.includes(Number(player.seat)) ? room.winner_seats.length > 1 ? 'JOINT WINNER' : 'WINNER' : `PLAYER ${player.seat}`} count={maxQuestions} />)}</Box>{(state?.review ?? me?.review ?? []).length > 0 && <Box className="race-review"><Text as="h3">Your question review</Text>{(state?.review ?? me?.review ?? []).map((item, index) => <Box className="race-review-row" key={`${item.question_id}-${index}`}><Box className={item.correct ? 'is-correct' : 'is-wrong'}>{item.correct ? <Check size={17} /> : <X size={17} />}</Box><Text>{item.prompt}</Text><Text as="small">{item.reveal || item.answer}</Text></Box>)}</Box>}<Button variant="primary" icon={RotateCcw} onClick={onExit}>Play another game</Button></Box>}
+      {room.status === 'expired' && <EmptyState icon={Clock3} title="This invite has expired." text="Race links last 24 hours. Start a fresh room to play again." action={<Button variant="solid" onClick={onExit}>Browse games</Button>} />}
+      {room.status === 'finished' && !me && <EmptyState icon={LockKeyhole} title="This race has ended." text="Only its participants can review the results. Ask for a new invite to play." action={<Button variant="solid" onClick={onExit}>Browse games</Button>} />}
+      {room.status === 'finished' && me && !feedback && <GameResult eyebrow="Race complete"
+        title={winners.includes(Number(me.seat)) ? winners.length > 1 ? 'You tied for first!' : 'You won the race!' : winners.length === 1 ? `${players.find((player) => Number(player.seat) === winners[0])?.display_name ?? 'Another player'} won this one.` : 'The leaders tied for first.'}
+        line="Same questions. Different journeys. Ready for a rematch?"
+        score={pointsOf(me)} scoreLabel="correct answers"
+        stats={[
+          { label: 'Place', value: `${ordinal(place)} of ${players.length}` },
+          { label: 'Answered', value: `${Math.min(me.current_index, maxQuestions)} of ${maxQuestions}` },
+          { label: 'Lives left', value: me.lives_left === null ? '∞' : me.lives_left },
+        ]}
+        actions={<Button variant="solid" icon={RotateCcw} onClick={onExit}>Play another game</Button>}>
+        <SectionHeader level={2} size="sm" title="Final standings" />
+        <RaceStandings label="Final standings" rows={finalRows} />
+        {review.length > 0 && <>
+          <SectionHeader level={2} size="sm" title="Your question review" />
+          <GlossList aria-label="Your question review" items={review.map((item, index) => ({ id: `${item.question_id}-${index}`, term: item.prompt, gloss: item.reveal || item.answer || '', result: item.correct ? 'correct' : 'incorrect' }))} />
+        </>}
+      </GameResult>}
     </>}
     {room && error && <ErrorMessage message={error} />}
+  </GameRun>;
+}
+
+// The host's rules: one chip row per setting; each choice saves at once.
+function RaceRules({ value, onChange, disabled }: { value: RaceConfig; onChange: (next: RaceConfig) => void; disabled: boolean }) {
+  return <Box display="flex" direction="column" gap="md">
+    <ChipGroup label="Question pool" showLabel options={SOURCE_CHOICES} value={value.source} disabled={disabled} onChange={(source) => onChange({ ...value, source })} />
+    <ChipGroup label="Starting level" showLabel options={LEVEL_CHOICES} value={value.level} disabled={disabled} onChange={(level) => onChange({ ...value, level })} />
+    <ChipGroup label="Questions" showLabel options={COUNT_CHOICES} value={String(value.question_count)} disabled={disabled} onChange={(count) => onChange({ ...value, question_count: Number(count) })} />
+    <ChipGroup label="Lives" showLabel options={LIFE_CHOICES} value={livesValue(value.lives)} disabled={disabled}
+      onChange={(next) => { const lives = LIFE_OPTIONS.find((option) => livesValue(option) === next); if (lives !== undefined) onChange({ ...value, lives }); }} />
+    <ChipGroup label="Clock" showLabel options={TIME_CHOICES} value={timerValue(value.timer_seconds)} disabled={disabled}
+      onChange={(next) => { const option = TIME_OPTIONS.find((item) => timerValue(item.seconds) === next); if (option) onChange({ ...value, timer_seconds: option.seconds }); }} />
   </Box>;
-}
-
-function RaceSettings({ value, onChange, disabled }: { value: RaceConfig; onChange: (next: RaceConfig) => void; disabled: boolean }) {
-  return <Box className="race-settings"><Box className="race-setting"><Text as="strong">Question pool</Text><Box role="group" aria-label="Question pool">{SOURCES.map((item) => <Box as="button" type="button" key={item.id} aria-pressed={value.source === item.id} disabled={disabled} onClick={() => onChange({ ...value, source: item.id })}>{item.label}</Box>)}</Box></Box><Box className="race-setting"><Text as="strong">Starting level</Text><Box role="group" aria-label="Starting level">{LEVELS.map((level) => <Box as="button" type="button" key={level} aria-pressed={value.level === level} disabled={disabled} onClick={() => onChange({ ...value, level })}>{level}</Box>)}</Box></Box><Box className="race-setting"><Text as="strong">Questions</Text><Box role="group" aria-label="Number of questions">{[10, 20, 30].map((count) => <Box as="button" type="button" key={count} aria-pressed={value.question_count === count} disabled={disabled} onClick={() => onChange({ ...value, question_count: count })}>{count}</Box>)}</Box></Box><Box className="race-setting"><Text as="strong"><Heart size={16} /> Lives</Text><Box role="group" aria-label="Number of lives">{LIFE_OPTIONS.map((lives) => <Box as="button" type="button" key={lives ?? 'unlimited'} aria-pressed={value.lives === lives} disabled={disabled} onClick={() => onChange({ ...value, lives })}>{lives ?? 'Unlimited'}</Box>)}</Box></Box><Box className="race-setting"><Text as="strong"><Clock3 size={16} /> Clock</Text><Box role="group" aria-label="Race timer">{TIME_OPTIONS.map((item) => <Box as="button" type="button" key={item.label} aria-pressed={value.timer_seconds === item.seconds} disabled={disabled} onClick={() => onChange({ ...value, timer_seconds: item.seconds })}>{item.label}</Box>)}</Box></Box></Box>;
-}
-
-function RaceRunner({ player, label, count }: { key?: number; player: RacePlayer | null; label: string; count: number }) {
-  return <Box className={`race-runner${player ? ' is-here' : ''}`}><Box className="race-runner-avatar">{player ? player.display_name.slice(0, 1).toUpperCase() : '?'}</Box><Text as="small">{label}</Text><Text as="strong">{player?.display_name || 'Open seat'}</Text><Text>{player ? `${count} questions ahead` : 'Waiting for a challenger'}</Text></Box>;
-}
-
-function RaceScore({ player, title, count }: { key?: number | string; player: RacePlayer | null; title: string; count: number }) {
-  return <Box className="race-score"><Box className="race-score-avatar">{player?.display_name.slice(0, 1).toUpperCase() || '?'}</Box><Box className="race-score-person"><Text as="small">{title}</Text><Text as="strong">{player?.display_name || 'Waiting…'}</Text><Text>{player ? `${Math.min(player.current_index, count)} of ${count} answered · ${player.lives_left === null ? '∞' : player.lives_left} lives` : 'No player yet'}</Text></Box><Box className="race-score-points"><Text as="strong">{player?.final_score ?? player?.correct_count ?? 0}</Text><Text as="small">CORRECT</Text></Box></Box>;
 }

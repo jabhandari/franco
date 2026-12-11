@@ -207,7 +207,7 @@ export function Session({ token, initialLevel }: SessionProps) {
             meta={<>{queue.length} questions{(plan?.reviewsDue ?? 0) > 0 && ` · ${plan?.reviewsDue} reviews due`}</>}
             actions={<Button variant="reset" onClick={() => setResetKey((value) => value + 1)}>Reset all</Button>}
           />
-          <Box className="exercise-list">
+          <Box display="grid" gap="md">
             {queue.map((entry) => (
               <ExerciseCard key={`${resetKey}-${entry.item_kind}-${entry.id}`} entry={entry} token={token} />
             ))}

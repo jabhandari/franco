@@ -12,7 +12,7 @@ import React from 'react';
 // attribute is rendered at all. All visual layout in the app still comes
 // from styles.css classes, so layout props are rarely needed.
 //
-// gap scale (same tokens as Stack — do not invent a second scale):
+// gap scale (the one shared scale — do not invent a second one):
 // xs=4, sm=8, md=16, lg=24, xl=32
 // Aria attribute values are caller-provided primitives by definition.
 type AriaValue = string | number | boolean | undefined;

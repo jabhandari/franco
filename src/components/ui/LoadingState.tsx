@@ -1,10 +1,7 @@
 import React from 'react';
 import { LoaderCircle } from 'lucide-react';
 
-type SkeletonProps = { label?:string; layout?:'cards'|'list'|'profile'|'recommendations'|'skills'|'levels'|'topics'; count?:number };
-export function CardSkeleton({label='Loading content…',kind='lesson'}:{label?:string;kind?:'lesson'|'words'|'streak'|'activity'}) {
-  return <div className={`loading-card loading-card-${kind}`} role="status" aria-label={label} aria-busy="true"><span className="loading-label">{label}</span><div aria-hidden="true" className="loading-shapes"><span/><span/><span/><span/></div></div>;
-}
+type SkeletonProps = { label?:string; layout?:'cards'|'list'|'recommendations'|'skills'|'levels'|'topics'; count?:number };
 export function PageSkeleton({label='Loading page…',layout='cards',count=4}:SkeletonProps) {
   return <section className={`loading-page loading-page-${layout}`} role="status" aria-label={label} aria-busy="true"><span className="loading-label">{label}</span><div aria-hidden="true" className="loading-grid">{Array.from({length:count},(_,index)=><div key={index} className="loading-card"><div className="loading-shapes"><span/><span/><span/><span/></div></div>)}</div></section>;
 }

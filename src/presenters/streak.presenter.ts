@@ -65,6 +65,8 @@ export type HeatmapCell = {
   level: number;
   isToday: boolean;
   isFuture: boolean;
+  /** Before the range shown (`from`): blank, like future days. */
+  isBefore: boolean;
 };
 
 /** Month label anchored to a week column. */
@@ -82,9 +84,20 @@ export type HeatmapGrid = {
 };
 
 /**
+ * Week columns needed to show every day from `from` to `today` (both
+ * YYYY-MM-DD), Sunday-first weeks as in buildHeatmap. At least 1.
+ */
+export function heatmapWeeks(from: string, today: string): number {
+  const weekStart = (ms: number) => ms - new Date(ms).getUTCDay() * 86400000;
+  const span = weekStart(parseDate(today)) - weekStart(parseDate(from));
+  return Math.max(1, Math.round(span / (7 * 86400000)) + 1);
+}
+
+/**
  * Build the week-column grid for the heatmap. Columns are weeks (oldest
  * first), rows are Sunday..Saturday; the final column contains `today`,
  * and cells after today are flagged isFuture so the UI can blank them.
+ * With `from`, days before it are flagged isBefore (outside the range).
  * `today` is required (YYYY-MM-DD, learner-local): an invalid date throws,
  * same as before — callers must pass the streak payload's `today`.
  */
@@ -92,6 +105,7 @@ export function buildHeatmap(
   days: StreakDay[] | null | undefined,
   today: string,
   weeks: number = 53,
+  from: string | null = null,
 ): HeatmapGrid {
   const counts = new Map<string, number>();
   for (const day of days || []) {
@@ -115,7 +129,7 @@ export function buildHeatmap(
       const ms = columnStartMs + r * 86400000;
       const date = formatDate(ms);
       const count = counts.get(date) || 0;
-      column.push({ date, count, level: heatLevel(count), isToday: ms === todayMs, isFuture: ms > todayMs });
+      column.push({ date, count, level: heatLevel(count), isToday: ms === todayMs, isFuture: ms > todayMs, isBefore: from !== null && date < from });
     }
     columns.push(column);
   }
