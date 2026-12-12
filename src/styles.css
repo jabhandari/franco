@@ -2992,16 +2992,12 @@ html[data-theme] :is(.game-run .exercise-preview, .v2-exercise) { grid-template-
 /* Long review actions wrap instead of overflowing on phones. */
 .v2-review-entry .v2-button { max-width: 100%; white-space: normal; text-align: center; }
 
-/* FRA-292: streak rewards. Flame pop on recorded answers (from FRA-238),
-   the "Day N" toast, and the Week Builder pop-up (from FRA-237). v2 tokens
+/* FRA-292: streak rewards. The flame pop and "Day N" toast when the day's
+   first answer lights the streak (from FRA-238), and the Week Builder pop-up (from FRA-237). v2 tokens
    only, so both themes paint from the token block; no dark overrides. */
 .flame-pop { display:inline-grid; place-items:center; color:var(--color-ember); animation:flame-pop-in .55s cubic-bezier(.34,1.56,.64,1) both; }
 .flame-pop svg { fill:color-mix(in srgb, var(--color-ember) 35%, transparent); }
 @keyframes flame-pop-in { from { transform:scale(.3) rotate(-14deg); opacity:0; } 60% { transform:scale(1.25) rotate(5deg); opacity:1; } to { transform:scale(1) rotate(0); opacity:1; } }
-.mcq-feedback-icon { position:relative; }
-.mcq-feedback-icon .flame-pop { position:absolute; right:-9px; bottom:-9px; width:24px; height:24px; border-radius:50%; background:var(--color-surface); box-shadow:0 0 0 1px var(--color-line); }
-/* Beats the feedback icon's own svg paint (same specificity, later). */
-:is(html, .practice-page, .v2-lesson-player, .game-run, .v2-exercise) .mcq-feedback .mcq-feedback-icon .flame-pop svg { width:15px; height:15px; color:var(--color-ember); fill:color-mix(in srgb, var(--color-ember) 35%, transparent); }
 
 .streak-toast { position:fixed; z-index:60; left:50%; bottom:24px; translate:-50% 0; display:flex; align-items:center; gap:12px; max-width:min(360px, calc(100vw - 32px)); padding:12px 12px 12px 14px; border:1px solid var(--color-line); border-radius:14px; background:var(--color-surface); color:var(--color-ink); box-shadow:var(--shadow-raised); animation:streak-toast-in .3s ease-out both; }
 .streak-toast__copy { display:grid; gap:2px; min-width:0; font-size:var(--text-13); }

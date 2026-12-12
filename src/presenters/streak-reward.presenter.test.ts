@@ -1,7 +1,7 @@
 // FRA-292: streak reward display logic and the reward channel. Run with tsx (in npm test).
 import assert from 'node:assert/strict';
 import type { StreakReward } from '../types';
-import { claimRecentStreakReward, emitStreakReward, FLAME_WINDOW_MS, isStreakReward, onStreakReward, resetStreakEvents } from '../api/streak-events';
+import { emitStreakReward, isStreakReward, onStreakReward, resetStreakEvents } from '../api/streak-events';
 import { celebrationCopy, celebrationKey, confettiCount, dayLabel, freezeLine, rewardMoment, rewardNote, toastTitle } from './streak-reward.presenter';
 
 const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, index) => ({
@@ -42,18 +42,13 @@ assert.equal(isStreakReward(undefined), false);
 assert.equal(isStreakReward({ ...JSON.parse(JSON.stringify(base)), source: 'words' }), false, 'unknown sources are rejected');
 assert.equal(isStreakReward({ ...JSON.parse(JSON.stringify(base)), week: [{ date: 'x' }] }), false);
 
-// Channel: listeners hear every reward; the flame is claimed once, only while fresh.
+// Channel: listeners hear every reward until they unsubscribe.
 resetStreakEvents();
 const heard: number[] = [];
 const off = onStreakReward((reward) => heard.push(reward.current));
-emitStreakReward(base, 1000);
+emitStreakReward(base);
 assert.deepEqual(heard, [4]);
-assert.equal(claimRecentStreakReward(1000 + FLAME_WINDOW_MS)?.current, 4);
-assert.equal(claimRecentStreakReward(1001 + FLAME_WINDOW_MS), null, 'claimed once');
-emitStreakReward(base, 5000);
-assert.equal(claimRecentStreakReward(5001 + FLAME_WINDOW_MS), null, 'stale rewards are not claimed');
-off(); emitStreakReward(base, 9000); assert.deepEqual(heard, [4, 4]);
+off(); emitStreakReward(base); assert.deepEqual(heard, [4]);
 resetStreakEvents();
-assert.equal(claimRecentStreakReward(9000), null);
 
 console.log('streak reward presenter checks passed');

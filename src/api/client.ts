@@ -976,7 +976,7 @@ async function parseApiResponse<T = ApiResponse>(response: Response): Promise<T>
       isJsonObject(payload) ? safeText(payload.code) || null : null, Boolean(reported));
   }
   // FRA-292: a counted completion carries its streak reward; publish it to
-  // the app-level celebration host and the answer flame.
+  // the app-level celebration host.
   if (isJsonObject(payload) && isStreakReward(payload.streak)) emitStreakReward(payload.streak);
   // Justification: T is the caller-declared endpoint response shape (the
   // apiGet/apiPost type argument, defaulting to ApiResponse); the JSON body
