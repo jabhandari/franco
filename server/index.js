@@ -348,7 +348,14 @@ async function main() {
             if (req.method === 'POST' && u.pathname === '/api/me/content-feedback') {
               const viewer = await user(req);
               if (!viewer) return json(res, 401, { error: 'Authentication required.' });
-              try { return json(res, 200, await contentFeedback({ userId: viewer.id, input: await body(req) })); }
+              const input = await body(req);
+              try {
+                const result = await contentFeedback({ userId: viewer.id, input });
+                // FRA-292: a typed conversation turn counts like a spoken one
+                // (spoken turns count at transcription). Other feedback
+                // callers don't send `activity`, so they never light the day.
+                return json(res, 200, input?.activity === 'conversation' ? await withStreak(req, viewer.id, 'conversation', result) : result);
+              }
               catch (error) {
                 if (error instanceof ContentFeedbackError) return json(res, error.status, { code: error.code, error: error.message });
                 throw error;
@@ -945,9 +952,13 @@ async function main() {
                 }
                 if (req.method === 'GET' && !action) return json(res, 200, await accessExam(pool, viewer.id, id));
                 if (req.method === 'POST' && ['start','pause','finish','answer','recording','playback','next-task'].includes(action)) {
-                  const result = await accessExam(pool, viewer.id, id, action, await body(req) || {});
-                  // FRA-292: an answered or recorded exam task counts toward the streak.
-                  if (action === 'answer' || action === 'recording') return json(res, 200, await withStreak(req, viewer.id, 'mock_exam', result));
+                  const examBody = await body(req) || {};
+                  const result = await accessExam(pool, viewer.id, id, action, examBody);
+                  // FRA-292: an answered or recorded exam task counts toward the
+                  // streak. An empty draft save (untouched or cleared textarea)
+                  // still saves, but answers nothing, so it does not count.
+                  const answered = action === 'recording' || (action === 'answer' && typeof examBody.answer === 'string' && examBody.answer.trim() !== '');
+                  if (answered) return json(res, 200, await withStreak(req, viewer.id, 'mock_exam', result));
                   return json(res, 200, result);
                 }
                 return json(res, 405, { error: 'Action non autorisée.' });

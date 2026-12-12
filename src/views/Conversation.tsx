@@ -151,7 +151,7 @@ export function Conversation({ token, previewData, onNavigate }: ConversationPro
     try {
       const result: { feedback: Feedback } = previewData
         ? { feedback: { what_went_well: [{ point: 'You answered with a full sentence.', quote: answer.slice(0, 60).trim() }], needs_work: [{ point: 'Add a reason or an example.', quote: answer.slice(0, 60).trim() }] } }
-        : await requestContentFeedback({ response: answer, prompt: data.scenario, context: data.message, targets: targets.map(target => `${target.title}: ${target.text}`), level: 'B1' }, token);
+        : await requestContentFeedback({ response: answer, prompt: data.scenario, context: data.message, targets: targets.map(target => `${target.title}: ${target.text}`), level: 'B1', activity: 'conversation' }, token);
       if (run === generation.current) update(id, { status: 'done', feedback: result.feedback });
     } catch (caught) {
       if (run === generation.current) update(id, { status: 'error', error: caught instanceof Error ? caught.message : 'Feedback is unavailable. Please try again.' });

@@ -1,6 +1,6 @@
 // FRA-292: streak reward display logic and the reward channel. Run with tsx (in npm test).
 import assert from 'node:assert/strict';
-import type { StreakReward } from '../api/streak-events';
+import type { StreakReward } from '../types';
 import { claimRecentStreakReward, emitStreakReward, FLAME_WINDOW_MS, isStreakReward, onStreakReward, resetStreakEvents } from '../api/streak-events';
 import { celebrationCopy, celebrationKey, confettiCount, dayLabel, freezeLine, rewardMoment, rewardNote, toastTitle } from './streak-reward.presenter';
 
@@ -33,7 +33,8 @@ assert.equal(rewardNote({ ...base, milestone: 30 }), '30 days in a row. Chapeau 
 assert.equal(freezeLine(0), 'Every 7 days you study earns a streak freeze.');
 assert.equal(freezeLine(1), '1 streak freeze banked'); assert.equal(freezeLine(2), '2 streak freezes banked');
 assert.equal(confettiCount(base), 24); assert.equal(confettiCount({ ...base, milestone: 7 }), 48);
-assert.equal(celebrationKey('2026-12-10'), 'franco-streak-celebration:2026-12-10');
+assert.equal(celebrationKey('user-1', '2026-12-10'), 'franco-streak-celebration:user-1:2026-12-10');
+assert.notEqual(celebrationKey('user-1', '2026-12-10'), celebrationKey('user-2', '2026-12-10'), 'each learner has their own daily gate');
 
 // isStreakReward: the response guard.
 assert.equal(isStreakReward(JSON.parse(JSON.stringify(base))), true);

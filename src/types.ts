@@ -332,6 +332,33 @@ export type TodayStepKind = 'drill' | 'lesson' | 'review' | 'words' | 'story' | 
 export type TodayStep = { kind:TodayStepKind; title:string; minutes:number; link:string };
 export type TodayGreeting = { first_name:string|null; local_date:string; time_zone:string; part_of_day:'morning'|'afternoon'|'evening' };
 export type TodayStreak = { current:number; best:number; studied_today:boolean };
+
+// FRA-292: the `streak` reward on a counted completion's response
+// (server/activity.js), read by src/api/streak-events.ts and rendered by
+// StreakRewards, the answer flame and StreakCelebration.
+export type StreakSource = 'practice' | 'race' | 'lesson' | 'story' | 'game' | 'mock_exam' | 'placement' | 'conversation' | 'checkpoint';
+
+/** One cell of the Mon–Sun week chain. */
+export type StreakWeekCell = { date: string; label: string; active: boolean; today: boolean; future: boolean };
+
+/** The `streak` field of a counted completion's response. */
+export type StreakReward = {
+  current: number;
+  best: number;
+  studied_today: boolean;
+  /** This write lit today (the first counted thing of the day). */
+  extended_today: boolean;
+  /** The streak length when this write reached a milestone, else null. */
+  milestone: number | null;
+  /** A banked freeze covered yesterday. */
+  freeze_used: boolean;
+  freezes: number;
+  source: StreakSource;
+  /** A whole finish (lesson, story, game run, placement), not one answer. */
+  finish: boolean;
+  today: string;
+  week: StreakWeekCell[];
+};
 /** `done` counts practice attempts' duration_ms only; word answers carry no duration. */
 export type TodayMinutes = {
   done:number;

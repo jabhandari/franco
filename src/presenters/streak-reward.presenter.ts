@@ -58,7 +58,11 @@ export function confettiCount(reward: StreakReward): number {
   return reward.milestone ? 48 : 24;
 }
 
-/** Once-a-day gate for the pop-up, per device, keyed by learner-local day. */
-export function celebrationKey(today: string): string {
-  return `franco-streak-celebration:${today}`;
+/**
+ * Once-a-day gate for the pop-up, per device, keyed by learner and
+ * learner-local day, so one account on a shared browser never uses up
+ * another's celebration.
+ */
+export function celebrationKey(learnerId: string, today: string): string {
+  return `franco-streak-celebration:${learnerId}:${today}`;
 }

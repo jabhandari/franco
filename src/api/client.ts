@@ -746,6 +746,8 @@ export type ContentFeedbackResult = {
 
 export function requestContentFeedback(input: {
   response: string; prompt: string; context?: string; targets?: string[]; level?: string; language?: 'en' | 'fr';
+  // FRA-292: 'conversation' marks a conversation turn, which counts toward the streak.
+  activity?: 'conversation';
 }, token?: string | null): Promise<ContentFeedbackResult> {
   return apiPost<ContentFeedbackResult>('/api/me/content-feedback', input, token);
 }

@@ -4,29 +4,10 @@
 // answer Feedback flame subscribe. No fetching, no DOM.
 import type { JsonValue } from './client';
 
-export type StreakSource = 'practice' | 'race' | 'lesson' | 'story' | 'game' | 'mock_exam' | 'placement' | 'conversation' | 'checkpoint';
-
-/** One cell of the Mon–Sun week chain. */
-export type StreakWeekCell = { date: string; label: string; active: boolean; today: boolean; future: boolean };
-
-/** The `streak` field of a counted completion's response. */
-export type StreakReward = {
-  current: number;
-  best: number;
-  studied_today: boolean;
-  /** This write lit today (the first counted thing of the day). */
-  extended_today: boolean;
-  /** The streak length when this write reached a milestone, else null. */
-  milestone: number | null;
-  /** A banked freeze covered yesterday. */
-  freeze_used: boolean;
-  freezes: number;
-  source: StreakSource;
-  /** A whole finish (lesson, story, game run, placement), not one answer. */
-  finish: boolean;
-  today: string;
-  week: StreakWeekCell[];
-};
+// The reward types are shared with the presenter, the host and the UI, so
+// they live in src/types.ts; re-exported here for the channel's callers.
+export type { StreakReward, StreakSource, StreakWeekCell } from '../types';
+import type { StreakReward, StreakSource, StreakWeekCell } from '../types';
 
 const SOURCES: string[] = ['practice', 'race', 'lesson', 'story', 'game', 'mock_exam', 'placement', 'conversation', 'checkpoint'];
 

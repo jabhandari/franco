@@ -48,7 +48,7 @@ export type { FlamePopProps } from './FlamePop';
 export { StreakToast } from './StreakToast';
 export type { StreakToastProps } from './StreakToast';
 export { StreakCelebration } from './StreakCelebration';
-export type { StreakCelebrationProps, StreakCelebrationDay } from './StreakCelebration';
+export type { StreakCelebrationProps } from './StreakCelebration';
 export { Field, FieldRow, Textarea } from './Field';
 export type { FieldProps, FieldRowProps, TextareaProps } from './Field';
 export { RecordingPlayback } from './RecordingPlayback';

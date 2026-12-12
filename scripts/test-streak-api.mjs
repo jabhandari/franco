@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import { localDateString, shiftDate } from '../server/streak.js';
+import { examSections } from '../server/exam-rules.js';
 
 const url = process.env.TEST_DATABASE_URL;
 if (!url || !['localhost', '127.0.0.1'].includes(new URL(url).hostname)) throw new Error('TEST_DATABASE_URL must point to local PostgreSQL.');
@@ -101,10 +102,34 @@ try {
   r = await call(steady, '/api/me/attempts', { item_id: itemId, item_kind: 'content_item', response: 'a', timezone: ZONE });
   assert.equal(r.body.streak.current, 3); assert.equal(r.body.streak.milestone, 3);
 
+  // Mock exam: a written answer counts; an empty draft save still saves but does not light the day.
+  const candidate = await learner('exam');
+  const sections = examSections('B1');
+  const writing = sections.findIndex((section) => !['PREP', 'PO'].includes(section.key));
+  const section = sections[writing].key;
+  const examId = randomUUID();
+  await db.query('INSERT INTO exam_sessions(id,user_id,state) VALUES($1,$2,$3)', [examId, candidate.id, JSON.stringify({
+    paper: 'streak-test', level: 'B1', variant: 'france', identity: 'DELF', sections, sectionIndex: writing, oralTaskIndex: 0, oralTaskCount: 0,
+    status: 'active', deadline: Date.now() + 3600000, tasks: { [section]: [{ id: 'task-1', prompt: 'Écrivez.', choices: [] }] }, answers: {},
+  })]);
+  r = await call(candidate, `/api/exam/sessions/${examId}/answer`, { taskId: 'task-1', answer: '   ' });
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.streak, undefined, 'an empty draft is saved without streak credit');
+  assert.equal(await day(candidate, today), undefined);
+  r = await call(candidate, `/api/exam/sessions/${examId}/answer`, { taskId: 'task-1', answer: 'Je prends le bus.' });
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.streak.source, 'mock_exam'); assert.equal(r.body.streak.extended_today, true);
+
+  // Typed conversation feedback: only a successful conversation feedback counts;
+  // a failed one (no provider here) writes nothing.
+  const talker = await learner('conversation');
+  r = await call(talker, '/api/me/content-feedback', { response: 'Je voudrais un café.', prompt: 'Au café', activity: 'conversation' });
+  if (r.status !== 200) assert.equal(await day(talker, today), undefined, 'failed feedback does not light the day');
+  else assert.equal(r.body.streak.source, 'conversation');
+
   // Words of the day never touch the streak table (FRA-154) — covered statically in test-words-of-day.mjs.
-  console.log(`PASS Streak API: practice, lesson, ${story ? 'story, ' : ''}placement light the day with a reward; sources recorded; freeze and milestone`);
+  console.log(`PASS Streak API: practice, lesson, ${story ? 'story, ' : ''}placement, a written exam answer light the day with a reward; empty exam drafts and failed feedback do not; sources recorded; freeze and milestone`);
 } finally {
   api.kill();
+  await db.query('DELETE FROM exam_sessions WHERE user_id=ANY($1)', [users]);
   for (const table of ['learning_attempts', 'learner_activity_days', 'learner_item_state', 'learner_concept_mastery', 'learner_subtopic_progress', 'learner_story_progress', 'learner_profiles', 'sessions']) await db.query(`DELETE FROM ${table} WHERE user_id=ANY($1)`, [users]);
   await db.query('DELETE FROM users WHERE id=ANY($1)', [users]);
   await db.query('DELETE FROM content_revisions WHERE item_id=$1', [itemId]);

@@ -1,14 +1,13 @@
 import React from 'react';
 import { Check, Flame, Snowflake } from 'lucide-react';
+import type { StreakWeekCell } from '../../types';
 import { Button } from './Button';
-
-export type StreakCelebrationDay = { date: string; label: string; active: boolean; today: boolean; future: boolean };
 
 export type StreakCelebrationProps = {
   title: string;
   french: string;
   streakLabel: string;
-  week: StreakCelebrationDay[];
+  week: StreakWeekCell[];
   /** Freeze bank line ("1 streak freeze banked"). */
   freezeLine: string;
   /** Milestone or freeze-used note, when there is one. */

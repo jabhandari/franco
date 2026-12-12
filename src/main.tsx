@@ -302,13 +302,18 @@ function App(): React.JSX.Element {
     window.history.replaceState({},'','/app');
   }
 
+  // FRA-292: the streak reward host goes beside every signed-in surface —
+  // a race, a mock exam, onboarding and the shell — because a reward event
+  // is not replayed: a completion with no host mounted would go unseen.
+  const streakRewards = session ? <StreakRewards key={session.id} learnerId={session.id} /> : null;
+
   if (view === 'race') {
     const code = window.location.pathname.match(/^\/app\/race\/([A-Za-z0-9]{8})\/?$/)?.[1] ?? null;
-    return <React.Suspense fallback={<GameRun standalone onBack={() => navigate('play')}><PageSkeleton label="Loading the race…" layout="list" count={2} /></GameRun>}><Race code={code} token={authToken} onExit={() => navigate('play')} /></React.Suspense>;
+    return <>{streakRewards}<React.Suspense fallback={<GameRun standalone onBack={() => navigate('play')}><PageSkeleton label="Loading the race…" layout="list" count={2} /></GameRun>}><Race code={code} token={authToken} onExit={() => navigate('play')} /></React.Suspense></>;
   }
 
   if (view === 'mock-exam') {
-    return authToken ? <MockExam token={authToken} onExit={() => navigate('home')} /> : <AppMain><Text>Veuillez vous reconnecter pour retrouver votre examen. Le chronomètre continue pendant votre absence.</Text><Button onClick={() => navigate('home')}>Revenir à l’accueil</Button></AppMain>;
+    return authToken ? <>{streakRewards}<MockExam token={authToken} onExit={() => navigate('home')} /></> : <AppMain><Text>Veuillez vous reconnecter pour retrouver votre examen. Le chronomètre continue pendant votre absence.</Text><Button onClick={() => navigate('home')}>Revenir à l’accueil</Button></AppMain>;
   }
 
   if (loading && authToken && !session) {
@@ -324,14 +329,14 @@ function App(): React.JSX.Element {
   const learner = userData && !('token' in userData) ? userData : null;
   if (!learner) return <LoadingScreen />;
   if (onboardingStage(learner.profile) !== 'done') {
-    return <Onboarding token={authToken} profile={learner.profile} onProfile={handleLearnerProfile} onDone={() => navigate('home', true)} onLogout={logout} />;
+    return <>{streakRewards}<Onboarding token={authToken} profile={learner.profile} onProfile={handleLearnerProfile} onDone={() => navigate('home', true)} onLogout={logout} /></>;
   }
 
   return (
     <NotebookProvider key={session.id} userId={session.id} token={authToken}>
     <AppShell>
       <LanguageTools token={authToken} page={view}/>
-      <StreakRewards />
+      {streakRewards}
       <AppNav
         items={navItemsFor(learner.profile?.learning_goal ?? null)}
         activeId={activeNavId(view)}
