@@ -113,7 +113,7 @@ export function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:stri
     : <Box direction="column" gap="md">
         <SectionHeader title="Questions" meta={`${answered.length} of ${total} answered · take as many tries as you need`}/>
         {visibleQuestion
-          ? <ExerciseShell variant="v2" eyebrow={`Question ${questionNumber} of ${total}`}>
+          ? <ExerciseShell eyebrow={`Question ${questionNumber} of ${total}`}>
               <QuestionPrompt text={visibleQuestion.prompt} lang="fr"/>
               <OptionList
                 options={visibleQuestion.options.map(option=>({key:option.id,label:option.text}))}
@@ -143,7 +143,7 @@ export function StoryReader({id,token,onBack,onProgress}:{key?:React.Key;id:stri
     {error && <ErrorMessage message={error}/>}
     {!story && !error && <PageSkeleton label="Loading story…" layout="list" count={2}/>}
     {story && <>
-      <PageHeader variant="v2" eyebrow={`Reading room · ${story.level} · ${story.text.trim().split(/\s+/).length} words`} title={story.title} titleLang="fr" lede={story.title_en}
+      <PageHeader eyebrow={`Reading room · ${story.level} · ${story.text.trim().split(/\s+/).length} words`} title={story.title} titleLang="fr" lede={story.title_en}
         aside={<StoryCoverImage storyId={story.id} level={story.level} title={story.title}/>}/>
       <SplitLayout
         asideLabel="Words to help you along"

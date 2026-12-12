@@ -41,9 +41,11 @@ export function ReportButton({ itemId, token }: ReportButtonProps) {
   if (state === 'done') return <p className="report-thanks">Thanks — we've flagged this for review.</p>;
   if (!open) {
     return (
-      <Button variant="report" onClick={() => setOpen(true)} icon={Flag} iconSize={16}>
-        Report a problem
-      </Button>
+      <span className="report-trigger">
+        <Button variant="secondary" size="sm" onClick={() => setOpen(true)} icon={Flag} iconSize={16}>
+          Report a problem
+        </Button>
+      </span>
     );
   }
   return (
@@ -62,8 +64,8 @@ export function ReportButton({ itemId, token }: ReportButtonProps) {
       </label>
       {state === 'error' && <ErrorMessage message="Couldn't send the report. Please try again." />}
       <div className="report-actions">
-        <Button variant="text" onClick={() => setOpen(false)}>Cancel</Button>
-        <Button variant="primary" onClick={submit} disabled={state === 'sending'}>
+        <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+        <Button onClick={submit} disabled={state === 'sending'}>
           {state === 'sending' ? 'Sending…' : 'Send report'}
         </Button>
       </div>

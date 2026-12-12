@@ -15,7 +15,7 @@ its row in the same PR as the component (`npm run lint:ui` checks). Rules:
   scope; `React.Fragment` is fine.)
 - **No `className` or `style` props on semantic components.**
   Components expose explicit semantic/layout props instead
-  (`direction`, `gap`, `variant`, `tone`, `centered`, `nowrap`,
+  (`direction`, `gap`, `variant`, `tone`, `size`, `nowrap`,
   `layout`, …) and own their visual mapping internally. If a treatment
   has no prop yet, add one — do not reach for className. The one
   exception is data-driven values that cannot be expressed as classes
@@ -66,12 +66,12 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 |---|---|---|
 | `Box` | `as` (default `div`), `className`, `display`, `direction` (`row`\|`column`), `gap` (`xs`\|`sm`\|`md`\|`lg`\|`xl`, the one shared gap scale), `align`, `justify`, `wrap`, `id`, `role`, `title`, `type`, `disabled`, `onClick`, `onSubmit`, `href`, `target`, `rel`, `viewBox`, `preserveAspectRatio`, `d`, `aria-*` | Structural primitive: the tag given by `as` with the caller's `className`. Layout props map to an inline style owned by the component, computed only when at least one is set — otherwise no `style` attribute renders. No `style` prop, no other arbitrary props (non-`aria-*` extras are dropped). |
 | `Page` | `width` (`narrow`\|`wide`), `children` | `section.page-stack` page container; `width` caps the column at the left edge (720 / 1000 px) |
-| `SpeakingAnswer` parts | `ExerciseBody` (`kind`), `TaskBrief` (`label`), `ExampleDisclosure` (`summary`), `ResponsePanel` (`title`, `hint`), `AnswerModeRow`, `AnswerSubmit`, `RecordingStage`, `RecordingActions`, `RecordingLive` (`elapsed`, `limit`, `onStop`), `RecordingReview` (`label`, `src`, `action`), `RecordingReviewPanel` (`title`, `text`, `action`), `SpeechResult`, `AnswerComparison` (`label`, `text`), `SpeakingFeedback` (`title`, `wentWell`, `needsWork`) | Speaking, read-aloud and listening exercise blocks; each owns its existing `styles.css` hooks (FRA-272). `Text` gained matching variants: `taskNote`, `quote`, `phrase`, `trayLabel`, `drillTitle`, `drillHint`, `comparisonLabel` |
-| `Text` | `variant` (`body`\|`muted`\|`eyebrow`\|`lede`\|`note`), `size` (`sm`), `nowrap`, `as` (default `p`), `className` | Typography. `className` is appended after the variant/size classes so it can carry an existing `styles.css` hook (e.g. `concept-subtitle`, `reveal-word`, `lede-sub`). |
+| `SpeakingAnswer` parts | `ExerciseBody` (`kind`), `TaskBrief` (`label`), `ExampleDisclosure` (`summary`), `ResponsePanel` (`title`, `hint`), `AnswerModeRow`, `AnswerSubmit`, `RecordingStage`, `RecordingActions`, `RecordingLive` (`elapsed`, `limit`, `onStop`), `RecordingReview` (`label`, `src`, `action`), `RecordingReviewPanel` (`title`, `text`, `action`), `SpeechResult`, `AnswerComparison` (`label`, `text`), `SpeakingFeedback` (`title`, `wentWell`, `needsWork`, `rewrites`: two cards, What went well and Fix next time) | Speaking, read-aloud and listening exercise blocks; each owns its existing `styles.css` hooks (FRA-272). `Text` gained matching variants: `taskNote`, `quote`, `phrase`, `trayLabel`, `drillTitle`, `drillHint`, `comparisonLabel` |
+| `Text` | `variant` (`body`\|`muted`\|`lede`\|`note`), `size` (`sm`), `nowrap`, `as` (default `p`), `className` | Typography. `className` is appended after the variant/size classes so it can carry an existing `styles.css` hook (e.g. `concept-subtitle`, `reveal-word`, `lede-sub`). |
 | `TextInput` | `type`, `name`, `value`, `onChange`, `onKeyDown`, `placeholder`, `autoComplete`, `autoFocus`, `required`, `className`, `variant` (`bare`\|`outlined`), `ref`, `aria-*` | Bare `<input>` (no wrapper class) for the places that render an input directly instead of inside `Field`. |
-| `PageHeader` | `eyebrow`, `title`, `lede`, `variant` (`legacy`\|`v2`), `aside`, `avatar` (v2: a name; its initial shows in a lime circle) | Legacy: `eyebrow` + `h1.page-title` + `p.lede`. v2: `header.v2-page-header` with the text, an optional avatar and an optional aside |
-| `Button` | `variant` (legacy `primary`\|`text`\|`retry`\|`reset`\|`nav`\|`report`; v2 `solid`\|`secondary`\|`ghost`\|`link`), `size` (`sm`\|`md`, v2 only), `wide`, `centered`, `active`, `type`, `disabled`, `loading`, `icon`, `iconSize`, `iconPosition`, `onClick`, `href`, `onNavigate`, `ref` | App buttons. v2 variants render `button.v2-button`; `loading` sets `aria-busy`. A v2 variant with `href` renders `a.v2-button`; with `onNavigate`, plain clicks stay in the app |
-| `Panel` | `compact`, `layout` (`grid`), `as`; v2: `tone` (`plain`\|`tinted`\|`navy`\|`lime`\|`coral`), `elevation` (`flat`\|`raised`), `size` (`default`\|`hero`) | `section.panel` card; with `tone`, the v2 `section.v2-surface` |
+| `PageHeader` | `eyebrow`, `title`, `lede`, `aside`, `avatar` (a name; its initial shows in a lime circle), `titleLang` | `header.v2-page-header` with the text, an optional avatar and an optional aside |
+| `Button` | `variant` (`solid` (default)\|`secondary`\|`ghost`\|`link`; deprecated aliases `primary` → `solid` and `text` → `link`, removed once #240 and #241 land), `size` (`sm`\|`md`), `wide`, `active`, `type`, `disabled`, `loading`, `icon`, `iconSize`, `iconPosition`, `onClick`, `href`, `onNavigate`, `ref` | App buttons: `button.v2-button`; `loading` sets `aria-busy`. With `href` it renders `a.v2-button`; with `onNavigate`, plain clicks stay in the app |
+| `Panel` | `tone` (`plain` (default)\|`tinted`\|`navy`\|`lime`\|`coral`), `elevation` (`flat`\|`raised`), `size` (`default`\|`hero`), `compact`, `as` | `section.v2-surface` card |
 | `SectionHeader` | `title`, `eyebrow`, `meta`, `action` (`{label, href?, onClick?, onNavigate?}`), `level` (2\|3), `size` (`md`\|`sm`), `titleLang`, `id` | v2 section heading row |
 | `Tag` | `tone` (`neutral`\|`primary`\|`lime`\|`coral`\|`navy`\|`ember`\|`outline`), `size` (`sm`\|`md`\|`lg`), `icon`, `children` | v2 pill |
 | `Callout` | `tone` (`info`\|`warm`\|`neutral`), `icon`, `title`, `children`, `action` | v2 tinted message; static (not a live region) |
@@ -88,13 +88,12 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 | `ChoiceCardGroup` | `label`, `options` (`{value,title,blurb?,tag?}[]`), `value`, `onChange`, `columns` (1\|2\|3), `disabled`, `showLabel`, `lang`, `autoFocus` | Single-select card grid; one Tab stop, arrows select; `showLabel` adds an `h2` that names the group |
 | `ChipGroup` | `label`, `options` (`{value,label,icon?}[]`), `multiple`, `value` (one, or a list when `multiple`), `onChange`, `disabled`, `showLabel`, `hint` | v2 chips, `aria-pressed`, 44 px targets; `hint` describes the group |
 | `AccentKeys` | `target` (input or textarea ref), `keys`, `disabled` | Insert keys for French characters at the bound input's caret |
-| `PanelHeader` | `eyebrow`, `title`, `aside` | `div.panel-title` heading row |
-| `Tabs` | `variant` (`section`\|`library`\|`roadmap`\|`v2`), `options` (`{id,label,icon,count}[]`), `value`, `onChange`, `compact`, `ariaLabel`, `children` (v2: the panel) | Tab rows; v2 is a tablist with its tabpanel (FRA-264) |
+| `Tabs` | `options` (`{id,label,count}[]`), `value`, `onChange`, `ariaLabel`, `children` (the panel) | v2 tablist with its tabpanel (FRA-264) |
 | `Feedback` | `tone` (`correct`\|`incorrect`\|`info`), `title`, `message`, `revealLabel`, `reveal`, `onRetry`, `retryLabel`, `children` | `div.mcq-feedback` |
 | `QuestionSourceImage` | `src` | Source illustration or document for a question |
 | `ErrorMessage` | `message` | `p.error-message` |
-| `Field` | `label`, `icon`, `iconSize`, `variant` (`legacy`\|`v2`), + input props | Legacy: labelled `input-wrap` field. v2: `label.v2-field`, the label above a `v2-input` |
-| `Textarea` | `rows`, `variant` (`legacy`\|`v2`\|`v2-code`), + textarea props | `textarea.free-text-input`; v2 `textarea.v2-input.v2-textarea` (`v2-code`: monospace) |
+| `Field` | `label`, `hint`, `action`, + input props | `label.v2-field`, the label above a `v2-input` |
+| `Textarea` | `rows`, `code`, + textarea props | `textarea.v2-input.v2-textarea` (`code`: monospace) |
 | `EmptyState` | `icon`, `title`, `text`, `action` | `div.empty-state` |
 | `LoadingScreen` | `label` | App-shell skeleton for boot (nav, phone bars, a page of cards) |
 | `AppNav` | `items` (`{id,label,icon,href,phone}[]`), `activeId`, `onNavigate`, `homeHref`, `user`, `profileHref`, `profileActive`, `theme`, `onToggleTheme`, `onLogout` | v2 sidebar + phone top bar and tab bar |
@@ -146,14 +145,14 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 | `NavButton` | `icon`, `label`, `href`, `active`, `onNavigate`, `variant` (`sidebar`\|`tab`) | v2 nav link; plain clicks navigate in-app, modified clicks open normally |
 | `UserMenu` | `name`, `level`, `href`, `active`, `onOpen` | v2 profile row link |
 | `StreakHeatmap` | `days`, `today`, `from`, `size` (`md`\|`lg`) | GitHub-style activity heatmap (FRA-44). `from` blanks days before a range start and sizes the grid to reach it (Progress, FRA-266); `lg` is the Progress card (16 px cells) |
-| `Toolbar` | `meta`, `actions` | `div.session-toolbar` |
-| `CollapsibleSection` | `title`, `badge`, `defaultOpen`, `variant` (`legacy`\|`v2`), `children` | `details.content-module`; v2 `details.v2-disclosure` |
+| `Toolbar` | `meta`, `actions` | `div.v2-toolbar`: meta text, then the actions |
+| `CollapsibleSection` | `title`, `badge`, `defaultOpen`, `children`; deprecated no-op `variant="v2"`, removed once #236 lands | `details.v2-disclosure` |
 | `AudioPlayer` | `src`, `transcript`, `emptyText` | `div.audio-player` |
 | `ReadingPassage` | `title`, `text` | `div.reading-passage` |
 | `RubricBox` | `title`, `items` (nodes) | `div.rubric-box` |
 | `WordToken` | `placed`, `disabled`, `label`, `lang`, `onClick`, `onSwipe` | `button.word-token` |
 | `TokenTray` | `variant` (`answer`\|`bank`), `label`, `emptyHint` | Token drop zones (`role="group"`, named by `label`) |
-| `ExerciseShell` | `eyebrow`, `answered` (`correct`\|`wrong`\|null) | `article.exercise-preview.mcq-card` |
+| `ExerciseShell` | `eyebrow`, `answered` (`correct`\|`wrong`\|null), `variant` (`default`\|`pronunciation`) | `article.exercise-preview.mcq-card.v2-exercise`; `pronunciation` adds the listen-and-repeat layout |
 | `ExerciseEyebrow` | `level`, `kind` | `level · kind` kicker |
 | `OptionList` | `options` (`{key,label}[]`), `selectedKey`, `answered`, `correct`, `disabled`, `onSelect` | `div.mcq-options` |
 | `AnswerForm` | `rows`, `value`, `onChange`, `placeholder`, `disabled`, `submitDisabled`, `hideSubmit`, `submitLabel`, `submitting`, `submittingLabel`, `onSubmit` | `form` + `Textarea` + submit `Button` |

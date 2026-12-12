@@ -90,7 +90,7 @@ export function DailyWordsSection({ token }: DailyWordsSectionProps) {
       {completed && !showFeedback && !retryingQuestionId ? (
         <Feedback tone="correct" title="Done for today" message="You finished today's words. Come back tomorrow for five new ones." />
       ) : current ? (
-        <ExerciseShell variant="v2" eyebrow={questionHeading(current)}>
+        <ExerciseShell eyebrow={questionHeading(current)}>
           <QuestionPrompt text={current.prompt} lang={current.type === 'word' ? 'en' : 'fr'} meaning={current.hint} />
           <OptionList
             options={current.choices.map((c) => ({ key: c.id, label: c.text }))}

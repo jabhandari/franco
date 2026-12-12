@@ -83,13 +83,13 @@ assert.match(html(<GlossList items={[{ id: '1', term: 'le quartier', gloss: 'nei
 
 // New props on existing components.
 assert.match(html(<Button variant="link" href="/app/exam">Hub</Button>), /^<a class="v2-button v2-button--link v2-button--md" href="\/app\/exam">Hub<\/a>$/);
-assert.match(html(<Button variant="primary" href="/app/exam">Legacy</Button>), /^<button type="button" class="primary-button">Legacy<\/button>$/, 'legacy variants ignore href');
+assert.match(html(<Button variant="primary" href="/app/exam">Alias</Button>), /^<a class="v2-button v2-button--solid v2-button--md" href="\/app\/exam">Alias<\/a>$/, 'the deprecated alias renders the solid link');
 assert.match(html(<Tag tone="outline" size="lg" icon={Flame}>6-day streak</Tag>), /class="v2-tag v2-tag--outline v2-tag--lg"><svg[^>]*width="16"/);
 assert.match(html(<Meter label="Topic" value={40} tone="inverse" hideLabel />), /class="v2-meter v2-meter--inverse v2-meter--md"/);
 assert.match(html(<SectionHeader title="Got more time?" size="sm" />), /class="v2-section-header v2-section-header--sm"/);
-const header = html(<PageHeader variant="v2" eyebrow="Tuesday 8 December" title="Bonjour, Lina" lede="Your 10 minutes are ready." aside={<Tag>x</Tag>} />);
+const header = html(<PageHeader eyebrow="Tuesday 8 December" title="Bonjour, Lina" lede="Your 10 minutes are ready." aside={<Tag>x</Tag>} />);
 assert.match(header, /^<header class="v2-page-header"><div class="v2-page-header__text"><p class="v2-page-header__eyebrow">Tuesday 8 December<\/p><h1 class="v2-page-header__title">Bonjour, Lina<\/h1>/);
 assert.match(header, /<div class="v2-page-header__aside"><span class="v2-tag/);
-assert.match(html(<PageHeader title="Legacy" />), /^<h1 class="page-title">Legacy<\/h1>$/);
+assert.match(html(<PageHeader title="Plain" />), /^<header class="v2-page-header"><div class="v2-page-header__text"><h1 class="v2-page-header__title">Plain<\/h1><\/div><\/header>$/);
 
 console.log('today cards: ok (grid, plan step, countdown, agenda, continue, phrase, story, speak, gloss list, new props)');

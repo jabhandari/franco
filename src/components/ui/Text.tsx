@@ -2,7 +2,7 @@ import React from 'react';
 
 // Typography. variant maps to the app's existing text classes.
 export type TextVariant =
-  | 'body' | 'muted' | 'eyebrow' | 'lede' | 'note'
+  | 'body' | 'muted' | 'lede' | 'note'
   // Speaking and listening exercises (FRA-272): a task aside, a quoted
   // learner phrase in feedback, the phrase to read aloud, a token-tray
   // label, and the listening drill's title, hint and comparison label.
@@ -14,7 +14,6 @@ type AriaValue = string | number | boolean | undefined;
 const VARIANT_CLASS: Record<TextVariant, string> = {
   body: '',
   muted: 'muted',
-  eyebrow: 'eyebrow',
   lede: 'lede',
   note: 'form-note',
   taskNote: 'speaking-task-note',
@@ -51,9 +50,8 @@ export type PageHeaderProps = {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   lede?: React.ReactNode;
-  // v2 (FRA-254): a header element with the v2 type and an optional aside
-  // (a countdown, status pills) that wraps below the text on narrow screens.
-  variant?: 'legacy' | 'v2';
+  // FRA-254: an optional aside (a countdown, status pills) that wraps below
+  // the text on narrow screens.
   aside?: React.ReactNode;
   // v2 (FRA-268): the person's name; shows their initial in a round badge
   // before the text (Profile).
@@ -63,27 +61,19 @@ export type PageHeaderProps = {
   key?: React.Key;
 };
 
-// Standard page header: kicker + title + intro paragraph.
-export function PageHeader({ eyebrow, title, lede, variant = 'legacy', aside, avatar, titleLang }: PageHeaderProps) {
-  if (variant === 'v2') {
-    const initial = avatar === undefined ? null : (Array.from(avatar.trim())[0] ?? '?').toUpperCase();
-    return (
-      <header className="v2-page-header">
-        {initial ? <span className="v2-page-header__avatar" aria-hidden="true">{initial}</span> : null}
-        <div className="v2-page-header__text">
-          {eyebrow ? <p className="v2-page-header__eyebrow">{eyebrow}</p> : null}
-          <h1 className="v2-page-header__title" lang={titleLang}>{title}</h1>
-          {lede ? <p className="v2-page-header__lede">{lede}</p> : null}
-        </div>
-        {aside ? <div className="v2-page-header__aside">{aside}</div> : null}
-      </header>
-    );
-  }
+// Standard page header: kicker + title + intro paragraph, with an optional
+// avatar before the text and an aside after it.
+export function PageHeader({ eyebrow, title, lede, aside, avatar, titleLang }: PageHeaderProps) {
+  const initial = avatar === undefined ? null : (Array.from(avatar.trim())[0] ?? '?').toUpperCase();
   return (
-    <>
-      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <h1 className="page-title">{title}</h1>
-      {lede ? <p className="lede">{lede}</p> : null}
-    </>
+    <header className="v2-page-header">
+      {initial ? <span className="v2-page-header__avatar" aria-hidden="true">{initial}</span> : null}
+      <div className="v2-page-header__text">
+        {eyebrow ? <p className="v2-page-header__eyebrow">{eyebrow}</p> : null}
+        <h1 className="v2-page-header__title" lang={titleLang}>{title}</h1>
+        {lede ? <p className="v2-page-header__lede">{lede}</p> : null}
+      </div>
+      {aside ? <div className="v2-page-header__aside">{aside}</div> : null}
+    </header>
   );
 }

@@ -99,7 +99,7 @@ export function RecordingLive({ elapsed, limit = 60, onStop }: RecordingLiveProp
   return (
     <div className="practice-recording-live">
       <p role="status">Recording <span>{elapsed}s / {limit}s</span></p>
-      <Button variant="primary" icon={Square} onClick={onStop}>Finish recording</Button>
+      <Button icon={Square} onClick={onStop}>Finish recording</Button>
     </div>
   );
 }
@@ -167,9 +167,7 @@ export type SpeakingFeedbackProps = {
   title?: string;
   wentWell: FeedbackPoint[];
   needsWork: FeedbackPoint[];
-  // v2 (FRA-288): two cards, What went well and Fix next time, side by side.
-  variant?: 'legacy' | 'v2';
-  // v2: rewrites to show under Fix next time: what was said, struck through,
+  // Rewrites to show under Fix next time: what was said, struck through,
   // then the better French and why.
   rewrites?: readonly FeedbackRewrite[];
   key?: React.Key;
@@ -177,70 +175,51 @@ export type SpeakingFeedbackProps = {
 
 export type FeedbackRewrite = TurnRewrite & { said: string };
 
-type FeedbackPointsProps = { heading: string; points: FeedbackPoint[] };
-
-function FeedbackPoints({ heading, points }: FeedbackPointsProps) {
+// AI feedback on a spoken or written answer (FRA-288): two cards, What went
+// well and Fix next time, side by side, each point with the learner's own
+// words quoted. Announced politely.
+export function SpeakingFeedback({ title, wentWell, needsWork, rewrites = [] }: SpeakingFeedbackProps) {
+  if (!wentWell.length && !needsWork.length && !rewrites.length) return null;
   return (
-    <>
-      <h3>{heading}</h3>
-      {points.map((item, index) => <div key={index}><p>{item.point}</p><Text variant="quote">“{item.quote}”</Text></div>)}
-    </>
-  );
-}
-
-// AI feedback on a spoken or written answer: what went well, what to work on,
-// each point with the learner's own words quoted. Announced politely.
-export function SpeakingFeedback({ title, wentWell, needsWork, variant = 'legacy', rewrites = [] }: SpeakingFeedbackProps) {
-  if (variant === 'v2') {
-    if (!wentWell.length && !needsWork.length && !rewrites.length) return null;
-    return (
-      <section className="v2-speaking-feedback" aria-label={title ?? 'Feedback'} aria-live="polite">
-        {wentWell.length ? (
-          <div className="v2-speaking-feedback__card v2-speaking-feedback__card--well">
-            <h2 className="v2-speaking-feedback__title">What went well</h2>
-            <ul className="v2-speaking-feedback__points">
-              {wentWell.map((item, index) => (
-                <li key={`${index}:${item.point}`} className="v2-speaking-feedback__point">
-                  {item.quote ? <q className="v2-speaking-feedback__quote" lang="fr">{item.quote}</q> : null}
-                  <span className="v2-speaking-feedback__why">{item.point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        {needsWork.length || rewrites.length ? (
-          <div className="v2-speaking-feedback__card v2-speaking-feedback__card--fix">
-            <h2 className="v2-speaking-feedback__title">Fix next time</h2>
-            <ul className="v2-speaking-feedback__points">
-              {needsWork.map((item, index) => (
-                <li key={`${index}:${item.point}`} className="v2-speaking-feedback__point">
-                  {item.quote ? <q className="v2-speaking-feedback__quote" lang="fr">{item.quote}</q> : null}
-                  <span className="v2-speaking-feedback__why">{item.point}</span>
-                </li>
-              ))}
-              {rewrites.map((item, index) => (
-                <li key={`rewrite:${index}:${item.better}`} className="v2-speaking-feedback__point">
-                  <span className="v2-speaking-feedback__rewrite">
-                    <span className="v2-visually-hidden">You said: </span>
-                    <s className="v2-speaking-feedback__said" lang="fr">{item.said}</s>
-                    <span aria-hidden="true"> → </span>
-                    <span className="v2-visually-hidden">Better: </span>
-                    <strong className="v2-speaking-feedback__better" lang="fr">{item.better}</strong>
-                  </span>
-                  <span className="v2-speaking-feedback__why">{item.why}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </section>
-    );
-  }
-  return (
-    <div className="content-feedback" aria-live="polite">
-      {title ? <h2>{title}</h2> : null}
-      <FeedbackPoints heading="What went well" points={wentWell} />
-      <FeedbackPoints heading="What to work on" points={needsWork} />
-    </div>
+    <section className="v2-speaking-feedback" aria-label={title ?? 'Feedback'} aria-live="polite">
+      {wentWell.length ? (
+        <div className="v2-speaking-feedback__card v2-speaking-feedback__card--well">
+          <h2 className="v2-speaking-feedback__title">What went well</h2>
+          <ul className="v2-speaking-feedback__points">
+            {wentWell.map((item, index) => (
+              <li key={`${index}:${item.point}`} className="v2-speaking-feedback__point">
+                {item.quote ? <q className="v2-speaking-feedback__quote" lang="fr">{item.quote}</q> : null}
+                <span className="v2-speaking-feedback__why">{item.point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {needsWork.length || rewrites.length ? (
+        <div className="v2-speaking-feedback__card v2-speaking-feedback__card--fix">
+          <h2 className="v2-speaking-feedback__title">Fix next time</h2>
+          <ul className="v2-speaking-feedback__points">
+            {needsWork.map((item, index) => (
+              <li key={`${index}:${item.point}`} className="v2-speaking-feedback__point">
+                {item.quote ? <q className="v2-speaking-feedback__quote" lang="fr">{item.quote}</q> : null}
+                <span className="v2-speaking-feedback__why">{item.point}</span>
+              </li>
+            ))}
+            {rewrites.map((item, index) => (
+              <li key={`rewrite:${index}:${item.better}`} className="v2-speaking-feedback__point">
+                <span className="v2-speaking-feedback__rewrite">
+                  <span className="v2-visually-hidden">You said: </span>
+                  <s className="v2-speaking-feedback__said" lang="fr">{item.said}</s>
+                  <span aria-hidden="true"> → </span>
+                  <span className="v2-visually-hidden">Better: </span>
+                  <strong className="v2-speaking-feedback__better" lang="fr">{item.better}</strong>
+                </span>
+                <span className="v2-speaking-feedback__why">{item.why}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </section>
   );
 }

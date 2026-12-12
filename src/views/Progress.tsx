@@ -28,7 +28,7 @@ export function Progress({ token, onNavigate }: ProgressProps) {
   return (
     <Box as="section" direction="column" gap="lg" aria-label="Progress">
       <PageHeader
-        variant="v2"
+       
         title="Progress"
         lede="Built only from answers you've submitted. No points for opening a page."
         aside={rangeControl}

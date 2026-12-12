@@ -19,7 +19,7 @@ export function Placement({ token = null, onPlaced }: PlacementProps) {
   return (
     <Box as="section" direction="column" gap="lg" aria-label="Placement">
       <PageHeader
-        variant="v2"
+       
         eyebrow={result ? 'Placement complete' : 'Placement'}
         title={result ? `Your level: ${formatLevelWithClb(result.level)}${guide ? ` · ${guide.label}` : ''}` : 'Find your starting level'}
         lede={result

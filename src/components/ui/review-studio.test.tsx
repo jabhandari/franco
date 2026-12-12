@@ -42,11 +42,10 @@ assert.match(html(<ReviewNoteList notes={[]} />), /^<ul class="v2-review-notes">
 // Fix diff: a definition list, before and after in pre.
 assert.match(html(<ReviewFixDiff changes={[{ field: 'prompt', before: 'a\nb', after: 'c' }]} />), /<dt class="v2-review-card__title">prompt<\/dt><dd class="v2-review-diff__sides">.*<pre class="v2-review-diff__value">a\nb<\/pre>.*<pre class="v2-review-diff__value">c<\/pre>/s);
 
-// v2 variants; the legacy forms are unchanged.
-const disclosure = html(<CollapsibleSection variant="v2" title="Force publish"><p>x</p></CollapsibleSection>);
+// The disclosure and the textarea (plain and code).
+const disclosure = html(<CollapsibleSection title="Force publish"><p>x</p></CollapsibleSection>);
 assert.match(disclosure, /^<details class="v2-disclosure"><summary class="v2-disclosure__summary"><span class="v2-disclosure__title">Force publish<\/span><svg[^>]*class="lucide lucide-chevron-down v2-disclosure__chevron"[^>]*aria-hidden="true"/);
 assert.match(disclosure, /<\/summary><div class="v2-disclosure__body"><p>x<\/p><\/div><\/details>$/);
-assert.match(html(<CollapsibleSection title="Old" />), /^<details class="content-module"><summary><span>Old<\/span><\/summary><\/details>$/);
-assert.match(html(<Textarea variant="v2-code" rows={4} />), /^<textarea class="v2-input v2-textarea v2-textarea--code" rows="4"><\/textarea>$/);
-assert.match(html(<Textarea />), /^<textarea class="free-text-input" rows="3"><\/textarea>$/);
+assert.match(html(<Textarea code rows={4} />), /^<textarea class="v2-input v2-textarea v2-textarea--code" rows="4"><\/textarea>$/);
+assert.match(html(<Textarea />), /^<textarea class="v2-input v2-textarea" rows="3"><\/textarea>$/);
 console.log('review studio component tests passed');

@@ -81,19 +81,19 @@ export function ListenRepeat({ entry, token, onResult, compact = false, sequence
           ? <Textarea rows={3} value={typed} onChange={(event) => setTyped(event.target.value)} placeholder="Type what you heard…" />
           : <RecordingStage>
             {!audio.browserSupported && !simulateSubmit && <Text variant="taskNote">Recording is unavailable in this browser. You can type your answer instead.</Text>}
-            {audio.phase === 'idle' && (audio.browserSupported || simulateSubmit) && <Button variant="primary" icon={Mic} onClick={useSpokenInput}>{simulateSubmit ? 'Use sample recording' : 'Start recording'}</Button>}
+            {audio.phase === 'idle' && (audio.browserSupported || simulateSubmit) && <Button icon={Mic} onClick={useSpokenInput}>{simulateSubmit ? 'Use sample recording' : 'Start recording'}</Button>}
             {audio.phase === 'requesting' && <Text role="status">Requesting microphone…</Text>}
             {audio.phase === 'recording' && <RecordingLive elapsed={audio.elapsed} onStop={audio.stopRecording} />}
-            {audio.phase === 'ready' && <RecordingReview label="Listen to your recording" src={audio.previewUrl} action={<Button variant="text" icon={RotateCcw} onClick={recordAgain}>Record again</Button>} />}
+            {audio.phase === 'ready' && <RecordingReview label="Listen to your recording" src={audio.previewUrl} action={<Button variant="secondary" size="sm" icon={RotateCcw} onClick={recordAgain}>Record again</Button>} />}
           </RecordingStage>}
-        {ready && <AnswerSubmit><Button variant="primary" wide disabled={busy} onClick={compare}>{busy ? 'Comparing…' : 'Show answer & compare'}</Button></AnswerSubmit>}
+        {ready && <AnswerSubmit><Button wide disabled={busy} onClick={compare}>{busy ? 'Comparing…' : 'Show answer & compare'}</Button></AnswerSubmit>}
       </>}
       {result && <>
         {audio.previewUrl && <RecordingReview label="Your recording" src={audio.previewUrl} />}
         <AnswerComparison label="Words in the audio" text={phrase || 'No transcript available'} />
         {mode === 'typed' && <Text variant="quote">{result.correct ? 'Your typed answer matches.' : 'Compare the words and try the sound again.'}</Text>}
         {mode === 'spoken' && audio.blob && phrase && <PronunciationComparison recording={audio.blob} referenceUrl={clip?.url} targetText={phrase} attemptId={entry.id} />}
-        <Button variant="text" onClick={reset}>Try again</Button>
+        <Button variant="link" onClick={reset}>Try again</Button>
       </>}
       {error && <ErrorMessage message={error} />}
       {audio.recordingError && <ErrorMessage message={audio.recordingError} />}

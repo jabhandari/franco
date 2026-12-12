@@ -23,7 +23,7 @@ const count = (text: string, pattern: RegExp) => (text.match(pattern) ?? []).len
 
 // Tabs v2: a tablist; the selected tab is the one Tab stop and labels the panel.
 const tabs = html(
-  <Tabs variant="v2" ariaLabel="Library" value="words" onChange={() => undefined} options={[
+  <Tabs ariaLabel="Library" value="words" onChange={() => undefined} options={[
     { id: 'stories', label: 'Stories', count: 50 },
     { id: 'words', label: 'Words of the day' },
   ]}>
@@ -38,8 +38,6 @@ const panel = tabs.match(/<div class="v2-tabs__panel" id="([^"]+)" role="tabpane
 assert.ok(panel, 'the panel wraps the children');
 assert.match(panel[2], /tab-words$/);
 assert.equal(count(tabs, new RegExp(`aria-controls="${panel[1]}"`, 'g')), 2);
-// Legacy variants keep their markup.
-assert.match(html(<Tabs variant="section" value="a" onChange={() => undefined} options={[{ id: 'a', label: 'A' }]} />), /^<div class="section-tabs" role="group">/);
 
 // CardGrid 2xs: the story-cover grid.
 assert.match(html(<CardGrid min="2xs">x</CardGrid>), /^<div class="v2-card-grid v2-card-grid--2xs">/);
@@ -107,9 +105,8 @@ assert.match(art, /<img class="v2-story-cover__art" src="\/stories\/story-03.web
 assert.doesNotMatch(html(<StoryCover level="A1" title="Le sac bleu" />), /<img|with-art/);
 
 // ExerciseShell v2 and PhraseCard's example (words of the day).
-assert.match(html(<ExerciseShell variant="v2" eyebrow="Question 1 of 6">x</ExerciseShell>), /^<article class="exercise-preview mcq-card v2-exercise"><span>Question 1 of 6<\/span>x<\/article>$/);
+assert.match(html(<ExerciseShell eyebrow="Question 1 of 6">x</ExerciseShell>), /^<article class="exercise-preview mcq-card v2-exercise"><span>Question 1 of 6<\/span>x<\/article>$/);
 // FRA-285: every card carries the v2 look; 'v2' is the same as the default.
-assert.equal(html(<ExerciseShell eyebrow="A1">x</ExerciseShell>), html(<ExerciseShell variant="v2" eyebrow="A1">x</ExerciseShell>));
 assert.match(html(<ExerciseShell variant="pronunciation" answered="wrong">x</ExerciseShell>), /^<article class="exercise-preview mcq-card v2-exercise pronunciation-card answered-wrong">/);
 const word = html(<PhraseCard label="verb" french="emprunter" english="to borrow" example={{ french: "J'ai emprunté un livre.", english: 'I borrowed a book.' }} />);
 assert.match(word, /<span class="v2-phrase-card__example"><span lang="fr">J&#x27;ai emprunté un livre.<\/span><span class="v2-phrase-card__example-en">I borrowed a book.<\/span><\/span>/);
@@ -122,7 +119,7 @@ assert.match(stacked, /<\/span><span class="v2-phrase-card__french" lang="fr">la
 assert.doesNotMatch(stacked, /v2-phrase-card__row/);
 
 // PageHeader v2 marks a French title.
-assert.match(html(<PageHeader variant="v2" title="La photo manquante" titleLang="fr" />), /<h1 class="v2-page-header__title" lang="fr">La photo manquante<\/h1>/);
+assert.match(html(<PageHeader title="La photo manquante" titleLang="fr" />), /<h1 class="v2-page-header__title" lang="fr">La photo manquante<\/h1>/);
 
 // CardGrid stretch (FRA-290): words of the day share the full width; covers keep auto-fill.
 assert.match(renderToStaticMarkup(<CardGrid min="2xs" stretch aria-label="Words" />), /class="v2-card-grid v2-card-grid--2xs v2-card-grid--stretch"/);

@@ -19,9 +19,9 @@ export type AnsweredState = 'correct' | 'wrong';
 export type ExerciseShellProps = {
   eyebrow?: React.ReactNode;
   answered?: AnsweredState | null;
-  // Every card has the v2 look (FRA-285). 'v2' is kept as an alias of
-  // 'default'; 'pronunciation' adds the listen-and-repeat layout.
-  variant?: 'default' | 'pronunciation' | 'v2';
+  // Every card has the v2 look (FRA-285); 'pronunciation' adds the
+  // listen-and-repeat layout.
+  variant?: 'default' | 'pronunciation';
   children?: React.ReactNode;
   key?: React.Key;
 };
@@ -127,7 +127,7 @@ export function AnswerForm({
     >
       <Textarea rows={rows} value={value} onChange={onChange} placeholder={placeholder} disabled={disabled || submitting} />
       {!hideSubmit ? (
-        <Button type="submit" variant="primary" disabled={submitDisabled || submitting}>
+        <Button type="submit" disabled={submitDisabled || submitting}>
           {submitting && submittingLabel ? submittingLabel : submitLabel}
         </Button>
       ) : null}

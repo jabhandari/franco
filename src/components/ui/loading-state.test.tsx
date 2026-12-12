@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import React, { act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { LoadingScreen, PageSkeleton, type SkeletonLayout } from './LoadingState';
+import { LoadingScreen, PageSkeleton, RequestStatus, type SkeletonLayout } from './LoadingState';
 import { NotebookPreview } from './NotebookPreview';
 
 const html = (node: React.ReactElement): string => renderToStaticMarkup(node);
@@ -98,5 +98,10 @@ assert.equal(latest().loaded, true, 'A failed first sync still ends the loading 
 assert.match(latest().error, /could not be loaded/);
 await act(async () => { failing.unmount(); });
 dom.window.close();
+
+// RequestStatus (FRA-320): a failed request offers Retry as a small secondary
+// Button; quiet and in-flight states show no button.
+assert.match(html(<RequestStatus label="Topics" error="Network error" onRetry={() => undefined} />), /<p role="alert">Topics: Network error<\/p><button type="button" class="v2-button v2-button--secondary v2-button--sm">Retry<\/button>/);
+assert.doesNotMatch(html(<RequestStatus label="Topics" refreshing onRetry={() => undefined} />), /<button/);
 
 console.log('Loading states: skeleton layouts, boot shell, notebook preview and notebook loaded flag passed.');

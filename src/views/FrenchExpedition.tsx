@@ -153,7 +153,7 @@ export function FrenchExpedition({ token, summary, autostart = null, onBack, onU
       </>}
     />}
     {run && <>
-      <PageHeader variant="v2" eyebrow={`French Expedition · ${showingResult ? 'journey complete' : place}`} title={heading}
+      <PageHeader eyebrow={`French Expedition · ${showingResult ? 'journey complete' : place}`} title={heading}
         aside={run.status === 'active' ? <Button variant="secondary" onClick={() => void end()} disabled={busy}>End run</Button> : undefined} />
       <ExpeditionMap step={step} trail={trail} complete={showingResult} place={place}
         score={run.score} livesLeft={run.lives_left} livesTotal={run.lives} combo={combo} timeOfDay={timeOfDay}

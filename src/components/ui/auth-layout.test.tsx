@@ -37,18 +37,18 @@ assert.match(html(<GoogleButton onClick={noop} loading />), /disabled="" aria-bu
 
 // Field v2 with a hint and an action: label tied to the input, hint described,
 // the action outside the label.
-const field = html(<Field variant="v2" label="Password" name="password" type="password" hint="At least 8 characters." action={<a href="#f">Forgot?</a>} />);
+const field = html(<Field label="Password" name="password" type="password" hint="At least 8 characters." action={<a href="#f">Forgot?</a>} />);
 const inputId = field.match(/<label class="v2-field__label" for="([^"]+)">Password<\/label>/)?.[1];
 assert.ok(inputId, 'label for the input');
 assert.match(field, new RegExp(`^<div class="v2-field"><span class="v2-field__head"><label[^>]*>Password</label><a href="#f">Forgot\\?</a></span><input class="v2-input" id="${inputId}" aria-describedby="${inputId}-hint" type="password" name="password"/><span class="v2-field__hint" id="${inputId}-hint">At least 8 characters\\.</span></div>$`));
 // Without them, the v2 field keeps its Profile markup.
-assert.equal(html(<Field variant="v2" label="Email" name="email" />), '<label class="v2-field"><span class="v2-field__label">Email</span><input class="v2-input" name="email"/></label>');
+assert.equal(html(<Field label="Email" name="email" />), '<label class="v2-field"><span class="v2-field__label">Email</span><input class="v2-input" name="email"/></label>');
 
 // FieldRow wraps its fields.
 assert.equal(html(<FieldRow><span>a</span><span>b</span></FieldRow>), '<div class="v2-field-row"><span>a</span><span>b</span></div>');
 
 // PageHeader v2: a French title is marked French.
-assert.match(html(<PageHeader variant="v2" title="Bon retour !" titleLang="fr" />), /<h1 class="v2-page-header__title" lang="fr">Bon retour !<\/h1>/);
-assert.match(html(<PageHeader variant="v2" title="Hello" />), /<h1 class="v2-page-header__title">Hello<\/h1>/);
+assert.match(html(<PageHeader title="Bon retour !" titleLang="fr" />), /<h1 class="v2-page-header__title" lang="fr">Bon retour !<\/h1>/);
+assert.match(html(<PageHeader title="Hello" />), /<h1 class="v2-page-header__title">Hello<\/h1>/);
 
 console.log('auth-layout render tests passed');

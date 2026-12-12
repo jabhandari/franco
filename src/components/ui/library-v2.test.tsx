@@ -21,7 +21,7 @@ const html = (node: React.ReactElement): string => renderToStaticMarkup(node);
 // Panel: the v2 tones render v2-surface classes; no tone keeps the legacy panel.
 assert.match(html(<Panel tone="navy" size="hero" elevation="raised">x</Panel>), /class="v2-surface v2-surface--navy v2-surface--raised v2-surface--hero"/);
 assert.match(html(<Panel tone="lime" compact>x</Panel>), /class="v2-surface v2-surface--lime v2-surface--compact"/);
-assert.doesNotMatch(html(<Panel>x</Panel>), /v2-surface/);
+assert.match(html(<Panel>x</Panel>), /^<section class="v2-surface v2-surface--plain">x<\/section>$/);
 
 // SectionHeader: eyebrow, heading level, meta and an action link.
 const header = html(<SectionHeader eyebrow="Up next" title="Grammar" meta="3 of 5" action={{ label: 'See all', href: '/learn' }} level={3} id="g" />);
@@ -63,10 +63,12 @@ assert.match(html(<IconButton icon={X} label="Close lesson" />), /<button type="
 assert.match(html(<IconButton icon={X} label="Home" href="/" variant="solid" />), /<a class="v2-icon-button v2-icon-button--solid v2-icon-button--md" href="\/" aria-label="Home"/);
 assert.match(html(<IconButton icon={X} label="Mute" pressed />), /aria-pressed="true"/);
 
-// Button: v2 variants get v2 classes; legacy variants keep theirs; loading is busy.
+// Button: v2 classes; solid by default; the deprecated aliases map to solid and link; loading is busy.
 assert.match(html(<Button variant="solid">Go</Button>), /class="v2-button v2-button--solid v2-button--md"/);
 assert.match(html(<Button variant="secondary" size="sm" active>Go</Button>), /class="v2-button v2-button--secondary v2-button--sm v2-button--active"/);
-assert.doesNotMatch(html(<Button variant="primary">Go</Button>), /v2-button/);
+assert.match(html(<Button>Go</Button>), /^<button type="button" class="v2-button v2-button--solid v2-button--md">Go<\/button>$/);
+assert.match(html(<Button variant="primary">Go</Button>), /class="v2-button v2-button--solid v2-button--md"/);
+assert.match(html(<Button variant="text">Go</Button>), /class="v2-button v2-button--link v2-button--md"/);
 assert.match(html(<Button variant="solid" loading>Go</Button>), /aria-busy="true"/);
 
 // SkillEstimate (FRA-269): cells fill across the range, the best guess is solid, the target is outlined,

@@ -47,7 +47,7 @@ export function Feedback({
         {children}
       </div>
       {onRetry ? (
-        <Button variant="retry" icon={RotateCcw} onClick={onRetry}>
+        <Button variant="secondary" size="sm" icon={RotateCcw} onClick={onRetry}>
           {retryLabel}
         </Button>
       ) : null}

@@ -210,7 +210,7 @@ export function Puzzles({ token, onNavigate }: Props) {
   const placed = question?.kind === 'word_order' ? selectedTokens.map((id) => question.tokens.findIndex((item) => item.id === id)) : [];
   return <GameRun onBack={backToGames}>
     {stage === 'playing' && run && question && <>
-      <PageHeader variant="v2" eyebrow={`French Rush · question ${run.answered + (feedback ? 0 : 1)}`} title="Keep going."
+      <PageHeader eyebrow={`French Rush · question ${run.answered + (feedback ? 0 : 1)}`} title="Keep going."
         aside={<Button variant="secondary" onClick={() => void leave()} disabled={busy}>End run</Button>} />
       <CardGrid min="xs" aria-label="Your run">
         <StatTile label="Score" value={run.score} />
@@ -282,7 +282,7 @@ function PlayHub({
   summary, summaryError, onRetry, lives, minutes, onLives, onMinutes, busy, error, confirming, onConfirming, onStartRush, onResumeRush, onOpen, race,
 }: PlayHubProps) {
   const header = <PageHeader
-    variant="v2"
+   
     title="Play"
     lede="Short games that keep your French moving. Each one starts easy and gets harder as you score."
     aside={summary ? <BestsStrip label="Your personal bests" items={personalBests(summary).map(entry => ({ label: entry.label, value: entry.value, icon: BEST_ICONS[entry.game] }))} /> : null}

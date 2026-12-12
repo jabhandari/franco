@@ -127,11 +127,11 @@ export function ReviewQueue({ onKeyChange, reviewerName }: { onKeyChange?: (hasK
     } catch (cause) { setError(getErrorMessage(cause)); }
     finally { setBusy(false); }
   }
-  const header = <PageHeader variant="v2" eyebrow={apiKey ? 'Content quality' : 'Content review'} title="The review studio"
+  const header = <PageHeader eyebrow={apiKey ? 'Content quality' : 'Content review'} title="The review studio"
     lede={apiKey ? 'Two independent AI checks, then your final call. Practice and Learn questions share this queue.' : 'Use a content review key to inspect every stage and publish verified questions.'} />;
   if (!apiKey) return <Box as="section" direction="column" gap="lg">{header}
     <Panel tone="plain"><Box as="form" direction="column" gap="md" onSubmit={saveKey}>
-      <Field variant="v2" label="Review API key" type="password" value={keyDraft} onChange={event => setKeyDraft(event.target.value)} placeholder="CONTENT_API_KEY" autoComplete="off" />
+      <Field label="Review API key" type="password" value={keyDraft} onChange={event => setKeyDraft(event.target.value)} placeholder="CONTENT_API_KEY" autoComplete="off" />
       <Box direction="row"><Button variant="solid" type="submit" icon={KeyRound} disabled={!keyDraft.trim()}>Open review studio</Button></Box>
       <Text variant="note">The key stays in this browser and is sent in the x-api-key header.</Text>
     </Box></Panel></Box>;
@@ -140,12 +140,12 @@ export function ReviewQueue({ onKeyChange, reviewerName }: { onKeyChange?: (hasK
   const pageCount = queue ? Math.ceil(queue.total / PAGE_SIZE) : 0;
   return <Box as="section" direction="column" gap="lg">{header}
     <ReviewPipeline label="Review stages" steps={PIPELINE} />
-    <Tabs variant="v2" ariaLabel="Review stage" options={STAGES} value={stage} onChange={id => { const next = STAGES.find(option => option.id === id); if (next) changeStage(next.id); }}>
+    <Tabs ariaLabel="Review stage" options={STAGES} value={stage} onChange={id => { const next = STAGES.find(option => option.id === id); if (next) changeStage(next.id); }}>
       <Box direction="column" gap="lg">
         <Box direction="row" justify={queue ? 'space-between' : 'flex-end'} align="center" gap="sm" wrap>{queue ? <Text variant="muted">{`${queue.total} item${queue.total === 1 ? '' : 's'} in this stage`}</Text> : null}<Box direction="row" gap="xs" align="center"><Button variant="ghost" size="sm" icon={RefreshCw} onClick={() => void load()} disabled={loading}>Refresh</Button><Button variant="ghost" size="sm" onClick={clearKey}>Remove key</Button></Box></Box>
         {(stage === 'final' || stage === 'needs_fixes' || stage === 'published') && <Panel tone="plain"><Box direction="column" gap="md">
           <SectionHeader title={stage === 'final' ? 'Final verification' : stage === 'published' ? 'Live question review' : 'Resolve review findings'} meta={stage === 'published' ? 'Learner-reported questions appear first. You can add evidence before taking one offline.' : 'Review the answer, AI reports, and possible duplicates. Publication checks every version again.'} />
-          <Box direction="row" gap="md" wrap><Field variant="v2" label="Your name" required aria-label="Reviewer name" placeholder="Reviewer name" value={reviewer} onChange={event => setReviewer(event.target.value)} /><Field variant="v2" label="Review evidence" aria-label="Review evidence" placeholder="What did you verify?" value={note} onChange={event => setNote(event.target.value)} /></Box>
+          <Box direction="row" gap="md" wrap><Field label="Your name" required aria-label="Reviewer name" placeholder="Reviewer name" value={reviewer} onChange={event => setReviewer(event.target.value)} /><Field label="Review evidence" aria-label="Review evidence" placeholder="What did you verify?" value={note} onChange={event => setNote(event.target.value)} /></Box>
           <Text variant="note">Only your name is required. Optional evidence is used for every action, including force publish.</Text>
           {stage === 'final' && <Box direction="row" gap="sm" align="center" wrap><Button variant="ghost" disabled={!visible.length} onClick={() => setSelected(current => { const next = { ...current }; for (const entry of visible) next[identity(entry)] = { kind: entry.kind, id: entry.id, version: entry.version }; return next; })}>Select this page</Button><Button variant="ghost" disabled={!selectedCount} onClick={() => setSelected({})}>Clear selection</Button><Button variant="solid" disabled={busy || !selectedCount || !reviewer.trim()} onClick={() => void publishSelected()}>Publish {selectedCount} selected</Button></Box>}
         </Box></Panel>}
@@ -193,8 +193,8 @@ function ReviewCard({ entry, selected, selectable, returnable, canReturn, onTogg
     </Box></Panel>}
     {entry.audit?.length ? <ReviewNoteList heading="Review history" notes={entry.audit.map(auditNote)} /> : null}
     {actionable && <Box direction="column" gap="sm">
-      {entry.status === 'revision_needed' && entry.revision_json && <CollapsibleSection variant="v2" title="Edit and resubmit for AI review"><Text variant="note">Edit the question JSON below. Keep the existing field names; resubmission validates the answer and starts fresh AI checks.</Text><Textarea variant="v2-code" aria-label={`Revision for ${entry.id}`} rows={12} value={revision} onChange={event => setRevision(event.target.value)} /><Box direction="row"><Button variant="solid" disabled={!canReturn || busy || !revision.trim()} onClick={() => onAction('resubmit', revision)}>Resubmit revised question</Button></Box></CollapsibleSection>}
-      <CollapsibleSection variant="v2" title="Force publish with a human override"><Text variant="note">Bypass AI verdicts for this exact version. Structural and duplicate checks still apply. Your optional evidence and overridden findings will remain in its history.</Text><Box direction="row"><Button variant="solid" disabled={!canReturn || busy} onClick={() => onAction('force-publish', '')}>Force publish this version</Button></Box></CollapsibleSection>
+      {entry.status === 'revision_needed' && entry.revision_json && <CollapsibleSection title="Edit and resubmit for AI review"><Text variant="note">Edit the question JSON below. Keep the existing field names; resubmission validates the answer and starts fresh AI checks.</Text><Textarea code aria-label={`Revision for ${entry.id}`} rows={12} value={revision} onChange={event => setRevision(event.target.value)} /><Box direction="row"><Button variant="solid" disabled={!canReturn || busy || !revision.trim()} onClick={() => onAction('resubmit', revision)}>Resubmit revised question</Button></Box></CollapsibleSection>}
+      <CollapsibleSection title="Force publish with a human override"><Text variant="note">Bypass AI verdicts for this exact version. Structural and duplicate checks still apply. Your optional evidence and overridden findings will remain in its history.</Text><Box direction="row"><Button variant="solid" disabled={!canReturn || busy} onClick={() => onAction('force-publish', '')}>Force publish this version</Button></Box></CollapsibleSection>
     </Box>}
   </ReviewEntry>;
 }

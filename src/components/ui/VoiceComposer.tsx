@@ -43,7 +43,7 @@ export function VoiceComposer({
       <p className="v2-voice-composer__status" role="status">{status}</p>
       {typing ? (
         <div className="v2-voice-composer__typing">
-          <Textarea variant="v2" rows={3} value={typed} onChange={event => onTypedChange(event.target.value)} aria-label="Your answer in French" placeholder="Write what you would say…" />
+          <Textarea rows={3} value={typed} onChange={event => onTypedChange(event.target.value)} aria-label="Your answer in French" placeholder="Write what you would say…" />
           <div className="v2-voice-composer__row">
             <span className="v2-voice-composer__side">{extra}</span>
             <span className="v2-voice-composer__side v2-voice-composer__side--end">

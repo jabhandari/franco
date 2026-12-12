@@ -85,9 +85,9 @@ export function Library({ token, onLocation }: LibraryProps): React.JSX.Element 
 
   return (
     <Box as="section" direction="column" gap="lg" aria-label="Library">
-      <PageHeader variant="v2" title="Library" />
+      <PageHeader title="Library" />
       <Tabs
-        variant="v2"
+       
         ariaLabel="Library"
         options={[
           { id: 'stories', label: 'Stories', count: stories.data?.stories.length },

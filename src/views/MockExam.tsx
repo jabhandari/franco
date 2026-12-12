@@ -134,7 +134,7 @@ export function MockExam({token,onExit}:{token:string;onExit:()=>void}) {
         {section?.key==='PO' && <Text>Tâche {exam.oralTaskIndex+1} sur {exam.oralTaskCount}</Text>}
         {exam.status!=='active' ? <><Text>Durée : {Math.round((section?.seconds || 0)/60)} minutes. Vous pouvez faire une pause avant de commencer.</Text><Button disabled={busy} onClick={()=>action('start')}>Commencer l’épreuve</Button></> : <>
           <Text as="h3" aria-label="Temps restant">Temps restant : {clock}</Text>
-          {(exam.tasks[section.key] || []).map(task=><Panel key={task.id}><Box direction="column" gap="md">
+          {(exam.tasks[section.key] || []).map(task=><Panel key={task.id} tone="tinted"><Box direction="column" gap="md">
             {task.instructions && <Text>{task.instructions}</Text>}
             {task.context && <Text>{task.context}</Text>}
             <Text>{task.prompt}</Text>
@@ -148,15 +148,15 @@ export function MockExam({token,onExit}:{token:string;onExit:()=>void}) {
               await queued.cached;
             }}/> : section.key==='PREP' ? <Text>Préparez votre intervention. La production orale disposera de son propre chronomètre.</Text> : task.choices.length ? <OptionList options={task.choices} selectedKey={drafts[task.id] ?? exam.answers[task.id]} disabled={remaining===0 || busy} onSelect={answer=>save(task.id,answer)}/> : <>
               <Textarea aria-label="Votre réponse" value={drafts[task.id] ?? exam.answers[task.id] ?? ''} disabled={remaining===0 || busy} maxLength={50000} rows={10} onChange={event=>edit(task.id,event.target.value)} />
-              <Button disabled={remaining===0 || busy} onClick={()=>save(task.id,drafts[task.id] ?? exam.answers[task.id] ?? '')}>Enregistrer</Button>
+              <Button variant="secondary" disabled={remaining===0 || busy} onClick={()=>save(task.id,drafts[task.id] ?? exam.answers[task.id] ?? '')}>Enregistrer</Button>
             </>}
           </Box></Panel>)}
-          {section.key==='PO' && <Button disabled={busy || recording>0 || remaining===0} onClick={retryRecordings}>Renvoyer les enregistrements en attente</Button>}
+          {section.key==='PO' && <Button variant="secondary" disabled={busy || recording>0 || remaining===0} onClick={retryRecordings}>Renvoyer les enregistrements en attente</Button>}
           {section.key==='PO' && exam.oralTaskIndex<exam.oralTaskCount-1 && <Button disabled={busy || recording>0 || remaining===0} onClick={()=>action('next-task')}>Passer définitivement à la tâche orale suivante</Button>}
           {(section.key!=='PO' || exam.oralTaskIndex===exam.oralTaskCount-1) && <Button disabled={busy || recording>0 || remaining===0} onClick={()=>action('finish')}>{section.key==='PREP'?'Terminer la préparation':'Terminer définitivement cette épreuve'}</Button>}
         </>}
       </Box></Panel>}
     </>}
-    {!exam && <Button variant="text" onClick={onExit}>Retour</Button>}
+    {!exam && <Button variant="link" onClick={onExit}>Retour</Button>}
   </Box></AppMain>;
 }

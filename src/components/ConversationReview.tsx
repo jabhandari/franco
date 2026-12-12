@@ -150,7 +150,7 @@ export function ConversationReview({
     <Page width="wide">
       {back}
       <PageHeader
-        variant="v2"
+       
         eyebrow={`Conversation with ${partner.name} · ${partner.situation}`}
         title="Bien joué. Here’s what to keep."
         aside={(
@@ -176,7 +176,7 @@ export function ConversationReview({
           ) : null}
         </Box>
       ) : null}
-      <SpeakingFeedback variant="v2" wentWell={done?.what_went_well ?? []} needsWork={done?.needs_work ?? []} rewrites={rewrites} />
+      <SpeakingFeedback wentWell={done?.what_went_well ?? []} needsWork={done?.needs_work ?? []} rewrites={rewrites} />
       {phrases.length ? (
         <Box direction="column" gap="sm">
           <Box direction="row" justify="space-between" align="center" gap="sm" wrap>
@@ -198,7 +198,7 @@ export function ConversationReview({
           ) : null}
         </Box>
       ) : null}
-      <CollapsibleSection variant="v2" title={`Read the whole conversation (${turnsLabel(yours.length)})`}>
+      <CollapsibleSection title={`Read the whole conversation (${turnsLabel(yours.length)})`}>
         <Box direction="column" gap="md">
           <Text variant="muted">{`The transcript, with each of ${partner.name}’s lines playable again.`}</Text>
           <ChatTranscript>

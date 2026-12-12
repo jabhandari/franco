@@ -51,7 +51,7 @@ export function Today({ token, placementPending, onNavigate }: TodayProps) {
   return (
     <Box as="section" direction="column" gap="lg" aria-label="Today">
       {status}
-      <PageHeader variant="v2" eyebrow={dateLabel(today.greeting.local_date)} title={greetingTitle(today.greeting)} lede={paceLine(today)} aside={aside} />
+      <PageHeader eyebrow={dateLabel(today.greeting.local_date)} title={greetingTitle(today.greeting)} lede={paceLine(today)} aside={aside} />
       {placementPending ? (
         <Callout tone="info" title="Find your level in about 2 minutes" action={{ label: 'Take the placement quiz', href: '/app/placement', onNavigate }}>
           Lessons, words and stories then start at the right level.

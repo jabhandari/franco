@@ -65,23 +65,23 @@ export function ReadAloud({ entry, token, onResult, simulateSubmit }: Props) {
       <Text variant="taskNote">Say exactly the text shown. Hints describe what the recording sounded like, not a pronunciation grade.</Text>
       {!result && <>
         {!heard && <RecordingStage>
-          {simulateSubmit && <Button variant="primary" onClick={() => setHeard({
+          {simulateSubmit && <Button onClick={() => setHeard({
             transcription_id: 'preview', transcript: phrase, duration_seconds: 3,
             feedback: { mode: 'word_diff', expected: [], heard: [] },
             pronunciation: { mode: 'recording_hints', unclear_words: [{ word: 'français', start: 1, end: 2, reason: 'uncertain_audio' }] },
             quota: { user_requests_remaining_today: 0, user_audio_seconds_remaining_today: 0, resets_at: '' },
           })} icon={Mic}>Preview recording feedback</Button>}
           {!available && !simulateSubmit && <Text variant="taskNote">Recording is unavailable right now. Please try again later.</Text>}
-          {available && recorder.browserSupported && recorder.phase === 'idle' && <Button variant="primary" icon={Mic} onClick={recorder.startRecording}>Record reading</Button>}
+          {available && recorder.browserSupported && recorder.phase === 'idle' && <Button icon={Mic} onClick={recorder.startRecording}>Record reading</Button>}
           {recorder.phase === 'requesting' && <Text role="status">Requesting microphone…</Text>}
           {recorder.phase === 'recording' && <RecordingLive elapsed={recorder.elapsed} onStop={recorder.stopRecording} />}
-          {recorder.phase === 'ready' && <><RecordingReview label="Listen to your recording" src={recorder.previewUrl} /><RecordingActions><Button variant="primary" disabled={busy} onClick={transcribe}>{busy ? 'Checking…' : 'Check reading'}</Button><Button variant="text" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button></RecordingActions></>}
+          {recorder.phase === 'ready' && <><RecordingReview label="Listen to your recording" src={recorder.previewUrl} /><RecordingActions><Button disabled={busy} onClick={transcribe}>{busy ? 'Checking…' : 'Check reading'}</Button><Button variant="link" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button></RecordingActions></>}
         </RecordingStage>}
         {heard && <SpeechResult>
           <Text as="strong">What was heard</Text><Text>{heard.transcript}</Text>
           {heard.pronunciation.unclear_words.length > 0 && <><Text as="strong">These words sounded unclear — try again</Text><Text>{heard.pronunciation.unclear_words.map((word) => word.word).join(' · ')}</Text></>}
-          <Button variant="primary" disabled={busy} onClick={save}>Save practice</Button>
-          <Button variant="text" disabled={busy} onClick={recordAgain}>Try again</Button>
+          <Button disabled={busy} onClick={save}>Save practice</Button>
+          <Button variant="link" disabled={busy} onClick={recordAgain}>Try again</Button>
         </SpeechResult>}
       </>}
       {result && <Feedback tone="correct" title="Reading saved." />}

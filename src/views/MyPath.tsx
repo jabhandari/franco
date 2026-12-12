@@ -85,7 +85,7 @@ export function MyPath({ token, profile, onProfile }: Props) {
     else navigate({ level: route.level, topic: route.topic });
   }
   const statuses = <><RequestStatus label="Topics" {...resource} onRetry={resource.retry} /><RequestStatus label="Learning progress" {...progressResource} onRetry={progressResource.retry} /></>;
-  const header = <PageHeader variant="v2" title="My path" lede="One curriculum from your first bonjour to C2. We suggest an order; every topic stays open." />;
+  const header = <PageHeader title="My path" lede="One curriculum from your first bonjour to C2. We suggest an order; every topic stays open." />;
   if (loading && !data) return <Box as="section" direction="column" gap="lg" aria-label="My path">{statuses}{header}<PageSkeleton label="Loading topics…" layout="topics" count={4} /></Box>;
   if (error && !data) return <RequestStatus label="Topics" {...resource} onRetry={resource.retry} />;
   if (route.checkpoint) return <>{statuses}<LevelCheckpoint key={`${token}:${route.level}`} token={token} level={route.level} onExit={back} onFinished={() => setRevision(r => r + 1)} onOpenLesson={lesson => navigate({ level: lesson.level, topic: lesson.topicId, subtopic: lesson.subtopicId })} /></>;
@@ -249,8 +249,8 @@ function LearnLesson({token,card,concept,concepts,subtopicId,rows,progress,onExi
  const statuses=<>{saving && <ActionStatus label="Saving progress…"/>}<RequestStatus error={saveError} onRetry={()=>retrySave.current?.()}/></>;
  const next=React.useMemo(()=>finished ? nextLessonAfter(CEFR_LEVELS.map(entry=>({level:entry,cards:topicCards(concepts,rows,entry)})),rows,card.slug,subtopicId) : null,[finished,concepts,rows,card.slug,subtopicId]);
  if(!published || !lesson) return <Box as="section" direction="column" gap="lg" aria-label={title}>
-  <Button variant="text" icon={ArrowLeft} onClick={onExit}>Back to {level} topics</Button>
-  <PageHeader variant="v2" eyebrow={meta} title={title} lede={`From the topic “${card.title}”`}/>
+  <Box display="flex"><Button variant="link" icon={ArrowLeft} onClick={onExit}>Back to {level} topics</Button></Box>
+  <PageHeader eyebrow={meta} title={title} lede={`From the topic “${card.title}”`}/>
   <Text>In preparation. This lesson is being reviewed; explore any other topic freely.</Text>
  </Box>;
  if(!start) {
@@ -258,8 +258,8 @@ function LearnLesson({token,card,concept,concepts,subtopicId,rows,progress,onExi
   // status above offers Retry; a successful retry loads the saved scores,
   // then the effect above initializes from them.
   if(token && progress==='unavailable') return <Box as="section" direction="column" gap="lg" aria-label={title}>
-   <Button variant="text" icon={ArrowLeft} onClick={onExit}>Back to {level} topics</Button>
-   <PageHeader variant="v2" eyebrow={meta} title={title} lede={`From the topic “${card.title}”`}/>
+   <Box display="flex"><Button variant="link" icon={ArrowLeft} onClick={onExit}>Back to {level} topics</Button></Box>
+   <PageHeader eyebrow={meta} title={title} lede={`From the topic “${card.title}”`}/>
    <Text>Your saved progress didn’t load, so this lesson waits for it. Retry above to pick up where you left off.</Text>
   </Box>;
   return <PageSkeleton label="Opening your lesson…" layout="topics" count={2}/>;

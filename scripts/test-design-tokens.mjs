@@ -57,12 +57,13 @@ assert.match(root['--font-body'], /^"inter variable"/);
 // Dark and no-JS blocks are paint only: colour tokens and nothing else.
 for (const [label, block] of [['dark', dark], ['no-JS light', noJsLight]]) {
   for (const name of Object.keys(block)) {
-    assert.match(name, /^--((legacy-)?color-|shadow-)/, `${label} block defines geometry or type token ${name}`);
+    assert.match(name, /^--(color-|shadow-)/, `${label} block defines geometry or type token ${name}`);
   }
 }
 
-// The colliding legacy names were renamed, not aliased.
-assert.ok(root['--legacy-color-primary'] && root['--legacy-color-surface'] && root['--legacy-color-muted']);
+// FRA-320: the --legacy-color-* tokens are gone from every block and from every rule.
+for (const block of [root, dark, noJsLight]) assert.ok(!Object.keys(block).some(name => name.startsWith('--legacy-')));
+assert.doesNotMatch(css, /--legacy-color-/);
 
 // Contrast: dark text colours on dark surfaces.
 function luminance(hex) {

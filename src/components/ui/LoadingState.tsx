@@ -1,5 +1,6 @@
 import React from 'react';
 import { LoaderCircle } from 'lucide-react';
+import { Button } from './Button';
 
 // FRA-299: the skeleton is the app's one loading state for content. Each
 // layout reserves the shape of what is coming: cards and lists of panels,
@@ -58,7 +59,7 @@ export function LoadingScreen({ label = 'Loading your account…' }: { label?: s
 }
 
 export function RequestStatus({error,refreshing,slow,onRetry,label}:{label?:string;error?:string;refreshing?:boolean;slow?:boolean;onRetry:()=>void}) {
-  return <div className="request-status"><p role={error?'alert':'status'}>{(error || refreshing || slow) && label ? `${label}: ` : ''}{error || (slow?'This is taking longer than usual…':refreshing?'Updating…':'')}</p>{error && <button type="button" className="retry-button" onClick={onRetry}>Retry</button>}</div>;
+  return <div className="request-status"><p role={error?'alert':'status'}>{(error || refreshing || slow) && label ? `${label}: ` : ''}{error || (slow?'This is taking longer than usual…':refreshing?'Updating…':'')}</p>{error && <Button variant="secondary" size="sm" onClick={onRetry}>Retry</Button>}</div>;
 }
 
 // A short in-place action (saving, checking): a small spinner and its label.

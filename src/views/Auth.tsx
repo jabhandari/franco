@@ -111,7 +111,7 @@ export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordR
 
   return <AuthLayout word={word} line={ASIDE_LINE}>
     {entry && <SegmentedControl label="Account" options={ENTRY_OPTIONS} value={signup ? 'signup' : 'login'} onChange={next=>switchMode(next)} disabled={loading}/>}
-    <PageHeader variant="v2" title={heading.title} lede={heading.lede} titleLang={mode==='login' ? 'fr' : undefined}/>
+    <PageHeader title={heading.title} lede={heading.lede} titleLang={mode==='login' ? 'fr' : undefined}/>
     {mode==='login' && notice && <SuccessMessage message={notice}/>}
 
     {entry && <>
@@ -119,12 +119,12 @@ export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordR
       <Divider label="or with email"/>
       <Box as="form" display="flex" direction="column" gap="md" onSubmit={submit}>
         {signup && <FieldRow>
-          <Field variant="v2" label="First name" name="first_name" autoComplete="given-name" required/>
-          <Field variant="v2" label="Last name" name="last_name" autoComplete="family-name" required/>
+          <Field label="First name" name="first_name" autoComplete="given-name" required/>
+          <Field label="Last name" name="last_name" autoComplete="family-name" required/>
         </FieldRow>}
-        <Field variant="v2" label="Email" name="email" type="email" value={email} onChange={event=>setEmail(event.target.value)} autoComplete="email" required/>
+        <Field label="Email" name="email" type="email" value={email} onChange={event=>setEmail(event.target.value)} autoComplete="email" required/>
         <Field
-          variant="v2" label="Password" name="password" type="password" value={password} onChange={event=>setPassword(event.target.value)}
+          label="Password" name="password" type="password" value={password} onChange={event=>setPassword(event.target.value)}
           autoComplete={signup ? 'new-password' : 'current-password'} minLength={signup ? 8 : undefined} required
           hint={signup ? 'At least 8 characters.' : undefined}
           action={signup ? undefined : <Button variant="link" size="sm" onClick={()=>switchMode('forgot')}>Forgot password?</Button>}
@@ -137,10 +137,10 @@ export function AuthScreen({mode,onModeChange,onSubmit,loading,error,onPasswordR
     </>}
 
     {(mode==='forgot'||mode==='unverified'||mode==='check-email'||mode==='reset') && <Box as="form" display="flex" direction="column" gap="md" onSubmit={secondarySubmit}>
-      {mode!=='reset' && <Field variant="v2" label="Email" type="email" value={email} onChange={event=>setEmail(event.target.value)} autoComplete="email" required/>}
+      {mode!=='reset' && <Field label="Email" type="email" value={email} onChange={event=>setEmail(event.target.value)} autoComplete="email" required/>}
       {mode==='reset' && <>
-        <Field variant="v2" label="New password" type="password" value={password} onChange={event=>setPassword(event.target.value)} autoComplete="new-password" minLength={8} required/>
-        <Field variant="v2" label="Confirm new password" type="password" value={confirm} onChange={event=>setConfirm(event.target.value)} autoComplete="new-password" minLength={8} required/>
+        <Field label="New password" type="password" value={password} onChange={event=>setPassword(event.target.value)} autoComplete="new-password" minLength={8} required/>
+        <Field label="Confirm new password" type="password" value={confirm} onChange={event=>setConfirm(event.target.value)} autoComplete="new-password" minLength={8} required/>
       </>}
       {notice && <SuccessMessage message={notice}/>}
       {shownError && <ErrorMessage message={shownError}/>}

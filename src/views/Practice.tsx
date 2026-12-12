@@ -55,7 +55,7 @@ export function Practice({ token, onNavigate, onLocation }: PracticeProps) {
   if (!level) {
     return (
       <Box as="section" direction="column" gap="lg">
-        <PageHeader variant="v2" title="Practice" />
+        <PageHeader title="Practice" />
         <RequestStatus error={learnerResource.error} onRetry={learnerResource.retry} />
         {learnerResource.loading ? <PageSkeleton label="Loading practice…" /> : null}
       </Box>
@@ -110,7 +110,7 @@ function PracticeHome({ token, level, learner, learnerError, onRetryLearner, onL
   return (
     <Box as="section" direction="column" gap="lg">
       <PageHeader
-        variant="v2"
+       
         title="Practice"
         lede="Pick a skill and a level, or let us mix a 10-minute set from your weak spots."
         aside={<Button variant="solid" href={viewPaths.session} onNavigate={onNavigate} icon={ArrowRight} iconPosition="after">Mix me a 10-minute set</Button>}
@@ -196,7 +196,7 @@ function PracticeQuestions({ token, skill, level, type, onBack, onLevel, onAnswe
         <Button variant="link" icon={ArrowLeft} onClick={onBack}>All skills</Button>
       </Box>
       <PageHeader
-        variant="v2"
+       
         eyebrow={`Practice · ${info.nameFr}`}
         title={info.name}
         lede={info.blurb}

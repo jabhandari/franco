@@ -92,12 +92,11 @@ assert.match(html(<ChatTranscript label="Transcript" />), /aria-label="Transcrip
 
 // SpeakingFeedback v2: two cards; rewrites sit under Fix next time, what was
 // said struck through, with words for screen readers.
-const review = html(<SpeakingFeedback variant="v2" wentWell={[{ point: 'A clean futur proche.', quote: 'je vais aller' }]} needsWork={[]} rewrites={[{ said: 'un comédie', better: 'une comédie', why: 'Comédie is feminine.' }]} />);
+const review = html(<SpeakingFeedback wentWell={[{ point: 'A clean futur proche.', quote: 'je vais aller' }]} needsWork={[]} rewrites={[{ said: 'un comédie', better: 'une comédie', why: 'Comédie is feminine.' }]} />);
 assert.match(review, /<section class="v2-speaking-feedback" aria-label="Feedback" aria-live="polite">/);
 assert.match(review, /v2-speaking-feedback__card--well.*<h2 class="v2-speaking-feedback__title">What went well<\/h2>.*<q class="v2-speaking-feedback__quote" lang="fr">je vais aller<\/q>/);
 assert.match(review, /v2-speaking-feedback__card--fix.*Fix next time.*You said: <\/span><s class="v2-speaking-feedback__said" lang="fr">un comédie<\/s><span aria-hidden="true"> → <\/span><span class="v2-visually-hidden">Better: <\/span><strong class="v2-speaking-feedback__better" lang="fr">une comédie<\/strong>.*Comédie is feminine\./);
-assert.equal(html(<SpeakingFeedback variant="v2" wentWell={[]} needsWork={[]} />), '', 'nothing to say, nothing shown');
-assert.doesNotMatch(html(<SpeakingFeedback variant="v2" wentWell={[{ point: 'p', quote: 'q' }]} needsWork={[]} />), /Fix next time/);
-assert.match(html(<SpeakingFeedback wentWell={[]} needsWork={[]} />), /^<div class="content-feedback"/, 'the legacy look stays the default');
+assert.equal(html(<SpeakingFeedback wentWell={[]} needsWork={[]} />), '', 'nothing to say, nothing shown');
+assert.doesNotMatch(html(<SpeakingFeedback wentWell={[{ point: 'p', quote: 'q' }]} needsWork={[]} />), /Fix next time/);
 
 console.log('conversation thread render tests passed');

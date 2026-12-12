@@ -90,10 +90,10 @@ for(const theme of ['light','dark'])for(const width of [1280,360]){
    await send('Input.insertText',{text:'Camille edited'});
   }
   await screenshot(`${view.toLowerCase()}-${theme}-${width}-failed`);
-  await evaluate('window.mode="success";document.querySelector(".retry-button").click()');
+  await evaluate('window.mode="success";document.querySelector(".request-status button").click()');
   await until('!document.querySelector("[aria-busy=true]")');
   // Retry any other failed card.
-  await evaluate('document.querySelectorAll(".retry-button").forEach(b=>b.click())');
+  await evaluate('document.querySelectorAll(".request-status button").forEach(b=>b.click())');
   await until('!document.querySelector("[role=alert]")');
   if(view==='Profile')assert.equal(await evaluate('document.querySelector("[name=first_name]").value'),'Camille edited','Retry preserves edited name');
   await screenshot(`${view.toLowerCase()}-${theme}-${width}-data`);
@@ -115,15 +115,15 @@ for(const theme of ['light','dark'])for(const width of [1280,360]){
  await evaluate('window.mode="hold";document.querySelector("[aria-label^=Start][aria-label*=A1]").click()');
  await until('document.querySelector("[aria-busy=true]")');
  await screenshot(`practice-inventory-${theme}-${width}-cold`);
- await evaluate('window.release("fail")');await until('document.querySelector(".retry-button")');
- await evaluate('window.mode="success";document.querySelector(".retry-button").click()');
+ await evaluate('window.release("fail")');await until('document.querySelector(".request-status button")');
+ await evaluate('window.mode="success";document.querySelector(".request-status button").click()');
  await until('document.querySelector("textarea")');
  await evaluate('document.querySelector("textarea").focus();window.typedNode=document.querySelector("textarea");void 0');
  await send('Input.insertText',{text:'Bonjour, je garde mon brouillon.'});
  await evaluate('window.mode="hold"');await click('Next');
  await until('document.body.textContent.includes("Updating")');
  assert.equal(await evaluate('document.querySelector("textarea")===window.typedNode'),true);
- await evaluate('window.release("fail")');await until('document.querySelector(".retry-button")');
+ await evaluate('window.release("fail")');await until('document.querySelector(".request-status button")');
  assert.equal(await evaluate('document.querySelector("textarea").value'),'Bonjour, je garde mon brouillon.');
  await screenshot(`practice-draft-${theme}-${width}-failed`);
  await click('Record yourself');await click('Start recording');
@@ -133,7 +133,7 @@ for(const theme of ['light','dark'])for(const width of [1280,360]){
  const recording=await evaluate('document.querySelector(".recording-playback audio").src');
  await evaluate('window.mode="hold"');await click('Next');
  await until('document.body.textContent.includes("Updating")');
- await evaluate('window.release("fail")');await until('document.querySelector(".retry-button")');
+ await evaluate('window.release("fail")');await until('document.querySelector(".request-status button")');
  assert.equal(await evaluate('document.querySelector(".recording-playback audio").src'),recording,'Recorded blob survives failed pagination');
  await screenshot(`practice-recording-${theme}-${width}-failed`);
  // Placement holds its selected final answer, rejects duplicate posts and retries the same payload.
@@ -144,7 +144,7 @@ for(const theme of ['light','dark'])for(const width of [1280,360]){
  await screenshot(`placement-${theme}-${width}-saving`);
  await evaluate('window.release("fail")');await until('document.querySelector("[role=alert]")');
  const last=await evaluate('JSON.stringify(window.posts.at(-1).body)');
- await evaluate('window.mode="success";document.querySelector(".retry-button").click()');await until('document.body.textContent.includes("Placement complete")');
+ await evaluate('window.mode="success";document.querySelector(".request-status button").click()');await until('document.body.textContent.includes("Placement complete")');
  assert.equal(await evaluate('JSON.stringify(window.posts.at(-1).body)'),last);
 }
 // Real ten-second slow feedback; reduced motion keeps static shapes informative.
@@ -158,10 +158,10 @@ for(const theme of ['light','dark'])for(const width of [1280,360]){
  for(const view of ['Today','Learn','Practice','Profile']){
   await evaluate(`window.theme='${theme}';window.mode='success';window.offline=true;window.renderView('${view}',true)`);
   await until('document.querySelector("[role=alert]")');
-  assert.equal(await evaluate('Boolean(document.querySelector(".retry-button"))'),true);
+  assert.equal(await evaluate('Boolean(document.querySelector(".request-status button"))'),true);
   await screenshot(`${view.toLowerCase()}-${theme}-${width}-offline`);
   await evaluate('window.offline=false');
-  for(let attempt=0;attempt<3;attempt++){await evaluate('document.querySelectorAll(".retry-button").forEach(button=>button.click())');await delay();}
+  for(let attempt=0;attempt<3;attempt++){await evaluate('document.querySelectorAll(".request-status button").forEach(button=>button.click())');await delay();}
   await until('!document.querySelector("[role=alert]")');
  }
 }

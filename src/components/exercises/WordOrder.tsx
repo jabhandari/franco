@@ -173,7 +173,7 @@ export function WordOrder({ entry, token, onResult, simulateSubmit }: WordOrderP
         ))}
       </TokenTray>
       {!result && (
-        <Button variant="primary" onClick={submit} disabled={!answer.length}>
+        <Button onClick={submit} disabled={!answer.length}>
           Check answer
         </Button>
       )}

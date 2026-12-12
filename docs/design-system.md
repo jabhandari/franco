@@ -30,10 +30,9 @@ longer exports (`scripts/check-ui-catalog.mjs`).
 ## Tokens
 
 The v2 set below is live in `src/styles.css` `:root` (FRA-241). New and
-migrated components use only these. Unmigrated screens still use the legacy
-tokens (`--palette-*`, ad hoc `--text-9` … `--text-50`, and
-`--legacy-color-primary` / `-surface` / `-muted`, renamed so the v2 names
-could take over); M5 removes them. `scripts/test-design-tokens.mjs` checks
+migrated components use only these. Older rules still use the palette
+tokens (`--palette-*`) and the ad hoc `--text-9` … `--text-50` sizes; the
+`--legacy-color-*` tokens are gone (FRA-320). `scripts/test-design-tokens.mjs` checks
 this table against the stylesheet. Dark theme overrides stay
 paint-only: the Dark column changes colours only, and every text colour keeps
 4.5:1 contrast on its dark surface.
@@ -77,26 +76,25 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `Text` | live | Typography variants | Keep; map variants to v2 type scale |
 | `TextInput` | live | Bare input; `variant="outlined"` is the v2 bordered input; `ref` for bound controls such as `AccentKeys` | Keep |
 | `Page` | live | Page container; `width` (`narrow` 720 px, `wide` 1000 px) caps the column and centres it (FRA-286) | Keep; `width` FRA-272 (Question types, Conversation) |
-| `PageHeader` | live | Eyebrow + h1 + lede. `variant="v2"`: v2 type in a header element, with an `aside` (countdown, status pills) that wraps below on narrow screens; `avatar` shows the learner's initial (Profile) | v2 variant live (FRA-254, Today); avatar (FRA-268); `titleLang` for a French title (FRA-271, Auth); legacy pages keep the old look until they migrate |
-| `Button` | live | All buttons. v2: `solid` (primary), `secondary`, `ghost`, `link`; sizes `sm`, `md`. v2 with `href` renders a link (`onNavigate` keeps plain clicks in the app); `ref` reaches the button (the lesson player focuses Continue) | v2 variants live (FRA-243). Legacy `primary` keeps its look until M5 aliases it to `solid` |
-| `Panel` | live | Card surface. v2: `tone` (plain, tinted, navy, lime, coral), `elevation` (flat, raised), `size` (default, hero) | v2 surface live (FRA-243). Decision: extend `Panel`, no separate `Surface`. Without `tone` it keeps the legacy look |
-| `PanelHeader` | live | Card heading row | Keep |
-| `Tabs` | live | Section/library tabs. `variant="v2"`: underlined tablist with its panel (`children`), arrow keys, optional `count` per tab | v2 variant live (FRA-264, Library); legacy variants keep the old look |
+| `PageHeader` | live | Eyebrow + h1 + lede in a header element, with an `aside` (countdown, status pills) that wraps below on narrow screens; `avatar` shows the learner's initial (Profile); `titleLang` for a French title | Live (FRA-254; avatar FRA-268; titleLang FRA-271). The legacy look and `variant` prop are gone (FRA-320) |
+| `Button` | live | All buttons: `solid` (primary, the default), `secondary`, `ghost`, `link`; sizes `sm`, `md`; `wide`, `active`, `loading`. With `href` it renders a link (`onNavigate` keeps plain clicks in the app); `ref` reaches the button (the lesson player focuses Continue) | Live (FRA-243). FRA-320 deleted the legacy variants; `primary` and `text` remain only as deprecated aliases of `solid` and `link` until the open branches that pass them land |
+| `Panel` | live | Card surface: `tone` (plain by default, tinted, navy, lime, coral), `elevation` (flat, raised), `size` (default, hero), `compact` | Live (FRA-243). Decision: extend `Panel`, no separate `Surface`. The legacy look and `layout` are gone (FRA-320) |
+| `Tabs` | live | Underlined tablist with its panel (`children`), arrow keys and Home/End, optional `count` per tab | Live (FRA-264, Library; question types). The section, library, roadmap and learnSkill rows are gone (FRA-320) |
 | `AnswerModePicker` | live | Type vs speak answer mode | Rebuilt on `SegmentedControl` (FRA-244) |
 | `Feedback` | live | Correct/incorrect feedback block; `action` puts a next step beside the message (a game's Next question). v2 paint inside every exercise card and the lesson player | Live (FRA-285); lesson steps and game screens (FRA-276) reuse |
 | `ErrorMessage` | live | Inline error | Keep |
 | `SuccessMessage` | live | Inline success | Keep |
-| `Field` | live | Labelled input. `variant="v2"`: label above a v2 input (Profile); `hint` under the input and an `action` at the end of the label row ("Forgot password?") | v2 variant live (FRA-268); hint and action (FRA-271); legacy fields keep the old look until their pages migrate |
+| `Field` | live | Labelled input: label above a v2 input; `hint` under the input and an `action` at the end of the label row ("Forgot password?") | Live (FRA-268; hint and action FRA-271). The legacy icon field is gone (FRA-320) |
 | `FieldRow` | live | v2 fields side by side, stacking below two 160 px columns (first and last name) | Live (FRA-271, Auth) |
-| `Textarea` | live | Free text; `variant="v2"` the v2 input look, `v2-code` monospace for JSON | Keep; v2 from FRA-273 (review studio) |
+| `Textarea` | live | Multi-line answer box in the v2 input look; `code` for monospace JSON | Live (FRA-273). The legacy `free-text-input` look is gone (FRA-320) |
 | `RecordingPlayback` | live | Play back a recording | Keep |
 | `EmptyState` | live | Empty lists | Restyle |
 | `LoadingScreen` | live | Boot skeleton: the app shell's shape (nav, phone bars, a page of cards) while the session and profile load | Rebuilt as a shell skeleton (FRA-299) |
 | `NavButton` | live | Nav link for the sidebar and phone tab bar (`variant`: sidebar, tab); real link with `aria-current` | Restyled v2 (FRA-245) |
 | `UserMenu` | live | Profile row (avatar only on phones); real link | Restyled v2 (FRA-245) |
 | `StreakHeatmap` | live | Activity heatmap. `from` blanks days before a range start and sizes the grid to reach it; `size="lg"` is the Progress card (16 px cells, neutral empty days) | Keep; Progress (FRA-266). Profile dropped it (FRA-268) |
-| `Toolbar` | live | Session toolbar | Keep until Session moves to v2 (M5) |
-| `CollapsibleSection` | live | Disclosure; `variant="v2"` a bordered `details` with its body spaced below the summary | Keep; v2 from FRA-273 (review studio) |
+| `Toolbar` | live | Meta line with trailing actions (the review session's count and Reset all) | Live; v2 look (FRA-320) |
+| `CollapsibleSection` | live | Disclosure: a bordered `details` with a chevron, its body spaced below the summary | Live (FRA-273). The legacy `content-module` look is gone (FRA-320) |
 | `AudioPlayer` | live | Audio with transcript; `compact` is one Play/Pause button with a `label` for a short clip inside another block (FRA-286: Listen to yourself in a chat bubble) | Keep |
 | `ClipPlayer` | live | Short clip | Keep |
 | `SpeakButton` | live | TTS for a phrase; `label` ("Listen") makes it a labelled button for a passage | Keep; lesson examples and `GlossedPassage` use it |
@@ -107,7 +105,7 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `WordToken` | live | Word-order token; optional `label` and `lang` | Keep; `WordBank` composes it |
 | `TokenTray` | live | Token drop zone, a labelled group | Keep; `WordBank` composes it |
 | `ExerciseEyebrow` | live | Level · kind kicker | Keep |
-| `ExerciseShell` | live | Exercise card. Every card has the v2 look (card, options, feedback, passages, word tiles, recorder) on every page; `variant="v2"` is kept as an alias, `pronunciation` adds the listen-and-repeat layout | Live (FRA-285); v2 variant FRA-282 |
+| `ExerciseShell` | live | Exercise card. Every card has the v2 look (card, options, feedback, passages, word tiles, recorder) on every page; `variant="pronunciation"` adds the listen-and-repeat layout | Live (FRA-285); v2 variant FRA-282 |
 | `OptionList` | live | Multiple-choice options: rows with letter keys and a right/wrong state; two columns on the Practice question and mistake cards | Keep (v2 paint FRA-285); Quick check step reuses |
 | `AnswerForm` | live | Typed answer + submit | Keep; `TypedAnswer` adds accent keys |
 | `ExerciseBody` | live | Inside of a speaking, read-aloud or listening card (`kind`: freeform, readAloud, pronunciation) | FRA-272; v2 paint from the card (FRA-285) |
@@ -123,7 +121,7 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `RecordingReviewPanel` | live | Finished recording with heading, advice, retry `action`; `children` is the playback | FRA-272 |
 | `SpeechResult` | live | What the speech service heard (polite live region) | FRA-272 |
 | `AnswerComparison` | live | The words in the audio, after a listening answer | FRA-272 |
-| `SpeakingFeedback` | live | AI feedback: what went well and what to work on, each with the learner's quote; optional `title`. `variant="v2"`: two cards, What went well and Fix next time, with `rewrites` (what was said, struck through, the better French and why) under Fix next time | FRA-272; Free text; Conversation shows it as `TurnNote` (FRA-286); v2 for the conversation review (FRA-288) |
+| `SpeakingFeedback` | live | AI feedback in two cards, What went well and Fix next time, each point with the learner's quote; `rewrites` (what was said, struck through, the better French and why) under Fix next time; optional `title` names the region | FRA-272; Free text and the conversation review (FRA-288); Conversation shows it as `TurnNote` (FRA-286). One look since FRA-320 |
 | `ReportButton` | live | Report a problem | Keep |
 | `LanguageTools` | live | Translator + notebook tools | Keep |
 | `ExpeditionMap` | live | Expedition run map | Keep for the run screen; renders its encounter slot only when a child renders (FRA-276) |

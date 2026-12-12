@@ -80,7 +80,7 @@ export function MistakeReview({ token, onNavigate }: MistakeReviewProps) {
       <Box direction="row">
         <Button variant="link" icon={ArrowLeft} href={viewPaths.practice} onNavigate={onNavigate}>Practice</Button>
       </Box>
-      <PageHeader variant="v2" title="Review your mistakes" lede={counts ? mistakesLede(counts.total) : undefined} />
+      <PageHeader title="Review your mistakes" lede={counts ? mistakesLede(counts.total) : undefined} />
     </>
   );
   if (!data) {

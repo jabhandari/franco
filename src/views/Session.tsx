@@ -3,68 +3,17 @@ import { BookOpen, Database } from 'lucide-react';
 import { useApiResource } from '../hooks/useApi.js';
 import { ExerciseCard as ExerciseCardJsx } from '../components/exercises/ExerciseCard.jsx';
 import { CEFR_LEVELS } from '../presenters/levels.presenter.js';
-import { Box as BoxJsx, Button as ButtonJsx, EmptyState as EmptyStateJsx, Page as PageJsx, PageHeader as PageHeaderJsx, Tabs as TabsJsx, Toolbar as ToolbarJsx, PageSkeleton } from '../components/ui';
+import { Box, Button, EmptyState, Page, PageHeader, PageSkeleton, SegmentedControl, Toolbar } from '../components/ui';
 
-// FRA-66 interim bridge: these are still .jsx (ExerciseCard: FRA-65,
-// src/components/ui: FRA-63), so these imports carry no prop types. Each is
-// pinned to the minimal prop subset this view passes via an explicit
-// annotation (no `as`) so JSX is checked against real props instead of the
-// inferred ones.
-// Justification: proper component typing is impossible until FRA-63/FRA-65
-// ship real prop types — delete this block then. Box's props vary too
-// widely for a minimal interface, so it bridges on the per-view prop
-// subset only.
-type BoxProps = {
-  as?: string;
-  className?: string;
-  children?: React.ReactNode;
-};
-type ButtonProps = {
-  variant?: string;
-  onClick?: () => void;
-  children?: React.ReactNode;
-};
-type EmptyStateProps = {
-  icon?: React.ElementType;
-  title?: string;
-  text?: string;
-};
+// FRA-66 interim bridge: ExerciseCard's entry type is the shared ExerciseItem,
+// which the session-plan entries below don't match field for field (nullable
+// prompt/instructions). Pinned to the prop subset this view passes via an
+// explicit annotation (no `as`); FRA-68 centralizes the entry types.
 type ExerciseCardProps = {
   entry: SessionQueueEntry;
   token?: string | null;
 };
-type PageProps = {
-  children?: React.ReactNode;
-};
-type PageHeaderProps = {
-  eyebrow?: string;
-  title?: React.ReactNode;
-  lede?: string;
-};
-type TabsOption = {
-  id: string;
-  label: string;
-};
-type TabsProps = {
-  variant?: string;
-  compact?: boolean;
-  options?: TabsOption[];
-  value?: string;
-  onChange?: (value: string) => void;
-  ariaLabel?: string;
-};
-type ToolbarProps = {
-  meta?: React.ReactNode;
-  actions?: React.ReactNode;
-};
 const ExerciseCard: React.ComponentType<ExerciseCardProps> = ExerciseCardJsx;
-const Box: React.ComponentType<BoxProps> = BoxJsx;
-const Button: React.ComponentType<ButtonProps> = ButtonJsx;
-const EmptyState: React.ComponentType<EmptyStateProps> = EmptyStateJsx;
-const Page: React.ComponentType<PageProps> = PageJsx;
-const PageHeader: React.ComponentType<PageHeaderProps> = PageHeaderJsx;
-const Tabs: React.ComponentType<TabsProps> = TabsJsx;
-const Toolbar: React.ComponentType<ToolbarProps> = ToolbarJsx;
 
 // --- Local types (FRA-66; for FRA-68: centralize into shared API types) ---
 
@@ -181,13 +130,12 @@ export function Session({ token, initialLevel }: SessionProps) {
         title={`${selectedSection} session queue`}
         lede="Work through the list in order — reviews first, then new material at your level."
       />
-      <Tabs
-        variant="section"
-        compact
-        options={CEFR_LEVELS.map((section) => ({ id: section, label: section }))}
+      <SegmentedControl
+        label="Choose session level"
+        size="sm"
+        options={CEFR_LEVELS.map((section: string) => ({ value: section, label: section }))}
         value={selectedSection}
         onChange={setSelectedSection}
-        ariaLabel="Choose session level"
       />
       {loading && <PageSkeleton label="Preparing your session — loading questions for this level." layout="list" count={2} />}
       {error && <EmptyState icon={Database} title="Couldn't load this session" text={error} />}
@@ -198,7 +146,7 @@ export function Session({ token, initialLevel }: SessionProps) {
         <>
           <Toolbar
             meta={<>{queue.length} questions{(plan?.reviewsDue ?? 0) > 0 && ` · ${plan?.reviewsDue} reviews due`}</>}
-            actions={<Button variant="reset" onClick={() => setResetKey((value) => value + 1)}>Reset all</Button>}
+            actions={<Button variant="secondary" size="sm" onClick={() => setResetKey((value) => value + 1)}>Reset all</Button>}
           />
           <Box display="grid" gap="md">
             {queue.map((entry) => (

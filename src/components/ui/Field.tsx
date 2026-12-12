@@ -1,20 +1,15 @@
 import React from 'react';
-import type { LucideIcon } from 'lucide-react';
 
 // Aria attribute values are caller-provided primitives by definition.
 type AriaValue = string | number | boolean | undefined;
 
 export type FieldProps = {
   label?: React.ReactNode;
-  icon?: LucideIcon | null;
-  iconSize?: number;
   children?: React.ReactNode;
-  // v2 (FRA-268): the label above a bordered v2 input, no icon or wrapper.
-  variant?: 'legacy' | 'v2';
-  // v2 only (FRA-271): help under the input, tied to it with
-  // aria-describedby ("At least 8 characters.").
+  // FRA-271: help under the input, tied to it with aria-describedby
+  // ("At least 8 characters.").
   hint?: string;
-  // v2 only (FRA-271): a quiet link or button at the end of the label row
+  // FRA-271: a quiet link or button at the end of the label row
   // ("Forgot password?"). It sits outside the <label>, so a click on it never
   // focuses the input.
   action?: React.ReactNode;
@@ -41,10 +36,10 @@ export type FieldProps = {
   [ariaProp: `aria-${string}`]: AriaValue;
 };
 
-// Labeled input with an icon: label > span.input-wrap > icon + input.
-export function Field({ label, icon: Icon = null, iconSize = 18, children, variant = 'legacy', hint, action, ...inputProps }: FieldProps) {
+// Labeled input (FRA-268): the label above a bordered input.
+export function Field({ label, children, hint, action, ...inputProps }: FieldProps) {
   const id = React.useId();
-  if (variant === 'v2' && (hint || action) && !children) {
+  if ((hint || action) && !children) {
     const hintId = `${id}-hint`;
     return (
       <div className="v2-field">
@@ -57,21 +52,10 @@ export function Field({ label, icon: Icon = null, iconSize = 18, children, varia
       </div>
     );
   }
-  if (variant === 'v2') {
-    return (
-      <label className="v2-field">
-        <span className="v2-field__label">{label}</span>
-        {children || <input className="v2-input" {...inputProps} />}
-      </label>
-    );
-  }
   return (
-    <label>
-      {label}
-      <span className="input-wrap">
-        {Icon ? <Icon size={iconSize} aria-hidden="true" /> : null}
-        {children || <input {...inputProps} />}
-      </span>
+    <label className="v2-field">
+      <span className="v2-field__label">{label}</span>
+      {children || <input className="v2-input" {...inputProps} />}
     </label>
   );
 }
@@ -97,14 +81,13 @@ export type TextareaProps = {
   readOnly?: boolean;
   autoFocus?: boolean;
   required?: boolean;
-  // v2 (FRA-273): the v2 input look; monospace for JSON and code.
-  variant?: 'legacy' | 'v2' | 'v2-code';
+  // FRA-273: monospace, for JSON and code.
+  code?: boolean;
   key?: React.Key;
   [ariaProp: `aria-${string}`]: AriaValue;
 };
 
-// Free-text answer box: textarea.free-text-input (v2: v2-input v2-textarea).
-export function Textarea({ rows = 3, variant = 'legacy', ...rest }: TextareaProps) {
-  const className = variant === 'legacy' ? 'free-text-input' : `v2-input v2-textarea${variant === 'v2-code' ? ' v2-textarea--code' : ''}`;
-  return <textarea className={className} rows={rows} {...rest} />;
+// Multi-line answer box: textarea.v2-input.v2-textarea.
+export function Textarea({ rows = 3, code = false, ...rest }: TextareaProps) {
+  return <textarea className={`v2-input v2-textarea${code ? ' v2-textarea--code' : ''}`} rows={rows} {...rest} />;
 }

@@ -115,19 +115,19 @@ export function FreeText({ entry, token, onResult, simulateSubmit }: Props) {
         {mode === 'typed' ? <Textarea rows={7} value={value} onChange={(event) => setValue(event.target.value)} placeholder="Write your answer in French…" />
           : <RecordingStage>
             {!available && !simulateSubmit && <Text variant="taskNote">Recording is unavailable. You can type your answer instead.</Text>}
-            {recorder.phase === 'idle' && (available || simulateSubmit) && !heard && <Button variant="primary" icon={Mic} onClick={useSpokenInput}>{simulateSubmit ? 'Use sample recording' : 'Start recording'}</Button>}
+            {recorder.phase === 'idle' && (available || simulateSubmit) && !heard && <Button icon={Mic} onClick={useSpokenInput}>{simulateSubmit ? 'Use sample recording' : 'Start recording'}</Button>}
             {recorder.phase === 'recording' && <RecordingLive elapsed={recorder.elapsed} onStop={recorder.stopRecording} />}
             {recorder.phase === 'requesting' && <Text role="status">Requesting microphone…</Text>}
             {recorder.phase === 'ready' && <RecordingReviewPanel title="Your recording" text="Play it back before getting feedback."
-              action={<Button variant="text" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button>}>
+              action={<Button variant="secondary" size="sm" disabled={busy} icon={RotateCcw} onClick={recordAgain}>Record again</Button>}>
               <RecordingPlayback src={recorder.previewUrl} />
             </RecordingReviewPanel>}
             {heard && !recorder.previewUrl && <Text variant="taskNote">Sample answer ready for feedback.</Text>}
           </RecordingStage>}
-        {(mode === 'typed' ? Boolean(value.trim()) : Boolean(heard || recorder.blob)) && <AnswerSubmit><Button variant="primary" wide disabled={busy} onClick={submit}>{busy ? 'Getting feedback…' : 'Get feedback'}</Button></AnswerSubmit>}
+        {(mode === 'typed' ? Boolean(value.trim()) : Boolean(heard || recorder.blob)) && <AnswerSubmit><Button wide disabled={busy} onClick={submit}>{busy ? 'Getting feedback…' : 'Get feedback'}</Button></AnswerSubmit>}
       </ResponsePanel>}
       {feedback && <SpeakingFeedback wentWell={feedback.what_went_well} needsWork={feedback.needs_work} />}
-      {pendingResponse && <Button variant="primary" disabled={busy} onClick={async () => { setBusy(true); setError(''); await saveResponse(pendingResponse); setBusy(false); }}>Retry saving practice</Button>}
+      {pendingResponse && <Button disabled={busy} onClick={async () => { setBusy(true); setError(''); await saveResponse(pendingResponse); setBusy(false); }}>Retry saving practice</Button>}
       {recorder.recordingError && <ErrorMessage message={recorder.recordingError} />}
       {error && <ErrorMessage message={error} />}
     </ExerciseBody>

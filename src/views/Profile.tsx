@@ -129,7 +129,7 @@ export function Profile({ token, user, profile, onSaved, onProfile, onNavigate, 
   const saving = (key: RowKey) => row(key).status === 'Saving…';
   return (
     <Box as="section" direction="column" gap="lg" aria-label="Profile">
-      <PageHeader variant="v2" avatar={user.name} title={user.name || 'Your profile'} lede={headerLede(user, profile)} />
+      <PageHeader avatar={user.name} title={user.name || 'Your profile'} lede={headerLede(user, profile)} />
 
       <SettingsSection title="Your learning" description="What Today plans for you, and how it sounds.">
         <SettingRow
@@ -183,9 +183,9 @@ export function Profile({ token, user, profile, onSaved, onProfile, onNavigate, 
         <SettingRow label="Name" status={row('name').status} error={row('name').error}>
           <Box as="form" direction="column" gap="md" onSubmit={saveName}>
             <Box direction="row" gap="md" wrap>
-              <Field variant="v2" label="First name" name="first_name" value={firstName} autoComplete="given-name" required
+              <Field label="First name" name="first_name" value={firstName} autoComplete="given-name" required
                 onChange={event => { setFirstName(event.target.value); setRow('name', IDLE); }} />
-              <Field variant="v2" label="Last name" name="last_name" value={lastName} autoComplete="family-name" required
+              <Field label="Last name" name="last_name" value={lastName} autoComplete="family-name" required
                 onChange={event => { setLastName(event.target.value); setRow('name', IDLE); }} />
             </Box>
             <Box direction="row" gap="sm"><Button variant="solid" type="submit" disabled={saving('name')}>Save name</Button></Box>
@@ -202,12 +202,12 @@ export function Profile({ token, user, profile, onSaved, onProfile, onNavigate, 
         >
           {passwordOpen ? (
             <Box as="form" direction="column" gap="md" onSubmit={savePassword}>
-              <Field variant="v2" type="password" label="Current password" name="current_password" value={password.current}
+              <Field type="password" label="Current password" name="current_password" value={password.current}
                 autoComplete="current-password" required onChange={editPassword('current')} />
               <Box direction="row" gap="md" wrap>
-                <Field variant="v2" type="password" label="New password" name="new_password" value={password.next}
+                <Field type="password" label="New password" name="new_password" value={password.next}
                   autoComplete="new-password" minLength={8} required onChange={editPassword('next')} />
-                <Field variant="v2" type="password" label="Repeat new password" name="confirm_password" value={password.confirm}
+                <Field type="password" label="Repeat new password" name="confirm_password" value={password.confirm}
                   autoComplete="new-password" minLength={8} required onChange={editPassword('confirm')} />
               </Box>
               <Box direction="row" gap="sm" align="center" wrap>

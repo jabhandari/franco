@@ -139,7 +139,7 @@ export function VerbSprint({ token, summary, autostart = null, onBack, onUpdated
       note="A wrong answer breaks your streak, but the sprint keeps going. Answers and time are checked by the server."
     />}
     {stage === 'playing' && run && question && <>
-      <PageHeader variant="v2" eyebrow="Verb Sprint · present tense" title="Find the right form."
+      <PageHeader eyebrow="Verb Sprint · present tense" title="Find the right form."
         aside={<Button variant="secondary" onClick={() => void end()} disabled={busy}>End sprint</Button>} />
       <CardGrid min="xs" aria-label="Your sprint">
         <StatTile label="Correct" value={run.score} />

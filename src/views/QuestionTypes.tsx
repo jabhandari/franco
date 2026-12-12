@@ -361,30 +361,29 @@ export function QuestionTypes({ token }: QuestionTypesProps): React.JSX.Element 
         lede="Every distinct exercise type on the platform, one per tab. For review only — not in the sidebar."
       />
       <Tabs
-        variant="section"
-        compact
         options={tabOptions}
         value={activeId}
         onChange={setActiveId}
         ariaLabel="Question types"
-      />
-      {showLibrary ? <LibraryGallery /> : <Page width={active.id === 'conversation' ? 'wide' : 'narrow'}>
-        <Text as="p" variant="lede">{active.description}</Text>
-        <Text as="p" variant="note">Simulated submissions — answers are graded locally, nothing is saved.</Text>
-        {active.id === 'conversation' ? <Conversation previewData={{
-          scenario: 'Plan a weekend with a friend',
-          message: 'Suggest an activity and explain why you would enjoy it.',
-          targets: [
-            { id: 'invitation', section: 'A2', title: 'Make an invitation', text: 'Invite your friend using a complete sentence.' },
-            { id: 'reason', section: 'B1', title: 'Give a reason', text: 'Say why this activity appeals to you.' },
-          ],
-        }} /> : <ExerciseCard
-          key={active.id}
-          entry={active.entry}
-          token={token}
-          simulateSubmit={simulateSubmit}
-        />}
-      </Page>}
+      >
+        {showLibrary ? <LibraryGallery /> : <Page width={active.id === 'conversation' ? 'wide' : 'narrow'}>
+          <Text as="p" variant="muted">{active.description}</Text>
+          <Text as="p" variant="note">Simulated submissions — answers are graded locally, nothing is saved.</Text>
+          {active.id === 'conversation' ? <Conversation previewData={{
+            scenario: 'Plan a weekend with a friend',
+            message: 'Suggest an activity and explain why you would enjoy it.',
+            targets: [
+              { id: 'invitation', section: 'A2', title: 'Make an invitation', text: 'Invite your friend using a complete sentence.' },
+              { id: 'reason', section: 'B1', title: 'Give a reason', text: 'Say why this activity appeals to you.' },
+            ],
+          }} /> : <ExerciseCard
+            key={active.id}
+            entry={active.entry}
+            token={token}
+            simulateSubmit={simulateSubmit}
+          />}
+        </Page>}
+      </Tabs>
     </Page>
   );
 }

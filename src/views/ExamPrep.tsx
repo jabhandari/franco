@@ -50,7 +50,7 @@ export function ExamPrep({ token, goal, onNavigate, onLocation }: ExamPrepProps)
   if (goal !== null && goal !== 'exam') {
     return (
       <Box as="section" direction="column" gap="lg" aria-label="Exam prep">
-        <PageHeader variant="v2" title="Exam prep" lede="Timed mocks, drills by task and a practice-grade estimate for TCF Canada, TEF Canada and DELF/DALF." />
+        <PageHeader title="Exam prep" lede="Timed mocks, drills by task and a practice-grade estimate for TCF Canada, TEF Canada and DELF/DALF." />
         <Callout tone="neutral" action={{ label: 'Set an exam goal', href: '/app/profile', onNavigate }}>
           Exam prep is for learners preparing an exam. Choose an exam goal in your profile to open it.
         </Callout>
@@ -67,7 +67,7 @@ export function ExamPrep({ token, goal, onNavigate, onLocation }: ExamPrepProps)
   return (
     <Box as="section" direction="column" gap="lg" aria-label="Exam prep">
       <PageHeader
-        variant="v2"
+       
         title="Exam prep"
         lede="Timed mocks in the real format, drills by task, and a practice-grade estimate after every attempt."
         aside={overview ? <ExamSwitcher value={overview.exam} onChange={pick} /> : null}

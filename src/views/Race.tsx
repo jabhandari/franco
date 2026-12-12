@@ -391,7 +391,7 @@ export function Race({ code, token, onExit }: Props) {
   const lobbyMain = room && isLobby ? <Box display="flex" direction="column" gap="lg">
     {canJoin && <Panel tone="plain">
       <SectionHeader eyebrow="You’re invited" title="Enter your name to join" meta="Choose the name your friend will see, then select Join race. You won’t have a seat until you join." />
-      <Field variant="v2" label="Your display name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Your display name" autoComplete="nickname"
+      <Field label="Your display name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Your display name" autoComplete="nickname"
         onKeyDown={(event) => { if (event.key === 'Enter') void join(); }} />
       <Box display="flex" gap="md" wrap>
         <Button variant="solid" icon={ArrowRight} iconPosition="after" disabled={busy || !displayName.trim()} onClick={() => void join()}>{busy ? 'Joining…' : error ? 'Retry joining' : 'Join race'}</Button>
@@ -466,7 +466,7 @@ export function Race({ code, token, onExit }: Props) {
     {roomCode && !room && error && <EmptyState icon={QrCode} title="Race unavailable" text={error} action={<Button variant="solid" onClick={onExit}>Browse games</Button>} />}
 
     {room && <>
-      <PageHeader variant="v2" eyebrow={`Friend race · Room ${room.code}`}
+      <PageHeader eyebrow={`Friend race · Room ${room.code}`}
         title={isOver ? 'A race to remember.' : room.status === 'live' ? 'The race is on.' : 'The starting line.'}
         lede={isOver ? 'Review the result below.' : room.status === 'live' ? 'The same questions. Your own pace.' : !me && canJoin ? 'Enter your name to join. The host can start with at least two players.' : isHost ? 'Share the link with up to four friends. Start whenever two or more are here.' : me ? 'You’ve joined the race. Wait for the host to start.' : 'You’ve been invited to this race.'}
         aside={statusTag && <Tag tone={statusTag.tone} size="lg">{statusTag.label}</Tag>} />
