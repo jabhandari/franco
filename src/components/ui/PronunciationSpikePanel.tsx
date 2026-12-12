@@ -6,7 +6,7 @@ import type { PronunciationWorkerReply, PronunciationWorkerRequest } from '../..
 type Result = Extract<PronunciationWorkerReply, { kind: 'result' }>;
 
 export function PronunciationSpikePanel() {
-  const recorder = useAudioRecorder(60);
+  const recorder = useAudioRecorder();
   const [file, setFile] = React.useState<File | null>(null);
   const [phase, setPhase] = React.useState<'ready' | 'decoding' | 'loading' | 'analyzing'>('ready');
   const [progress, setProgress] = React.useState(0);

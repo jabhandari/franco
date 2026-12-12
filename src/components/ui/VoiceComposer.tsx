@@ -6,7 +6,7 @@ import { Textarea } from './Field';
 export type VoiceComposerProps = {
   // Read out as it changes: "Your turn: answer Léa.", "Recording · 12 s…".
   status: string;
-  // The quiet limit under the controls ("Tap to talk, tap again to send · up to 2 minutes a turn").
+  // The quiet limit under the controls ("Tap to talk, tap again to send · up to 1 minute a turn").
   note?: string;
   // The microphone: tap to talk, tap again to send.
   canRecord: boolean;

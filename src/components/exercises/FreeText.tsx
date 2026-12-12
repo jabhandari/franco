@@ -34,7 +34,7 @@ export function FreeText({ entry, token, onResult, simulateSubmit }: Props) {
   const [error, setError] = React.useState('');
   const [available, setAvailable] = React.useState(false);
   const started = React.useRef(Date.now());
-  const recorder = useAudioRecorder(60);
+  const recorder = useAudioRecorder();
 
   React.useEffect(() => {
     if (!token || simulateSubmit) return;

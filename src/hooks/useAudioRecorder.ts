@@ -1,12 +1,13 @@
 import React from 'react';
+import { SPEECH_MAX_BYTES, SPEECH_MAX_SECONDS } from '../../shared/speech-limits.js';
 
 type RecorderPhase = 'idle' | 'requesting' | 'recording' | 'ready' | 'uploading';
 const FORMATS = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus','audio/ogg'];
-const MAX_BYTES = 8388608;
 
 // Shared FRA-10 capture lifecycle. Speaking exercises keep their authenticated
 // transcription path; Conversation uses the same capture for local listen-back.
-export function useAudioRecorder(maxSeconds = 60) {
+// Recordings stop at the server's limit (FRA-303); pass a shorter cap if needed.
+export function useAudioRecorder(maxSeconds: number = SPEECH_MAX_SECONDS) {
   const [phase,setPhase]=React.useState<RecorderPhase>('idle');
   const [recordingError,setRecordingError]=React.useState('');
   const [elapsed,setElapsed]=React.useState(0);
@@ -61,7 +62,7 @@ export function useAudioRecorder(maxSeconds = 60) {
         if(!mounted.current || request!==generation.current) return;
         stopTracks();
         const recorded=new Blob(chunks,{type:current.mimeType || mimeType || ''});
-        if(!recorded.size || recorded.size>MAX_BYTES) {
+        if(!recorded.size || recorded.size>SPEECH_MAX_BYTES) {
           setRecordingError(recorded.size ? 'This recording is too large. Try a shorter sample.' : 'No audio was recorded. Please try again.');setPhase('idle');return;
         }
         preview.current=URL.createObjectURL(recorded);setPreviewUrl(preview.current);setBlob(recorded);setPhase('ready');

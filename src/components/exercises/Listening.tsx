@@ -24,7 +24,7 @@ export function ListenRepeat({ entry, token, onResult, compact = false, sequence
   const [error, setError] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const started = React.useRef(Date.now());
-  const audio = useAudioRecorder(60);
+  const audio = useAudioRecorder();
   const clip = entry.media?.find((media) => media.kind === 'audio');
   const phrase = clip?.transcript || entry.expected || '';
 

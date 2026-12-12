@@ -20,7 +20,7 @@ export function ReadAloud({ entry, token, onResult, simulateSubmit }: Props) {
   const [result, setResult] = React.useState<AttemptResult | null>(null);
   const [error, setError] = React.useState('');
   const [busy, setBusy] = React.useState(false);
-  const recorder = useAudioRecorder(60);
+  const recorder = useAudioRecorder();
   const started = React.useRef(Date.now());
   const phrase = entry.expected || entry.prompt || '';
 

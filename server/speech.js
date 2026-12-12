@@ -4,6 +4,7 @@ import { pool, query } from './database.js';
 import { speechFeedback } from './evaluate.js';
 import { webmDurationSeconds } from './webm-duration.js';
 import { pronunciationFeedback } from '../shared/pronunciation-feedback.js';
+import { SPEECH_MAX_BYTES, SPEECH_MAX_SECONDS } from '../shared/speech-limits.js';
 
 export class SpeechError extends Error {
   constructor(status, code, message, retryAfter = null) {
@@ -23,8 +24,11 @@ const setting = (name, fallback) => {
 export const speechConfig = () => ({
   enabled: process.env.SPEECH_TRANSCRIPTION_ENABLED === 'true' && Boolean(process.env.GROQ_API_KEY),
   model: process.env.GROQ_SPEECH_MODEL || 'whisper-large-v3-turbo',
-  maxSeconds: Math.min(60, setting('SPEECH_MAX_SECONDS', 60)),
-  maxBytes: Math.min(8388608, setting('SPEECH_MAX_BYTES', 8388608)),
+  // The recording cap has no environment override (FRA-303): every recorder
+  // in the app stops at the same shared value, so a lower server value would
+  // reject recordings the page still allows.
+  maxSeconds: SPEECH_MAX_SECONDS,
+  maxBytes: SPEECH_MAX_BYTES,
   timeoutMs: setting('SPEECH_PROVIDER_TIMEOUT_MS', 30000),
   maxConcurrent: setting('SPEECH_MAX_CONCURRENT', 4),
   userDailyRequests: setting('SPEECH_USER_DAILY_REQUESTS', 30),

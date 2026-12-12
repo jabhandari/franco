@@ -61,11 +61,11 @@ assert.match(better, /class="v2-turn-note__group v2-turn-note__group--better"><p
 assert.equal(html(<TurnNote better={null} />), '', 'no rewrite, nothing to say');
 
 // VoiceComposer: the mic is a labelled toggle described by the note; Type instead beside it.
-const idle = html(<VoiceComposer status="Your turn: answer Léa." note="Up to 2 minutes a turn" canRecord recording={false} onTalk={noop} typing={false} onTypingChange={noop} typed="" onTypedChange={noop} onSend={noop} extra={<span>phrase</span>} />);
+const idle = html(<VoiceComposer status="Your turn: answer Léa." note="Up to 1 minute a turn" canRecord recording={false} onTalk={noop} typing={false} onTypingChange={noop} typed="" onTypedChange={noop} onSend={noop} extra={<span>phrase</span>} />);
 assert.match(idle, /<p class="v2-voice-composer__status" role="status">Your turn: answer Léa.<\/p>/);
 const mic = idle.match(/<button type="button" class="v2-voice-composer__mic" aria-label="Tap to talk" aria-pressed="false" aria-describedby="([^"]+)">/);
 assert.ok(mic, 'idle mic is a labelled toggle');
-assert.match(idle, new RegExp(`<p class="v2-voice-composer__note" id="${mic[1]}">Up to 2 minutes a turn</p>`));
+assert.match(idle, new RegExp(`<p class="v2-voice-composer__note" id="${mic[1]}">Up to 1 minute a turn</p>`));
 assert.match(idle, /<span class="v2-voice-composer__side"><span>phrase<\/span><\/span>/);
 assert.match(idle, />Type instead<\/button>/);
 const live = html(<VoiceComposer status="Recording · 12 s" canRecord recording onTalk={noop} typing={false} onTypingChange={noop} typed="" onTypedChange={noop} onSend={noop} busy />);

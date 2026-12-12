@@ -3,6 +3,7 @@ import { ArrowLeft, ClipboardCheck, Eye, EyeOff, Lightbulb, RefreshCw } from 'lu
 import { useApiResource } from '../hooks/useApi';
 import { queryCount, viewPaths } from '../routing';
 import { useAudioRecorder } from '../hooks/useAudioRecorder';
+import { SPEECH_MAX_SECONDS, speechLimitLabel } from '../../shared/speech-limits.js';
 import { useSpeech } from '../hooks/useSpeech';
 import type { ConversationTargetsResponse, ContentFeedbackResult } from '../api/client';
 import type { ConversationLine, TurnRewrite } from '../types';
@@ -43,9 +44,6 @@ type Turn = {
 // Today's date in UTC, the day the server counts partner replies by.
 const utcDay = () => new Date(Date.now()).toISOString().slice(0, 10);
 
-// Each recorded turn is capped at two minutes: a quiet limit, no timer.
-const MAX_SECONDS = 120;
-
 type ConversationProps = {
   token?: string | null;
   // The question-types showcase: a fixed scenario, feedback simulated locally.
@@ -68,7 +66,8 @@ export function Conversation({ token, previewData, onNavigate }: ConversationPro
   const waiting = !previewData && (resource.loading || resource.refreshing);
   const error = previewData ? '' : resource.error;
   const partner = conversationPartner(pick);
-  const audio = useAudioRecorder(MAX_SECONDS);
+  // Each turn stops at the server's limit: a quiet cap, no timer (FRA-303).
+  const audio = useAudioRecorder(SPEECH_MAX_SECONDS);
   const [turns, setTurns] = React.useState<Turn[]>([]);
   const [hidden, setHidden] = React.useState(false);
   const [phrases, setPhrases] = React.useState(false);
@@ -304,7 +303,7 @@ export function Conversation({ token, previewData, onNavigate }: ConversationPro
       composer={
         <VoiceComposer
           status={composerStatus(audio.phase, sending, partner.name, audio.elapsed, replying)}
-          note={audio.recordingError ? `${audio.recordingError} You can type instead.` : capped ?? 'Tap to talk, tap again to send · up to 2 minutes a turn'}
+          note={audio.recordingError ? `${audio.recordingError} You can type instead.` : capped ?? `Tap to talk, tap again to send · up to ${speechLimitLabel()} a turn`}
           canRecord={audio.browserSupported}
           recording={audio.phase === 'recording'}
           requesting={audio.phase === 'requesting'}
