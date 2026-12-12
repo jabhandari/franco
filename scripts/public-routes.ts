@@ -6,11 +6,13 @@ import { GuidesIndexPage } from '../src/components/ui/GuidesIndexPage';
 import { GrammarHubPage } from '../src/components/ui/GrammarHubPage';
 import { GrammarLevelPage } from '../src/components/ui/GrammarLevelPage';
 import { GrammarTopicPage } from '../src/components/ui/GrammarTopicPage';
+import { LegalPage } from '../src/components/ui/LegalPage';
+import { legalDocuments } from '../src/content/legal';
 import { publicGuides } from '../src/content/public-guides';
 import { grammarSnapshot } from '../src/content/public-grammar';
 import type { GrammarSnapshot, GrammarTopic } from '../src/presenters/grammar-page.presenter';
 import { clip, grammarCrumbs, grammarDescription, grammarLevelGroups, grammarLevelPath, grammarPageTitle, grammarTitle, grammarTopicPath, publishedGrammarTopics } from '../src/presenters/grammar-page.presenter';
-import { collectionGraph, grammarTopicGraph, guideGraph, guideIndexGraph, webPageNode } from './structured-data';
+import { breadcrumbNode, collectionGraph, grammarTopicGraph, guideGraph, guideIndexGraph, webPageNode } from './structured-data';
 import type { JsonLdNode } from './structured-data';
 
 // Register every indexable page here. HTML, sitemap and llms.txt all use this registry.
@@ -116,7 +118,20 @@ export const publicRoutes: PublicRoute[] = [{
   ogType: 'article',
   llmsSection: 'French exam guides',
   structuredData: () => guideGraph(publicOrigin, guide, guide.title),
-})), ...grammarRoutes(grammarSnapshot)];
+})), ...grammarRoutes(grammarSnapshot), ...legalDocuments.map((document): PublicRoute => ({
+  path: document.path,
+  title: document.title,
+  description: document.description,
+  component: () => React.createElement(LegalPage, { document }),
+  modified: document.updated,
+  structuredData: () => {
+    const canonical = publicOrigin + document.path;
+    return [
+      webPageNode(publicOrigin, canonical, document.title, document.description, { breadcrumb: { '@id': `${canonical}#breadcrumb` } }),
+      breadcrumbNode(publicOrigin, canonical, [{ name: 'Home', path: '/' }, { name: document.heading, path: document.path }]),
+    ];
+  },
+}))];
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char] || char));
 export const routeFile = (path: string) => path === '/' ? 'index.html' : `${path.slice(1)}.html`;
 

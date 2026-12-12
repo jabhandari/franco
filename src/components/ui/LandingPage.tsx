@@ -137,7 +137,7 @@ export function LandingPage({ guides }: { guides: PublicGuide[] }): React.JSX.El
       </main>
       <PublicFooter disclaimer={disclaimer} columns={[
         { heading: 'Exam guides', links: [...guideLinks, { href: '/guides', label: 'All exam guides' }] },
-        { heading: 'Franco', links: [{ href: '/app/signup', label: 'Start free' }, { href: '/app/login', label: 'Log in' }, { href: '#inside', label: 'What’s inside' }, { href: '#faq', label: 'Questions' }] },
+        { heading: 'Franco', links: [{ href: '/app/signup', label: 'Start free' }, { href: '/app/login', label: 'Log in' }, { href: '#inside', label: 'What’s inside' }, { href: '#faq', label: 'Questions' }, { href: '/privacy', label: 'Privacy' }, { href: '/terms', label: 'Terms' }] },
       ]} />
     </div>
   );

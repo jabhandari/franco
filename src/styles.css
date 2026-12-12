@@ -1636,6 +1636,11 @@ html .guide-page h1, html .guide-page h2, html .guide-page h3 { color: var(--col
 .guide-index p { margin: 0; font-size: var(--text-base); color: var(--color-slate); }
 .guide-index-date { margin-top: auto; font-size: var(--text-sm); color: var(--color-muted); }
 .guide-page > .guide-main > .public-short-answer, .guide-page > .guide-main > .guide-heading { max-width: 780px; }
+/* Legal pages (/privacy, /terms): one readable column. */
+.guide-legal > .guide-section { max-width: 780px; }
+.guide-legal .guide-heading p { margin: 0; font-size: var(--text-base); color: var(--color-slate); }
+.guide-legal .guide-heading .guide-legal-updated { font-size: var(--text-sm); color: var(--color-muted); }
+.guide-legal-list { margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 8px; color: var(--color-slate); }
 @media (max-width: 600px) {
   .public-header-inner { gap: 10px 16px; }
   .public-nav { order: 3; flex-basis: 100%; }

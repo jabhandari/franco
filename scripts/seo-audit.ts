@@ -30,11 +30,13 @@ const homeTypes = ['Organization', 'WebSite', 'Course', 'FAQPage'];
 const hubTypes = ['CollectionPage', 'BreadcrumbList'];
 const guideTypes = ['WebPage', 'Article', 'FAQPage', 'BreadcrumbList'];
 const grammarTopicTypes = ['WebPage', 'LearningResource', 'BreadcrumbList'];
+const legalTypes = ['WebPage', 'BreadcrumbList'];
 export function expectedSchemaTypes(path: string) {
   if (path === '/') return homeTypes;
   if (path === '/guides' || /^\/grammar(?:\/[a-c][12][a-z]?)?$/.test(path)) return hubTypes;
   if (/^\/guides\/[a-z0-9-]+$/.test(path)) return guideTypes;
   if (/^\/grammar\/[a-c][12][a-z]?\/[a-z0-9-]+$/.test(path)) return grammarTopicTypes;
+  if (path === '/privacy' || path === '/terms') return legalTypes;
   return ['WebPage'];
 }
 
