@@ -6,12 +6,9 @@
 //   HOST         - interface to bind (Render requires 0.0.0.0; default 0.0.0.0)
 //   CORS_ORIGINS - comma-separated list of allowed browser origins
 //                  (default http://127.0.0.1:5173 for local dev)
-//   ENFORCE_EMAIL_VERIFICATION - when 'true', login is refused until the
-//                  email address is verified (default false). The
-//                  verification email flow needs a production sending
-//                  domain (Resend); until that exists, accounts are usable
-//                  immediately after signup. Set to 'true' once the domain
-//                  is live.
+//   ENFORCE_EMAIL_VERIFICATION - login (and any session) is refused until the
+//                  email address is verified. ON by default; only the
+//                  exact string 'false' turns it off (local dev/tests).
 //
 
 // Any https://*.pages.dev origin is additionally allowed so per-PR
@@ -19,11 +16,11 @@
 
 export const getPort = () => Number(process.env.PORT || 8787);
 
-// Whether login requires a verified email address. Defaults to false while
-// the verification email flow has no production sending domain; set
-// ENFORCE_EMAIL_VERIFICATION=true once the domain is live.
+// Whether login requires a verified email address. Secure by default: an
+// unset, empty or misspelled value enforces verification; only the exact
+// string 'false' opts out.
 export const getEnforceEmailVerification = () =>
-  process.env.ENFORCE_EMAIL_VERIFICATION === 'true';
+  process.env.ENFORCE_EMAIL_VERIFICATION !== 'false';
 
 export const getHost = () => process.env.HOST || '0.0.0.0';
 

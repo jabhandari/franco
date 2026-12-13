@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import { authClientIp, frontendOrigin, hashEmailToken } from '../server/auth-email.js';
 
@@ -46,11 +46,18 @@ try {
   assert.equal(r.status,201,JSON.stringify(r));assert.equal(mail.length,1);
   assert.match(mail[0].text,/https:\/\/23b89305\.franco-dsh\.pages\.dev\/app\/verify-email\?token=/);
   r=await post('/api/auth/login',{email,password});assert.equal(r.status,403);assert.equal(r.data.code,'email_not_verified');
+  // A session that already exists for an unverified account (e.g. issued
+  // before enforcement was on) must not authenticate either.
+  const staleToken=randomBytes(32).toString('hex');
+  await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) SELECT $1,id,$2,NOW()+INTERVAL '1 day' FROM users WHERE email=$3",[randomUUID(),createHash('sha256').update(staleToken).digest('hex'),email]);
+  const speechStatus=()=>fetch(root+'/api/speech/status',{headers:{authorization:`Bearer ${staleToken}`}}).then(response=>response.status);
+  assert.equal(await speechStatus(),401);
   const verifyToken=tokenFromLastMail();
   const verifyRows=await db.query("SELECT token_hash,expires_at FROM email_tokens WHERE type='verify' AND user_id=(SELECT id FROM users WHERE email=$1)",[email]);
   assert.equal(verifyRows.rows.length,1);assert.notEqual(verifyRows.rows[0].token_hash,verifyToken);
   assert(Math.abs(new Date(verifyRows.rows[0].expires_at).getTime()-Date.now()-86400000)<60000);
   r=await post('/api/auth/verify-email',{token:verifyToken});assert.equal(r.status,200);
+  assert.equal(await speechStatus(),200);
   r=await post('/api/auth/verify-email',{token:verifyToken});assert.equal(r.status,400);
   r=await post('/api/auth/login',{email,password});assert.equal(r.status,200);
   const oldSession=r.data.token;

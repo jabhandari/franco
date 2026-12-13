@@ -35,7 +35,7 @@ try {
   let healthy=false;for(let i=0;i<150;i++){if(api.exitCode!==null)break;try{if((await fetch(root+'/api/health')).ok){healthy=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert(healthy,log);
   assert.equal(Number((await one('SELECT count(*) FROM concepts WHERE slug=ANY($1)',[[T13,T14,T15]])).count),0,'the test needs C1-13..C1-15 free');
   for(const who of users) {
-    await db.query('INSERT INTO users(id,email,name,first_name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5,$6)',[who.id,`${who.id}@example.test`,'Summary Test','Lina','unused','unused']);
+    await db.query('INSERT INTO users(id,email,name,first_name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,$6,TRUE)',[who.id,`${who.id}@example.test`,'Summary Test','Lina','unused','unused']);
     await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL '1 hour')",[randomUUID(),who.id,createHash('sha256').update(who.token).digest('hex')]);
   }
   await db.query("INSERT INTO learner_profiles(user_id,current_level) VALUES($1,'C1')",[busy.id]);

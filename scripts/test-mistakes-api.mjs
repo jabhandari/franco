@@ -38,7 +38,7 @@ const choices={choices:[{id:'0',text:'finissions'},{id:'1',text:'finissons'},{id
 try {
   let healthy=false;for(let i=0;i<150;i++){if(api.exitCode!==null)break;try{if((await fetch(root+'/api/health')).ok){healthy=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert(healthy,log);
   for(const who of [learner,other]) {
-    await db.query('INSERT INTO users(id,email,name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5)',[who.id,`${who.id}@example.test`,'Mistakes Test','unused','unused']);
+    await db.query('INSERT INTO users(id,email,name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,TRUE)',[who.id,`${who.id}@example.test`,'Mistakes Test','unused','unused']);
     await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL '1 hour')",[randomUUID(),who.id,createHash('sha256').update(who.token).digest('hex')]);
     await db.query('INSERT INTO learner_profiles(user_id) VALUES($1) ON CONFLICT(user_id) DO NOTHING',[who.id]);
   }

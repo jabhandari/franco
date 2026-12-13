@@ -19,7 +19,7 @@ try {
  // Fresh local DB boot must have created the new table.
  assert.equal((await db.query("SELECT to_regclass('public.learner_subtopic_progress') AS name")).rows[0].name,'learner_subtopic_progress');
  for(const [n,t] of [token,other].entries()) {
-  const uid=id+n;await db.query('INSERT INTO users(id,email,name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5)',[uid,uid+'@example.test','Learn Test','unused','unused']);
+  const uid=id+n;await db.query('INSERT INTO users(id,email,name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,TRUE)',[uid,uid+'@example.test','Learn Test','unused','unused']);
   await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL '1 hour')",[randomUUID(),uid,createHash('sha256').update(t).digest('hex')]);
  }
  for(const [i,topic] of topics.entries()) await db.query("INSERT INTO concepts(id,slug,title,concept_type,level_code,metadata_json) VALUES($1,$1,'Test','grammar',$2,$3)",[topic,i?'A2':'A1',{subtopics:[{subtopic_id:topic+'-1',title:'Real subtopic'}]}]);

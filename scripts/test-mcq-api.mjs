@@ -47,7 +47,7 @@ try {
   assert(healthy, `API did not start: ${apiErrors}`);
   await db.query(await readFile(new URL('../supabase/migrations/001_content_reports.sql', import.meta.url), 'utf8'));
   await db.query('INSERT INTO content_sources(id,name,url,license,attribution) VALUES($1,$1,$2,$3,$4)', [sourceId, 'https://example.test', 'test', 'test']);
-  await db.query('INSERT INTO users(id,email,name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5)', [userId, `${userId}@example.test`, 'MCQ Test', 'unused', 'unused']);
+  await db.query('INSERT INTO users(id,email,name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,TRUE)', [userId, `${userId}@example.test`, 'MCQ Test', 'unused', 'unused']);
   await db.query('INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL \'1 hour\')', [randomUUID(), userId, createHash('sha256').update(token).digest('hex')]);
 
   for (const path of ['/api/exam/questions', '/api/exam/past-questions']) {

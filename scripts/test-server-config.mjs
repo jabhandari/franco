@@ -38,16 +38,18 @@ assert.equal(getPort(), 10000);
 assert.equal(getHost(), '127.0.0.1');
 delete process.env.PORT; delete process.env.HOST;
 
-// Email verification enforcement defaults to off; only the exact string
-// 'true' enables it.
+// Email verification enforcement defaults to ON; only the exact string
+// 'false' disables it.
 delete process.env.ENFORCE_EMAIL_VERIFICATION;
-assert.equal(getEnforceEmailVerification(), false);
+assert.equal(getEnforceEmailVerification(), true);
+process.env.ENFORCE_EMAIL_VERIFICATION = '';
+assert.equal(getEnforceEmailVerification(), true);
 process.env.ENFORCE_EMAIL_VERIFICATION = 'true';
 assert.equal(getEnforceEmailVerification(), true);
 process.env.ENFORCE_EMAIL_VERIFICATION = 'false';
 assert.equal(getEnforceEmailVerification(), false);
-process.env.ENFORCE_EMAIL_VERIFICATION = 'TRUE';
-assert.equal(getEnforceEmailVerification(), false);
+process.env.ENFORCE_EMAIL_VERIFICATION = 'FALSE';
+assert.equal(getEnforceEmailVerification(), true);
 delete process.env.ENFORCE_EMAIL_VERIFICATION;
 
 console.log('server config tests passed');

@@ -43,7 +43,7 @@ const turn = (body, token = learner.token) => call('/api/me/conversation/turn', 
 const rows = async () => (await db.query('SELECT status,model FROM conversation_turn_requests WHERE user_id=$1 ORDER BY created_at', [learner.id])).rows;
 try {
   let healthy = false; for (let i = 0; i < 150; i++) { if (api.exitCode !== null) break; try { if ((await fetch(root + '/api/health')).ok) { healthy = true; break; } } catch {} await new Promise((r) => setTimeout(r, 100)); } assert(healthy, log);
-  await db.query('INSERT INTO users(id,email,name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5)', [learner.id, `${learner.id}@example.test`, 'Turn Test', 'unused', 'unused']);
+  await db.query('INSERT INTO users(id,email,name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,TRUE)', [learner.id, `${learner.id}@example.test`, 'Turn Test', 'unused', 'unused']);
   await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL '1 hour')", [randomUUID(), learner.id, createHash('sha256').update(learner.token).digest('hex')]);
   await db.query("INSERT INTO learner_profiles(user_id,current_level) VALUES($1,'B1') ON CONFLICT(user_id) DO UPDATE SET current_level='B1'", [learner.id]);
   // At least one B1 starter concept, so the scenario has a target to tick.

@@ -32,7 +32,7 @@ async function attempt(who,{itemType,correct,minutesAgo=5,durationMs=60_000,atte
 try {
   let healthy=false;for(let i=0;i<150;i++){if(api.exitCode!==null)break;try{if((await fetch(root+'/api/health')).ok){healthy=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert(healthy,log);
   for(const who of users) {
-    await db.query('INSERT INTO users(id,email,name,first_name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5,$6)',[who.id,`${who.id}@example.test`,'Today Test',who.name==='new'?null:'Lina','unused','unused']);
+    await db.query('INSERT INTO users(id,email,name,first_name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,$6,TRUE)',[who.id,`${who.id}@example.test`,'Today Test',who.name==='new'?null:'Lina','unused','unused']);
     await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL '1 hour')",[randomUUID(),who.id,createHash('sha256').update(who.token).digest('hex')]);
   }
   assert.equal((await call('/api/me/today')).status,401);

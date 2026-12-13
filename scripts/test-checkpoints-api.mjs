@@ -36,7 +36,7 @@ try {
   assert.equal((await db.query("SELECT column_default FROM information_schema.columns WHERE table_name='learner_subtopic_progress' AND column_name='source'")).rows[0].column_default,"'lesson'::text");
   for(const level of [LEVEL,EMPTY]) assert.equal(Number((await db.query("SELECT count(*) FROM concepts WHERE level_code=$1 AND status='active'",[level])).rows[0].count),0,`the test needs ${level} to start empty`);
   for(const who of [learner,other]) {
-    await db.query('INSERT INTO users(id,email,name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5)',[who.id,`${who.id}@example.test`,'Checkpoint Test','unused','unused']);
+    await db.query('INSERT INTO users(id,email,name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,TRUE)',[who.id,`${who.id}@example.test`,'Checkpoint Test','unused','unused']);
     await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL '1 hour')",[randomUUID(),who.id,createHash('sha256').update(who.token).digest('hex')]);
   }
   for(const n of [1,2,3,4,5]) {
