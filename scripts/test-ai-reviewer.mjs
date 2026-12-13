@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { authenticateContentKey } from '../server/content-key.js';
-import { claimAiReview, submitAiReview, aiReviewQueue, reviewVersion, questionsForTarget, validateAiVerdict, runOneContentReview } from '../server/ai-content-review.js';
+import { claimAiReview, submitAiReview, aiReviewQueue, reviewVersion, questionsForTarget, validateAiVerdict, runOneContentReview, publishBlockers } from '../server/ai-content-review.js';
 
 const muse = {keyId:'muse',name:'muse-ai-review',scopes:['content:ai-review']};
 const codex = {keyId:'codex',name:'codex-ai-review',scopes:['content:ai-review']};
@@ -24,7 +24,7 @@ for (const [scopes,scope,allowed] of [
 assert.equal(await authenticateContentKey(async () => [],supplied,'content:ai-review'),null);
 const target = {kind:'content',id:'item',item_type:'multiple_choice',version:1,review_cycle:0,
   cefr_level:'A1',status:'pending_review',creator:'human',prompt:'Bonjour ?',
-  response_json:{choices:[{id:'a',text:'Bonjour'},{id:'b',text:'Merci'}],answer:'a'}};
+  response_json:{choices:[{id:'a',text:'Bonjour'},{id:'b',text:'Merci'}],answer:'a'},evaluation_json:{mode:'choice'}};
 let claim;
 let reviews = [];
 let busy = false;
@@ -142,4 +142,35 @@ try {
   if (priorEnabled===undefined) delete process.env.CONTENT_AI_REVIEW_ENABLED; else process.env.CONTENT_AI_REVIEW_ENABLED=priorEnabled;
   if (priorGroq===undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY=priorGroq;
 }
-console.log('AI reviewer tests passed: scopes, revocation, claims, expiry, worker exclusion, blindness, creator, validation, versions, idempotency.');
+// FRA-321: an item a learner can't answer never reaches AI review. The worker
+// skips it, agents are not offered it, and a claim or verdict is refused.
+Object.assign(target,{item_type:'reading',status:'pending_review',response_json:{answer:'Une phrase.'},evaluation_json:{mode:'exact'}});
+reviews=[];claim=undefined;
+try {
+  process.env.CONTENT_AI_REVIEW_ENABLED='true';
+  process.env.GROQ_API_KEY=randomBytes(32).toString('hex');
+  const result=await runOneContentReview(pool,async () => {throw new Error('An unanswerable item must never reach the provider');});
+  assert.equal(result.idle,true);
+} finally {
+  if (priorEnabled===undefined) delete process.env.CONTENT_AI_REVIEW_ENABLED; else process.env.CONTENT_AI_REVIEW_ENABLED=priorEnabled;
+  if (priorGroq===undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY=priorGroq;
+}
+assert.equal((await aiReviewQueue(pool,'ai_1')).items.length,0,'agents are not offered it');
+const blockedInput={kind:'content',id:target.id,version:reviewVersion(target),stage:1};
+const blockedClaim=await claimAiReview(pool,blockedInput,muse);
+assert.equal(blockedClaim.status,422);
+assert.match(blockedClaim.body.error,/^Fix this before review: .*reading needs at least two choices/);
+assert.equal((await submitAiReview(pool,{...blockedInput,verdict:'approve',findings:[]},muse)).status,422);
+assert.equal(claim,undefined,'no claim was taken');
+assert.equal(reviews.length,0,'no verdict was stored');
+// A malformed choice (null) is skipped, not dereferenced: the queue and the
+// runner call publishBlockers on every target, so one bad row can't stop them.
+const mc=(choices,answer)=>({kind:'content',item_type:'multiple_choice',response_json:{choices,answer},evaluation_json:{mode:'choice'}});
+assert.deepEqual(publishBlockers(mc([{id:'b',text:'Non'},null,{id:'a',text:'Oui'}],'a')),[]);
+assert.deepEqual(publishBlockers(mc([{id:'b',text:'Non'},null,{id:'a',text:'Oui'}],'z')),["A learner can't answer this item: multiple_choice needs an answer that names one of its choices."]);
+assert.deepEqual(publishBlockers(mc([{id:'a',text:'Ça va ?'},{id:'b',text:'Non'}],'ça va')),[],'the grader accepts the choice text, so publishing does too');
+// Legacy drills are blocked whatever their answer: their formats are
+// unanswerable as shipped and no longer served (FRA-321).
+assert.deepEqual(publishBlockers({kind:'drill',answer:'a',choices_json:[{id:'a',text:'Bonjour'}]}),
+  ['Legacy drills are no longer served and cannot be published.']);
+console.log('AI reviewer tests passed: scopes, revocation, claims, expiry, worker exclusion, blindness, creator, validation, versions, idempotency, unanswerable items held back, malformed choices skipped.');

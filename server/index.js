@@ -40,7 +40,7 @@ async function withStreak(req, userId, source, payload, { timeZone, finish = fal
   const streak = await recordActivity(query, { userId, timeZone: timeZone ?? (typeof header === 'string' ? header : undefined), source, finish });
   return { ...payload, streak };
 }
-import { evaluate, gradeExerciseItem, normalizeText } from './evaluate.js';
+import { evaluate, normalizeText } from './evaluate.js';
 import { SpeechError, speechConfig, audioMime, readAudio, audioDuration, transcribeSpeech, validateSpeakingCompletion } from './speech.js';
 import { conversationConcepts, conversationScenario } from './conversation.js';
 import { conversationTurn, ConversationTurnError } from './conversation-turn.js';
@@ -85,11 +85,12 @@ async function source(id) { const r = await query('SELECT name,url,license,attri
 // DEPRECATED (legacy track): served the UD-generated example_sentences /
 // exercise_items content. New UI reads the canonical content_items track via
 // /api/content/v1/items and /api/me/session-plan. Kept working for old clients.
-async function sections() { return { source: await source('ud-fr-gsd'), sections: await query('SELECT cefr_section AS section,COUNT(*) AS example_count,(SELECT COUNT(*) FROM exercise_items e WHERE e.cefr_section=example_sentences.cefr_section AND e.review_status=$$published$$) AS exercise_count,ROUND(AVG(token_count),1) AS average_tokens FROM example_sentences GROUP BY cefr_section ORDER BY cefr_section'), note: 'CEFR sections are local difficulty heuristics.' }; }
-// DEPRECATED (legacy track): see sections(). When a limit is used (session
-// plans), ordering is deterministic by difficulty instead of ORDER BY RANDOM()
-// so queues are reproducible and review scheduling stays meaningful.
-async function section(s, exerciseLimit = null) { s = s.toUpperCase(); const examples = await query('SELECT * FROM example_sentences WHERE cefr_section=? ORDER BY difficulty_score,token_count,text', [s]); const exerciseSql = exerciseLimit ? `SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? AND e.review_status=$$published$$ ORDER BY x.difficulty_score,e.id LIMIT ${Math.max(1, Math.min(50, Number(exerciseLimit)))}` : 'SELECT e.*,x.text AS source_text FROM exercise_items e JOIN example_sentences x ON x.id=e.example_id WHERE e.cefr_section=? AND e.review_status=$$published$$ ORDER BY x.difficulty_score,e.exercise_type'; const exercises = await query(exerciseSql, [s]); return { section: s, examples, exercises: exercises.map(x => ({ ...x, choices: x.choices_json, choices_json: undefined })) }; }
+async function sections() { return { source: await source('ud-fr-gsd'), sections: await query('SELECT cefr_section AS section,COUNT(*) AS example_count,0::bigint AS exercise_count,ROUND(AVG(token_count),1) AS average_tokens FROM example_sentences GROUP BY cefr_section ORDER BY cefr_section'), note: 'CEFR sections are local difficulty heuristics.' }; }
+// DEPRECATED (legacy track): see sections(). Serves a section's example
+// sentences only. Its exercise_items drills are no longer served (FRA-321):
+// none could be answered as shipped. `exercises` stays, always empty, and
+// sections() counts 0, so old clients keep the same response shape.
+async function section(s) { s = s.toUpperCase(); const examples = await query('SELECT * FROM example_sentences WHERE cefr_section=? ORDER BY difficulty_score,token_count,text', [s]); return { section: s, examples, exercises: [] }; }
 const apiKey = (req, scope) => authenticateContentKey(query, req.headers['x-api-key'], scope);
 // Explicit scope routing for the content API (no substring matching).
 // Returns the required scope, or null when the route is public.
@@ -102,18 +103,10 @@ function contentApiScope(method, pathname) {
 const canonical = (item) => JSON.stringify({ type: item.type, prompt: item.prompt, context: item.context || '', response: item.response, evaluation: item.evaluation });
 const similarity = (a, b) => { const words = (s) => new Set(String(s).toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean)); const x = words(a), y = words(b); if (!x.size || !y.size) return 0; const intersection = [...x].filter(v => y.has(v)).length; return intersection / (x.size + y.size - intersection); };
 
-// Normalize exam choices to [{key, text}] regardless of stored shape.
-function normalizeChoices(raw) {
-  let choices = raw;
-  if (typeof choices === 'string') { try { choices = JSON.parse(choices); } catch { return []; } }
-  if (Array.isArray(choices)) return choices.map((c) => ({ key: String(c.key ?? c.id ?? ''), text: String(c.text ?? '') })).filter((c) => c.text);
-  if (choices && typeof choices === 'object') return Object.entries(choices).map(([key, text]) => ({ key: String(key), text: String(text) }));
-  return [];
-}
-
 // ---- Adaptive session plan ------------------------------------------------
 // Queue order: due SM-2 reviews -> new items at the learner's level ->
-// weak-concept items -> exam practice -> extra legacy drills.
+// weak-concept items -> exam practice. Legacy exercise_items drills are no
+// longer served (FRA-321): they could not be answered as shipped.
 const USABLE_STATUSES = `('published')`;
 // Learner reports needed from distinct users before an item is auto-demoted
 // back to pending_review for human re-review.
@@ -138,19 +131,6 @@ async function sessionContentItems(where, params, orderBy, limit) {
     for (const m of media) { (mediaByItem[m.item_id] = mediaByItem[m.item_id] || []).push({ kind: m.kind, url: m.url, duration_seconds: m.duration_seconds, transcript: m.transcript }); }
   }
   return { items, mediaByItem };
-}
-
-async function attachDrillChoices(drills, level) {
-  const needy = drills.filter((d) => !d.choices_json && (d.exercise_type === 'reading' || d.exercise_type === 'grammar_focus'));
-  if (!needy.length) return;
-  const pool = {};
-  for (const t of [...new Set(needy.map((d) => d.exercise_type))]) {
-    pool[t] = (await query('SELECT answer FROM exercise_items WHERE exercise_type=? AND cefr_section=? AND review_status=$$published$$ LIMIT 200', [t, level])).map((r) => r.answer);
-  }
-  for (const d of needy) {
-    const distractors = [...new Set((pool[d.exercise_type] || []).filter((a) => a && normalizeText(a) !== normalizeText(d.answer)))].slice(0, 3);
-    d.choices = [{ key: 'A', text: d.answer }, ...distractors.map((text, i) => ({ key: String.fromCharCode(66 + i), text }))];
-  }
 }
 
 async function buildSessionPlan(userId, level, examVariant = null) {
@@ -213,29 +193,6 @@ async function buildSessionPlan(userId, level, examVariant = null) {
     for (const row of regional.items) queue.push(shapeContentItem(row, 'exam', regional.mediaByItem));
   }
 
-  // 5. Extra legacy drills (UD-generated; deprecated track, kept for practice volume).
-  const drills = await query(
-    `SELECT id, exercise_type, cefr_section, prompt, answer, choices_json
-     FROM exercise_items
-     WHERE cefr_section = ? AND review_status='published'
-       AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_kind = 'exercise' AND a.legacy_ref = exercise_items.id)
-     ORDER BY exercise_type, created_at LIMIT 6`,
-    [level, userId]
-  );
-  await attachDrillChoices(drills, level);
-  for (const d of drills) {
-    const entry = {
-      queue_kind: 'drill', item_kind: 'exercise', id: d.id, level: d.cefr_section,
-      type: d.exercise_type, prompt: d.prompt, media: [],
-    };
-    if (d.exercise_type === 'word_order') {
-      try { entry.tokens = JSON.parse(d.choices_json); } catch { entry.tokens = []; }
-    } else {
-      entry.choices = d.choices || normalizeChoices(d.choices_json);
-    }
-    queue.push(entry);
-  }
-
   return {
     section: level,
     ...(examVariant ? { examVariant, examPracticeCount: queue.filter((entry) => entry.queue_kind === 'exam').length,
@@ -243,7 +200,7 @@ async function buildSessionPlan(userId, level, examVariant = null) {
     reviewsDue: Number((await query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE s.user_id=? AND s.due_at<=NOW() AND i.status='published' AND ${answerableSql()}`,[userId]))[0].count),
     queue,
     estimatedMinutes: Math.max(2, Math.round(queue.length * 1.2)),
-    message: 'Adaptive queue: due reviews, then new items at your level, then weak concepts, exam practice, and drills.',
+    message: 'Adaptive queue: due reviews, then new items at your level, then weak concepts and exam practice.',
   };
 }
 
@@ -731,7 +688,7 @@ async function main() {
             if (req.method === 'POST' && u.pathname === '/api/me/attempts') {
               const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const b = await body(req); if (b.response === undefined) return json(res, 400, { error: 'response is required.' });
               const itemKind = b.item_kind || 'content_item';
-              let target = null; let legacyRow = null;
+              let target = null;
               if (itemKind === 'content_item') {
                 if (!b.item_id) return json(res, 400, { error: 'item_id is required for content items.' });
                 // An item a learner can't answer is never graded (FRA-300/301): a
@@ -740,9 +697,9 @@ async function main() {
                 target = (await query(`SELECT i.*,r.revision,r.response_json,r.evaluation_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=? AND i.status='published' AND ${answerableSql()}`, [b.item_id]))[0];
                 if (!target) return json(res, 404, { error: 'Content item not found.' });
               } else if (itemKind === 'exercise') {
-                if (!b.legacy_ref) return json(res, 400, { error: 'legacy_ref is required for legacy items.' });
-                legacyRow = (await query(`SELECT * FROM exercise_items WHERE id=? AND review_status='published'`, [b.legacy_ref]))[0];
-                if (!legacyRow) return json(res, 404, { error: 'Legacy item not found.' });
+                // FRA-321: legacy exercise_items drills are no longer served (none
+                // could be answered as shipped), so a stale client's drill isn't graded.
+                return json(res, 404, { error: 'Legacy drills are no longer served.' });
               } else return json(res, 400, { error: 'Unknown item_kind.' });
               if (target?.item_type === 'speaking_prompt' || (target?.item_type === 'listen_repeat' && typeof b.response === 'object' && b.response !== null && (b.response.transcription_id || b.response.completed === true))) {
                 try { b.response = await validateSpeakingCompletion(b.response, x.id, target.id); }
@@ -774,10 +731,10 @@ async function main() {
                 }
                 const selfAssessed = !target.evaluation_json?.mode && (target.evaluation_json?.rubric || target.evaluation_json?.expected_points);
                 score = (target.item_type === 'speaking_prompt' || spokenRepeat || freeTextResponse || target.evaluation_json?.mode === 'rubric' || selfAssessed) ? null : (correct ? 1 : 0);
-              } else { correct = gradeExerciseItem(legacyRow, b.response); score = correct ? 1 : 0; }
-              const attemptNumber = Number((await query('SELECT COUNT(*)::int AS count FROM learning_attempts WHERE user_id=? AND item_kind=? AND COALESCE(legacy_ref, item_id)=?', [x.id, itemKind, target?.id ?? legacyRow.id]))[0].count) + 1;
+              }
+              const attemptNumber = Number((await query('SELECT COUNT(*)::int AS count FROM learning_attempts WHERE user_id=? AND item_kind=? AND COALESCE(legacy_ref, item_id)=?', [x.id, itemKind, target.id]))[0].count) + 1;
               const skillId = target?.item_type === 'free_text' ? (b.response.modality === 'spoken' ? 'parler' : 'ecrire') : null;
-              const attempt = (await query('INSERT INTO learning_attempts(id,user_id,item_id,item_kind,legacy_ref,item_type,skill_id,revision,response_json,evaluation_json,score,duration_ms,correct,attempt_number,session_id,hint_used) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING *', [randomUUID(), x.id, target?.id ?? null, itemKind, legacyRow?.id ?? null, target?.item_type ?? null, skillId, target?.revision ?? 1, JSON.stringify(b.response), JSON.stringify({ correct, evaluator: target?.evaluation_json?.mode ?? itemKind }), score, b.duration_ms ?? null, correct, attemptNumber, b.session_id ?? null, Boolean(b.hint_used)]))[0];
+              const attempt = (await query('INSERT INTO learning_attempts(id,user_id,item_id,item_kind,legacy_ref,item_type,skill_id,revision,response_json,evaluation_json,score,duration_ms,correct,attempt_number,session_id,hint_used) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING *', [randomUUID(), x.id, target.id, itemKind, null, target?.item_type ?? null, skillId, target?.revision ?? 1, JSON.stringify(b.response), JSON.stringify({ correct, evaluator: target?.evaluation_json?.mode ?? itemKind }), score, b.duration_ms ?? null, correct, attemptNumber, b.session_id ?? null, Boolean(b.hint_used)]))[0];
               // FRA-44/292: roll the attempt into the learner's activity day
               // (learner-local date from the client's IANA timezone).
               const streak = await recordActivity(query, { userId: x.id, timeZone: b.timezone, source: 'practice', at: attempt.created_at });
@@ -810,8 +767,6 @@ async function main() {
                     : undefined;
                   if (correctChoice && correctChoice.text) reveal = correctChoice.text;
                 }
-              } else if (legacyRow) {
-                reveal = legacyRow.answer ?? null;
               }
               return json(res, 201, { attempt, correct, score, reveal, next_due_at: nextDueAt, streak });
             }

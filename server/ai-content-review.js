@@ -32,11 +32,12 @@ export async function listReviewTargets(client, includeRevisions = false) {
       LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.status IN ('pending_review','approved') ${includeRevisions ? "OR i.status='revision_needed'" : ''} ORDER BY i.created_at`);
   const lessons = await client.query(`SELECT topic_id AS id,version,review_status AS status,pack_json FROM curriculum_lessons WHERE review_status IN ('generated','factual_review','language_review','license_check','approved') ${includeRevisions ? "OR review_status='revision_needed'" : ""} ORDER BY updated_at`);
-  const drills = await client.query(`SELECT id,1 AS version,cefr_section,prompt,answer,choices_json,review_status AS status FROM exercise_items WHERE review_status='pending_review' ${includeRevisions ? "OR review_status='revision_needed'" : ''} ORDER BY created_at`);
+  // Legacy exercise_items drills are not review targets (FRA-321): none of
+  // their formats could be answered as shipped, so the session planner no
+  // longer serves them and they must not enter review or be published.
   return [
     ...content.rows.map(row => ({ ...row, kind: 'content' })),
     ...lessons.rows.map(row => ({ ...row, kind: 'lesson', topic_id: row.id })),
-    ...drills.rows.map(row => ({ ...row, kind: 'drill' })),
   ];
 }
 
@@ -137,6 +138,7 @@ export async function runOneContentReview(pool, fetchImpl = fetch) {
     let target;
     let stage;
     for (const candidate of targets) {
+      if (publishBlockers(candidate).length) continue;
       const history = historyFor(histories, candidate);
       if (!history.some(entry => entry.stage === 1) && !retryKeys.has(`${candidate.kind}:${candidate.id}:${reviewVersion(candidate)}:1`)) { target = candidate; stage = 1; break; }
       if (history.some(entry => entry.stage === 1) && !history.some(entry => entry.stage === 2) && !retryKeys.has(`${candidate.kind}:${candidate.id}:${reviewVersion(candidate)}:2`)) { target = candidate; stage = 2; break; }
@@ -191,12 +193,13 @@ export async function reviewQueue(client, stage, offset = 0, limit = 50) {
     const history = historyFor(histories, target);
     const first = history.find(entry => entry.stage === 1);
     const second = history.find(entry => entry.stage === 2);
-    const currentStage = target.status === 'revision_needed' ? 'needs_fixes' : !first ? 'ai_1' : !second ? 'ai_2'
+    const blockers = publishBlockers(target);
+    const currentStage = target.status === 'revision_needed' || blockers.length ? 'needs_fixes' : !first ? 'ai_1' : !second ? 'ai_2'
       : first.verdict === 'reject' || second.verdict === 'reject' ? 'needs_fixes' : 'final';
     if (currentStage !== stage) continue;
     rows.push({ kind: target.kind, id: target.id, version: reviewVersion(target),
       level: target.cefr_level ?? target.cefr_section ?? target.pack_json?.level,
-      status: target.status, revision_json: JSON.stringify(revisionForTarget(target), null, 2), questions: questionsForTarget(target), reviews: history,
+      status: target.status, blockers, revision_json: JSON.stringify(revisionForTarget(target), null, 2), questions: questionsForTarget(target), reviews: history,
       lesson: target.kind === 'lesson' ? { explanation: target.pack_json?.explanation, outcome: target.pack_json?.outcome } : null });
   }
   const page = rows.slice(offset, offset + limit);
@@ -340,20 +343,29 @@ async function publishContentReview(pool, input, force) {
   finally { client.release(); }
 }
 
+// FRA-321: what stops a review target from being published. Publication runs
+// the same checks, so the queue, the AI runner and agent reviewers skip
+// these targets instead of spending reviews on items that can't go live.
+export function publishBlockers(target) {
+  const errors = [];
+  if (target.kind === 'lesson') {
+    try { errors.push(...lessonErrors(target.pack_json ?? {})); } catch { errors.push('Malformed lesson pack.'); }
+  }
+  return [...errors, ...structuralReviewErrors(target)];
+}
+
 export function structuralReviewErrors(target) {
   const errors = [];
-  if (target.kind === 'content' && target.item_type === 'multiple_choice') {
-    const response = target.response_json ?? {};
-    const choices = Array.isArray(response.choices) ? response.choices : [];
-    const answer = String(response.answer ?? '').trim();
-    if (choices.length < 2 || !answer || !choices.some(choice => String(choice.id) === answer || String(choice.text).trim() === answer))
-      errors.push('Multiple-choice answer must identify one of the supplied choices.');
-  }
+  // The integrity helper is the one choice check: it matches the grader and
+  // skips malformed choices (a null entry) instead of throwing on them.
   if (target.kind === 'content') {
     const reason = unanswerableReason(target);
     if (reason) errors.push(`A learner can't answer this item: ${reason}.`);
   }
-  if (target.kind === 'drill' && !String(target.answer ?? '').trim()) errors.push('Drill answer is missing.');
+  // A drill reached directly (publish, force-publish, resubmission) is
+  // blocked too, whatever its answer: the legacy formats are unanswerable
+  // as shipped and no longer served (FRA-321).
+  if (target.kind === 'drill') errors.push('Legacy drills are no longer served and cannot be published.');
   return errors;
 }
 
@@ -603,7 +615,7 @@ function assignedFixer(reviews) {
 }
 
 function needsFix(target, reviews) {
-  return target.status === 'revision_needed' || isReviewTarget(target) && reviews.some(row => row.verdict === 'reject');
+  return target.status === 'revision_needed' || isReviewTarget(target) && (reviews.some(row => row.verdict === 'reject') || publishBlockers(target).length > 0);
 }
 
 // Lesson diffs name the changed top-level pack keys and summarize large values.
@@ -748,7 +760,7 @@ export function validateAiVerdict(input, questions) {
 function isReviewTarget(target) {
   if (target.kind === 'content') return ['pending_review','approved'].includes(target.status);
   if (target.kind === 'lesson') return ['generated','factual_review','language_review','license_check','approved'].includes(target.status);
-  return target.status === 'pending_review';
+  return false; // legacy drills never enter review (FRA-321)
 }
 const failure = (status, error) => ({ status, body: { error } });
 
@@ -767,6 +779,8 @@ async function externalReview(pool, input, identity, claimOnly) {
     if (reviewVersion(target) !== input.version) return await finish(failure(409,'Review version changed.'));
     if (agentName(identity) && await fixerForVersion(client, target) === agentName(identity)) return await finish(failure(409,'Fixer cannot review their own fix.'));
     if (!isReviewTarget(target)) return await finish(failure(422,'Target is not in review.'));
+    const blockers = publishBlockers(target);
+    if (blockers.length) return await finish(failure(422,`Fix this before review: ${blockers.join('; ')}`));
     const params = [input.kind,input.id,input.version,input.stage];
     const claim = (await client.query(`SELECT reviewer_key_id FROM content_ai_review_claims
       WHERE target_kind=$1 AND target_id=$2 AND version=$3 AND stage=$4 AND expires_at>NOW()`,params)).rows[0];
@@ -809,6 +823,7 @@ export async function aiReviewQueue(client,stage,offset=0,limit=50,identity=null
     ? target.metadata_json?.fixed_by !== caller
     : !excluded.has(`${target.kind}:${target.id}:${reviewVersion(target)}`)));
   const selected = eligible.filter(target => {
+    if (publishBlockers(target).length) return false;
     const history = historyFor(histories,target);
     const first = history.some(row => row.stage === 1);
     const second = history.some(row => row.stage === 2);

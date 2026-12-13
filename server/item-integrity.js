@@ -182,6 +182,28 @@ function referenceProblem(type, response, ev) {
 
 export const isAnswerable = (item) => unanswerableReason(item) === null;
 
+// FRA-321: for importers that write content_items rows directly. Each item is
+// checked at its current revision, with the audio clips in `media` (media_assets
+// rows); returns item id -> reason for the ones a learner couldn't answer, so
+// the importer can leave them out.
+export function unanswerableItems(items, revisions, media = []) {
+  const json = (value) => {
+    if (typeof value !== 'string') return value;
+    try { return JSON.parse(value); } catch { return value; }
+  };
+  const current = new Map(revisions.map((row) => [`${row.item_id}:${row.revision}`, row]));
+  // Each item's own media rows, read by the same clip rule the serving guard uses.
+  const mediaOf = new Map();
+  for (const row of media) mediaOf.set(row.item_id, [...(mediaOf.get(row.item_id) ?? []), row]);
+  const reasons = new Map();
+  for (const item of items) {
+    const revision = current.get(`${item.id}:${item.current_revision ?? 1}`);
+    const reason = unanswerableReason({ item_type: item.item_type, response_json: json(revision?.response_json), evaluation_json: json(revision?.evaluation_json), media: mediaOf.get(item.id) ?? [] });
+    if (reason) reasons.set(item.id, reason);
+  }
+  return reasons;
+}
+
 // The same rules in SQL, for queries that page or LIMIT (the session plan,
 // Practice listings, puzzles, races), so filtering never shortens a page.
 // `i` and `r` are the content_items and content_revisions aliases.

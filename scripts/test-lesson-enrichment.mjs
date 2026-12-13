@@ -67,6 +67,20 @@ assert.deepEqual(lessonErrors(pack), [
   'B1-09-2: B1-09-2-build: word_bank cannot build the correct answer',
 ]);
 
+// FRA-321: a choice question needs two choices with text, and a word bank
+// must build the answer on every question, not only in mastery.
+const strict = structuredClone(b1.find(row => row.topic_id === 'B1-09'));
+strict.recognition[0].choices = strict.recognition[0].choices.map((choice, index) => index ? { ...choice, text: ' ' } : choice);
+strict.recognition[1].choices = [];
+strict.guided_production[0].word_bank = ['Il', 'faut', 'que', 'tu'];
+assert.deepEqual(lessonErrors(strict), [
+  'B1-09-recognition-1: a choice question needs at least two choices with text',
+  'B1-09-recognition-2: a choice question needs at least two choices with text',
+  'B1-09-guided-1: word_bank cannot build the correct answer',
+]);
+strict.guided_production[0].word_bank = ['Il', 'faut', 'que', 'tu', 'viennes', 'à', "l'heure", 'vais'];
+assert.equal(lessonErrors(strict).some(error => error.startsWith('B1-09-guided-1')), false, 'a bank that builds the answer passes');
+
 // The migration of in-prompt banks.
 assert.deepEqual(splitWordBank('Build it: I want. Word bank: veux / Je'), { prompt: 'Build it: I want.', tokens: ['veux', 'Je'] });
 assert.deepEqual(splitWordBank('Build it.'), { prompt: 'Build it.', tokens: null });

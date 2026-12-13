@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import pg from 'pg';
 import { rebuildQuestionIndex } from '../server/question-search.js';
+import { unanswerableItems } from '../server/item-integrity.js';
 
 const { Pool } = pg;
 const datasetPath = resolve(process.argv[2] || 'normalized-content.json');
@@ -21,6 +22,18 @@ const tables = [
   'media_assets',
   'learning_topics',
 ];
+// FRA-321: leave out items a learner couldn't answer, with their revisions
+// and media, instead of importing them for review.
+const skipped = unanswerableItems(dataset.content_items || [], dataset.content_revisions || [], dataset.media_assets || []);
+if (skipped.size) {
+  dataset.content_items = dataset.content_items.filter((row) => !skipped.has(row.id));
+  for (const table of ['content_revisions', 'media_assets']) {
+    if (Array.isArray(dataset[table])) dataset[table] = dataset[table].filter((row) => !skipped.has(row.item_id));
+  }
+  console.log(`Skipped ${skipped.size} item(s) a learner couldn't answer:`);
+  for (const [id, reason] of [...skipped].slice(0, 10)) console.log(`  ${id}: ${reason}`);
+}
+
 const pool = new Pool({
   connectionString: databaseUrl,
   ssl: { rejectUnauthorized: false },

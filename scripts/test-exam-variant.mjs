@@ -48,9 +48,11 @@ const planner = runInNewContext(`${plannerSource}; buildSessionPlan`, {
     return { items: [{ id: params[1] }], mediaByItem: {} };
   },
   shapeContentItem: (row, queueKind) => ({ id: row.id, item_kind: 'content_item', queue_kind: queueKind }),
-  attachDrillChoices: async () => {}, normalizeChoices: (value) => value,
 });
 const oldPlan = await planner('learner', 'B1');
+// FRA-321: legacy exercise_items drills are never served.
+assert.equal(databaseCalls.some((call) => call.sql.includes('exercise_items')), false);
+assert.equal(oldPlan.queue.some((entry) => entry.queue_kind === 'drill' || entry.item_kind === 'exercise'), false);
 assert.equal(oldPlan.queue.some((entry) => entry.queue_kind === 'exam'), false);
 assert.equal(oldPlan.examVariant, undefined);
 assert.equal(regionalCalls.length, 0);

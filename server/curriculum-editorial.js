@@ -31,12 +31,15 @@ export function lessonErrors(pack, subtopic = false) {
   for (const q of questions) {
     if (!nonempty(q.id) || !nonempty(q.prompt) || !q.correct_answers?.length || !q.correct_answers.every(nonempty)) errors.push('Questions require IDs, prompts and answer keys');
     if (!['rule','error','remediation'].every(key=>nonempty(q.feedback?.[key]))) errors.push('Question feedback is incomplete');
-    if (q.choices && (!q.correct_answers.every(a=>q.choices.some(c=>c.id===a)) || new Set(q.choices.map(c=>c.id)).size!==q.choices.length)) errors.push('Invalid choice answer key');
+    // FRA-321: a choice question shows each choice that has text; it needs two.
+    if (q.choices !== undefined && (!Array.isArray(q.choices) || q.choices.filter(c=>nonempty(c?.text)).length<2)) errors.push(`${q.id}: a choice question needs at least two choices with text`);
+    else if (q.choices && (!q.correct_answers?.every(a=>q.choices.some(c=>c.id===a && nonempty(c.text))) || new Set(q.choices.map(c=>c.id)).size!==q.choices.length)) errors.push('Invalid choice answer key');
   }
   if (!['french','english','prompt'].every(key=>nonempty(pack.reading?.[key]))) errors.push('Missing bilingual reading activity');
   // FRA-249: glossed passages, structured word banks and common mistakes.
   errors.push(...readingErrors(pack.reading));
-  for (const q of pack.mastery || []) errors.push(...wordBankErrors(q).map(error=>`${q.id}: ${error}`));
+  // FRA-321: a word bank must build the answer on every question, not only mastery.
+  for (const q of questions) errors.push(...wordBankErrors(q).map(error=>`${q.id}: ${error}`));
   if (subtopic && pack.common_mistakes !== undefined) errors.push('common_mistakes belong to the topic, not a subtopic lesson');
   else errors.push(...commonMistakeErrors(pack.common_mistakes));
   if (!nonempty(pack.realistic_use?.prompt) || !pack.realistic_use?.rubric?.length || !nonempty(pack.realistic_use?.model) || !nonempty(pack.realistic_use?.model_translation)) errors.push('Missing realistic task or model');

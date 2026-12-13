@@ -129,8 +129,14 @@ for(const kind of ['lesson','drill']) {
   const revision=kind==='lesson'?{pack_json:{...pack,explanation:'Revised greeting explanation.'}}:
     {prompt:'Comment saluer un ami ?',answer:'a',choices:row.choices_json};
   const resubmitted=await resubmitContentReview(db,{...request,revision_json:JSON.stringify(revision)});
+  if(kind==='drill') {
+    // Legacy drills cannot re-enter review or be published (FRA-321).
+    assert.equal(resubmitted.status,422,kind);
+    assert.match(resubmitted.body.error,/Legacy drills are no longer served/);
+    continue;
+  }
   assert.equal(resubmitted.status,200,kind);assert.notEqual(resubmitted.body.version,request.version,kind);
-  assert.equal(resubmitted.body.status,kind==='lesson'?'generated':'pending_review');
+  assert.equal(resubmitted.body.status,'generated');
   assert.ok(calls.some(c=>c.sql.startsWith(`UPDATE ${table} SET`)),kind);
   assert.equal(calls.filter(c=>c.sql.startsWith('DELETE FROM content_ai_')).length,3,kind);
 }

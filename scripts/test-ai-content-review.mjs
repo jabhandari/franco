@@ -17,6 +17,7 @@ const sourceId = `review-test-source-${suffix}`;
 const firstId = `review-test-first-${suffix}`;
 const nextId = `review-test-next-${suffix}`;
 const topicId = `review-test-topic-${suffix}`;
+const blockedId = `review-test-blocked-${suffix}`;
 const port = 30000 + Math.floor(Math.random() * 20000);
 const root = `http://127.0.0.1:${port}`;
 const apiKey = `review-test-key-${suffix}`;
@@ -41,6 +42,11 @@ try {
   await pool.query(`INSERT INTO content_sources(id,name,url,license,attribution) VALUES($1,$2,'https://example.test','original','test')`, [sourceId,sourceId]);
   await insertItem(firstId, 'Translate bonjour in this sentence.', 'published');
   await insertItem(nextId, 'Translate bonjour in this sentence!', 'pending_review');
+  // FRA-321: a legacy-shaped reading item with no choices to pick from.
+  await pool.query(`INSERT INTO content_items(id,source_id,external_id,item_type,status,cefr_level,cefr_method,exact_hash)
+    VALUES($1,$2,$1,'reading','pending_review','A1','human_review',$1)`, [blockedId, sourceId]);
+  await pool.query(`INSERT INTO content_revisions(item_id,revision,prompt,response_json,evaluation_json) VALUES($1,1,'Lisez cette phrase.',$2,$3)`,
+    [blockedId, { answer: 'Une phrase.' }, { mode: 'exact' }]);
   for (const reporter of reporters) {
     await pool.query(`INSERT INTO users(id,email,name,password_hash,password_salt,email_verified)
       VALUES($1,$2,'Reviewer fixture','unused','unused',true)`,[reporter.id,`${reporter.id}@example.test`]);
@@ -76,6 +82,11 @@ try {
   assert.deepEqual(structuralReviewErrors({ kind:'content', item_type:'word_order', response_json:{ tokens:['Il','vient','du','marché'], answer:'Il vient du marché.' }, evaluation_json:{ mode:'token_order' } }), []);
   assert.equal((await finalizeContentReview(pool,{items:[{kind:'content',id:nextId,version:reviewVersion(next)}],reviewer:'Test',note:'Checked'})).status,422);
   const inStage = async stage => (await reviewQueue(pool,stage,0,10000)).items.some(item => item.id === nextId);
+  // FRA-321: reviewers see why a learner can't answer it, under Needs fixes, and AI review 1 never gets it.
+  const blockedIn = async stage => (await reviewQueue(pool,stage,0,10000)).items.find(item => item.id === blockedId);
+  assert.equal(await blockedIn('ai_1'),undefined,'an unanswerable item skips AI review 1');
+  assert.deepEqual((await blockedIn('needs_fixes'))?.blockers,["A learner can't answer this item: reading needs at least two choices."]);
+  assert.deepEqual((await reviewQueue(pool,'ai_1',0,10000)).items.find(item => item.id === nextId)?.blockers,[],'answerable items carry no blockers');
   assert.equal(await inStage('ai_1'),true,'no reviews awaits AI 1');
   assert.equal(await inStage('ai_2'),false,'AI 2 excludes unreviewed items');
   assert.deepEqual(await reviewQueue(pool,'incoming'),await reviewQueue(pool,'ai_1'),'incoming aliases AI 1');
@@ -232,20 +243,20 @@ try {
 } finally {
   api?.kill();
   await pool.query('DELETE FROM content_fix_proposals WHERE target_id=ANY($1)',[[nextId,topicId]]);
-  await pool.query('DELETE FROM content_ai_review_claims WHERE target_id=ANY($1)',[[nextId,topicId]]);
+  await pool.query('DELETE FROM content_ai_review_claims WHERE target_id=ANY($1)',[[nextId,topicId,blockedId]]);
   await pool.query('DELETE FROM content_api_keys WHERE id=ANY($1)',[[`fix-muse-${suffix}`,`fix-codex-${suffix}`]]);
   await pool.query('DELETE FROM content_final_reviews WHERE target_id=ANY($1)',[[firstId,nextId,topicId]]);
-  await pool.query('DELETE FROM content_ai_reviews WHERE target_id=ANY($1)',[[firstId,nextId,topicId]]);
+  await pool.query('DELETE FROM content_ai_reviews WHERE target_id=ANY($1)',[[firstId,nextId,topicId,blockedId]]);
   await pool.query('DELETE FROM content_ai_review_chunks WHERE target_id=ANY($1)',[[firstId,nextId,topicId]]);
   await pool.query('DELETE FROM content_ai_review_errors WHERE target_id=ANY($1)',[[firstId,nextId,topicId]]);
   await pool.query('DELETE FROM content_reports WHERE item_id=ANY($1)',[[firstId,nextId]]);
   await pool.query('DELETE FROM sessions WHERE user_id=ANY($1)',[reporters.map(reporter=>reporter.id)]);
   await pool.query('DELETE FROM users WHERE id=ANY($1)',[reporters.map(reporter=>reporter.id)]);
-  await pool.query('DELETE FROM question_search_index WHERE owner_id=ANY($1)',[[firstId,nextId,topicId]]);
+  await pool.query('DELETE FROM question_search_index WHERE owner_id=ANY($1)',[[firstId,nextId,topicId,blockedId]]);
   await pool.query('DELETE FROM curriculum_lessons WHERE topic_id=$1',[topicId]);
   await pool.query('DELETE FROM concepts WHERE id=$1',[topicId]);
-  await pool.query('DELETE FROM content_revisions WHERE item_id=ANY($1)',[[firstId,nextId]]);
-  await pool.query('DELETE FROM content_items WHERE id=ANY($1)',[[firstId,nextId]]);
+  await pool.query('DELETE FROM content_revisions WHERE item_id=ANY($1)',[[firstId,nextId,blockedId]]);
+  await pool.query('DELETE FROM content_items WHERE id=ANY($1)',[[firstId,nextId,blockedId]]);
   await pool.query('DELETE FROM content_sources WHERE id=$1',[sourceId]);
   await pool.end();
 }

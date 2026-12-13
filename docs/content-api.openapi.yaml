@@ -13,6 +13,8 @@ paths:
         examVariant changes accent/context selection only in the exam-practice
         stage. It does not create a timed mock exam or change exam identity.
         Missing regional content yields an empty exam-practice stage.
+        Only content items a learner can answer are queued; legacy
+        exercise_items drills are no longer served (FRA-321).
       security: [{ LearnerSession: [] }]
       parameters:
         - in: query
@@ -644,7 +646,7 @@ paths:
         '401': { description: Missing or insufficiently scoped key }
   /api/content/v1/review/ai-queue:
     get:
-      description: Requires content:ai-review. Blind items with kind, id, version, level, status, questions, creator (nullable), duplicates (including other_status), optional lesson context and live claimed_by/expires_at. No prior verdicts or findings. Rejected duplicate candidates and versions fixed by the calling agent are excluded before pagination.
+      description: Requires content:ai-review. Blind items with kind, id, version, level, status, questions, creator (nullable), duplicates (including other_status), optional lesson context and live claimed_by/expires_at. No prior verdicts or findings. Rejected duplicate candidates, versions fixed by the calling agent and targets that fail publication checks (a learner can't answer them) are excluded before pagination.
       security: [{ ContentApiKey: [] }]
       parameters:
         - { in: query, name: stage, required: true, schema: { type: string, enum: [ai_1, ai_2] } }
@@ -668,7 +670,7 @@ paths:
         '401': { description: Missing content:ai-review scope }
         '404': { description: Target missing }
         '409': { description: "Version changed, stage completed, another live claim, fixer self-review or Groq worker busy" }
-        '422': { description: Invalid request or target outside review }
+        '422': { description: "Invalid request, target outside review, or a target that fails publication checks ('Fix this before review: …')" }
   /api/content/v1/review/ai-verdict:
     post:
       description: Requires content:ai-review; content:review alone is insufficient. Identity is derived from the key. Stores a versioned AI check without publishing. Rejects known matching creators; lesson/drill creators are unknown in v1. Fixers are excluded for all three kinds (409); creator rules remain unchanged. Clears the claim on success.
@@ -699,10 +701,10 @@ paths:
         '401': { description: Missing content:ai-review scope }
         '404': { description: Target missing }
         '409': { description: "Version changed, conflicting review or live claim, fixer self-review or Groq worker busy" }
-        '422': { description: Invalid input, supplied identity, self-review or target outside review }
+        '422': { description: "Invalid input, supplied identity, self-review, target outside review, or a target that fails publication checks ('Fix this before review: …')" }
   /api/content/v1/review/queue:
     get:
-      description: Scoped review queue for Practice, Learn and drill questions. All stages are paginated and return a total; no fixed queue-size cap.
+      description: Scoped review queue for Practice, Learn and drill questions. All stages are paginated and return a total; no fixed queue-size cap. Each non-published item carries blockers, the publication checks it fails (for example, a learner can't answer it); an item with blockers sits in needs_fixes and gets no AI review until it is fixed.
       security: [{ ContentApiKey: [] }]
       parameters:
         - { in: query, name: stage, schema: { type: string, enum: [incoming, ai_1, ai_2, final, needs_fixes, published] } }
@@ -1674,8 +1676,9 @@ paths:
     post:
       security: [{ LearnerSession: [] }]
       description: >-
-        Records and grades a learner answer. content_item uses item_id;
-        exercise uses legacy_ref. Both correct and incorrect
+        Records and grades a learner answer. content_item uses item_id.
+        Legacy exercise drills are no longer served or graded: exercise
+        answers 404 and stores nothing (FRA-321). Both correct and incorrect
         answers are stored; the response supplies correct, reveal and attempt.
         Speaking type-instead answers use completed true plus typed_text; this
         is stored as a typed completion, not as a provider-verified transcript.

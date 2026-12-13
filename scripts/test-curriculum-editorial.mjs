@@ -8,6 +8,12 @@ assert.deepEqual(transitionErrors('published','revision_needed',{},evidence),[])
 assert.deepEqual(transitionErrors('revision_needed','generated',{},evidence),[]);
 assert.ok(transitionErrors('license_check','approved',{},evidence,[]).some(e=>e.includes('language_review')));
 assert.ok(lessonErrors({}).length);
+// The answer key must name a choice with text: a blank choice renders as an
+// empty option the learner cannot identify as the answer.
+const blankKey={recognition:[{id:'q1',prompt:'?',correct_answers:['c'],choices:[{id:'a',text:'Oui'},{id:'b',text:'Non'},{id:'c',text:'  '}],feedback:{rule:'r',error:'e',remediation:'m'}}]};
+assert.ok(lessonErrors(blankKey).includes('Invalid choice answer key'));
+const labeledKey={recognition:[{...blankKey.recognition[0],correct_answers:['a']}]};
+assert.ok(!lessonErrors(labeledKey).includes('Invalid choice answer key'));
 const adapted={kind:'adapted',source_url:'https://tatoeba.org/en/sentences/show/1',source_author:'Author',license_id:'CC-BY-2.0-FR',attribution_text:'Author via Tatoeba',reviewer_approval:'Reviewer',republication_permission:'CC-BY-2.0-FR'};
 assert.ok(provenanceErrors({example_items:[{provenance:adapted}]}).some(e=>e.includes('individual')));
 assert.deepEqual(provenanceErrors({example_items:[{provenance:{...adapted,record_license_verified:true}}]}),[]);

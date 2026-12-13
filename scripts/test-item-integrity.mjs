@@ -2,7 +2,7 @@
 // import, publish and serving. Pure checks; the SQL twin is compared with
 // this one against real Postgres in test-item-integrity-api.mjs.
 import assert from 'node:assert/strict';
-import { answerableSql, isAnswerable, isPlayableAudio, unanswerableReason, wordBankBuildsAnswer } from '../server/item-integrity.js';
+import { answerableSql, isAnswerable, isPlayableAudio, unanswerableItems, unanswerableReason, wordBankBuildsAnswer } from '../server/item-integrity.js';
 import { evaluate } from '../server/evaluate.js';
 import { validateContentRevision } from '../server/content-contract.js';
 
@@ -183,5 +183,40 @@ assert.equal(revision('word_order', { tokens: ['Il', 'vient', 'de', 'le', 'march
 assert.equal(revision('word_order', { tokens: ['Smith', 'arrive'], answer: 'J.A. Smith arrive.' }, { mode: 'token_order' }).valid, false, 'dropped initials');
 assert.equal(revision('word_order', { tokens: ['22', 'mai', 'Il', 'est', 'fêté', 'le'], answer: 'Il est fêté le 22 mai.' }, { mode: 'token_order' }).valid, true, 'complete bank');
 assert.equal(revision('word_order', { tokens: ['suis', 'Je'], answer: 'Je suis' }, { mode: 'exact' }).valid, false, 'word bank with the exact evaluator');
+
+// FRA-321: direct importers check each item at its current revision.
+const skippedItems = unanswerableItems([
+  { id: 'reading-bare', item_type: 'reading', current_revision: 2 },
+  { id: 'reading-fixed', item_type: 'reading', current_revision: 2 },
+  { id: 'wo-text', item_type: 'word_order', current_revision: 1 },
+  { id: 'dictation', item_type: 'dictation' },
+  { id: 'no-revision', item_type: 'cloze', current_revision: 3 },
+  { id: 'listening-clip', item_type: 'listening' },
+  { id: 'listening-no-clip', item_type: 'listening' },
+  { id: 'listening-mixed-clips', item_type: 'listening' },
+  { id: 'listen-repeat-no-clip', item_type: 'listen_repeat' },
+], [
+  { item_id: 'reading-bare', revision: 1, response_json: { choices: [{ id: 'a', text: 'Oui' }, { id: 'b', text: 'Non' }], answer: 'a' }, evaluation_json: { mode: 'choice' } },
+  { item_id: 'reading-bare', revision: 2, response_json: { answer: 'Une phrase.' }, evaluation_json: { mode: 'exact' } },
+  { item_id: 'reading-fixed', revision: 2, response_json: { choices: [{ id: 'a', text: 'Oui' }, { id: 'b', text: 'Non' }], answer: 'a' }, evaluation_json: { mode: 'choice' } },
+  { item_id: 'wo-text', revision: 1, response_json: JSON.stringify({ tokens: ['suis', 'Je'], answer: 'Je suis' }), evaluation_json: JSON.stringify({ mode: 'token_order' }) },
+  { item_id: 'dictation', revision: 1, response_json: { answer: 'Bonjour' }, evaluation_json: { mode: 'normalized_text' } },
+  { item_id: 'listen-repeat-no-clip', revision: 1, response_json: { answer: 'Bonjour' }, evaluation_json: { mode: 'normalized_text' } },
+  ...['listening-clip', 'listening-no-clip', 'listening-mixed-clips'].map((item_id) => ({ item_id, revision: 1, response_json: { choices: [{ id: 'a', text: 'Oui' }, { id: 'b', text: 'Non' }], answer: 'b' }, evaluation_json: { mode: 'choice' } })),
+], [
+  { item_id: 'listening-clip', kind: 'audio', url: 'https://example.test/clip.mp3' },
+  { item_id: 'listening-no-clip', kind: 'image', url: 'https://example.test/photo.png' },
+  { item_id: 'listening-no-clip', kind: 'audio', url: '' },
+  // The card plays the first clip: one good clip beside a broken one isn't enough.
+  { item_id: 'listening-mixed-clips', kind: 'audio', url: 'https://example.test/clip.mp3' },
+  { item_id: 'listening-mixed-clips', kind: 'audio', url: 'http://%' },
+]);
+assert.deepEqual([...skippedItems], [
+  ['reading-bare', 'reading needs at least two choices'],
+  ['no-revision', 'no current revision'],
+  ['listening-no-clip', 'listening needs an audio clip'],
+  ['listening-mixed-clips', 'listening needs an audio clip'],
+  ['listen-repeat-no-clip', 'listen_repeat needs an audio clip'],
+], 'the current revision decides; JSON text is parsed; a listening item needs its clip; other types pass');
 
 console.log('item integrity checks passed');

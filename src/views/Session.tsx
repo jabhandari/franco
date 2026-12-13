@@ -34,12 +34,6 @@ type SessionQueueMedia = {
   transcript?: string | null;
 };
 
-/** One normalized MCQ choice (server normalizeChoices) — drill entries only. */
-type SessionChoice = {
-  key: string;
-  text: string;
-};
-
 /**
  * One MCQ choice on a content-track entry: shapeContentItem passes
  * resp.choices through raw, and the content contract stores choices as
@@ -75,21 +69,7 @@ type SessionContentEntry = {
   expected?: string;
 };
 
-/** Extra legacy drill entry (UD-generated exercise_items). */
-type SessionDrillEntry = {
-  queue_kind: 'drill';
-  item_kind: 'exercise';
-  id: string;
-  level: string;
-  type: string;
-  prompt: string;
-  media: SessionQueueMedia[];
-  choices?: SessionChoice[];
-  tokens?: string[];
-};
-
-/** One queued exercise from GET /api/me/session-plan (buildSessionPlan). */
-type SessionQueueEntry = SessionContentEntry | SessionDrillEntry;
+type SessionQueueEntry = SessionContentEntry;
 
 /** GET /api/me/session-plan response. */
 type SessionPlanResponse = {

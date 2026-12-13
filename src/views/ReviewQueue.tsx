@@ -11,7 +11,7 @@ type Stage = 'ai_1' | 'ai_2' | 'final' | 'needs_fixes' | 'published';
 type ReviewKind = 'content' | 'lesson' | 'drill';
 type ReviewQuestion = { id: string; prompt: string; context: string; answer: string; choices: { id?: string; key?: string; text: string }[] };
 type Duplicate = { question_id: string; other_kind: string; other_id: string; other_prompt: string; other_answer: string; kind: string; similarity: number; other_status?: string };
-type QueueEntry = { kind: ReviewKind; id: string; version: string; level: string; status: string; report_count?: number; fix_proposal?: FixProposal; fix_diff?: FixDiff[]; revision_json?: string; audit?: AuditEntry[]; questions: ReviewQuestion[]; reviews: AiReview[]; duplicates: Duplicate[]; lesson: { explanation?: string; outcome?: string } | null };
+type QueueEntry = { kind: ReviewKind; id: string; version: string; level: string; status: string; blockers?: string[]; report_count?: number; fix_proposal?: FixProposal; fix_diff?: FixDiff[]; revision_json?: string; audit?: AuditEntry[]; questions: ReviewQuestion[]; reviews: AiReview[]; duplicates: Duplicate[]; lesson: { explanation?: string; outcome?: string } | null };
 type StudioAction = 'force-publish' | 'resubmit' | 'accept-fix' | 'reject-fix';
 type Queue = { total: number; items: QueueEntry[] };
 const PAGE_SIZE = 40;
@@ -173,6 +173,10 @@ function ReviewCard({ entry, selected, selectable, returnable, canReturn, onTogg
     action={selectable ? <Button variant={selected ? 'solid' : 'secondary'} size="sm" aria-pressed={selected} onClick={onToggle}>{selected ? 'Selected' : 'Select for publication'}</Button> : undefined}
     meta={`Version ${entry.version.slice(0, 18)} · ${entry.status.replaceAll('_', ' ')}`}
     actions={returnable || offlineable ? <>{returnable && <Button variant="ghost" size="sm" disabled={!canReturn} onClick={onReturn}>Return for revision</Button>}{offlineable && <Button variant="ghost" size="sm" disabled={!canReturn} onClick={onTakeOffline}>Take offline</Button>}</> : undefined}>
+    {entry.blockers?.length ? <Callout tone="warm" icon={TriangleAlert} title="Fix this before review">
+      <Text variant="note">AI review and publishing wait until it is fixed.</Text>
+      {entry.blockers.map(blocker => <Text key={blocker}>{blocker}</Text>)}
+    </Callout> : null}
     {entry.lesson?.outcome && <Text>{entry.lesson.outcome}</Text>}
     <ReviewQuestionList heading={entry.questions.length === 1 ? 'Question and answer' : `${entry.questions.length} questions and answers`}
       questions={entry.questions.map(question => ({ id: question.id, prompt: question.prompt, context: question.context, answer: question.answer, choices: (question.choices ?? []).map((choice, index) => `${choice.id ?? choice.key ?? index + 1}. ${choice.text}`) }))} />

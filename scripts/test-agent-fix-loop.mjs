@@ -139,15 +139,16 @@ assert.equal((await proposeContentFix(pool,request(),muse)).status,201);
 reset();target.status='revision_needed';reviews=[{...reviews[0],model:codex.name}];
 assert.equal((await proposeContentFix(pool,{...request(),findings:[]},codex)).status,409,'human-only return defaults to Muse');
 assert.equal((await proposeContentFix(pool,{...request(),findings:[]},muse)).status,201);
+// Legacy drills never enter review (FRA-321): no fix loop, no claim or
+// verdict, and neither agent queue offers them, whatever their answer.
 for(const kind of ['drill']) {
-  reset(kind);const before=reviewVersion(target);
-  assert.equal((await proposeContentFix(pool,request(),muse)).status,201);
-  assert.equal((await acceptContentFix(pool,decision())).status,200);
-  assert.notEqual(reviewVersion(target),before);assert.equal(target.status,'pending_review');
-  assert.equal((await claimAiReview(pool,check(),muse)).status,409,kind);
-  assert.equal((await submitAiReview(pool,{...check(),verdict:'approve',findings:[]},muse)).status,409,kind);
+  reset(kind);
+  assert.equal((await proposeContentFix(pool,request(),muse)).status,409,kind);
+  assert.equal((await claimAiReview(pool,check(),muse)).status,422,kind);
+  assert.equal((await submitAiReview(pool,{...check(),verdict:'approve',findings:[]},muse)).status,422,kind);
   assert.equal((await aiReviewQueue(pool,'ai_1',0,50,muse)).total,0,kind);
-  assert.equal((await aiReviewQueue(pool,'ai_1',0,50,codex)).total,1,kind);
+  assert.equal((await aiReviewQueue(pool,'ai_1',0,50,codex)).total,0,kind);
+  assert.equal((await reviewQueue(pool,'needs_fixes')).total,0,kind);
 }
 reset();
 assert.deepEqual(fixDiff(target,{prompt:'New',context:'Arrival',response:{...base.response_json,answer:'b'},evaluation:{mode:'choice',case_sensitive:true}}).map(change=>change.field),['prompt','context','response','evaluation']);

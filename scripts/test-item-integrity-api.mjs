@@ -161,6 +161,22 @@ try {
   const listeningCard = (await call(`/api/content/v1/items?status=published&level=${LEVEL}&type=listening&limit=100`)).body.items.find(entry => entry.id === good.listening);
   assert.deepEqual(listeningCard.choices, choices, 'listening items reach the card with their choices');
 
+  // FRA-321: the legacy section reads no longer serve exercise_items drills,
+  // and grading refuses one, so a stale client gets nothing to answer.
+  const drillSection = `T${run.slice(-8).toUpperCase()}`;
+  await db.query(`INSERT INTO example_sentences(id,source_id,source_sentence_id,text,cefr_section,token_count,verb_count,noun_count,adjective_count,adposition_count,difficulty_score,metadata_json)
+    VALUES($1,$2,$1,'Je parle français.',$3,3,1,1,0,0,1,'{}')`, [`${run}-sentence`, sourceId, drillSection]);
+  await db.query("INSERT INTO exercise_items(id,example_id,cefr_section,exercise_type,prompt,answer,review_status) VALUES($1,$2,$3,'spelling','Écrivez la phrase.','Je parle français.','published')", [`${run}-drill`, `${run}-sentence`, drillSection]);
+  const legacySection = await call(`/api/content/sections/${drillSection}`, { auth: 'none' });
+  assert.equal(legacySection.status, 200);
+  assert.deepEqual([legacySection.body.examples.length, legacySection.body.exercises], [1, []], 'the section keeps its examples and serves no drills');
+  const legacySummary = (await call('/api/content/sections', { auth: 'none' })).body.sections.find(row => row.section === drillSection);
+  assert.equal(Number(legacySummary.exercise_count), 0, 'the summary counts no drills');
+  const drillAttempt = await call('/api/me/attempts', { method: 'POST', body: { item_kind: 'exercise', legacy_ref: `${run}-drill`, response: 'Je parle français.' } });
+  assert.equal(drillAttempt.status, 404, 'a drill is not graded');
+  assert(!('reveal' in drillAttempt.body), 'a drill reveals no answer');
+  assert.equal(Number((await db.query('SELECT COUNT(*) FROM learning_attempts WHERE user_id=$1', [userId])).rows[0].count), 0, 'no drill attempt was recorded');
+
   // Session plan: fresh items and due reviews skip them, and so do the counts.
   for (const id of [...Object.values(good), ...Object.values(bad)]) {
     await db.query("INSERT INTO learner_item_state(user_id,item_id,due_at) VALUES($1,$2,NOW()-INTERVAL '1 minute')", [userId, id]);
@@ -234,6 +250,8 @@ try {
     await db.query('DELETE FROM media_assets WHERE item_id=ANY($1)', [itemIds]);
     await db.query('DELETE FROM content_revisions WHERE item_id=ANY($1)', [itemIds]);
     await db.query('DELETE FROM content_items WHERE id=ANY($1)', [itemIds]);
+    await db.query('DELETE FROM exercise_items WHERE id=$1', [`${run}-drill`]);
+    await db.query('DELETE FROM example_sentences WHERE id=$1', [`${run}-sentence`]);
     await db.query('DELETE FROM content_sources WHERE id=$1', [sourceId]);
   } finally {
     await db.end();
