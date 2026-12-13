@@ -1,5 +1,6 @@
 import { LEARNING_SKILL_ITEM_TYPES } from '../shared/learning-skills.js';
 import { dialectPredicate, learnerVariant } from './dialects.js';
+import { answerableSql } from './item-integrity.js';
 
 // Only these source-controlled taxonomy values are interpolated. Learner
 // identities are always bound parameters, never part of the SQL string.
@@ -13,7 +14,7 @@ export function practiceCatalogSql(variant) {
          CASE ${itemCases} END AS skill
   FROM content_items i
   JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
-  WHERE i.status='published' AND ${dialect}`;
+  WHERE i.status='published' AND ${dialect} AND ${answerableSql()}`;
 }
 
 export const PRACTICE_CATALOG_SQL = practiceCatalogSql('both');
@@ -26,7 +27,7 @@ export function skillAggregatesSql(variant) {
     UNION ALL
     SELECT 'content_item'::text, i.id, i.cefr_level, 'parler'::text
     FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
-    WHERE i.status='published' AND i.item_type IN ('listen_repeat','free_text') AND ${dialect}),
+    WHERE i.status='published' AND i.item_type IN ('listen_repeat','free_text') AND ${dialect} AND ${answerableSql()}),
   -- Done counts every answered question. Right and graded count graded
   -- answers only: speaking prompts, spoken repeats, free text and rubric
   -- items record correct=true with score NULL for completion, which says

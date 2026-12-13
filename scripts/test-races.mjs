@@ -106,7 +106,8 @@ const { readFile } = await import('node:fs/promises');
 const { runInNewContext } = await import('node:vm');
 const raceSource = await readFile(new URL('../server/races.js', import.meta.url), 'utf8');
 const selectorSource = raceSource.slice(raceSource.indexOf('const ELIGIBLE_CONTENT ='), raceSource.indexOf('export async function createRoom'));
-const selectQuestions = runInNewContext(`${selectorSource}; selectQuestions`, { RaceError: class extends Error { constructor(status, message) { super(message); this.status = status; } } });
+const { answerableSql } = await import('../server/item-integrity.js');
+const selectQuestions = runInNewContext(`${selectorSource}; selectQuestions`, { answerableSql, RaceError: class extends Error { constructor(status, message) { super(message); this.status = status; } } });
 const poolCalls = [];
 const poolClient = { query: async (sql, params) => {
   poolCalls.push({ sql, params });
@@ -117,6 +118,7 @@ assert.equal(poolCalls.length, 1);
 assert.match(poolCalls[0].sql, /FROM content_items i JOIN content_revisions/);
 assert.match(poolCalls[0].sql, /i.status='published'/);
 assert.match(poolCalls[0].sql, /i.item_type='word_order'/);
+assert(poolCalls[0].sql.includes(answerableSql()), 'races only pick items a learner can answer (FRA-300)');
 assert.deepEqual(Array.from(poolCalls[0].params), ['A1']);
 assert.equal(selectedPool[0].kind, 'content_item');
 assert.equal(selectedPool[0].revision, 3);

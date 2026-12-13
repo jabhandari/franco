@@ -4,6 +4,7 @@ import { contentQuestions, drillQuestions, learnQuestions } from './question-cor
 import { ensureQuestionIndex, replaceOwnerQuestions, searchQuestionDuplicates } from './question-search.js';
 import { validateContentRevision } from './content-contract.js';
 import { lessonErrors } from './curriculum-editorial.js';
+import { hasAudioSql, unanswerableReason } from './item-integrity.js';
 
 const models = [process.env.GROQ_CONTENT_REVIEW_MODEL_1 || 'qwen/qwen3.8-27b',
   process.env.GROQ_CONTENT_REVIEW_MODEL_2 || 'openai/gpt-oss-20b'];
@@ -26,7 +27,7 @@ export async function duplicatesForTarget(client, target, options) {
 }
 
 export async function listReviewTargets(client, includeRevisions = false) {
-  const content = await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.metadata_json,r.prompt,r.context,r.response_json,r.evaluation_json
+  const content = await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.metadata_json,r.prompt,r.context,r.response_json,r.evaluation_json,${hasAudioSql()} AS has_audio
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
       LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.status IN ('pending_review','approved') ${includeRevisions ? "OR i.status='revision_needed'" : ''} ORDER BY i.created_at`);
@@ -243,7 +244,7 @@ async function publishedQueue(client, offset, limit) {
 
 async function lockedTarget(client, kind, id, lock = true) {
   if (kind === 'content') {
-    const row = (await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.metadata_json,r.prompt,r.context,r.response_json,r.evaluation_json
+    const row = (await client.query(`SELECT i.id,i.item_type,i.current_revision AS version,i.review_cycle,i.cefr_level,i.status,b.creator,r.metadata_json,r.prompt,r.context,r.response_json,r.evaluation_json,${hasAudioSql()} AS has_audio
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
       LEFT JOIN content_batches b ON b.id=r.batch_id
       WHERE i.id=$1 ${lock ? 'FOR UPDATE OF i' : ''}`, [id])).rows[0];
@@ -347,6 +348,10 @@ export function structuralReviewErrors(target) {
     const answer = String(response.answer ?? '').trim();
     if (choices.length < 2 || !answer || !choices.some(choice => String(choice.id) === answer || String(choice.text).trim() === answer))
       errors.push('Multiple-choice answer must identify one of the supplied choices.');
+  }
+  if (target.kind === 'content') {
+    const reason = unanswerableReason(target);
+    if (reason) errors.push(`A learner can't answer this item: ${reason}.`);
   }
   if (target.kind === 'drill' && !String(target.answer ?? '').trim()) errors.push('Drill answer is missing.');
   return errors;

@@ -5,7 +5,6 @@ import { Button } from './Button';
 export type AudioPlayerProps = {
   src?: string;
   transcript?: string;
-  emptyText?: string;
   key?: React.Key;
   examMode?: boolean;
   onExamPlay?: () => Promise<void>;
@@ -17,13 +16,11 @@ export type AudioPlayerProps = {
 };
 
 // Audio block: div.audio-player with an <audio> element and an optional
-// transcript footnote. Without a src, renders just the fallback paragraph.
-export function AudioPlayer({ src, transcript, emptyText, examMode = false, onExamPlay, compact = false, label = 'Listen' }: AudioPlayerProps) {
+// transcript footnote. Without a src, renders nothing.
+export function AudioPlayer({ src, transcript, examMode = false, onExamPlay, compact = false, label = 'Listen' }: AudioPlayerProps) {
   if (examMode && src) return <FrenchExamAudio src={src} beforePlay={onExamPlay} />;
   if (compact && src) return <CompactAudio src={src} label={label} />;
-  if (!src) {
-    return emptyText ? <p className="muted">{emptyText}</p> : null;
-  }
+  if (!src) return null;
   return (
     <div className="audio-player">
       <audio controls src={src} preload="metadata" />

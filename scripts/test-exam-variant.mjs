@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { validExamVariant, loadExamVariant, examRegionWhere } from '../server/exam-variant.js';
 import { learnerVariant, dialectPredicate } from '../server/dialects.js';
+import { answerableSql } from '../server/item-integrity.js';
 
 for (const value of ['france', 'quebec', 'mixed']) assert.equal(validExamVariant(value), true);
 for (const value of ['', null, 'Québec', 'canada', 'FRANCE']) assert.equal(validExamVariant(value), false);
@@ -35,7 +36,7 @@ const regionalCalls = [];
 const databaseCalls = [];
 const planner = runInNewContext(`${plannerSource}; buildSessionPlan`, {
   USABLE_STATUSES: "('published')", STATUS_ORDER: 'i.status', loadExamVariant, examRegionWhere,
-  learnerVariant, dialectPredicate,
+  learnerVariant, dialectPredicate, answerableSql,
   query: async (sql, params) => {
     databaseCalls.push({ sql, params });
     if (sql.includes('COUNT(*)')) return [{ count: 0 }];

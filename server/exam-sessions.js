@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { ExamError, examSections, expireSection, transitionExam, validateExamTasks } from './exam-rules.js';
 import { validExamVariant, loadExamVariant, examRegionWhere } from './exam-variant.js';
+import { answerableSql } from './item-integrity.js';
 
-// Published, editorially verified French exam tasks only. No answer keys,
+// Published, editorially verified French exam tasks a learner can answer
+// (FRA-300: a reading or listening task needs its choices). No answer keys,
 // explanations, transcripts, evaluator calls, speech providers or TTS.
 export async function loadExamTasks(client, level, variant, section, paper) {
   const result = await loadExamVariant(variant, async (region, limit) => {
@@ -13,7 +15,7 @@ export async function loadExamTasks(client, level, variant, section, paper) {
       r.response_json, r.metadata_json,
       (SELECT url FROM media_assets WHERE item_id=i.id AND kind='audio' ORDER BY id LIMIT 1) AS audio_url
       FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
-      WHERE ${predicate} AND i.status='published' AND i.cefr_level=$3
+      WHERE ${predicate} AND i.status='published' AND ${answerableSql()} AND i.cefr_level=$3
       AND r.metadata_json->>'exam_section'=$4
       AND ($4<>'CO' OR (r.metadata_json->>'listening_accent'=$1 AND EXISTS (SELECT 1 FROM media_assets WHERE item_id=i.id AND kind='audio')))
       AND r.metadata_json->>'exam_language'='fr'

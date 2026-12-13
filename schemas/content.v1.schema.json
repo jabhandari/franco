@@ -47,7 +47,9 @@
       "type": "object", "additionalProperties": false,
       "required": ["external_id", "type", "cefr", "prompt", "response", "evaluation"],
       "allOf": [
-        { "if": { "properties": { "type": { "const": "multiple_choice" } } }, "then": { "properties": { "response": { "required": ["choices", "answer"] }, "evaluation": { "properties": { "mode": { "const": "choice" } } } } } },
+        { "if": { "properties": { "type": { "enum": ["multiple_choice", "reading", "listening"] } } }, "then": { "properties": { "response": { "required": ["choices", "answer"], "properties": { "choices": { "minItems": 2 } } }, "evaluation": { "properties": { "mode": { "const": "choice" } } } } } },
+        { "if": { "required": ["evaluation"], "properties": { "evaluation": { "required": ["mode"], "properties": { "mode": { "const": "choice" } } } } }, "then": { "properties": { "type": { "enum": ["multiple_choice", "reading", "listening"] } } } },
+        { "if": { "required": ["evaluation"], "properties": { "type": { "not": { "enum": ["speaking_prompt", "free_text", "listen_repeat"] } }, "evaluation": { "required": ["mode"], "properties": { "mode": { "enum": ["exact", "normalized_text"] } } } } }, "then": { "properties": { "response": { "anyOf": [{ "required": ["answer"], "properties": { "answer": { "type": ["string", "number"], "pattern": "\\S" } } }, { "required": ["expected"], "properties": { "expected": { "type": ["string", "number"], "pattern": "\\S" } } }] } } } },
         { "if": { "properties": { "type": { "const": "word_order" } } }, "then": { "properties": { "response": { "required": ["tokens"] }, "evaluation": { "properties": { "mode": { "const": "token_order" } } } } } },
         { "if": { "properties": { "type": { "const": "listen_repeat" } } }, "then": { "properties": { "response": { "required": ["answer"] }, "evaluation": { "properties": { "mode": { "const": "normalized_text" } } } } } },
         { "if": { "properties": { "type": { "const": "speaking_prompt" } } }, "then": { "properties": { "response": { "required": ["expected"] } } } }

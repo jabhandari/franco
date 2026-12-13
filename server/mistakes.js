@@ -1,6 +1,7 @@
 import { LEARNING_SKILL_ITEM_TYPES } from '../shared/learning-skills.js';
 import { mediaByItemId, shapeContentItem } from './content-entries.js';
 import { dialectPredicate, learnerVariant } from './dialects.js';
+import { answerableSql } from './item-integrity.js';
 
 // FRA-51: the learner's mistakes that are due again, one deck per skill.
 export const MISTAKE_SKILLS = Object.keys(LEARNING_SKILL_ITEM_TYPES);
@@ -38,7 +39,7 @@ function mistakesFrom(variant, { missed = false } = {}) {
       ORDER BY a.created_at DESC, a.id DESC LIMIT 1) m ON TRUE` : ''}
     WHERE s.user_id=$1 AND s.due_at<=NOW() AND (s.lapses>0 OR s.last_result='incorrect'
       OR EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id=s.user_id AND a.item_id=i.id AND a.correct=FALSE))
-      AND i.status='published' AND ${dialectPredicate(variant)}`;
+      AND i.status='published' AND ${dialectPredicate(variant)} AND ${answerableSql()}`;
 }
 
 // What the learner answered, as text: the chosen option's words, the word

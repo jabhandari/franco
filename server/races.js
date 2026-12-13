@@ -2,6 +2,7 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypt
 import { pool } from './database.js';
 import { raceTransaction } from './race-transaction.js';
 import { evaluate } from './evaluate.js';
+import { answerableSql } from './item-integrity.js';
 import { abandonedRacePlayer, canStartRace, nextRaceSeat, publicRaceQuestion, raceWinner, raceWinningSeats, validRaceConfig } from './race-rules.js';
 import { originalChoiceId, puzzleReveal, usesWordBank } from './puzzle-rules.js';
 import { recordActivity } from './activity.js';
@@ -211,7 +212,7 @@ const ELIGIBLE_CONTENT = `i.status='published' AND (
       THEN jsonb_array_length(r.response_json->'tokens')>=2 AND NOT EXISTS (
         SELECT 1 FROM jsonb_array_elements(r.response_json->'tokens') AS token(value)
         WHERE jsonb_typeof(token.value)<>'string') ELSE FALSE END)
-)`;
+) AND ${answerableSql()}`;
 
 async function selectQuestions(client, config) {
   const result = await client.query(`SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,

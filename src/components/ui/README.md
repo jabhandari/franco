@@ -147,7 +147,7 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 | `StreakHeatmap` | `days`, `today`, `from`, `size` (`md`\|`lg`) | GitHub-style activity heatmap (FRA-44). `from` blanks days before a range start and sizes the grid to reach it (Progress, FRA-266); `lg` is the Progress card (16 px cells) |
 | `Toolbar` | `meta`, `actions` | `div.v2-toolbar`: meta text, then the actions |
 | `CollapsibleSection` | `title`, `badge`, `defaultOpen`, `children`; deprecated no-op `variant="v2"`, removed once #236 lands | `details.v2-disclosure` |
-| `AudioPlayer` | `src`, `transcript`, `emptyText` | `div.audio-player` |
+| `AudioPlayer` | `src`, `transcript` | `div.audio-player` |
 | `ReadingPassage` | `title`, `text` | `div.reading-passage` |
 | `RubricBox` | `title`, `items` (nodes) | `div.rubric-box` |
 | `WordToken` | `placed`, `disabled`, `label`, `lang`, `onClick`, `onSwipe` | `button.word-token` |

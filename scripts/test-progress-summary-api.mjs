@@ -44,7 +44,8 @@ try {
   await db.query('INSERT INTO content_sources(id,name,url,license,attribution) VALUES($1,$1,$2,$3,$4)',[sourceId,'https://example.test','test','test']);
   for(const [n,status] of [[1,'published'],[2,'published'],[3,'pending_review'],[4,'published']]) {
     await db.query("INSERT INTO content_items(id,source_id,external_id,item_type,status,cefr_level,cefr_method,exact_hash) VALUES($1,$2,$1,'multiple_choice',$3,'C1','human',$1)",[item(n),sourceId,status]);
-    await db.query("INSERT INTO content_revisions(item_id,revision,prompt,response_json,evaluation_json) VALUES($1,1,'Question','{}','{}')",[item(n)]);
+    // Servable items (FRA-301): two choices, so due counts include them.
+    await db.query(`INSERT INTO content_revisions(item_id,revision,prompt,response_json,evaluation_json) VALUES($1,1,'Question','{"choices":[{"id":"a","text":"A"},{"id":"b","text":"B"}],"answer":"a"}','{"mode":"choice"}')`,[item(n)]);
   }
   await db.query("INSERT INTO concepts(id,slug,title,concept_type,level_code,metadata_json) VALUES($1,$1,'Relative pronouns','grammar','C1','{}')",[grammar]);
   await db.query('INSERT INTO content_concepts(item_id,concept_id) VALUES($1,$2)',[item(1),grammar]);

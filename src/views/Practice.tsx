@@ -15,7 +15,7 @@ import {
 import { ExerciseCard, type AttemptResult } from '../components/exercises/ExerciseCard';
 import { MistakeReview } from './MistakeReview';
 import {
-  AudioPlayer, Box, Button, CardGrid, ChipGroup, EmptyState, Meter, PageHeader, PageSkeleton, Panel, QuestionCard, QuestionTypeChips,
+  Box, Button, CardGrid, ChipGroup, EmptyState, Meter, PageHeader, PageSkeleton, Panel, QuestionCard, QuestionTypeChips,
   RequestStatus, ReviewCallout, SectionHeader, SegmentedControl, SkillTile, SpeakingPartnerCard, SplitLayout, StatTile, Text,
 } from '../components/ui';
 import type { NavigateHandler } from '../components/ui/AppLink';
@@ -311,7 +311,6 @@ function QuestionSet({ token, skill, level, filters, onAnswer, onNavigate, onSta
         busy={inventory.loadingPage}
         autoFocus={moved}
       >
-        {item.type === 'listening' ? <AudioPlayer src={item.media?.find(media => media.kind === 'audio')?.url} emptyText="Audio is unavailable for this question." /> : null}
         <ExerciseCard entry={item} token={token} onResult={result => onResult(item.id, result)} />
       </QuestionCard>
     </Box>

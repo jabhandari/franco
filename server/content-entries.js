@@ -12,7 +12,8 @@ export function shapeContentItem(row, queueKind, mediaByItem) {
     media: mediaByItem[row.id] || [],
     evaluation_mode: ev.mode || null,
   };
-  if (row.item_type === 'multiple_choice' && Array.isArray(resp.choices)) entry.choices = resp.choices;
+  // Reading items render with the multiple-choice card too (FRA-301).
+  if (['multiple_choice', 'reading', 'listening'].includes(row.item_type) && Array.isArray(resp.choices)) entry.choices = resp.choices;
   if (row.item_type === 'word_order' && Array.isArray(resp.tokens)) entry.tokens = resp.tokens;
   if (ev.rubric) entry.rubric = ev.rubric;
   if (ev.expected_points) entry.expected_points = ev.expected_points;

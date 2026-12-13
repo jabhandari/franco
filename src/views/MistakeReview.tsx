@@ -9,7 +9,7 @@ import {
 } from '../presenters/mistakes.presenter';
 import { ExerciseCard, type AttemptResult } from '../components/exercises/ExerciseCard';
 import {
-  AudioPlayer, Box, Button, Callout, ChipGroup, CountList, EmptyState, MistakeCard, PageHeader, PageSkeleton, Panel,
+  Box, Button, Callout, ChipGroup, CountList, EmptyState, MistakeCard, PageHeader, PageSkeleton, Panel,
   RequestStatus, SectionHeader, SplitLayout,
 } from '../components/ui';
 import type { NavigateHandler } from '../components/ui/AppLink';
@@ -128,7 +128,6 @@ export function MistakeReview({ token, onNavigate }: MistakeReviewProps) {
       onNext={() => update(current => ({ index: current.index + 1 }))}
       lesson={lesson ? { label: 'Open the lesson on this', href: lesson, onNavigate } : null}
     >
-      {item.entry.type === 'listening' ? <AudioPlayer src={item.entry.media.find(media => media.kind === 'audio')?.url} emptyText="Audio is unavailable for this question." /> : null}
       <ExerciseCard entry={item.entry} token={token} onResult={result => onResult(item.entry.id, result)} />
     </MistakeCard>
   ) : (

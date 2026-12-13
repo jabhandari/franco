@@ -102,6 +102,8 @@ try {
   // the review link still reopens the due lesson.
   await db.query("INSERT INTO content_sources(id,name,url,license,attribution) VALUES($1,$1,'https://example.test','original','test')",[source]);
   await db.query("INSERT INTO content_items(id,source_id,external_id,item_type,status,cefr_level,cefr_method,exact_hash) VALUES($1,$2,$1,'multiple_choice','published','C2','test',$1)",[quebecItem,source]);
+  // A servable item (FRA-301): a current revision with two choices.
+  await db.query(`INSERT INTO content_revisions(item_id,revision,prompt,response_json,evaluation_json) VALUES($1,1,'Question','{"choices":[{"id":"a","text":"A"},{"id":"b","text":"B"}],"answer":"a"}','{"mode":"choice"}')`,[quebecItem]);
   await db.query("INSERT INTO tags(id,slug,label) VALUES($1,'quebec','quebec') ON CONFLICT(slug) DO NOTHING",[createHash('sha256').update('tag:quebec').digest('hex')]);
   await db.query("INSERT INTO content_tags(item_id,tag_id) SELECT $1,id FROM tags WHERE slug='quebec'",[quebecItem]);
   await db.query("INSERT INTO learner_item_state(user_id,item_id,due_at) VALUES($1,$2,NOW()-INTERVAL '1 minute')",[everyday.id,quebecItem]);
@@ -184,6 +186,7 @@ try {
   const ids=users.map(u=>u.id);
   for(const table of ['learning_attempts','learner_activity_days','word_practice_answers','daily_word_sets','user_word_history','learner_item_state']) await db.query(`DELETE FROM ${table} WHERE user_id=ANY($1)`,[ids]);
   await db.query('DELETE FROM content_tags WHERE item_id=$1',[quebecItem]);
+  await db.query('DELETE FROM content_revisions WHERE item_id=ANY($1)',[[quebecItem,gradedItem,speakingItem]]);
   await db.query('DELETE FROM content_items WHERE id=ANY($1)',[[quebecItem,gradedItem,speakingItem]]);
   await db.query('DELETE FROM content_sources WHERE id=$1',[source]);
   await db.query('DELETE FROM users WHERE id=ANY($1)',[ids]);

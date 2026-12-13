@@ -1,6 +1,7 @@
 import { authenticateContentKey } from './content-key.js';
 import { DIALECT_VARIANTS, learnerVariant, dialectPredicate, variantExposure, attachContentTags } from './dialects.js';
 import { reviewContentItem } from './linked-audio-editorial.js';
+import { answerableSql, hasAudioSql, isAnswerable, isChoiceType } from './item-integrity.js';
 import { validExamVariant, examRegionWhere, loadExamVariant } from './exam-variant.js';
 import { ExamError } from './exam-rules.js';
 import { createExam, accessExam } from './exam-sessions.js';
@@ -126,7 +127,7 @@ async function sessionContentItems(where, params, orderBy, limit) {
             r.title, r.prompt, r.instructions, r.context, r.response_json, r.evaluation_json, r.metadata_json
      FROM content_items i
      JOIN content_revisions r ON r.item_id = i.id AND r.revision = i.current_revision
-     WHERE ${where}
+     WHERE (${where}) AND ${answerableSql()}
      ORDER BY ${orderBy}
      LIMIT ${limit}`,
     params
@@ -163,7 +164,7 @@ async function buildSessionPlan(userId, level, examVariant = null) {
      FROM learner_item_state s
      JOIN content_items i ON i.id = s.item_id
      JOIN content_revisions r ON r.item_id = i.id AND r.revision = i.current_revision
-     WHERE s.user_id = ? AND s.due_at <= NOW() AND i.status IN ${USABLE_STATUSES} AND ${dialect}
+     WHERE s.user_id = ? AND s.due_at <= NOW() AND i.status IN ${USABLE_STATUSES} AND ${dialect} AND ${answerableSql()}
      ORDER BY s.due_at LIMIT 10`,
     [userId]
   );
@@ -188,7 +189,7 @@ async function buildSessionPlan(userId, level, examVariant = null) {
      JOIN content_concepts cc ON cc.concept_id = m.concept_id
      JOIN content_items i ON i.id = cc.item_id
      JOIN content_revisions r ON r.item_id = i.id AND r.revision = i.current_revision
-     WHERE m.user_id = ? AND m.mastery < 0.4 AND i.cefr_level = ? AND i.status IN ${USABLE_STATUSES} AND ${dialect}
+     WHERE m.user_id = ? AND m.mastery < 0.4 AND i.cefr_level = ? AND i.status IN ${USABLE_STATUSES} AND ${dialect} AND ${answerableSql()}
        AND NOT EXISTS (SELECT 1 FROM learning_attempts a WHERE a.user_id = ? AND a.item_id = i.id)
      ORDER BY m.mastery ASC, ${STATUS_ORDER} LIMIT 6`,
     [userId, level, userId]
@@ -239,7 +240,7 @@ async function buildSessionPlan(userId, level, examVariant = null) {
     section: level,
     ...(examVariant ? { examVariant, examPracticeCount: queue.filter((entry) => entry.queue_kind === 'exam').length,
       examVariantScope: 'exam-practice', scoreDisclaimer: 'Practice-grade only; not an official exam score.' } : {}),
-    reviewsDue: Number((await query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id WHERE s.user_id=? AND s.due_at<=NOW() AND i.status='published'`,[userId]))[0].count),
+    reviewsDue: Number((await query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE s.user_id=? AND s.due_at<=NOW() AND i.status='published' AND ${answerableSql()}`,[userId]))[0].count),
     queue,
     estimatedMinutes: Math.max(2, Math.round(queue.length * 1.2)),
     message: 'Adaptive queue: due reviews, then new items at your level, then weak concepts, exam practice, and drills.',
@@ -537,7 +538,7 @@ async function main() {
             if (u.pathname.startsWith('/api/content/v1/')) { const scope = u.pathname === '/api/content/v1/schema' ? null : contentApiScope(req.method, u.pathname); if (scope && !(await apiKey(req, scope))) return json(res, 401, { error: 'A scoped content API key is required.' }); }
             if (req.method === 'POST' && u.pathname === '/api/content/v1/batches') { const b = await body(req); if (b?.auto_publish === true) return json(res, 409, { error: 'auto_publish is unavailable; content must complete both AI reviews and final verification.' }); const result = await ingestBatch(b); return json(res, result.status, result.body); }
             const itemMatch = u.pathname.match(/^\/api\/content\/v1\/items\/([^/]+)(?:\/(approve|reject|publish))?$/);
-            if (req.method === 'GET' && itemMatch) { const rows = await query('SELECT i.*,r.revision,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=?', [itemMatch[1]]); if (!rows[0]) return json(res,404,{error:'Content item not found.'}); if (rows[0].status !== 'published' && !(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'}); return json(res,200,rows[0]); }
+            if (req.method === 'GET' && itemMatch) { const rows = await query(`SELECT i.*,r.revision,r.title,r.prompt,r.instructions,r.context,r.response_json,r.evaluation_json,r.metadata_json,${hasAudioSql()} AS has_audio FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=?`, [itemMatch[1]]); if (!rows[0]) return json(res,404,{error:'Content item not found.'}); const { has_audio: _hasAudio, ...item } = rows[0]; if (item.status !== 'published' && !(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'}); if (!isAnswerable(rows[0]) && !(await apiKey(req,'content:review'))) return json(res,404,{error:'Content item not found.'}); return json(res,200,item); }
             if (req.method === 'POST' && itemMatch?.[2]) {
               if (itemMatch[2] !== 'reject') return json(res,409,{error:'Publish through the final review queue after both AI reviews.'});
               const result = await reviewContentItem(query, itemMatch[1], itemMatch[2], (await body(req)).note);
@@ -585,7 +586,9 @@ async function main() {
                 // unreviewed content, so they require a content:review key.
                 if (status !== 'published' && !(await apiKey(req, 'content:review'))) return json(res, 401, { error: 'A scoped content API key is required.' });
                 const params = []; const where = [];
-                if (status === 'published' && !(await apiKey(req, 'content:review'))) where.push(dialectPredicate(await learnerVariant(query, (await user(req))?.id)));
+                // Learners never see an item they can't answer (FRA-300/301);
+                // reviewers still list it, so they can reject it.
+                if (status === 'published' && !(await apiKey(req, 'content:review'))) where.push(dialectPredicate(await learnerVariant(query, (await user(req))?.id)), answerableSql());
                 if (u.searchParams.get('concept')) { params.push(u.searchParams.get('concept')); where.push(`EXISTS (SELECT 1 FROM content_concepts cc JOIN concepts c ON c.id=cc.concept_id WHERE cc.item_id=i.id AND c.slug=$${params.length})`); }
                 params.push(status); where.push(`i.status=$${params.length}`);
                 if (u.searchParams.get('level')) { params.push(u.searchParams.get('level').toUpperCase()); where.push(`i.cefr_level=$${params.length}`); }
@@ -610,7 +613,8 @@ async function main() {
                 const params = [];
                 const where = ["i.status='published'", dialectPredicate(await learnerVariant(query, (await user(req))?.id))];
                 if (levelParam) { params.push(levelParam); where.push(`i.cefr_level=$${params.length}`); }
-                const rows = await query(`SELECT i.cefr_level AS level, i.item_type AS type, COUNT(*) AS n FROM content_items i WHERE ${where.join(' AND ')} GROUP BY i.cefr_level, i.item_type`, params);
+                where.push(answerableSql());
+                const rows = await query(`SELECT i.cefr_level AS level, i.item_type AS type, COUNT(*) AS n FROM content_items i LEFT JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE ${where.join(' AND ')} GROUP BY i.cefr_level, i.item_type`, params);
                 if (levelParam) {
                     const byType = {};
                     for (const row of rows) byType[row.type] = Number(row.n);
@@ -723,14 +727,17 @@ async function main() {
                 throw error;
               }
             }
-            if (req.method === 'GET' && u.pathname === '/api/me/review-due') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); return json(res, 200, { items: await query("SELECT i.*,r.prompt,r.response_json,r.evaluation_json,s.due_at FROM learner_item_state s JOIN content_items i ON i.id=s.item_id JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE s.user_id=? AND i.status='published' AND s.due_at<=NOW() ORDER BY s.due_at LIMIT 50", [x.id]) }); }
+            if (req.method === 'GET' && u.pathname === '/api/me/review-due') { const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); return json(res, 200, { items: await query(`SELECT i.*,r.prompt,r.response_json,r.evaluation_json,s.due_at FROM learner_item_state s JOIN content_items i ON i.id=s.item_id JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE s.user_id=? AND i.status='published' AND s.due_at<=NOW() AND ${answerableSql()} ORDER BY s.due_at LIMIT 50`, [x.id]) }); }
             if (req.method === 'POST' && u.pathname === '/api/me/attempts') {
               const x = await user(req); if (!x) return json(res, 401, { error: 'Authentication required.' }); const b = await body(req); if (b.response === undefined) return json(res, 400, { error: 'response is required.' });
               const itemKind = b.item_kind || 'content_item';
               let target = null; let legacyRow = null;
               if (itemKind === 'content_item') {
                 if (!b.item_id) return json(res, 400, { error: 'item_id is required for content items.' });
-                target = (await query("SELECT i.*,r.revision,r.response_json,r.evaluation_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=? AND i.status='published'", [b.item_id]))[0];
+                // An item a learner can't answer is never graded (FRA-300/301): a
+                // stale client holding its id gets the same 404 the reads give,
+                // not a failed attempt and its answer.
+                target = (await query(`SELECT i.*,r.revision,r.response_json,r.evaluation_json FROM content_items i JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE i.id=? AND i.status='published' AND ${answerableSql()}`, [b.item_id]))[0];
                 if (!target) return json(res, 404, { error: 'Content item not found.' });
               } else if (itemKind === 'exercise') {
                 if (!b.legacy_ref) return json(res, 400, { error: 'legacy_ref is required for legacy items.' });
@@ -791,12 +798,12 @@ async function main() {
                 const rj = target.response_json || {};
                 const ej = target.evaluation_json || {};
                 reveal = rj.answer ?? rj.expected ?? ej.answer ?? ej.expected ?? (Array.isArray(rj.tokens) ? rj.tokens.join(' ') : null);
-                // FRA-7: for multiple-choice, reveal the correct choice's text
-                // (the right sentence), not just its key. Match identifiers the
-                // same way grading does — normalized, id and key checked
-                // independently — so a stored key like 'B' still resolves when
-                // the answer is recorded as 'b'.
-                if (target.item_type === 'multiple_choice' && Array.isArray(rj.choices)) {
+                // FRA-7: for a choice card (multiple choice, reading, listening —
+                // FRA-301), reveal the correct choice's text (the right sentence),
+                // not just its key. Match identifiers the same way grading does —
+                // normalized, id and key checked independently — so a stored key
+                // like 'B' still resolves when the answer is recorded as 'b'.
+                if (isChoiceType(target.item_type) && Array.isArray(rj.choices)) {
                   const wantChoice = normalizeText(reveal);
                   const correctChoice = wantChoice
                     ? rj.choices.find((c) => normalizeText(c.id) === wantChoice || normalizeText(c.key) === wantChoice)

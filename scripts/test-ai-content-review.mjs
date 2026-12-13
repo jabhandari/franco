@@ -70,6 +70,10 @@ try {
   const duplicates = await searchQuestionDuplicates(pool, contentQuestions([next]));
   assert.ok(duplicates.some(match => match.other_id === firstId && match.kind === 'exact'));
   assert.ok(structuralReviewErrors({ kind:'content', item_type:'multiple_choice', response_json:{ choices:[{id:'a',text:'Yes'},{id:'b',text:'No'}],answer:'c' } }).length);
+  // FRA-300/301: nothing is published that a learner can't answer.
+  assert.deepEqual(structuralReviewErrors({ kind:'content', item_type:'reading', response_json:{ answer:'Une phrase.' }, evaluation_json:{ mode:'exact' } }), ["A learner can't answer this item: reading needs at least two choices."]);
+  assert.deepEqual(structuralReviewErrors({ kind:'content', item_type:'word_order', response_json:{ tokens:['Il','vient','de','le','marché'], answer:'Il vient du marché.' }, evaluation_json:{ mode:'token_order' } }), ["A learner can't answer this item: the word bank does not build the answer."]);
+  assert.deepEqual(structuralReviewErrors({ kind:'content', item_type:'word_order', response_json:{ tokens:['Il','vient','du','marché'], answer:'Il vient du marché.' }, evaluation_json:{ mode:'token_order' } }), []);
   assert.equal((await finalizeContentReview(pool,{items:[{kind:'content',id:nextId,version:reviewVersion(next)}],reviewer:'Test',note:'Checked'})).status,422);
   const inStage = async stage => (await reviewQueue(pool,stage,0,10000)).items.some(item => item.id === nextId);
   assert.equal(await inStage('ai_1'),true,'no reviews awaits AI 1');

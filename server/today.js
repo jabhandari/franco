@@ -12,6 +12,7 @@ import { NCLC_EXAMS, NCLC_SOURCE } from '../shared/nclc.js';
 import { CEFR_LEVELS, estimateSkill } from '../shared/practice-estimate.js';
 import { conversationConcepts, conversationScenario } from './conversation.js';
 import { dialectPredicate } from './dialects.js';
+import { answerableSql } from './item-integrity.js';
 import { getDueLessonReviews } from './learn-progress.js';
 import { isoDate } from './learner-goals.js';
 import { getLessonPosition } from './lesson-positions.js';
@@ -309,13 +310,14 @@ const loaders = {
   },
 
   // SM-2 item reviews due now plus lesson reviews due by the end of the day.
-  // Items count only when the session would serve them: published and in
-  // the learner's accent (buildSessionPlan's dialect filter), so the review
+  // Items count only when the session would serve them: published, answerable
+  // and in the learner's accent (buildSessionPlan's filters), so the review
   // link never sends a learner to a session without those reviews.
   async reviews({ query }, { userId, timeZone, profile }) {
     const [[items], lessons] = await Promise.all([
       query(`SELECT COUNT(*)::int AS count FROM learner_item_state s JOIN content_items i ON i.id=s.item_id
-        WHERE s.user_id=$1 AND s.due_at<=NOW() AND i.status='published' AND ${dialectPredicate(profile?.dialect_variant)}`, [userId]),
+        JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision
+        WHERE s.user_id=$1 AND s.due_at<=NOW() AND i.status='published' AND ${dialectPredicate(profile?.dialect_variant)} AND ${answerableSql()}`, [userId]),
       getDueLessonReviews(query, userId, new URLSearchParams({ due: 'today', tz: timeZone })),
     ]);
     const lessonReviews = lessons.body.reviews;

@@ -96,7 +96,7 @@ paths:
         '201': { description: Ready session with database-persisted content snapshot; no future tasks or grades returned }
         '400': { description: Invalid level or variant, in French }
         '401': { description: Authentication required, in French }
-        '409': { description: Complete reviewed French subject unavailable, in French }
+        '409': { description: "Complete reviewed French subject unavailable, in French. A task a learner can't answer (a reading or listening task without its choices) doesn't count, so its paper is incomplete." }
   /api/exam/sessions/{sessionId}:
     get:
       summary: Resume an owned exam with server deadline and current section tasks
@@ -1683,7 +1683,7 @@ paths:
         '201': { description: Stored attempt and authoritative evaluation }
         '400': { description: Missing response or invalid item reference }
         '401': { description: Missing or expired learner session }
-        '404': { description: Item not found }
+        '404': { description: "Item not found, or a content item a learner can't answer (the same items the learner reads leave out): nothing is stored and no answer is revealed" }
   /api/content/v1/schema:
     get:
       security: []
@@ -1699,7 +1699,7 @@ paths:
       responses:
         '202': { description: Batch staged for review }
         '401': { description: Missing or invalid scoped API key }
-        '422': { description: Contract validation failed }
+        '422': { description: "Contract validation failed (for example a multiple-choice, reading or listening item without two choices, the choice evaluator and an answer that matches a choice id; any other type graded by the choice evaluator, since only those three show choices; a typed item with no answer to grade against; an audio clip without a URL the player can load (an http(s) URL with a host name, and a path in printable ASCII); or a word bank that doesn't build its answer)" }
   /api/content/v1/batches/{id}:
     get:
       security: [{ ContentApiKey: [] }]
@@ -1708,7 +1708,7 @@ paths:
   /api/content/v1/items:
     get:
       security: [{}, { LearnerSession: [] }, { ContentApiKey: [] }]
-      description: Published learner reads filter by the saved dialect preference (anonymous reads default to Both); review keys see all variants. Untagged content is shared.
+      description: Published learner reads filter by the saved dialect preference (anonymous reads default to Both); review keys see all variants. Untagged content is shared. Learner reads also leave out items a learner can't answer (no current revision; a listening or listen-and-repeat item without an audio clip the player can load; a multiple-choice, reading or listening item without two choices that have text, the choice evaluator and an answer that names one of them; any other type graded by the choice evaluator; a typed item with no answer to grade against (rubric and external grading, speaking prompts, free-text answers and listen-and-repeat drills need none); or a word bank that can't spell the answer from exactly its words); review keys still list them so they can be rejected. GET /api/content/v1/items/{id} answers 404 for such an item unless the request carries a review key.
       parameters:
         - { name: concept, in: query, description: Existing concept slug for Learn supplements, schema: { type: string } }
         - { name: level, in: query, schema: { type: string, enum: [A1, A2, B1, B2, C1, C2] } }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { pool, query } from './database.js';
 import { evaluate } from './evaluate.js';
+import { answerableSql } from './item-integrity.js';
 import { levelOrder, originalChoiceId, publicPuzzleQuestion, puzzleReveal, usesWordBank, validPuzzleConfig } from './puzzle-rules.js';
 import { BOSS_ENCOUNTERS, MAX_BOUNTIES, expeditionAnswer, expeditionChoice, expeditionLevelOrder, freshExpeditionState, isBossEncounter, loupeRemovals, useProvision } from './expedition-rules.js';
 import { chooseVerbCard, gradeVerbChoice, publicVerbQuestion, verbCard } from './verb-sprint-deck.js';
@@ -44,7 +45,7 @@ const ELIGIBLE = `i.status='published' AND (
       THEN jsonb_array_length(r.response_json->'tokens')>=2 AND NOT EXISTS (
         SELECT 1 FROM jsonb_array_elements(r.response_json->'tokens') AS token(value)
         WHERE jsonb_typeof(token.value)<>'string') ELSE FALSE END)
-)`;
+) AND ${answerableSql()}`;
 
 const QUESTION_SELECT = `SELECT i.id,i.item_type,i.cefr_level,i.current_revision,r.prompt,r.context,r.instructions,
   r.response_json,r.evaluation_json,

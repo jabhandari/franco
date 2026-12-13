@@ -142,7 +142,12 @@ for(const response of [{choices:[null],answer:'a'},{choices:[{id:'a',text:'Bonjo
 assert.equal((await resubmitContentReview(pool,{...input(),revision:{...editable,evaluation:{mode:'exact'}}})).status,422);
 // Audio references are immutable in this editor and must not be lost or required
 // as extra input when editing a listening question's wording.
+// The locked row says whether the item has its clip (has_audio): with one the
+// edit goes through; without one a learner couldn't answer it (FRA-301).
 target.item_type='listening';
+assert.equal((await resubmitContentReview(pool,{...input(),revision:editable})).status,422);
+reset();await returnContentReview(pool,input());
+target.item_type='listening';target.has_audio=true;
 assert.equal((await resubmitContentReview(pool,{...input(),revision:editable})).status,200);
 // Both new routes reject a caller without content:review before parsing its body.
 const source=await readFile(new URL('../server/index.js',import.meta.url),'utf8');

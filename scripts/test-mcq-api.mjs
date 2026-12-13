@@ -22,10 +22,10 @@ const userId = `mcq-test-${randomUUID()}`;
 const token = randomUUID();
 const itemIds = [];
 
-async function insertItem(name, response, mode = 'choice', externalId = name) {
+async function insertItem(name, response, mode = 'choice', externalId = name, itemType = 'multiple_choice') {
   const id = `mcq-test-${randomUUID()}`;
   itemIds.push(id);
-  await db.query('INSERT INTO content_items(id,source_id,external_id,item_type,status,cefr_level,cefr_method,exact_hash) VALUES($1,$2,$3,$4,$5,$6,$7,$8)', [id, sourceId, externalId, 'multiple_choice', 'published', 'A1', 'human', id]);
+  await db.query('INSERT INTO content_items(id,source_id,external_id,item_type,status,cefr_level,cefr_method,exact_hash) VALUES($1,$2,$3,$4,$5,$6,$7,$8)', [id, sourceId, externalId, itemType, 'published', 'A1', 'human', id]);
   await db.query('INSERT INTO content_revisions(item_id,revision,prompt,response_json,evaluation_json) VALUES($1,1,$2,$3,$4)', [id, `Question ${name}`, response, { mode }]);
   return id;
 }
@@ -95,7 +95,19 @@ try {
     assert.equal(result.correct, choice.key === 'B', `key-case-answer: choice ${choice.key}`);
     assert.equal(result.reveal, 'noun', `key-case-answer: reveal for ${choice.key}`);
   }
-  assert.equal((await attempt(answerless, '1')).correct, false);
+  // FRA-300/301: an item with no answer to grade against is never graded, even before the migration demotes it.
+  const ungraded = await fetch(`${root}/api/me/attempts`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ item_id: answerless, item_kind: 'content_item', response: '1' }) });
+  assert.equal(ungraded.status, 404, 'an answerless choice is not graded');
+  // FRA-301: reading and listening render as choice cards too, so a wrong pick
+  // reveals the right choice's text, never its id.
+  const reading = await insertItem('reading-key', { choices, answer: '1' }, 'choice', 'reading-key', 'reading');
+  const listening = await insertItem('listening-key', { choices, answer: '1' }, 'choice', 'listening-key', 'listening');
+  await db.query('INSERT INTO media_assets(id,item_id,kind,url) VALUES($1,$2,$3,$4)', [randomUUID(), listening, 'audio', 'https://example.com/clip.mp3']);
+  for (const id of [reading, listening]) {
+    const wrong = await attempt(id, '0');
+    assert.equal(wrong.correct, false, `${id}: a wrong pick`);
+    assert.equal(wrong.reveal, 'noun', `${id}: the reveal is the choice text`);
+  }
   const migration = await readFile(new URL('../server/sql/choice-answers.sql', import.meta.url), 'utf8');
   await db.query(migration);
   await db.query(migration); // Startup reruns this migration; it must be idempotent.

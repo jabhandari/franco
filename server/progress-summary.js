@@ -9,6 +9,7 @@
 // streak, reviews due and items learned.
 import { assessmentStepScores } from '../shared/lesson-steps.js';
 import { dialectPredicate } from './dialects.js';
+import { answerableSql } from './item-integrity.js';
 import { getDueLessonReviews } from './learn-progress.js';
 import { localDateString, normalizeTimeZone, shiftDate, summarizeActivity } from './streak.js';
 import { SKILL_LABELS, SKILL_ORDER, skillTotals } from './today.js';
@@ -134,10 +135,12 @@ export async function getProgressSummary(query, userId, searchParams, now = new 
     query(`SELECT p.topic_id, p.subtopic_id FROM learner_subtopic_progress p JOIN concepts c ON c.slug=p.topic_id
       WHERE p.user_id=$1 AND p.status='completed' AND c.level_code=$2`, [userId, level]),
     // Due items: the ones a session can serve (Today and the session plan use
-    // the same accent filter). Learned items stay learned whatever the accent.
-    query(`SELECT COUNT(*) FILTER (WHERE s.due_at<=NOW() AND ${dialectPredicate(profile?.dialect_variant)})::int AS due,
+    // the same accent and answerable filters). Learned items stay learned
+    // whatever the accent.
+    query(`SELECT COUNT(*) FILTER (WHERE s.due_at<=NOW() AND ${dialectPredicate(profile?.dialect_variant)} AND ${answerableSql()})::int AS due,
         COUNT(*) FILTER (WHERE s.repetitions>0)::int AS learned
-      FROM learner_item_state s JOIN content_items i ON i.id=s.item_id AND i.status='published' WHERE s.user_id=$1`, [userId]),
+      FROM learner_item_state s JOIN content_items i ON i.id=s.item_id AND i.status='published'
+      LEFT JOIN content_revisions r ON r.item_id=i.id AND r.revision=i.current_revision WHERE s.user_id=$1`, [userId]),
     getDueLessonReviews(query, userId, new URLSearchParams({ due: 'today', tz: timeZone })),
     query(`SELECT c.slug, c.title, c.level_code AS level, COUNT(*) FILTER (WHERE a.correct)::int AS right, COUNT(*)::int AS total
       FROM learning_attempts a JOIN content_concepts cc ON cc.item_id=a.item_id JOIN concepts c ON c.id=cc.concept_id AND c.status='active'

@@ -23,7 +23,7 @@ const sourceId = `${prefix}-src`, itemId = `${prefix}-item`, topic = `${prefix}-
 
 async function learner(name) {
   const id = `${prefix}-${name}`, token = randomUUID();
-  await db.query('INSERT INTO users(id,email,name,password_hash,password_salt) VALUES($1,$2,$3,$4,$5)', [id, `${id}@example.test`, 'Streak Test', 'unused', 'unused']);
+  await db.query('INSERT INTO users(id,email,name,password_hash,password_salt,email_verified) VALUES($1,$2,$3,$4,$5,TRUE)', [id, `${id}@example.test`, 'Streak Test', 'unused', 'unused']);
   await db.query("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES($1,$2,$3,NOW()+INTERVAL '1 hour')", [randomUUID(), id, createHash('sha256').update(token).digest('hex')]);
   users.push(id);
   return { id, token };

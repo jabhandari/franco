@@ -12,7 +12,7 @@ import {
   elapsedMs,
 } from '../../presenters/attempt.presenter.js';
 import * as UIRaw from '../ui';
-import { QuestionSourceImage } from '../ui';
+import { AudioPlayer, QuestionSourceImage } from '../ui';
 
 type ExerciseShellProps = {
   answered?: 'correct' | 'wrong' | null;
@@ -114,6 +114,7 @@ export function MultipleChoice({ entry, token, onResult, simulateSubmit }: Multi
   const [result, setResult] = React.useState<AttemptResult | null>(null);
   const [options] = React.useState<MultipleChoiceOption[]>(() => shuffle(entry.choices || []));
   const startRef = React.useRef<number>(Date.now());
+  const clip = entry.media?.find((media) => media.kind === 'audio');
 
   async function choose(choice: MultipleChoiceOption) {
     if (result) return;
@@ -142,6 +143,8 @@ export function MultipleChoice({ entry, token, onResult, simulateSubmit }: Multi
       {entry.media?.filter((media) => media.kind === 'image').map((media) => (
         <QuestionSourceImage key={media.url} src={media.url} />
       ))}
+      {/* A listening item's question is about its clip (FRA-301); no transcript, it holds the answer. */}
+      {clip && <AudioPlayer src={clip.url} />}
       <Text as="h2">{entry.prompt}</Text>
       <OptionList
         options={options.map((option) => ({ key: option.key, label: option.text }))}
