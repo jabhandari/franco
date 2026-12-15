@@ -182,6 +182,12 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
         run: node scripts/test-item-integrity-api.mjs
 
+      - name: Unanswerable item deletion integration
+        env:
+          DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+          TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable
+        run: node scripts/test-delete-unanswerable.mjs
+
       - name: Checkpoint API integration
         env:
           TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/franco_test?sslmode=disable

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { Pool } from 'pg';
 import { createHash } from 'node:crypto';
+import { deleteUnanswerable } from './delete-unanswerable.js';
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString || connectionString.includes('[YOUR-PASSWORD]')) throw new Error('DATABASE_URL must point to Supabase PostgreSQL.');
@@ -266,5 +267,7 @@ ALTER TABLE public.learner_lesson_positions ENABLE ROW LEVEL SECURITY;
   await pool.query(await readFile(new URL('../supabase/migrations/20261210000000_curriculum_exam_tags.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261211000000_password_set.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261212000000_learner_notebook.sql', import.meta.url), 'utf8'));
+  // FRA-301: last, so every table it touches exists. Runs once.
+  await deleteUnanswerable(pool);
 }
 export async function createProfileForUser(userId) { await query('INSERT INTO learner_profiles (user_id) VALUES (?) ON CONFLICT (user_id) DO NOTHING', [userId]); }
