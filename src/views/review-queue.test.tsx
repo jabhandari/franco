@@ -37,7 +37,7 @@ Object.defineProperty(globalThis, 'fetch', {
     const body = typeof init.body === 'string' ? init.body : null;
     calls.push({ url, method: init.method ?? 'GET', key: headers.get('x-api-key'), body });
     if (init.method === 'POST') return failPosts ? json({ error: 'Version changed. Reload the review queue.' }, 409) : json({});
-    return json({ total, items: total ? [current] : [] });
+    return json({ total, items: total ? [current] : [], counts: { lesson: 3, content: total, drill: 0 } });
   },
 });
 
@@ -77,7 +77,7 @@ await act(async () => { document.querySelector('form')?.dispatchEvent(new Event(
 await settle();
 assert.equal(localStorage.getItem(REVIEW_KEY_STORAGE), 'review-key');
 assert.deepEqual(keyChanges, [true]);
-assert.match(gets().at(-1)?.url ?? '', /\/api\/content\/v1\/review\/queue\?stage=final&limit=40&offset=0$/);
+assert.match(gets().at(-1)?.url ?? '', /\/api\/content\/v1\/review\/queue\?stage=final&kind=all&limit=40&offset=0$/);
 assert.equal(gets().at(-1)?.key, 'review-key');
 
 // The item: an article named by its French prompt, both AI reports, duplicates and history.
@@ -122,7 +122,7 @@ assert.equal(JSON.parse(lastPost()?.body ?? '{}').items[0].version, fixture.vers
 // Stage tabs: the URL and the request follow; selection controls belong to the final stage only.
 await click(document.querySelectorAll('[role="tab"]')[3]);
 assert.equal(new URL(window.location.href).searchParams.get('stage'), 'needs_fixes');
-assert.match(gets().at(-1)?.url ?? '', /stage=needs_fixes&limit=40&offset=0$/);
+assert.match(gets().at(-1)?.url ?? '', /stage=needs_fixes&kind=all&limit=40&offset=0$/);
 assert.equal(Array.from(document.querySelectorAll('button')).some(element => element.textContent === 'Select for publication'), false);
 
 // Published: take offline for practice questions; the evidence was cleared by the publish, so the note is the reviewer.
@@ -153,8 +153,18 @@ total = 85;
 await click(button('Refresh'));
 assert.ok(document.querySelector('nav[aria-label="Review queue pages"]'));
 await click(document.querySelector('[aria-label="Page 2"]') ?? document.body);
-assert.match(gets().at(-1)?.url ?? '', /stage=published&limit=40&offset=40$/);
+assert.match(gets().at(-1)?.url ?? '', /stage=published&kind=all&limit=40&offset=40$/);
 assert.equal(document.querySelector('[aria-current="page"]')?.textContent, '2');
+
+// FRA-342: the kind filter shows each kind's count and narrows the stage from page 1.
+assert.ok(document.body.textContent?.includes('Learn lessons (3)'));
+const lessonsOption = [...document.querySelectorAll('input[type="radio"]')].find(input => input.closest('label')?.textContent?.startsWith('Learn lessons')) as HTMLInputElement;
+await click(lessonsOption);
+assert.match(gets().at(-1)?.url ?? '', /stage=published&kind=lesson&limit=40&offset=0$/);
+assert.match(window.location.search, /kind=lesson/);
+const allOption = [...document.querySelectorAll('input[type="radio"]')].find(input => input.closest('label')?.textContent?.startsWith('All')) as HTMLInputElement;
+await click(allOption);
+assert.doesNotMatch(window.location.search, /kind=/);
 
 // An empty stage says so.
 total = 0;

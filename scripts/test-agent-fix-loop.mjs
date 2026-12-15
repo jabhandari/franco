@@ -100,6 +100,12 @@ for(const table of ['content_ai_reviews','content_ai_review_chunks','content_ai_
 assert.ok(queries.some(({sql})=>sql.startsWith('INSERT INTO question_search_index')),'index refreshed');
 assert.equal((await reviewQueue(pool,'ai_1')).total,1);
 assert.equal((await reviewQueue(pool,'final')).total,0);
+// FRA-342: the kind filter narrows a stage; counts always describe the whole stage.
+assert.deepEqual((await reviewQueue(pool,'ai_1')).counts,{lesson:0,content:1,drill:0});
+assert.equal((await reviewQueue(pool,'ai_1',0,50,'content')).total,1);
+const lessonsOnly=await reviewQueue(pool,'ai_1',0,50,'lesson');
+assert.equal(lessonsOnly.total,0);assert.deepEqual(lessonsOnly.items,[]);assert.equal(lessonsOnly.counts.content,1,'counts ignore the filter');
+await assert.rejects(reviewQueue(pool,'ai_1',0,50,'quiz'),/Unknown review kind/);
 const check=()=>({kind:target.kind,id:target.id,version:reviewVersion(target),stage:1});
 for(const stage of [1,2]) {
   assert.equal((await claimAiReview(pool,{...check(),stage},muse)).status,409);

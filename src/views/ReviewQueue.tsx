@@ -3,7 +3,7 @@ import type { CurriculumTextbook, FixDiff, FixProposal } from '../types';
 import { aiReports, auditNote, diffValue, type AiReview, type AuditEntry } from '../presenters/review-studio.presenter';
 import { CheckCircle2, KeyRound, RefreshCw, Sparkles, TriangleAlert } from 'lucide-react';
 import { apiGet, apiPost, getErrorMessage } from '../api/client';
-import { Box, Button, Callout, CollapsibleSection, EmptyState, ErrorMessage, Field, PageHeader, PageSkeleton, Pagination, Panel, ReviewEntry, ReviewFixDiff, ReviewNoteList, ReviewPipeline, ReviewQuestionList, ReviewReports, SectionHeader, Tabs, Text, Textarea } from '../components/ui';
+import { Box, Button, Callout, CollapsibleSection, EmptyState, ErrorMessage, Field, PageHeader, PageSkeleton, Pagination, Panel, ReviewEntry, ReviewFixDiff, ReviewNoteList, ReviewPipeline, ReviewQuestionList, ReviewReports, SectionHeader, SegmentedControl, Tabs, Text, Textarea } from '../components/ui';
 import { TextbookListening, TextbookTeaching } from '../components/TextbookLesson';
 
 export const REVIEW_KEY_STORAGE = 'franco_review_key';
@@ -16,7 +16,15 @@ type QueueEntry = { kind: ReviewKind; id: string; version: string; level: string
 // FRA-293: a lesson's textbook blocks, keyed by the lesson that carries each one.
 type LessonReviewContext = { explanation?: string; outcome?: string; textbooks?: Record<string, CurriculumTextbook> };
 type StudioAction = 'force-publish' | 'resubmit' | 'accept-fix' | 'reject-fix';
-type Queue = { total: number; items: QueueEntry[] };
+type KindCounts = { lesson: number; content: number; drill: number };
+type Queue = { total: number; items: QueueEntry[]; counts?: KindCounts };
+// FRA-342: Learn lessons (one card per topic) list after every practice
+// question, so a filter keeps them one click away.
+type KindFilter = 'all' | 'lesson' | 'content';
+function initialKind(): KindFilter {
+  const requested = new URLSearchParams(window.location.search).get('kind');
+  return requested === 'lesson' || requested === 'content' ? requested : 'all';
+}
 const PAGE_SIZE = 40;
 const STAGES: { id: Stage; label: string }[] = [
   { id: 'ai_1', label: 'AI review 1' },
@@ -34,6 +42,7 @@ export function ReviewQueue({ onKeyChange, reviewerName }: { onKeyChange?: (hasK
   const [apiKey, setApiKey] = React.useState(() => localStorage.getItem(REVIEW_KEY_STORAGE) || '');
   const [keyDraft, setKeyDraft] = React.useState('');
   const [stage, setStage] = React.useState<Stage>(initialStage);
+  const [kind, setKind] = React.useState<KindFilter>(initialKind);
   const [page, setPage] = React.useState(0);
   const [queue, setQueue] = React.useState<Queue | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -49,17 +58,24 @@ export function ReviewQueue({ onKeyChange, reviewerName }: { onKeyChange?: (hasK
     const current = ++requestId.current;
     setLoading(true); setError('');
     try {
-      const result = await apiGet<Queue>(`/api/content/v1/review/queue?stage=${stage}&limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`, null, { apiKey });
+      const result = await apiGet<Queue>(`/api/content/v1/review/queue?stage=${stage}&kind=${kind}&limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`, null, { apiKey });
       if (current === requestId.current) setQueue(result);
     } catch (cause) {
       if (current === requestId.current) { setError(getErrorMessage(cause)); setQueue(null); }
     } finally { if (current === requestId.current) setLoading(false); }
-  }, [apiKey, stage, page]);
+  }, [apiKey, stage, kind, page]);
   React.useEffect(() => { void load(); }, [load]);
   function changeStage(next: Stage) {
     requestId.current++;
     setStage(next); setPage(0); setQueue(null); setSelected({});
     const url = new URL(window.location.href); url.searchParams.set('stage', next); window.history.replaceState({}, '', url);
+  }
+  function changeKind(next: KindFilter) {
+    requestId.current++;
+    setKind(next); setPage(0); setQueue(null); setSelected({});
+    const url = new URL(window.location.href);
+    if (next === 'all') url.searchParams.delete('kind'); else url.searchParams.set('kind', next);
+    window.history.replaceState({}, '', url);
   }
   function saveKey(event: React.FormEvent) {
     event.preventDefault(); if (!keyDraft.trim()) return;
@@ -145,6 +161,7 @@ export function ReviewQueue({ onKeyChange, reviewerName }: { onKeyChange?: (hasK
     <ReviewPipeline label="Review stages" steps={PIPELINE} />
     <Tabs ariaLabel="Review stage" options={STAGES} value={stage} onChange={id => { const next = STAGES.find(option => option.id === id); if (next) changeStage(next.id); }}>
       <Box direction="column" gap="lg">
+        <SegmentedControl label="Show" size="sm" value={kind} onChange={changeKind} options={kindOptions(queue?.counts)} />
         <Box direction="row" justify={queue ? 'space-between' : 'flex-end'} align="center" gap="sm" wrap>{queue ? <Text variant="muted">{`${queue.total} item${queue.total === 1 ? '' : 's'} in this stage`}</Text> : null}<Box direction="row" gap="xs" align="center"><Button variant="ghost" size="sm" icon={RefreshCw} onClick={() => void load()} disabled={loading}>Refresh</Button><Button variant="ghost" size="sm" onClick={clearKey}>Remove key</Button></Box></Box>
         {(stage === 'final' || stage === 'needs_fixes' || stage === 'published') && <Panel tone="plain"><Box direction="column" gap="md">
           <SectionHeader title={stage === 'final' ? 'Final verification' : stage === 'published' ? 'Live question review' : 'Resolve review findings'} meta={stage === 'published' ? 'Learner-reported questions appear first. You can add evidence before taking one offline.' : 'Review the answer, AI reports, and possible duplicates. Publication checks every version again.'} />
@@ -162,6 +179,14 @@ export function ReviewQueue({ onKeyChange, reviewerName }: { onKeyChange?: (hasK
   </Box>;
 }
 
+function kindOptions(counts?: KindCounts): { value: KindFilter; label: string }[] {
+  const count = (value: number | undefined) => (counts ? ` (${value ?? 0})` : '');
+  return [
+    { value: 'all', label: `All${counts ? ` (${counts.lesson + counts.content + counts.drill})` : ''}` },
+    { value: 'lesson', label: `Learn lessons${count(counts?.lesson)}` },
+    { value: 'content', label: `Practice questions${count(counts?.content)}` },
+  ];
+}
 const PIPELINE = [{ label: 'Incoming', icon: Sparkles }, { label: 'AI reviewer 1' }, { label: 'AI reviewer 2' }, { label: 'Final verification' }, { label: 'Live', icon: CheckCircle2 }];
 const KIND_LABELS: Record<ReviewKind, string> = { lesson: 'Learn lesson', content: 'Practice question', drill: 'Practice drill' };
 

@@ -343,8 +343,8 @@ async function main() {
               const offset = Number(u.searchParams.get('offset') || 0);
               const limit = Number(u.searchParams.get('limit') || 50);
               if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) return json(res,400,{error:'Invalid pagination.'});
-              try { return json(res,200,await reviewQueue(pool,u.searchParams.get('stage') || 'final',offset,limit)); }
-              catch (error) { if (error.message === 'Unknown review stage.') return json(res,400,{error:error.message}); throw error; }
+              try { return json(res,200,await reviewQueue(pool,u.searchParams.get('stage') || 'final',offset,limit,u.searchParams.get('kind') || 'all')); }
+              catch (error) { if (['Unknown review stage.','Unknown review kind.'].includes(error.message)) return json(res,400,{error:error.message}); throw error; }
             }
             if (['/api/content/v1/review/accept-fix','/api/content/v1/review/reject-fix'].includes(u.pathname) && req.method === 'POST') {
               if (!(await apiKey(req,'content:review'))) return json(res,401,{error:'A content:review API key is required.'});

@@ -198,15 +198,21 @@ export async function runOneContentReview(pool, fetchImpl = fetch) {
 
 export function validReviewKind(kind) { return reviewKinds.includes(kind); }
 
-export async function reviewQueue(client, stage, offset = 0, limit = 50) {
+export const REVIEW_KINDS = ['all', 'lesson', 'content', 'drill'];
+
+export async function reviewQueue(client, stage, offset = 0, limit = 50, kind = 'all') {
   // Tabs describe the next step: ai_1 (no first review), ai_2 (first only),
   // then needs_fixes (either rejection) or final (both approve). Incoming is an ai_1 alias.
+  // FRA-342: kind narrows a stage to Learn lessons or Practice questions; counts
+  // always cover the whole stage so the filter can show what each kind holds.
   if (stage === 'incoming') stage = 'ai_1';
-  if (stage === 'published') return publishedQueue(client, offset, limit);
+  if (!REVIEW_KINDS.includes(kind)) throw new Error('Unknown review kind.');
+  if (stage === 'published') return publishedQueue(client, offset, limit, kind);
   if (!['ai_1','ai_2','final','needs_fixes'].includes(stage)) throw new Error('Unknown review stage.');
   const targets = await listReviewTargets(client, true);
   const histories = await reviewHistories(client, targets);
   const rows = [];
+  const counts = { lesson: 0, content: 0, drill: 0 };
   for (const target of targets) {
     const history = historyFor(histories, target);
     const first = history.find(entry => entry.stage === 1);
@@ -215,6 +221,8 @@ export async function reviewQueue(client, stage, offset = 0, limit = 50) {
     const currentStage = target.status === 'revision_needed' || blockers.length ? 'needs_fixes' : !first ? 'ai_1' : !second ? 'ai_2'
       : first.verdict === 'reject' || second.verdict === 'reject' ? 'needs_fixes' : 'final';
     if (currentStage !== stage) continue;
+    counts[target.kind] = (counts[target.kind] ?? 0) + 1;
+    if (kind !== 'all' && target.kind !== kind) continue;
     rows.push({ kind: target.kind, id: target.id, version: reviewVersion(target),
       level: target.cefr_level ?? target.cefr_section ?? target.pack_json?.level,
       status: target.status, blockers, revision_json: JSON.stringify(revisionForTarget(target), null, 2), questions: questionsForTarget(target), reviews: history,
@@ -235,21 +243,23 @@ export async function reviewQueue(client, stage, offset = 0, limit = 50) {
     }
     entry.duplicates = (await duplicatesForTarget(client, target, { includeStatus: true })).slice(0, 25);
   }
-  return { total: rows.length, items: page };
+  return { total: rows.length, items: page, counts };
 }
 
-async function publishedQueue(client, offset, limit) {
-  const total = Number((await client.query(`SELECT
-    (SELECT COUNT(*) FROM content_items WHERE status='published') +
-    (SELECT COUNT(*) FROM curriculum_lessons WHERE review_status='published') +
-    (SELECT COUNT(*) FROM exercise_items WHERE review_status='published') AS total`)).rows[0].total);
+async function publishedQueue(client, offset, limit, kind = 'all') {
+  const totals = (await client.query(`SELECT
+    (SELECT COUNT(*) FROM content_items WHERE status='published') AS content,
+    (SELECT COUNT(*) FROM curriculum_lessons WHERE review_status='published') AS lesson,
+    (SELECT COUNT(*) FROM exercise_items WHERE review_status='published') AS drill`)).rows[0];
+  const counts = { lesson: Number(totals.lesson), content: Number(totals.content), drill: Number(totals.drill) };
+  const total = kind === 'all' ? counts.lesson + counts.content + counts.drill : counts[kind];
   const rows = (await client.query(`SELECT kind,id,report_count FROM (
     SELECT 'content' AS kind,i.id,i.updated_at AS sort_date,
       (SELECT COUNT(*)::int FROM content_reports r WHERE r.item_id=i.id AND r.review_cycle=i.review_cycle) AS report_count
       FROM content_items i WHERE i.status='published'
     UNION ALL SELECT 'lesson',topic_id,updated_at,0 FROM curriculum_lessons WHERE review_status='published'
     UNION ALL SELECT 'drill',id,created_at,0 FROM exercise_items WHERE review_status='published'
-  ) entries ORDER BY report_count DESC,sort_date DESC,kind,id LIMIT $1 OFFSET $2`, [limit,offset])).rows;
+  ) entries WHERE $3='all' OR kind=$3 ORDER BY report_count DESC,sort_date DESC,kind,id LIMIT $1 OFFSET $2`, [limit,offset,kind])).rows;
   const items = [];
   for (const { kind, id, report_count } of rows) {
     const target = await lockedTarget(client, kind, id, false);
@@ -260,7 +270,7 @@ async function publishedQueue(client, offset, limit) {
       reviews: await reviewHistory(client, target), audit: await finalReviewHistory(client, target), duplicates: [],
       lesson: kind === 'lesson' ? lessonReviewContext(target.pack_json) : null });
   }
-  return { total, items };
+  return { total, items, counts };
 }
 
 async function lockedTarget(client, kind, id, lock = true) {
