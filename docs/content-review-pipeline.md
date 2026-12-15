@@ -154,7 +154,7 @@ without changing status. Identical retries are idempotent; conflicting writes
 never overwrite the audit record.
 
 Content creator tags come from the current revision's batch (`human`, `muse`,
-`codex`); a matching AI creator cannot review its own content. Lesson, exam and
+`codex`, `claude`); a matching AI creator cannot review its own content. Lesson, exam and
 drill creators are unknown in v1, so self-review prevention is **not enforced**
 for those kinds. Content revisions without a batch also have unknown creators.
 

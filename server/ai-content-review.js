@@ -764,6 +764,11 @@ function isReviewTarget(target) {
 }
 const failure = (status, error) => ({ status, body: { error } });
 
+// A batch's author never reviews it: not under its own name, and not with its
+// `<creator>-ai-review` key.
+const isCreator = (target, identity) => Boolean(target.creator && identity &&
+  (target.creator === identity.name || `${target.creator}-ai-review` === identity.name));
+
 async function externalReview(pool, input, identity, claimOnly) {
   const allowed = claimOnly ? ['kind','id','version','stage'] : ['kind','id','version','stage','verdict','findings'];
   if (!input || Object.keys(input).some(key => !allowed.includes(key)) || !validReviewKind(input.kind) ||
@@ -781,6 +786,8 @@ async function externalReview(pool, input, identity, claimOnly) {
     if (!isReviewTarget(target)) return await finish(failure(422,'Target is not in review.'));
     const blockers = publishBlockers(target);
     if (blockers.length) return await finish(failure(422,`Fix this before review: ${blockers.join('; ')}`));
+    // Before the claim: a creator's claim would hold the stage from the other reviewers for an hour.
+    if (isCreator(target,identity)) return await finish(failure(422,'Creator cannot review their own content.'));
     const params = [input.kind,input.id,input.version,input.stage];
     const claim = (await client.query(`SELECT reviewer_key_id FROM content_ai_review_claims
       WHERE target_kind=$1 AND target_id=$2 AND version=$3 AND stage=$4 AND expires_at>NOW()`,params)).rows[0];
@@ -795,7 +802,6 @@ async function externalReview(pool, input, identity, claimOnly) {
         RETURNING reviewer_name AS claimed_by,expires_at`,[...params,identity.keyId,identity.name])).rows[0];
       return await finish({status:200,body:row});
     }
-    if (target.creator && (target.creator === identity.name || `${target.creator}-ai-review` === identity.name)) return await finish(failure(422,'Creator cannot review their own content.'));
     let verdict;
     try { verdict = validateAiVerdict(input,questionsForTarget(target)); }
     catch (error) { return await finish(failure(422,error.message)); }
@@ -819,7 +825,7 @@ export async function aiReviewQueue(client,stage,offset=0,limit=50,identity=null
   const fixedVersions = legacyIds.length ? (await client.query(`SELECT target_kind,target_id,accepted_version FROM content_fix_proposals
     WHERE status='accepted' AND fixed_by=$1 AND target_id=ANY($2::text[])`,[caller,legacyIds])).rows : [];
   const excluded = new Set(fixedVersions.map(row => `${row.target_kind}:${row.target_id}:${row.accepted_version}`));
-  const eligible = targets.filter(target => !caller || (target.kind === 'content'
+  const eligible = targets.filter(target => !isCreator(target,identity)).filter(target => !caller || (target.kind === 'content'
     ? target.metadata_json?.fixed_by !== caller
     : !excluded.has(`${target.kind}:${target.id}:${reviewVersion(target)}`)));
   const selected = eligible.filter(target => {

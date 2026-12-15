@@ -65,6 +65,16 @@ export async function migrate() {
     CREATE TABLE IF NOT EXISTS concepts (id TEXT PRIMARY KEY, parent_id TEXT REFERENCES concepts(id) ON DELETE SET NULL, concept_type TEXT NOT NULL, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, description TEXT, level_code TEXT REFERENCES cefr_levels(code), status TEXT NOT NULL DEFAULT 'active', metadata_json JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
     CREATE TABLE IF NOT EXISTS tags (id TEXT PRIMARY KEY, slug TEXT NOT NULL UNIQUE, label TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
     CREATE TABLE IF NOT EXISTS content_batches (id TEXT PRIMARY KEY, source_id TEXT NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT, idempotency_key TEXT NOT NULL UNIQUE, schema_version TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'received', item_count INTEGER NOT NULL DEFAULT 0, validation_errors JSONB NOT NULL DEFAULT '[]'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), completed_at TIMESTAMPTZ);
+    -- FRA-341: who wrote a batch (supabase/schema.sql adds the column too).
+    -- Claude-authored batches say so, and the creator rule then keeps the
+    -- claude-ai-review key off them. The check is widened once, not on every boot.
+    ALTER TABLE content_batches ADD COLUMN IF NOT EXISTS creator TEXT DEFAULT 'human';
+    DO $$ BEGIN
+      IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='content_batches'::regclass AND conname='content_batches_creator_check' AND pg_get_constraintdef(oid) LIKE '%claude%') THEN
+        ALTER TABLE content_batches DROP CONSTRAINT IF EXISTS content_batches_creator_check;
+        ALTER TABLE content_batches ADD CONSTRAINT content_batches_creator_check CHECK(creator IN ('human','muse','codex','claude'));
+      END IF;
+    END $$;
     CREATE TABLE IF NOT EXISTS content_items (id TEXT PRIMARY KEY, source_id TEXT NOT NULL REFERENCES content_sources(id) ON DELETE RESTRICT, external_id TEXT NOT NULL, item_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending_review', cefr_level TEXT NOT NULL REFERENCES cefr_levels(code), cefr_method TEXT NOT NULL, cefr_confidence REAL, difficulty_band TEXT, difficulty_score REAL, exact_hash TEXT NOT NULL, duplicate_group_id TEXT, current_revision INTEGER NOT NULL DEFAULT 1, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), UNIQUE(source_id, external_id), UNIQUE(source_id, exact_hash));
     CREATE TABLE IF NOT EXISTS content_revisions (item_id TEXT NOT NULL REFERENCES content_items(id) ON DELETE CASCADE, revision INTEGER NOT NULL, batch_id TEXT REFERENCES content_batches(id) ON DELETE SET NULL, title TEXT, prompt TEXT NOT NULL, instructions TEXT, context TEXT, response_json JSONB NOT NULL, evaluation_json JSONB NOT NULL, metadata_json JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(item_id, revision));
     CREATE TABLE IF NOT EXISTS content_concepts (item_id TEXT NOT NULL REFERENCES content_items(id) ON DELETE CASCADE, concept_id TEXT NOT NULL REFERENCES concepts(id) ON DELETE RESTRICT, PRIMARY KEY(item_id, concept_id));

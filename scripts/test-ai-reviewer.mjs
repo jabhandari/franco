@@ -8,6 +8,7 @@ import { claimAiReview, submitAiReview, aiReviewQueue, reviewVersion, questionsF
 
 const muse = {keyId:'muse',name:'muse-ai-review',scopes:['content:ai-review']};
 const codex = {keyId:'codex',name:'codex-ai-review',scopes:['content:ai-review']};
+const claude = {keyId:'claude',name:'claude-ai-review',scopes:['content:ai-review']};
 // Ephemeral credentials are generated in memory and never printed or persisted.
 const supplied = randomBytes(32).toString('hex');
 for (const [scopes,scope,allowed] of [
@@ -70,6 +71,16 @@ assert.equal((await submitAiReview(pool,{...input,verdict:'reject',findings:[]},
 assert.equal((await submitAiReview(pool,{...input,version:'stale',verdict:'approve',findings:[]},codex)).status,409);
 target.creator='codex';
 assert.equal((await submitAiReview(pool,{...input,verdict:'approve',findings:[]},codex)).status,422);
+assert.equal((await claimAiReview(pool,input,codex)).status,422);
+// FRA-341: a Claude-authored item is closed to the Claude key. It can't claim
+// the stage either, so it never holds it from Muse and Codex.
+target.creator='claude';
+const codexClaim = claim;
+claim = undefined;
+assert.equal((await claimAiReview(pool,input,claude)).status,422);
+assert.equal(claim,undefined);
+assert.equal((await submitAiReview(pool,{...input,verdict:'approve',findings:[]},claude)).status,422);
+claim = codexClaim;
 target.creator='human';
 assert.equal((await submitAiReview(pool,{...input,reviewer:'human',verdict:'approve',findings:[]},codex)).status,422);
 const verdict = {...input,verdict:'approve',findings:[]};
@@ -87,6 +98,11 @@ assert.equal((await submitAiReview(pool,rejected,codex)).status,200);
 assert.equal(reviews.length,1);
 const queue = await aiReviewQueue(pool,'ai_2');
 assert.equal(queue.items.length,1);
+// The Claude key's queue leaves out Claude-authored items; Muse still gets them.
+target.creator='claude';
+assert.equal((await aiReviewQueue(pool,'ai_2',0,50,claude)).items.length,0);
+assert.equal((await aiReviewQueue(pool,'ai_2',0,50,muse)).items.length,1);
+target.creator='human';
 assert.ok(!JSON.stringify(queue).includes('STAGE_ONE_SECRET'));
 assert.equal(queue.items[0].reviews,undefined);
 assert.ok(duplicateOptionsChecked);
@@ -111,7 +127,7 @@ assert.equal(capped.findings[0].issue.length,120);assert.equal(capped.findings[0
 const batch={schema_version:'content.v1',batch_id:'creator-test',idempotency_key:'creator-test-batch',
   source:{id:'test',name:'test',url:'https://example.test',license:'CC0',attribution:'test'},
   items:[{external_id:'test',type:'cloze',cefr:{level:'A1',method:'human_review'},prompt:'Bonjour',response:{answer:'Bonjour'},evaluation:{mode:'exact'}}]};
-for (const creator of ['human','muse','codex',undefined]) assert.equal(validateBatch({...batch,creator}).valid,true);
+for (const creator of ['human','muse','codex','claude',undefined]) assert.equal(validateBatch({...batch,creator}).valid,true);
 for (const creator of ['other',null,42]) assert.equal(validateBatch({...batch,creator}).valid,false);
 // Exercise the actual route guards without importing the production server or DB.
 const source = await readFile(new URL('../server/index.js',import.meta.url),'utf8');

@@ -767,8 +767,14 @@ CREATE TABLE IF NOT EXISTS public.content_ai_review_claims (
   PRIMARY KEY(target_kind,target_id,version,stage)
 );
 ALTER TABLE public.content_ai_review_claims ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.content_batches ADD COLUMN IF NOT EXISTS creator TEXT DEFAULT 'human'
-  CHECK(creator IN ('human','muse','codex'));
+ALTER TABLE public.content_batches ADD COLUMN IF NOT EXISTS creator TEXT DEFAULT 'human';
+-- FRA-341: Claude-authored batches carry creator 'claude'.
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='public.content_batches'::regclass AND conname='content_batches_creator_check' AND pg_get_constraintdef(oid) LIKE '%claude%') THEN
+    ALTER TABLE public.content_batches DROP CONSTRAINT IF EXISTS content_batches_creator_check;
+    ALTER TABLE public.content_batches ADD CONSTRAINT content_batches_creator_check CHECK(creator IN ('human','muse','codex','claude'));
+  END IF;
+END $$;
 
 -- Private review proposals; API keys and transactions are the only access path.
 CREATE TABLE IF NOT EXISTS public.content_fix_proposals (

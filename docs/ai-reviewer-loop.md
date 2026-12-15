@@ -69,9 +69,12 @@ do not enable API-key billing or paid usage.
 
 ## Creator limitation and audit
 
-Ingestion accepts `creator` of `human`, `muse` or `codex` (default `human`).
-Content items resolve this tag through their current revision's batch. Muse
-cannot review a `muse` item; Codex cannot review a `codex` item. These tags are
+Ingestion accepts `creator` of `human`, `muse`, `codex` or `claude` (default
+`human`). Content items resolve this tag through their current revision's
+batch. Muse cannot review a `muse` item, Codex a `codex` item, or the
+`claude-ai-review` key a `claude` item: a Claude-authored batch is checked by
+Muse and Codex. A creator's key can't claim its own item either (422), and its
+AI queue leaves those items out. These tags are
 operator-supplied provenance, not independently verified authorship.
 Lesson, exam and drill creators are **unknown (null) in v1**: their verdicts
 are allowed, and self-review prevention cannot be enforced for those kinds.

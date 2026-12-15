@@ -124,7 +124,7 @@ export function validateBatch(batch) {
   if (batch.auto_publish !== undefined && typeof batch.auto_publish !== 'boolean') errors.push(issue('$.auto_publish', 'must be a boolean when present'));
   if (batch.schema_version !== CONTENT_SCHEMA_VERSION) errors.push(issue('$.schema_version', `must be ${CONTENT_SCHEMA_VERSION}`));
   string(batch.batch_id, '$.batch_id', errors, 1, 128); string(batch.idempotency_key, '$.idempotency_key', errors, 8, 256);
-  if (batch.creator !== undefined && !['human','muse','codex'].includes(batch.creator)) errors.push(issue('$.creator', 'must be human, muse, or codex'));
+  if (batch.creator !== undefined && !['human','muse','codex','claude'].includes(batch.creator)) errors.push(issue('$.creator', 'must be human, muse, codex, or claude'));
   validateSource(batch.source, errors);
   if (!Array.isArray(batch.items) || batch.items.length < 1 || batch.items.length > 5000) errors.push(issue('$.items', 'must contain between 1 and 5000 items'));
   else batch.items.forEach((item, index) => validateItem(item, index, errors));
