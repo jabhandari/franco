@@ -1,0 +1,839 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je habite à Moncton.",
+      "right": "J'habite à Moncton.",
+      "why": "Je becomes j' before a vowel or a silent h."
+    },
+    {
+      "wrong": "Vous faisez quoi ce soir ?",
+      "right": "Vous faites quoi ce soir ?",
+      "why": "Three vous forms are irregular: êtes, faites, dites."
+    },
+    {
+      "wrong": "On allons au parc.",
+      "right": "On va au parc.",
+      "why": "On always takes the il/elle form of the verb, even when it means we."
+    },
+    {
+      "wrong": "Ils parle français.",
+      "right": "Ils parlent français.",
+      "why": "The -ent ending is silent, but you must write it."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Which is correct?",
+        "choices": [
+          "Je aime le hockey.",
+          "J'aime le hockey.",
+          "J aime le hockey."
+        ],
+        "answer": 1,
+        "why": "Je elides to j' before a vowel."
+      },
+      {
+        "prompt": "Vous __ libres samedi ?",
+        "choices": [
+          "êtez",
+          "êtes",
+          "es"
+        ],
+        "answer": 1,
+        "why": "Être with vous is êtes."
+      },
+      {
+        "prompt": "Casual speech: We're late!",
+        "choices": [
+          "On est en retard !",
+          "On sommes en retard !",
+          "On sont en retard !"
+        ],
+        "answer": 0,
+        "why": "On takes the il form: on est."
+      },
+      {
+        "prompt": "Sara, Marie and Paul? __ arrivent demain.",
+        "choices": [
+          "Elles",
+          "Ils",
+          "On"
+        ],
+        "answer": 1,
+        "why": "A mixed group takes ils."
+      },
+      {
+        "prompt": "La pharmacie ? __ est fermée.",
+        "choices": [
+          "Il",
+          "Elle",
+          "On"
+        ],
+        "answer": 1,
+        "why": "Pharmacie is feminine (la), so elle."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write the vous form of dire: vous __",
+        "answers": [
+          "vous dites",
+          "dites"
+        ],
+        "why": "Dire is one of the three irregular vous forms."
+      },
+      {
+        "prompt": "Rewrite formally with nous: On a un problème avec le chauffage.",
+        "answers": [
+          "Nous avons un problème avec le chauffage."
+        ],
+        "why": "In formal writing, use nous + -ons."
+      },
+      {
+        "prompt": "Write the plural: Elle travaille à l'hôpital.",
+        "answers": [
+          "Elles travaillent à l'hôpital."
+        ],
+        "why": "Elles + -ent."
+      },
+      {
+        "prompt": "Write in French: It's raining.",
+        "answers": [
+          "Il pleut."
+        ],
+        "why": "Weather uses the impersonal il."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "We live in apartment 12.",
+        "answer": "Nous habitons dans l'appartement 12.",
+        "distractors": [
+          "habitez",
+          "On"
+        ]
+      },
+      {
+        "prompt": "Are you ready? (to two friends)",
+        "answer": "Vous êtes prêts ?",
+        "distractors": [
+          "Tu",
+          "es"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-03-1": {
+      "examples": [
+        {
+          "french": "J'habite à Victoria.",
+          "english": "I live in Victoria."
+        },
+        {
+          "french": "Je travaille dans un hôtel.",
+          "english": "I work in a hotel."
+        },
+        {
+          "french": "Le soir, j'écoute la radio.",
+          "english": "In the evening, I listen to the radio."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "__ ai deux sœurs.",
+          "choices": [
+            "Je",
+            "J'"
+          ],
+          "answer": 1,
+          "why": "Ai starts with a vowel, so je becomes j'."
+        },
+        {
+          "prompt": "__ parle chinois.",
+          "choices": [
+            "Je",
+            "J'"
+          ],
+          "answer": 0,
+          "why": "Parle starts with a consonant: keep je."
+        },
+        {
+          "prompt": "Which is written correctly?",
+          "choices": [
+            "Le matin, Je lis.",
+            "Le matin, je lis.",
+            "Le matin, J'lis."
+          ],
+          "answer": 1,
+          "why": "Je takes a small letter in the middle of a sentence."
+        },
+        {
+          "prompt": "You hear j'suis in a conversation. How do you write it in a test?",
+          "choices": [
+            "J'suis",
+            "Je suis",
+            "Jsuis"
+          ],
+          "answer": 1,
+          "why": "J'suis is spoken only. In writing, je suis."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I live in Halifax.",
+          "answers": [
+            "J'habite à Halifax.",
+            "Je vis à Halifax."
+          ],
+          "why": "Habite starts with a silent h: j'habite."
+        },
+        {
+          "prompt": "Correct: Le samedi, Je aime nager.",
+          "answers": [
+            "Le samedi, j'aime nager."
+          ],
+          "why": "Small j, and elision before aime."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I'm Ana and I love the ocean.",
+          "answer": "Je suis Ana et j'adore l'océan.",
+          "distractors": [
+            "je",
+            "J'suis"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Je m'appelle Ana. J'habite à Victoria et j'adore l'océan. Je travaille dans un hôtel et le soir, j'apprends le français.",
+        "english": "My name is Ana. I live in Victoria and I love the ocean. I work in a hotel and in the evening, I learn French.",
+        "glosses": [
+          {
+            "text": "j'adore",
+            "lemma": "adorer",
+            "gloss": "I love"
+          },
+          {
+            "text": "océan",
+            "lemma": "océan",
+            "gloss": "ocean"
+          },
+          {
+            "text": "j'apprends",
+            "lemma": "apprendre",
+            "gloss": "I learn"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about yourself. Start at least two of them with j'.",
+        "rubric": [
+          "Elides je to j' before a vowel or silent h",
+          "Keeps je before a consonant",
+          "Je is lower case mid-sentence"
+        ],
+        "model": "J'ai quarante ans. J'habite à Halifax. Je suis chauffeur et j'aime la musique.",
+        "model_translation": "I'm forty. I live in Halifax. I'm a driver and I like music."
+      }
+    },
+    "A1-03-2": {
+      "examples": [
+        {
+          "french": "Tu parles anglais ?",
+          "english": "Do you speak English? (to a friend)"
+        },
+        {
+          "french": "Vous parlez anglais ?",
+          "english": "Do you speak English? (polite or plural)"
+        },
+        {
+          "french": "Vous faites quoi ce soir ?",
+          "english": "What are you doing tonight?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Tu __ (habiter) à Laval ?",
+          "choices": [
+            "habite",
+            "habites",
+            "habitez"
+          ],
+          "answer": 1,
+          "why": "Tu takes -s: tu habites. It's silent but written."
+        },
+        {
+          "prompt": "Vous __ (faire) du sport ?",
+          "choices": [
+            "faisez",
+            "faites",
+            "faitez"
+          ],
+          "answer": 1,
+          "why": "Faire is irregular with vous: vous faites."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Vous parles français.",
+            "Vous parlez français.",
+            "Vous parle français."
+          ],
+          "answer": 1,
+          "why": "Vous takes -ez."
+        },
+        {
+          "prompt": "Which three vous forms don't end in -ez?",
+          "choices": [
+            "êtes, faites, dites",
+            "avez, allez, êtes",
+            "faites, prenez, dites"
+          ],
+          "answer": 0,
+          "why": "Only êtes, faites and dites break the -ez pattern."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Change to vous: Tu es libre ?",
+          "answers": [
+            "Vous êtes libre ?",
+            "Êtes-vous libre ?"
+          ],
+          "why": "Tu es becomes vous êtes."
+        },
+        {
+          "prompt": "Write the tu form of finir: tu __",
+          "answers": [
+            "tu finis",
+            "finis"
+          ],
+          "why": "Finir with tu: tu finis."
+        },
+        {
+          "prompt": "Change to vous: Tu peux répéter ?",
+          "answers": [
+            "Vous pouvez répéter ?",
+            "Pouvez-vous répéter ?"
+          ],
+          "why": "Pouvoir with vous: vous pouvez."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "What are you doing tonight? (polite)",
+          "answer": "Qu'est-ce que vous faites ce soir ?",
+          "distractors": [
+            "faisez",
+            "tu"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au guichet, l'employée demande : « Vous avez votre carte ? Vous habitez à quelle adresse ? » Plus tard, Max dit à son ami : « Tu as faim ? Tu viens au café ? »",
+        "english": "At the counter, the clerk asks: \"Do you have your card? What address do you live at?\" Later, Max says to his friend: \"Are you hungry? Are you coming to the café?\"",
+        "glosses": [
+          {
+            "text": "guichet",
+            "lemma": "guichet",
+            "gloss": "counter, ticket window"
+          },
+          {
+            "text": "employée",
+            "lemma": "employé",
+            "gloss": "clerk, employee (female)"
+          },
+          {
+            "text": "Plus tard",
+            "lemma": "plus tard",
+            "gloss": "later"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write two questions to a friend with tu, then ask the same two questions to a new client with vous.",
+        "rubric": [
+          "Tu verbs end in -s (or the right irregular form)",
+          "Vous verbs end in -ez, or êtes/faites/dites",
+          "The same pronoun is kept through each question"
+        ],
+        "model": "Tu es libre demain ? Tu fais quoi le soir ? Vous êtes libre demain ? Vous faites quoi le soir ?",
+        "model_translation": "Are you free tomorrow? What do you do in the evening? (asked first to a friend, then politely)"
+      }
+    },
+    "A1-03-3": {
+      "examples": [
+        {
+          "french": "La bibliothèque ? Elle est fermée.",
+          "english": "The library? It's closed."
+        },
+        {
+          "french": "On mange à 19 h.",
+          "english": "We're eating at 7 p.m."
+        },
+        {
+          "french": "Il fait froid aujourd'hui.",
+          "english": "It's cold today."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Le parc ? __ est loin.",
+          "choices": [
+            "Il",
+            "Elle",
+            "On"
+          ],
+          "answer": 0,
+          "why": "Parc is masculine (le), so il."
+        },
+        {
+          "prompt": "Casual: we're going to the movies. On __ au cinéma.",
+          "choices": [
+            "allons",
+            "va",
+            "vont"
+          ],
+          "answer": 1,
+          "why": "On takes the il form: on va."
+        },
+        {
+          "prompt": "In the TEF writing test, how do you write 'we have'?",
+          "choices": [
+            "On a",
+            "Nous avons",
+            "On avons"
+          ],
+          "answer": 1,
+          "why": "In formal writing, prefer nous."
+        },
+        {
+          "prompt": "Ici, __ parle français.",
+          "choices": [
+            "il",
+            "on",
+            "ils"
+          ],
+          "answer": 1,
+          "why": "On also means people in general: here, people speak French."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Correct: On sommes en retard.",
+          "answers": [
+            "On est en retard."
+          ],
+          "why": "On est, never on sommes."
+        },
+        {
+          "prompt": "Write in French: It's snowing.",
+          "answers": [
+            "Il neige."
+          ],
+          "why": "Weather verbs use the impersonal il."
+        },
+        {
+          "prompt": "La cuisine ? __ est petite.",
+          "answers": [
+            "Elle est petite.",
+            "Elle"
+          ],
+          "why": "Cuisine is feminine, so elle."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There is a park, but it's far.",
+          "answer": "Il y a un parc, mais il est loin.",
+          "distractors": [
+            "elle",
+            "On"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Aujourd'hui, il fait froid à Ottawa. Mon amie et moi, on va au musée. Il est ouvert le dimanche, mais la bibliothèque, elle est fermée.",
+        "english": "Today, it's cold in Ottawa. My friend and I are going to the museum. It's open on Sundays, but the library is closed.",
+        "glosses": [
+          {
+            "text": "il fait froid",
+            "lemma": "faire",
+            "gloss": "it's cold (weather)"
+          },
+          {
+            "text": "musée",
+            "lemma": "musée",
+            "gloss": "museum"
+          },
+          {
+            "text": "fermée",
+            "lemma": "fermé",
+            "gloss": "closed"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Text a friend about your weekend plan. Use on once, the weather with il, and il or elle for a place.",
+        "rubric": [
+          "On takes the il form of the verb",
+          "Weather is said with il (il fait, il pleut)",
+          "Il or elle matches the gender of the place"
+        ],
+        "model": "Samedi, on va au marché. Il fait beau ! Le marché ? Il est près du parc.",
+        "model_translation": "On Saturday, we're going to the market. The weather is nice! The market? It's near the park."
+      }
+    },
+    "A1-03-4": {
+      "examples": [
+        {
+          "french": "Nous habitons à Laval.",
+          "english": "We live in Laval."
+        },
+        {
+          "french": "Nous sommes disponibles lundi.",
+          "english": "We are available on Monday."
+        },
+        {
+          "french": "Nous avons un problème.",
+          "english": "We have a problem."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Nous __ (être) en retard.",
+          "choices": [
+            "êtons",
+            "sommes",
+            "sont"
+          ],
+          "answer": 1,
+          "why": "Être is the one nous form without -ons: nous sommes."
+        },
+        {
+          "prompt": "Nous __ (finir) à 17 h.",
+          "choices": [
+            "finons",
+            "finissons",
+            "finissez"
+          ],
+          "answer": 1,
+          "why": "Finir-type verbs add -iss-: nous finissons."
+        },
+        {
+          "prompt": "How do you say nous avons?",
+          "choices": [
+            "noo avon",
+            "noo-za-von",
+            "nouss avon"
+          ],
+          "answer": 1,
+          "why": "Make the liaison: the s of nous sounds like z before a vowel."
+        },
+        {
+          "prompt": "Which text is consistent?",
+          "choices": [
+            "Nous allons au parc et on mange.",
+            "Nous allons au parc et nous mangeons.",
+            "On allons au parc et on mange."
+          ],
+          "answer": 1,
+          "why": "Pick one pronoun and keep it."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the nous form of travailler: nous __",
+          "answers": [
+            "nous travaillons",
+            "travaillons"
+          ],
+          "why": "Nous + -ons."
+        },
+        {
+          "prompt": "Rewrite formally: On a une question.",
+          "answers": [
+            "Nous avons une question."
+          ],
+          "why": "Nous avons is the written form."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We have a problem with the heating.",
+          "answer": "Nous avons un problème avec le chauffage.",
+          "distractors": [
+            "sommes",
+            "On"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Madame, nous habitons dans l'appartement 12. Nous avons un problème avec le chauffage. Nous sommes disponibles lundi matin.",
+        "english": "Madam, we live in apartment 12. We have a problem with the heating. We are available on Monday morning.",
+        "glosses": [
+          {
+            "text": "chauffage",
+            "lemma": "chauffage",
+            "gloss": "heating"
+          },
+          {
+            "text": "disponibles",
+            "lemma": "disponible",
+            "gloss": "available"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a three-sentence message to your landlord with nous: where you live, the problem, and when you are available.",
+        "rubric": [
+          "Uses nous all through (no on)",
+          "Verbs end in -ons, except nous sommes",
+          "Polite and clear"
+        ],
+        "model": "Bonjour, nous habitons au 3e étage. Nous avons un problème avec l'eau chaude. Nous sommes disponibles mardi.",
+        "model_translation": "Hello, we live on the 3rd floor. We have a problem with the hot water. We are available on Tuesday."
+      }
+    },
+    "A1-03-5": {
+      "examples": [
+        {
+          "french": "Vous êtes prête, madame ?",
+          "english": "Are you ready, ma'am?"
+        },
+        {
+          "french": "Karim, Léa, vous venez ce soir ?",
+          "english": "Karim, Léa, are you coming tonight?"
+        },
+        {
+          "french": "Vous deux, vous prenez le train ?",
+          "english": "You two, are you taking the train?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "You invite two friends. Which do you say?",
+          "choices": [
+            "Tu viens ce soir ?",
+            "Vous venez ce soir ?",
+            "Vous viens ce soir ?"
+          ],
+          "answer": 1,
+          "why": "Two people always take vous."
+        },
+        {
+          "prompt": "A clerk says Vous êtes prête ? to whom?",
+          "choices": [
+            "One woman",
+            "A group of men",
+            "One man"
+          ],
+          "answer": 0,
+          "why": "Prête is singular and feminine: one woman, spoken to politely."
+        },
+        {
+          "prompt": "To one man, politely: Vous êtes __ ?",
+          "choices": [
+            "content",
+            "contents",
+            "contente"
+          ],
+          "answer": 0,
+          "why": "Polite singular vous: the adjective matches one man, no -s."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Vous es prêts ?",
+            "Vous êtes prêts ?",
+            "Vous êtez prêts ?"
+          ],
+          "answer": 1,
+          "why": "The verb is always êtes with vous."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Correct, said to three friends: Tu es en retard !",
+          "answers": [
+            "Vous êtes en retard !"
+          ],
+          "why": "Three people take vous êtes."
+        },
+        {
+          "prompt": "Ask a group of women if they are happy: Vous êtes __ ? (content)",
+          "answers": [
+            "Vous êtes contentes ?",
+            "contentes"
+          ],
+          "why": "Feminine plural: contentes."
+        },
+        {
+          "prompt": "You're a teacher. Tell the class to listen, please.",
+          "answers": [
+            "Écoutez, s'il vous plaît.",
+            "Vous écoutez, s'il vous plaît.",
+            "Écoutez s'il vous plaît."
+          ],
+          "why": "A class is a group: vous écoutez or écoutez."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "You two, are you going by train?",
+          "answer": "Vous deux, vous allez en train ?",
+          "distractors": [
+            "tu",
+            "vas"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Karim et Léa partent pour Québec. Leur voisine demande : « Vous êtes prêts ? Vous partez en train ? » Léa répond : « Oui, nous sommes prêts ! »",
+        "english": "Karim and Léa are leaving for Québec City. Their neighbour asks: \"Are you ready? Are you leaving by train?\" Léa answers: \"Yes, we're ready!\"",
+        "glosses": [
+          {
+            "text": "partent",
+            "lemma": "partir",
+            "gloss": "are leaving"
+          },
+          {
+            "text": "voisine",
+            "lemma": "voisin",
+            "gloss": "neighbour (female)"
+          },
+          {
+            "text": "répond",
+            "lemma": "répondre",
+            "gloss": "answers"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Two friends are visiting you. Write three questions to them: if they are tired, if they are hungry, and if they want to go out.",
+        "rubric": [
+          "Uses vous for the group",
+          "Adjectives agree with the group (fatigués)",
+          "Verbs match vous (êtes, avez, voulez)"
+        ],
+        "model": "Vous êtes fatigués ? Vous avez faim ? Vous voulez sortir ce soir ?",
+        "model_translation": "Are you tired? Are you hungry? Do you want to go out tonight?"
+      }
+    },
+    "A1-03-6": {
+      "examples": [
+        {
+          "french": "Marie et Paul ? Ils sont ici.",
+          "english": "Marie and Paul? They're here."
+        },
+        {
+          "french": "Les clés ? Elles sont sur la table.",
+          "english": "The keys? They're on the table."
+        },
+        {
+          "french": "Ils ont deux enfants.",
+          "english": "They have two children."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Marie et Julie ? __ sont ici.",
+          "choices": [
+            "Ils",
+            "Elles"
+          ],
+          "answer": 1,
+          "why": "Two women: elles."
+        },
+        {
+          "prompt": "Nine women and one man: __ travaillent ici.",
+          "choices": [
+            "Elles",
+            "Ils"
+          ],
+          "answer": 1,
+          "why": "One masculine member makes the group ils."
+        },
+        {
+          "prompt": "You hear 'eel-zon'. What is it?",
+          "choices": [
+            "ils sont",
+            "ils ont"
+          ],
+          "answer": 1,
+          "why": "Ils ont has a z sound (liaison). Ils sont has an s sound."
+        },
+        {
+          "prompt": "Do il parle and ils parlent sound different?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "why": "The -ent is silent: they sound the same."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the plural: Il travaille le soir.",
+          "answers": [
+            "Ils travaillent le soir."
+          ],
+          "why": "Ils + -ent, written even though it's silent."
+        },
+        {
+          "prompt": "Les chaises (fem.) ? __ sont neuves.",
+          "answers": [
+            "Elles sont neuves.",
+            "Elles"
+          ],
+          "why": "Chaises is feminine plural: elles."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My parents? They live in Winnipeg.",
+          "answer": "Mes parents ? Ils habitent à Winnipeg.",
+          "distractors": [
+            "Elles",
+            "habite"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Mes voisins sont sympathiques. Ils ont trois enfants et ils parlent français et anglais. Les filles ? Elles vont à l'école près d'ici.",
+        "english": "My neighbours are nice. They have three children and they speak French and English. The girls? They go to school near here.",
+        "glosses": [
+          {
+            "text": "voisins",
+            "lemma": "voisin",
+            "gloss": "neighbours"
+          },
+          {
+            "text": "filles",
+            "lemma": "fille",
+            "gloss": "girls, daughters"
+          },
+          {
+            "text": "près d'ici",
+            "lemma": "près",
+            "gloss": "near here"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe a family or a group of colleagues you know in three sentences, using ils or elles.",
+        "rubric": [
+          "Chooses ils for a mixed group, elles for women only",
+          "Writes the silent -ent plural ending",
+          "Uses ils ont or ils sont correctly"
+        ],
+        "model": "Mes collègues sont gentils. Ils travaillent le soir. Ils ont beaucoup de patience.",
+        "model_translation": "My colleagues are kind. They work in the evening. They have a lot of patience."
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { textbookErrors } from '../shared/textbook-contract.js';
 import { enrichLesson, enrichPack } from './curriculum-enrichment.mjs';
+import { applyPractice, applyTopicQuiz } from './curriculum-practice.mjs';
 const directory = new URL('../content/curriculum/', import.meta.url);
 const topics = JSON.parse(await readFile(new URL('topics.json', directory), 'utf8'));
 const source = await readFile(new URL('subtopics.source.txt', directory), 'utf8');
@@ -48,10 +49,24 @@ for (const name of (await readdir(directory)).filter(name => name.endsWith('.enr
   }
   enrichments.set(enrichment.level, enrichment);
 }
+// FRA-326: authored practice, content/curriculum/practice/<topic_id>.json:
+// { common_mistakes, topic_quiz, lessons: { <subtopic_id>: { examples, quick_check, ... } } }.
+const practiceDirectory = new URL('practice/', directory);
+const practice = new Map();
+for (const name of (await readdir(practiceDirectory).catch(error => { if (error.code === 'ENOENT') return []; throw error; })).filter(file => file.endsWith('.json')).sort()) {
+  const topicId = name.slice(0, -'.json'.length);
+  const topic = topics.find(row => row.topic_id === topicId);
+  if (!topic) throw new Error(`Practice file for unknown topic: ${name}`);
+  const entry = JSON.parse(await readFile(new URL(name, practiceDirectory), 'utf8'));
+  const unknown = Object.keys(entry).filter(key => !['common_mistakes', 'topic_quiz', 'lessons'].includes(key));
+  if (unknown.length) throw new Error(`Practice file ${name}: unknown field ${unknown.join(', ')}`);
+  for (const subtopicId of Object.keys(entry.lessons ?? {})) if (!topic.subtopics.some(subtopic => subtopic.subtopic_id === subtopicId)) throw new Error(`Practice for unknown subtopic: ${subtopicId}`);
+  practice.set(topicId, entry);
+}
 const provenance = { kind: 'original', source_url: null, source_author: 'Franco', license_id: 'original', attribution_text: 'Original Franco subtopic lesson.' };
 for (const filename of (await readdir(directory)).filter(name => name.endsWith('.lessons.json'))) {
   const packs = JSON.parse(await readFile(new URL(filename, directory), 'utf8'));
-  for (const [packIndex, pack] of packs.entries()) {
+  for (const pack of packs) {
     const topic = topics.find(row => row.topic_id === pack.topic_id);
     const enrichment = enrichments.get(pack.level);
     const topicEnrichment = enrichment?.topics[pack.topic_id];
@@ -60,7 +75,9 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
     if (!topic || rows?.length !== topic.subtopics.length) throw new Error(`Incomplete subtopic source: ${pack.topic_id}`);
     // Textbook-bearing packs advance one additional version so a rewritten
     // pack can replace an already-seeded pilot at the same version.
-    const version = (topicEnrichment ? enrichment.version : 3) + (topic.subtopics.some(subtopic => textbooks.has(subtopic.subtopic_id)) ? 2 : 0);
+    const version = (topicEnrichment ? enrichment.version : 3) + (topic.subtopics.some(subtopic => textbooks.has(subtopic.subtopic_id)) ? 2 : 0) + (practice.has(pack.topic_id) ? 1 : 0);
+    // FRA-326: authored practice adds one more, so a topic that gains it after
+    // its textbook was seeded re-enters review.
     pack.version = version;
     pack.review_status = 'generated';
     pack.subtopic_lessons = Object.fromEntries(topic.subtopics.map((subtopic, index) => {
@@ -97,14 +114,30 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
         mastery: [question('build', `Build the French sentence: ${english} Word bank: ${tokens.toReversed().join(' / ')}`, [french])],
         review_status: 'generated', version, review_due_policy: pack.review_due_policy,
       };
-      return [id, topicEnrichment ? enrichLesson(lesson, topicEnrichment.subtopics?.[id], tokens, version) : lesson];
+      const authored = practice.get(pack.topic_id)?.lessons?.[id];
+      // Enrichment first: it rebuilds the reading and mastery bank from the
+      // generated lesson, so authored practice applied before it would be
+      // overwritten (a bank for the generated answer, the authored reading
+      // discarded). Authored practice wins where a topic has both.
+      const enriched = topicEnrichment ? enrichLesson(lesson, topicEnrichment.subtopics?.[id], tokens, version) : lesson;
+      return [id, authored ? applyPractice(enriched, authored, provenance) : enriched];
     }));
     // The topic overview remains available in editorial review, with honest typing instructions.
     for (const section of ['guided_production', 'mastery']) for (const question of pack[section]) {
       question.prompt = question.prompt.replace(/ Use the wording from the example, including accents and punctuation\./g, ' Use the expressions from the lesson.').replace(/, keeping accents and punctuation/g, '');
     }
     pack.reading.prompt = 'Try to understand the passage. Translate if you need a hand.';
-    if (topicEnrichment) packs[packIndex] = enrichPack(pack, topicEnrichment, version);
+    // Enrichment before the authored topic quiz and common mistakes, for the
+    // same reason as the lessons above: enrichPack rebuilds the mastery banks
+    // (and expects enrichment distractors for the generated question IDs) and
+    // sets common_mistakes, so authored fields applied first would be lost.
+    if (topicEnrichment) Object.assign(pack, enrichPack(pack, topicEnrichment, version));
+    // Authored common mistakes feed Watch out in every lesson of the topic.
+    const mistakes = practice.get(pack.topic_id)?.common_mistakes;
+    if (mistakes) pack.common_mistakes = mistakes;
+    // The topic quiz replaces the topic pack's own generated questions.
+    const quiz = practice.get(pack.topic_id)?.topic_quiz;
+    if (quiz) Object.assign(pack, applyTopicQuiz(pack, quiz, provenance));
   }
   const serialized = `${JSON.stringify(packs, null, 2)}\n`;
   if (process.argv.includes('--check')) {

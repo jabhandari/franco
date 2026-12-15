@@ -115,8 +115,11 @@ for (const topic of b1) {
   }
 }
 assert.equal(lessons, 62);
+const practiced = new Set((await readdir('content/curriculum/practice').catch(() => [])).filter(name => name.endsWith('.json')).map(name => name.replace(/\.json$/, '')));
 for (const name of (await readdir(directory)).filter(file => file.endsWith('.lessons.json') && file !== 'B1.lessons.json')) {
   for (const topic of await read(name)) {
+    // FRA-326: authored practice adds one version and its own common mistakes (scripts/test-curriculum-practice.mjs).
+    if (practiced.has(topic.topic_id)) continue;
     // FRA-293: textbook blocks advance the seed version (scripts/test-textbook-contract.mjs).
     const textbook = Object.values(topic.subtopic_lessons ?? {}).some(lesson => lesson.textbook !== undefined);
     assert.equal(topic.version, textbook ? 5 : 3, `${topic.topic_id}: textbook version follows B1 enrichment`);

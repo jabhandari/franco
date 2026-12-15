@@ -1,0 +1,579 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "le voiture",
+      "right": "la voiture",
+      "why": "Voiture is feminine. Nouns in -ure are usually feminine."
+    },
+    {
+      "wrong": "la fromage",
+      "right": "le fromage",
+      "why": "Nouns in -age are masculine, even though they end in -e."
+    },
+    {
+      "wrong": "une directeuse",
+      "right": "une directrice",
+      "why": "Job nouns in -teur usually become -trice in the feminine."
+    },
+    {
+      "wrong": "la problème",
+      "right": "le problème",
+      "why": "A final -e is only a hint. Problème is masculine."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Which noun is masculine?",
+        "choices": [
+          "la station",
+          "le garage",
+          "la réunion"
+        ],
+        "answer": 1,
+        "why": "Nouns in -age are masculine."
+      },
+      {
+        "prompt": "The feminine of un pharmacien is…",
+        "choices": [
+          "une pharmaciene",
+          "une pharmacienne",
+          "une pharmacienné"
+        ],
+        "answer": 1,
+        "why": "-ien becomes -ienne, with two n's."
+      },
+      {
+        "prompt": "Why learn une école rather than l'école?",
+        "choices": [
+          "L' hides the gender",
+          "Une is more polite",
+          "L'école is wrong"
+        ],
+        "answer": 0,
+        "why": "L' and les don't show the gender. Un and une do."
+      },
+      {
+        "prompt": "Le poste means…",
+        "choices": [
+          "the post office",
+          "a job, a position",
+          "a letter"
+        ],
+        "answer": 1,
+        "why": "Le poste is a job; la poste is the post office."
+      },
+      {
+        "prompt": "La voiture est rouge. → __ est rouge.",
+        "choices": [
+          "Il",
+          "Elle"
+        ],
+        "answer": 1,
+        "why": "Voiture is feminine, so the pronoun is elle."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write the feminine: un serveur",
+        "answers": [
+          "une serveuse"
+        ],
+        "why": "-eur often becomes -euse."
+      },
+      {
+        "prompt": "Un or une? __ fenêtre",
+        "answers": [
+          "une fenêtre",
+          "une"
+        ],
+        "why": "Fenêtre is feminine."
+      },
+      {
+        "prompt": "Write the feminine: un acteur",
+        "answers": [
+          "une actrice"
+        ],
+        "why": "-teur becomes -trice."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "She is a nurse and her brother is a mechanic.",
+        "answer": "Elle est infirmière et son frère est mécanicien.",
+        "distractors": [
+          "infirmier",
+          "une"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-04-1": {
+      "examples": [
+        {
+          "french": "une maison, un bureau",
+          "english": "a house (fem.), an office (masc.)"
+        },
+        {
+          "french": "La voiture ? Elle est rouge.",
+          "english": "The car? It's red."
+        },
+        {
+          "french": "Paul est une personne gentille.",
+          "english": "Paul is a kind person."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Le bureau is…",
+          "choices": [
+            "masculine",
+            "feminine"
+          ],
+          "answer": 0,
+          "why": "Le marks a masculine noun."
+        },
+        {
+          "prompt": "Which article shows the gender?",
+          "choices": [
+            "l'",
+            "les",
+            "une"
+          ],
+          "answer": 2,
+          "why": "Une shows feminine. L' and les hide the gender."
+        },
+        {
+          "prompt": "Une personne refers to a man. Which is correct?",
+          "choices": [
+            "C'est une personne gentil.",
+            "C'est une personne gentille.",
+            "C'est un personne gentil."
+          ],
+          "answer": 1,
+          "why": "Gender belongs to the word: personne is always feminine."
+        },
+        {
+          "prompt": "Le livre ? __ est sur la table.",
+          "choices": [
+            "Il",
+            "Elle"
+          ],
+          "answer": 0,
+          "why": "Livre is masculine, so il, even for a thing."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Un or une? __ table",
+          "answers": [
+            "une table",
+            "une"
+          ],
+          "why": "Table is feminine."
+        },
+        {
+          "prompt": "Replace with a pronoun: Le bus est en retard.",
+          "answers": [
+            "Il est en retard."
+          ],
+          "why": "Bus is masculine: il."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The house? It is big.",
+          "answer": "La maison ? Elle est grande.",
+          "distractors": [
+            "Il",
+            "grand"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon quartier, il y a une école, un parc et une bibliothèque. L'école est grande et elle est neuve. Le parc est petit, mais il est joli.",
+        "english": "In my neighbourhood, there is a school, a park and a library. The school is big and it's new. The park is small, but it's pretty.",
+        "glosses": [
+          {
+            "text": "quartier",
+            "lemma": "quartier",
+            "gloss": "neighbourhood"
+          },
+          {
+            "text": "neuve",
+            "lemma": "neuf",
+            "gloss": "new"
+          },
+          {
+            "text": "joli",
+            "lemma": "joli",
+            "gloss": "pretty"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "List three places in your neighbourhood with un or une, then describe one with il or elle.",
+        "rubric": [
+          "Each noun has un or une",
+          "The pronoun matches the noun's gender",
+          "The adjective agrees (grande, petit)"
+        ],
+        "model": "Il y a une épicerie, un café et une pharmacie. La pharmacie ? Elle est ouverte le dimanche.",
+        "model_translation": "There's a grocery store, a café and a pharmacy. The pharmacy? It's open on Sundays."
+      }
+    },
+    "A1-04-2": {
+      "examples": [
+        {
+          "french": "la station, la réunion",
+          "english": "the station, the meeting (-ion: feminine)"
+        },
+        {
+          "french": "le garage, le fromage",
+          "english": "the garage, the cheese (-age: masculine)"
+        },
+        {
+          "french": "le chapeau, le bureau",
+          "english": "the hat, the office (-eau: masculine)"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Nation is…",
+          "choices": [
+            "masculine",
+            "feminine"
+          ],
+          "answer": 1,
+          "why": "Nouns in -tion are feminine."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "la message",
+            "le message"
+          ],
+          "answer": 1,
+          "why": "-age nouns are masculine."
+        },
+        {
+          "prompt": "Qualité is…",
+          "choices": [
+            "masculine",
+            "feminine"
+          ],
+          "answer": 1,
+          "why": "Nouns in -té are feminine."
+        },
+        {
+          "prompt": "Which ending usually signals masculine?",
+          "choices": [
+            "-ure",
+            "-ment",
+            "-tion"
+          ],
+          "answer": 1,
+          "why": "-ment nouns are masculine: le parlement, le moment."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Le or la? __ voyage",
+          "answers": [
+            "le voyage",
+            "le"
+          ],
+          "why": "-age: masculine."
+        },
+        {
+          "prompt": "Le or la? __ culture",
+          "answers": [
+            "la culture",
+            "la"
+          ],
+          "why": "-ure: feminine."
+        },
+        {
+          "prompt": "Le or la? __ gâteau",
+          "answers": [
+            "le gâteau",
+            "le"
+          ],
+          "why": "-eau: masculine."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The meeting is in the garage.",
+          "answer": "La réunion est dans le garage.",
+          "distractors": [
+            "Le",
+            "la"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "La réunion commence à 9 h dans le bâtiment B. Le message de la directrice est clair : la sécurité est une priorité.",
+        "english": "The meeting starts at 9 in building B. The manager's message is clear: safety is a priority.",
+        "glosses": [
+          {
+            "text": "bâtiment",
+            "lemma": "bâtiment",
+            "gloss": "building"
+          },
+          {
+            "text": "sécurité",
+            "lemma": "sécurité",
+            "gloss": "safety, security"
+          },
+          {
+            "text": "priorité",
+            "lemma": "priorité",
+            "gloss": "priority"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write le or la before six new nouns, using their endings: station, fromage, liberté, gâteau, culture, gouvernement. Then use two of them in a sentence.",
+        "rubric": [
+          "-tion, -té and -ure nouns take la",
+          "-age, -eau and -ment nouns take le",
+          "The sentence keeps the right article"
+        ],
+        "model": "la station, le fromage, la liberté, le gâteau, la culture, le gouvernement. Le gâteau au fromage est délicieux.",
+        "model_translation": "the station, the cheese, freedom, the cake, culture, the government. Cheesecake is delicious."
+      }
+    },
+    "A1-04-3": {
+      "examples": [
+        {
+          "french": "un infirmier, une infirmière",
+          "english": "a nurse (man), a nurse (woman)"
+        },
+        {
+          "french": "un directeur, une directrice",
+          "english": "a manager (man), a manager (woman)"
+        },
+        {
+          "french": "un collègue, une collègue",
+          "english": "a colleague (same form)"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "The feminine of un vendeur is…",
+          "choices": [
+            "une vendrice",
+            "une vendeuse",
+            "une vendeure"
+          ],
+          "answer": 1,
+          "why": "-eur becomes -euse when the noun comes from a verb (vendre)."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "une infirmier",
+            "une infirmière",
+            "un infirmière"
+          ],
+          "answer": 1,
+          "why": "Change the article and the ending."
+        },
+        {
+          "prompt": "The feminine of un journaliste is…",
+          "choices": [
+            "une journalistee",
+            "une journaliste",
+            "une journalistesse"
+          ],
+          "answer": 1,
+          "why": "Nouns in -iste keep the same form."
+        },
+        {
+          "prompt": "The feminine of un oncle is…",
+          "choices": [
+            "une oncle",
+            "une tante",
+            "une onclesse"
+          ],
+          "answer": 1,
+          "why": "Some family words change completely."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the feminine: un musicien",
+          "answers": [
+            "une musicienne"
+          ],
+          "why": "-ien → -ienne."
+        },
+        {
+          "prompt": "Write the feminine: un auteur (Canadian usage)",
+          "answers": [
+            "une autrice",
+            "une auteure"
+          ],
+          "why": "Canada uses auteure; autrice is also common."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She is a pharmacist and her sister is a waitress.",
+          "answer": "Elle est pharmacienne et sa sœur est serveuse.",
+          "distractors": [
+            "pharmacien",
+            "serveur"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ma mère est infirmière à Sherbrooke. Mon père est boulanger et ma tante est directrice d'une école. Ma cousine est musicienne.",
+        "english": "My mother is a nurse in Sherbrooke. My father is a baker and my aunt is a school principal. My cousin is a musician.",
+        "glosses": [
+          {
+            "text": "boulanger",
+            "lemma": "boulanger",
+            "gloss": "baker"
+          },
+          {
+            "text": "directrice",
+            "lemma": "directeur",
+            "gloss": "principal, manager (female)"
+          },
+          {
+            "text": "cousine",
+            "lemma": "cousin",
+            "gloss": "cousin (female)"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write the jobs of three women in your life, in French.",
+        "rubric": [
+          "Each job is in the feminine form",
+          "No article after est (elle est infirmière)",
+          "Family words are correct (mère, sœur, tante)"
+        ],
+        "model": "Ma sœur est ingénieure. Ma mère est enseignante. Ma voisine est vendeuse dans une pharmacie.",
+        "model_translation": "My sister is an engineer. My mother is a teacher. My neighbour is a sales clerk in a pharmacy."
+      }
+    },
+    "A1-04-4": {
+      "examples": [
+        {
+          "french": "un ordinateur, une clé, un stylo",
+          "english": "a computer, a key, a pen"
+        },
+        {
+          "french": "le poste / la poste",
+          "english": "the job / the post office"
+        },
+        {
+          "french": "Poste de caissier disponible.",
+          "english": "Cashier job available."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Un or une? __ ordinateur",
+          "choices": [
+            "un",
+            "une"
+          ],
+          "answer": 0,
+          "why": "Ordinateur is masculine."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "la vélo",
+            "le vélo"
+          ],
+          "answer": 1,
+          "why": "Vélo is masculine."
+        },
+        {
+          "prompt": "Je vais à la poste. Where are you going?",
+          "choices": [
+            "to a job",
+            "to the post office"
+          ],
+          "answer": 1,
+          "why": "La poste is the post office."
+        },
+        {
+          "prompt": "What is the best way to learn a new noun?",
+          "choices": [
+            "with l' or les",
+            "with un or une",
+            "alone"
+          ],
+          "answer": 1,
+          "why": "Un and une show the gender every time."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Un or une? __ courriel",
+          "answers": [
+            "un courriel",
+            "un"
+          ],
+          "why": "Courriel is masculine."
+        },
+        {
+          "prompt": "Un or une? __ chaise",
+          "answers": [
+            "une chaise",
+            "une"
+          ],
+          "why": "Chaise is feminine."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I have a key, a pen and a phone.",
+          "answer": "J'ai une clé, un stylo et un téléphone.",
+          "distractors": [
+            "la",
+            "le"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon sac, il y a un portefeuille, une clé et un téléphone. Il y a aussi une carte de bus et un stylo bleu.",
+        "english": "In my bag, there's a wallet, a key and a phone. There's also a bus card and a blue pen.",
+        "glosses": [
+          {
+            "text": "sac",
+            "lemma": "sac",
+            "gloss": "bag"
+          },
+          {
+            "text": "portefeuille",
+            "lemma": "portefeuille",
+            "gloss": "wallet"
+          },
+          {
+            "text": "carte de bus",
+            "lemma": "carte",
+            "gloss": "bus pass"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "List five objects in your bag or on your desk, each with un or une.",
+        "rubric": [
+          "Every noun has un or une",
+          "Genders are correct",
+          "Plain list with commas and et"
+        ],
+        "model": "un ordinateur, une tasse, un cahier, une lampe et un téléphone",
+        "model_translation": "a computer, a mug, a notebook, a lamp and a phone"
+      }
+    }
+  }
+}

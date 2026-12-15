@@ -1,0 +1,989 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je suis 25 ans.",
+      "right": "J'ai 25 ans.",
+      "why": "Age uses avoir in French: you have your years."
+    },
+    {
+      "wrong": "Bonne nuit ! (to greet someone at 8 p.m.)",
+      "right": "Bonsoir !",
+      "why": "Bonne nuit only means sleep well. To greet someone in the evening, say Bonsoir."
+    },
+    {
+      "wrong": "Vous avez un appartement ? Tu peux m'appeler ?",
+      "right": "Vous avez un appartement ? Vous pouvez m'appeler ?",
+      "why": "Pick tu or vous and keep it for every verb in the message."
+    },
+    {
+      "wrong": "Je suis un comptable.",
+      "right": "Je suis comptable.",
+      "why": "Jobs after je suis take no article."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "A clerk spells your name back: zhay, a, ess, ess, ee. Which name did they write?",
+        "choices": [
+          "Jassi",
+          "Gassi",
+          "Gessi"
+        ],
+        "answer": 1,
+        "why": "French G is said zhay and I sounds like English E, so the clerk wrote G-A-S-S-I."
+      },
+      {
+        "prompt": "It is 7 p.m. You walk into a dépanneur. What do you say first?",
+        "choices": [
+          "Bonne nuit !",
+          "Bonsoir !",
+          "Salut !"
+        ],
+        "answer": 1,
+        "why": "Bonsoir greets someone in the evening; Salut is for friends and Bonne nuit means sleep well."
+      },
+      {
+        "prompt": "Which introduction is correct?",
+        "choices": [
+          "Je suis 30 ans et je suis ingénieur.",
+          "J'ai 30 ans et je suis un ingénieur.",
+          "J'ai 30 ans et je suis ingénieur."
+        ],
+        "answer": 2,
+        "why": "Age takes avoir, and a job after je suis takes no article."
+      },
+      {
+        "prompt": "You are writing to a landlord you have never met. Which line fits?",
+        "choices": [
+          "Vous pouvez m'appeler demain ?",
+          "Tu peux m'appeler demain ?",
+          "Vous peux m'appeler demain ?"
+        ],
+        "answer": 0,
+        "why": "Use vous with a stranger, and vous takes the -ez form: vous pouvez."
+      },
+      {
+        "prompt": "Which word needs a cedilla?",
+        "choices": [
+          "merci",
+          "francais",
+          "ceci"
+        ],
+        "answer": 1,
+        "why": "Before a, o or u, c needs a cedilla to sound like s: français. Before e or i it already does."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write in French: I am 28 years old.",
+        "answers": [
+          "J'ai 28 ans.",
+          "J'ai vingt-huit ans."
+        ],
+        "why": "Age uses avoir: j'ai … ans."
+      },
+      {
+        "prompt": "Ask a stranger politely to repeat, please.",
+        "answers": [
+          "Vous pouvez répéter, s'il vous plaît ?",
+          "Pouvez-vous répéter, s'il vous plaît ?",
+          "Pardon, vous pouvez répéter, s'il vous plaît ?",
+          "Pardon, pouvez-vous répéter, s'il vous plaît ?",
+          "Est-ce que vous pouvez répéter, s'il vous plaît ?"
+        ],
+        "why": "With a stranger use vous and s'il vous plaît."
+      },
+      {
+        "prompt": "Write in French: I live in Montréal.",
+        "answers": [
+          "J'habite à Montréal.",
+          "Je vis à Montréal."
+        ],
+        "why": "Cities take à."
+      },
+      {
+        "prompt": "Your colleague leaves on Friday afternoon. Wish them a good weekend, the Canadian way.",
+        "answers": [
+          "Bonne fin de semaine !",
+          "Bonne fin de semaine."
+        ],
+        "why": "In Canada the weekend is la fin de semaine."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "Hello, my name is Amir and I live in Ottawa.",
+        "answer": "Bonjour, je m'appelle Amir et j'habite à Ottawa.",
+        "distractors": [
+          "suis",
+          "en"
+        ]
+      },
+      {
+        "prompt": "Excuse me, can you speak more slowly?",
+        "answer": "Pardon, vous pouvez parler plus lentement ?",
+        "distractors": [
+          "tu",
+          "lent"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-01-1": {
+      "examples": [
+        {
+          "french": "Comment ça s'écrit ?",
+          "english": "How is that spelled?"
+        },
+        {
+          "french": "Ça s'écrit : erre, a, gé, a, vé.",
+          "english": "It's spelled R, A, G, A, V."
+        },
+        {
+          "french": "Mon courriel, c'est priya arobase gmail point com.",
+          "english": "My email is priya at gmail dot com."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you say the letter J in French?",
+          "choices": [
+            "ji (like the English letter G)",
+            "zhay (like the English letter J)",
+            "jay"
+          ],
+          "answer": 0,
+          "why": "French J sounds like 'zhee', and G sounds like 'zhay': they are swapped compared with English."
+        },
+        {
+          "prompt": "Someone spells: double vé, i, enne, enne, i, pé, e, gé. Which city is it?",
+          "choices": [
+            "Winnipeg",
+            "Vinnipeg",
+            "Winnipej"
+          ],
+          "answer": 0,
+          "why": "Double vé is W, and gé is G."
+        },
+        {
+          "prompt": "Which French letter sounds like the English letter E?",
+          "choices": [
+            "E",
+            "I",
+            "U"
+          ],
+          "answer": 1,
+          "why": "French I sounds like English E ('ee'). French E sounds like 'uh'."
+        },
+        {
+          "prompt": "How do you say @ in an email address?",
+          "choices": [
+            "at",
+            "arobase",
+            "à"
+          ],
+          "answer": 1,
+          "why": "@ is arobase; in Québec you may also hear a commercial."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask how a word is spelled (it, informal question).",
+          "answers": [
+            "Comment ça s'écrit ?",
+            "Ça s'écrit comment ?",
+            "Comment ça s'épelle ?",
+            "Ça s'épelle comment ?"
+          ],
+          "why": "Comment ça s'écrit ? is the everyday way to ask for the spelling."
+        },
+        {
+          "prompt": "Write the word spelled: pé, a, erre, i, esse.",
+          "answers": [
+            "Paris"
+          ],
+          "why": "P-A-R-I-S: erre is R and esse is S."
+        },
+        {
+          "prompt": "Write the word spelled: o, deux té, a, double vé, a.",
+          "answers": [
+            "Ottawa"
+          ],
+          "why": "Deux té means two Ts, and double vé is W."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "How is your last name spelled?",
+          "answer": "Comment s'écrit votre nom de famille ?",
+          "distractors": [
+            "ton",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au comptoir de la clinique, l'agente demande : « Comment s'écrit votre nom ? » Karim épelle : « ka, a, erre, i, emme ». Puis il donne son courriel : karim arobase mail point ca.",
+        "english": "At the clinic's front desk, the agent asks: \"How is your name spelled?\" Karim spells: \"K, A, R, I, M\". Then he gives his email: karim at mail dot ca.",
+        "glosses": [
+          {
+            "text": "comptoir",
+            "lemma": "comptoir",
+            "gloss": "counter, front desk"
+          },
+          {
+            "text": "épelle",
+            "lemma": "épeler",
+            "gloss": "spells"
+          },
+          {
+            "text": "courriel",
+            "lemma": "courriel",
+            "gloss": "email"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "You call a clinic to book an appointment. Write how you spell your last name and your email address for the receptionist.",
+        "rubric": [
+          "Spells the name with French letter names",
+          "Uses arobase and point in the email",
+          "Starts with Ça s'écrit or Mon nom, c'est"
+        ],
+        "model": "Mon nom, c'est Silva. Ça s'écrit : esse, i, elle, vé, a. Mon courriel, c'est ana point silva arobase mail point com.",
+        "model_translation": "My name is Silva. It's spelled S, I, L, V, A. My email is ana dot silva at mail dot com."
+      }
+    },
+    "A1-01-2": {
+      "examples": [
+        {
+          "french": "Il parle. Ils parlent.",
+          "english": "He speaks. They speak. (They sound the same.)"
+        },
+        {
+          "french": "Vous avez trois amis.",
+          "english": "You have three friends."
+        },
+        {
+          "french": "Tu prends le bus ou tout le monde marche ?",
+          "english": "Are you taking the bus or is everyone walking?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Do il parle and ils parlent sound different?",
+          "choices": [
+            "Yes, you hear the -ent",
+            "No, they sound the same",
+            "Only the s of ils is heard"
+          ],
+          "answer": 1,
+          "why": "The -ent verb ending is silent, and so is the s of ils before a consonant."
+        },
+        {
+          "prompt": "Which word has a nasal vowel?",
+          "choices": [
+            "bonne",
+            "bon",
+            "bonnet"
+          ],
+          "answer": 1,
+          "why": "In bon the n is not pronounced and the vowel is nasal. A doubled n plus a vowel keeps the o plain."
+        },
+        {
+          "prompt": "Where is there a liaison?",
+          "choices": [
+            "vous avez",
+            "et elle",
+            "un grand parc"
+          ],
+          "answer": 0,
+          "why": "The s of vous links to avez: 'voo-za-vay'. There is never a liaison after et, and the d of grand stays silent before a consonant."
+        },
+        {
+          "prompt": "How do you say oi in trois?",
+          "choices": [
+            "oy, like boy",
+            "wa",
+            "oh-ee"
+          ],
+          "answer": 1,
+          "why": "Oi is said 'wa': trois sounds like 'trwa'."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Which letter of 'prend' is silent? Type the letter.",
+          "answers": [
+            "d"
+          ],
+          "why": "Final consonants are usually silent: the d of prend is not said."
+        },
+        {
+          "prompt": "Write the word for 'you' (informal), with the rounded French u — not the 'oo' of tout: t _ .",
+          "answers": [
+            "tu"
+          ],
+          "why": "Tu has the rounded French u; tout has the 'oo' sound."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "You have three friends in Toronto.",
+          "answer": "Vous avez trois amis à Toronto.",
+          "distractors": [
+            "ami",
+            "êtes"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Les amis de Léa arrivent à Montréal. Ils prennent le train, puis le bus. Léa dit : « Vous avez faim ? On mange un croissant ? »",
+        "english": "Léa's friends are arriving in Montréal. They take the train, then the bus. Léa says: \"Are you hungry? Shall we eat a croissant?\"",
+        "glosses": [
+          {
+            "text": "arrivent",
+            "lemma": "arriver",
+            "gloss": "arrive"
+          },
+          {
+            "text": "prennent",
+            "lemma": "prendre",
+            "gloss": "take"
+          },
+          {
+            "text": "faim",
+            "lemma": "faim",
+            "gloss": "hunger (avoir faim: to be hungry)"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three short sentences about friends in a city you know. Then underline one liaison and one silent ending.",
+        "rubric": [
+          "Uses at least one liaison such as vous avez or les amis",
+          "Includes a plural verb with a silent -ent",
+          "Writes complete sentences"
+        ],
+        "model": "Mes amis habitent à Québec. Ils travaillent beaucoup. Les amis de Paul arrivent demain.",
+        "model_translation": "My friends live in Québec City. They work a lot. Paul's friends are arriving tomorrow."
+      }
+    },
+    "A1-01-3": {
+      "examples": [
+        {
+          "french": "Elle a un chat. Elle va à Québec.",
+          "english": "She has a cat. She is going to Québec City."
+        },
+        {
+          "french": "Tu habites où ? À Laval ou à Montréal ?",
+          "english": "Where do you live? In Laval or in Montréal?"
+        },
+        {
+          "french": "Ça va ? Je parle français.",
+          "english": "How are you? I speak French."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose the right word: Je vais __ Ottawa.",
+          "choices": [
+            "a",
+            "à"
+          ],
+          "answer": 1,
+          "why": "À (with an accent) means to or at. A without an accent is the verb avoir: il a."
+        },
+        {
+          "prompt": "Choose the right word: Du thé __ du café ?",
+          "choices": [
+            "ou",
+            "où"
+          ],
+          "answer": 0,
+          "why": "Ou means or. Où, with an accent, means where."
+        },
+        {
+          "prompt": "Which spelling is correct?",
+          "choices": [
+            "francais",
+            "français",
+            "françias"
+          ],
+          "answer": 1,
+          "why": "C before a needs a cedilla to sound like s: français."
+        },
+        {
+          "prompt": "The acute accent (é) can sit on which letters?",
+          "choices": [
+            "Any vowel",
+            "Only e",
+            "e and a"
+          ],
+          "answer": 1,
+          "why": "The acute accent only ever appears on e."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Add the missing accent: Il est a Montreal.",
+          "answers": [
+            "Il est à Montréal."
+          ],
+          "why": "À means in or at; Montréal keeps its é."
+        },
+        {
+          "prompt": "Write 'ça' correctly: Ca va ?",
+          "answers": [
+            "Ça va ?"
+          ],
+          "why": "Ça needs a cedilla so the c sounds like s."
+        },
+        {
+          "prompt": "Write the French spelling of 'Quebec'.",
+          "answers": [
+            "Québec"
+          ],
+          "why": "The French spelling has an acute accent: Québec."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Where do you live, in Québec City or in Montréal?",
+          "answer": "Tu habites où, à Québec ou à Montréal ?",
+          "distractors": [
+            "a",
+            "Quebec"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Léa a un appartement à Québec. Sa sœur habite où ? À Lévis, près du fleuve. Le week-end, elles vont au café ou au marché.",
+        "english": "Léa has an apartment in Québec City. Where does her sister live? In Lévis, near the river. On weekends, they go to the café or to the market.",
+        "glosses": [
+          {
+            "text": "sœur",
+            "lemma": "sœur",
+            "gloss": "sister"
+          },
+          {
+            "text": "fleuve",
+            "lemma": "fleuve",
+            "gloss": "large river (the St. Lawrence)"
+          },
+          {
+            "text": "marché",
+            "lemma": "marché",
+            "gloss": "market"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a two-line text message to a friend: say where you are and ask if they want tea or coffee.",
+        "rubric": [
+          "Uses à for the place",
+          "Uses ou for the choice",
+          "Spells café, Montréal or Québec with their accents"
+        ],
+        "model": "Je suis à Montréal, au café. Tu veux du thé ou du café ?",
+        "model_translation": "I'm in Montréal, at the café. Do you want tea or coffee?"
+      }
+    },
+    "A1-01-4": {
+      "examples": [
+        {
+          "french": "Bonjour, madame ! Comment allez-vous ?",
+          "english": "Hello, ma'am! How are you?"
+        },
+        {
+          "french": "Très bien, merci, et vous ?",
+          "english": "Very well, thank you, and you?"
+        },
+        {
+          "french": "Bonne journée ! Au revoir !",
+          "english": "Have a good day! Goodbye!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "It is 8 p.m. You arrive at a friend's dinner. How do you greet the host?",
+          "choices": [
+            "Bonne nuit !",
+            "Bonsoir !",
+            "Bonne soirée !"
+          ],
+          "answer": 1,
+          "why": "Bonsoir greets in the evening. Bonne soirée and Bonne nuit are said when you leave."
+        },
+        {
+          "prompt": "Which greeting fits a bank clerk?",
+          "choices": [
+            "Salut, ça va ?",
+            "Bonjour, comment allez-vous ?",
+            "Coucou !"
+          ],
+          "answer": 1,
+          "why": "With a clerk, use Bonjour and the polite Comment allez-vous ?"
+        },
+        {
+          "prompt": "Someone says Merci ! What can you answer?",
+          "choices": [
+            "De rien.",
+            "S'il vous plaît.",
+            "Pardon."
+          ],
+          "answer": 0,
+          "why": "De rien means you're welcome. In Québec you will also hear Bienvenue."
+        },
+        {
+          "prompt": "Your colleague leaves on Friday. What do Canadians usually say?",
+          "choices": [
+            "Bon week-end !",
+            "Bonne fin de semaine !",
+            "Bonne semaine !"
+          ],
+          "answer": 1,
+          "why": "In Canada the weekend is la fin de semaine."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Greet a stranger in the morning and ask how they are (polite).",
+          "answers": [
+            "Bonjour, comment allez-vous ?",
+            "Bonjour, monsieur, comment allez-vous ?",
+            "Bonjour, madame, comment allez-vous ?"
+          ],
+          "why": "Bonjour plus the polite Comment allez-vous ?"
+        },
+        {
+          "prompt": "Answer: Comment ça va ? (I'm fine, thanks, and you? Informal.)",
+          "answers": [
+            "Ça va bien, merci, et toi ?",
+            "Bien, merci, et toi ?",
+            "Ça va, merci, et toi ?",
+            "Très bien, merci, et toi ?"
+          ],
+          "why": "Ça va is informal, so you ask back with toi."
+        },
+        {
+          "prompt": "Write in French: Have a good day!",
+          "answers": [
+            "Bonne journée !"
+          ],
+          "why": "Bonne journée is the everyday goodbye during the day."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Good evening, ma'am. How are you?",
+          "answer": "Bonsoir, madame. Comment allez-vous ?",
+          "distractors": [
+            "Bonne",
+            "nuit",
+            "vas"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au café, le serveur dit : « Bonjour, comment allez-vous ? » Sofia répond : « Très bien, merci, un thé, s'il vous plaît. » En partant, elle dit : « Merci, bonne journée ! »",
+        "english": "At the café, the server says: \"Hello, how are you?\" Sofia answers: \"Very well, thank you, a tea, please.\" As she leaves, she says: \"Thank you, have a good day!\"",
+        "glosses": [
+          {
+            "text": "serveur",
+            "lemma": "serveur",
+            "gloss": "server, waiter"
+          },
+          {
+            "text": "répond",
+            "lemma": "répondre",
+            "gloss": "answers"
+          },
+          {
+            "text": "En partant",
+            "lemma": "partir",
+            "gloss": "while leaving"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write the four lines you would say at a café counter, from your greeting to your goodbye.",
+        "rubric": [
+          "Starts with Bonjour or Bonsoir",
+          "Asks politely with s'il vous plaît",
+          "Thanks the person",
+          "Ends with a goodbye that fits the time of day"
+        ],
+        "model": "Bonjour ! Un café, s'il vous plaît. Merci beaucoup. Bonne journée, au revoir !",
+        "model_translation": "Hello! A coffee, please. Thank you very much. Have a good day, goodbye!"
+      }
+    },
+    "A1-01-5": {
+      "examples": [
+        {
+          "french": "Je m'appelle Priya. Je suis indienne.",
+          "english": "My name is Priya. I'm Indian."
+        },
+        {
+          "french": "J'ai 32 ans et j'habite à Calgary.",
+          "english": "I'm 32 and I live in Calgary."
+        },
+        {
+          "french": "Je suis comptable. Je parle anglais et hindi.",
+          "english": "I'm an accountant. I speak English and Hindi."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you say 'I am 32 years old'?",
+          "choices": [
+            "Je suis 32 ans.",
+            "J'ai 32 ans.",
+            "J'ai 32 années."
+          ],
+          "answer": 1,
+          "why": "Age uses avoir: j'ai 32 ans."
+        },
+        {
+          "prompt": "Which sentence is correct?",
+          "choices": [
+            "Je suis un infirmier.",
+            "Je suis infirmier.",
+            "J'ai infirmier."
+          ],
+          "answer": 1,
+          "why": "A job after je suis takes no article."
+        },
+        {
+          "prompt": "Choose: J'habite __ Vancouver.",
+          "choices": [
+            "en",
+            "à",
+            "au"
+          ],
+          "answer": 1,
+          "why": "Cities take à."
+        },
+        {
+          "prompt": "A woman from Canada says: Je suis …",
+          "choices": [
+            "Canadienne.",
+            "canadien.",
+            "canadienne."
+          ],
+          "answer": 2,
+          "why": "Nationalities take a small letter, and a woman adds the feminine ending: canadienne."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: My name is Omar.",
+          "answers": [
+            "Je m'appelle Omar.",
+            "Mon nom est Omar.",
+            "Mon nom, c'est Omar."
+          ],
+          "why": "Je m'appelle already contains the verb: just add the name."
+        },
+        {
+          "prompt": "Write in French: I am a nurse (a man speaking).",
+          "answers": [
+            "Je suis infirmier."
+          ],
+          "why": "No article after je suis for a job."
+        },
+        {
+          "prompt": "Ask a stranger politely: What is your name?",
+          "answers": [
+            "Comment vous appelez-vous ?",
+            "Vous vous appelez comment ?",
+            "Quel est votre nom ?"
+          ],
+          "why": "With a stranger use vous."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I'm 25, I'm Mexican and I live in Toronto.",
+          "answer": "J'ai 25 ans, je suis mexicain et j'habite à Toronto.",
+          "distractors": [
+            "en",
+            "Mexicain",
+            "années"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Bonjour, je m'appelle Lucas. Je suis brésilien et j'ai 29 ans. J'habite à Winnipeg et je suis cuisinier. Je parle portugais, anglais et un peu français.",
+        "english": "Hello, my name is Lucas. I'm Brazilian and I'm 29. I live in Winnipeg and I'm a cook. I speak Portuguese, English and a little French.",
+        "glosses": [
+          {
+            "text": "brésilien",
+            "lemma": "brésilien",
+            "gloss": "Brazilian"
+          },
+          {
+            "text": "cuisinier",
+            "lemma": "cuisinier",
+            "gloss": "cook, chef"
+          },
+          {
+            "text": "un peu",
+            "lemma": "un peu",
+            "gloss": "a little"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write your own five-sentence introduction for the first day of a French class.",
+        "rubric": [
+          "Gives name and nationality with the right ending",
+          "Gives age with j'ai … ans",
+          "Says where you live with à",
+          "Gives a job without an article"
+        ],
+        "model": "Bonjour, je m'appelle Ana. Je suis colombienne. J'ai 31 ans. J'habite à Montréal. Je suis infirmière et je parle espagnol et anglais.",
+        "model_translation": "Hello, my name is Ana. I'm Colombian. I'm 31. I live in Montréal. I'm a nurse and I speak Spanish and English."
+      }
+    },
+    "A1-01-6": {
+      "examples": [
+        {
+          "french": "Vous êtes libre demain, madame ?",
+          "english": "Are you free tomorrow, ma'am?"
+        },
+        {
+          "french": "Tu veux un café, Max ?",
+          "english": "Do you want a coffee, Max?"
+        },
+        {
+          "french": "On peut se tutoyer ?",
+          "english": "Can we use tu with each other?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Your new neighbour is about 70 years old. Tu or vous?",
+          "choices": [
+            "tu",
+            "vous"
+          ],
+          "answer": 1,
+          "why": "Use vous with an older person until they invite you to say tu."
+        },
+        {
+          "prompt": "You speak to two friends at a café. Tu or vous?",
+          "choices": [
+            "tu",
+            "vous"
+          ],
+          "answer": 1,
+          "why": "Vous is also the plural: two or more people always get vous."
+        },
+        {
+          "prompt": "Which message is consistent?",
+          "choices": [
+            "Vous êtes libre ? Tu peux venir ?",
+            "Tu es libre ? Vous pouvez venir ?",
+            "Vous êtes libre ? Vous pouvez venir ?"
+          ],
+          "answer": 2,
+          "why": "Choose one form and keep every verb in it."
+        },
+        {
+          "prompt": "Someone asks: On peut se tutoyer ? What do they mean?",
+          "choices": [
+            "Can we use tu?",
+            "Can we use vous?",
+            "Can you repeat?"
+          ],
+          "answer": 0,
+          "why": "Se tutoyer means to say tu to each other."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Rewrite with vous: Tu es libre demain ?",
+          "answers": [
+            "Vous êtes libre demain ?",
+            "Êtes-vous libre demain ?"
+          ],
+          "why": "Être with vous is êtes."
+        },
+        {
+          "prompt": "Rewrite with tu: Vous pouvez venir à 10 h ?",
+          "answers": [
+            "Tu peux venir à 10 h ?",
+            "Tu peux venir à dix heures ?",
+            "Peux-tu venir à 10 h ?"
+          ],
+          "why": "Pouvoir with tu is peux."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Ma'am, can you call me tomorrow?",
+          "answer": "Madame, vous pouvez m'appeler demain ?",
+          "distractors": [
+            "tu",
+            "peux"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au bureau, Lina dit vous à sa directrice. Avec ses collègues, elle dit tu. Un jour, la directrice dit : « On peut se tutoyer, Lina. » Maintenant, elles se tutoient.",
+        "english": "At the office, Lina says vous to her manager. With her colleagues, she says tu. One day, the manager says: \"We can say tu to each other, Lina.\" Now they use tu.",
+        "glosses": [
+          {
+            "text": "directrice",
+            "lemma": "directeur",
+            "gloss": "manager (female)"
+          },
+          {
+            "text": "collègues",
+            "lemma": "collègue",
+            "gloss": "colleagues"
+          },
+          {
+            "text": "se tutoient",
+            "lemma": "se tutoyer",
+            "gloss": "say tu to each other"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a two-sentence message to a landlord you have never met, asking if the apartment is free and if they can call you.",
+        "rubric": [
+          "Uses vous all the way through",
+          "Uses vous êtes or vous avez and vous pouvez",
+          "Is polite (bonjour, merci)"
+        ],
+        "model": "Bonjour, madame. L'appartement est libre ? Vous pouvez m'appeler demain, s'il vous plaît ? Merci !",
+        "model_translation": "Hello, ma'am. Is the apartment free? Can you call me tomorrow, please? Thank you!"
+      }
+    },
+    "A1-01-7": {
+      "examples": [
+        {
+          "french": "Pardon ? Vous pouvez répéter, s'il vous plaît ?",
+          "english": "Sorry? Can you repeat, please?"
+        },
+        {
+          "french": "Plus lentement, s'il vous plaît.",
+          "english": "More slowly, please."
+        },
+        {
+          "french": "Qu'est-ce que ça veut dire, « courriel » ?",
+          "english": "What does 'courriel' mean?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "You didn't hear a phone number. What do you say to the clerk?",
+          "choices": [
+            "Quoi ?",
+            "Pardon ? Vous pouvez répéter ?",
+            "Je ne comprends pas."
+          ],
+          "answer": 1,
+          "why": "Pardon is polite, and asking to repeat keeps the conversation going. Quoi sounds blunt with strangers."
+        },
+        {
+          "prompt": "How do you ask someone to speak more slowly?",
+          "choices": [
+            "Plus lentement, s'il vous plaît.",
+            "Plus lent, s'il vous plaît.",
+            "Parlez lent, s'il vous plaît."
+          ],
+          "answer": 0,
+          "why": "The natural form is plus lentement."
+        },
+        {
+          "prompt": "How do you ask what a word means?",
+          "choices": [
+            "Qu'est-ce que ça veut dire ?",
+            "Comment ça s'écrit ?",
+            "Comment ça va ?"
+          ],
+          "answer": 0,
+          "why": "Qu'est-ce que ça veut dire ? asks for the meaning."
+        },
+        {
+          "prompt": "How do you ask how to say 'appointment' in French?",
+          "choices": [
+            "Comment dit-on « appointment » en français ?",
+            "Qu'est-ce que « appointment » ?",
+            "Comment s'appelle « appointment » ?"
+          ],
+          "answer": 0,
+          "why": "Comment dit-on … en français ? asks for the French word."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say politely that you don't understand.",
+          "answers": [
+            "Je ne comprends pas.",
+            "Désolé, je ne comprends pas.",
+            "Désolée, je ne comprends pas.",
+            "Pardon, je ne comprends pas."
+          ],
+          "why": "Je ne comprends pas, ideally followed by what you need."
+        },
+        {
+          "prompt": "Ask what 'dépanneur' means.",
+          "answers": [
+            "Qu'est-ce que ça veut dire, dépanneur ?",
+            "Qu'est-ce que ça veut dire, « dépanneur » ?",
+            "Qu'est-ce que veut dire dépanneur ?",
+            "Que veut dire dépanneur ?"
+          ],
+          "why": "Qu'est-ce que ça veut dire asks for a meaning."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Sorry, can you repeat more slowly, please?",
+          "answer": "Pardon, vous pouvez répéter plus lentement, s'il vous plaît ?",
+          "distractors": [
+            "quoi",
+            "lent"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au téléphone, l'agent parle très vite. Mei dit : « Pardon, je ne comprends pas, vous pouvez répéter plus lentement, s'il vous plaît ? » L'agent répète et Mei note le numéro.",
+        "english": "On the phone, the agent speaks very fast. Mei says: \"Sorry, I don't understand, can you repeat more slowly, please?\" The agent repeats and Mei writes down the number.",
+        "glosses": [
+          {
+            "text": "vite",
+            "lemma": "vite",
+            "gloss": "fast"
+          },
+          {
+            "text": "répète",
+            "lemma": "répéter",
+            "gloss": "repeats"
+          },
+          {
+            "text": "note",
+            "lemma": "noter",
+            "gloss": "writes down"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "A clerk speaks too fast and uses a word you don't know (« une pièce justificative »). Write what you say in two sentences.",
+        "rubric": [
+          "Asks to slow down or repeat politely",
+          "Asks what the word means",
+          "Uses vous"
+        ],
+        "model": "Pardon, vous pouvez parler plus lentement, s'il vous plaît ? Qu'est-ce que ça veut dire, « pièce justificative » ?",
+        "model_translation": "Sorry, can you speak more slowly, please? What does 'pièce justificative' mean?"
+      }
+    }
+  }
+}

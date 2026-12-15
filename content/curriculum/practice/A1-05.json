@@ -1,0 +1,705 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "J'aime café.",
+      "right": "J'aime le café.",
+      "why": "Things in general take le, la or les in French."
+    },
+    {
+      "wrong": "J'ai questions.",
+      "right": "J'ai des questions.",
+      "why": "Des can't be dropped the way English drops 'some'."
+    },
+    {
+      "wrong": "Je vais à le cinéma.",
+      "right": "Je vais au cinéma.",
+      "why": "À + le always merges into au; de + le into du."
+    },
+    {
+      "wrong": "J'aime du chocolat.",
+      "right": "J'aime le chocolat.",
+      "why": "After aimer, adorer, préférer and détester, use le, la or les."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Every Sunday, we eat at my mother's: __ dimanche, nous mangeons chez ma mère.",
+        "choices": [
+          "Le",
+          "Un",
+          "Ø (nothing)"
+        ],
+        "answer": 0,
+        "why": "Le + a day means every week on that day."
+      },
+      {
+        "prompt": "Je bois __ eau.",
+        "choices": [
+          "l'",
+          "de l'",
+          "du"
+        ],
+        "answer": 1,
+        "why": "An amount of something uncountable: de l'eau."
+      },
+      {
+        "prompt": "Elle travaille __ hôpital.",
+        "choices": [
+          "au",
+          "à le",
+          "à l'"
+        ],
+        "answer": 2,
+        "why": "Before a vowel or silent h, à l' stays."
+      },
+      {
+        "prompt": "J'achète un kilo __ pommes.",
+        "choices": [
+          "des",
+          "de",
+          "les"
+        ],
+        "answer": 1,
+        "why": "After a quantity, use plain de."
+      },
+      {
+        "prompt": "Il déteste __ hiver.",
+        "choices": [
+          "l'",
+          "de l'",
+          "un"
+        ],
+        "answer": 0,
+        "why": "After détester, use the definite article."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Correct: Il est un mécanicien.",
+        "answers": [
+          "Il est mécanicien."
+        ],
+        "why": "No article after être for a job."
+      },
+      {
+        "prompt": "Write in French: I'm going to the market.",
+        "answers": [
+          "Je vais au marché."
+        ],
+        "why": "À + le marché = au marché."
+      },
+      {
+        "prompt": "Write in French: I'd like a coffee and two muffins.",
+        "answers": [
+          "Je voudrais un café et deux muffins.",
+          "J'aimerais un café et deux muffins."
+        ],
+        "why": "A number replaces des: deux muffins."
+      },
+      {
+        "prompt": "Correct: J'aime de la pizza.",
+        "answers": [
+          "J'aime la pizza."
+        ],
+        "why": "Aimer takes the definite article."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I love winter, but I hate the cold.",
+        "answer": "J'adore l'hiver, mais je déteste le froid.",
+        "distractors": [
+          "du",
+          "de"
+        ]
+      },
+      {
+        "prompt": "After work, I go to the bank.",
+        "answer": "Après le travail, je vais à la banque.",
+        "distractors": [
+          "au",
+          "de"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-05-1": {
+      "examples": [
+        {
+          "french": "J'aime la musique.",
+          "english": "I like music."
+        },
+        {
+          "french": "Le samedi, je fais du patin.",
+          "english": "On Saturdays, I go skating."
+        },
+        {
+          "french": "Le Canada est grand.",
+          "english": "Canada is big."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "J'aime __ café.",
+          "choices": [
+            "Ø (nothing)",
+            "le",
+            "un"
+          ],
+          "answer": 1,
+          "why": "Things in general take the definite article."
+        },
+        {
+          "prompt": "Samedi, je travaille. means…",
+          "choices": [
+            "I work every Saturday.",
+            "I'm working this Saturday."
+          ],
+          "answer": 1,
+          "why": "Without le, it's one Saturday. Le samedi means every Saturday."
+        },
+        {
+          "prompt": "__ Ontario est une province.",
+          "choices": [
+            "L'",
+            "Ø (nothing)",
+            "La"
+          ],
+          "answer": 0,
+          "why": "Provinces and countries take an article; before a vowel, l'."
+        },
+        {
+          "prompt": "What's the difference between le Québec and Québec?",
+          "choices": [
+            "None",
+            "The province / the city",
+            "The city / the province"
+          ],
+          "answer": 1,
+          "why": "With le, it's the province; without, it's Québec City."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Correct: Je déteste chats.",
+          "answers": [
+            "Je déteste les chats."
+          ],
+          "why": "Things in general need les."
+        },
+        {
+          "prompt": "Write in French: On Sundays, we eat at home.",
+          "answers": [
+            "Le dimanche, nous mangeons à la maison.",
+            "Le dimanche, on mange à la maison.",
+            "Le dimanche, nous mangeons chez nous.",
+            "Le dimanche, on mange chez nous."
+          ],
+          "why": "Le dimanche = every Sunday."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "On Saturdays, I go skating.",
+          "answer": "Le samedi, je fais du patin.",
+          "distractors": [
+            "Un",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "J'adore le Canada, mais je déteste le froid. Le samedi, je vais au cinéma avec mes amis. J'aime les films québécois.",
+        "english": "I love Canada, but I hate the cold. On Saturdays, I go to the movies with my friends. I like Québec films.",
+        "glosses": [
+          {
+            "text": "déteste",
+            "lemma": "détester",
+            "gloss": "hate"
+          },
+          {
+            "text": "froid",
+            "lemma": "froid",
+            "gloss": "cold"
+          },
+          {
+            "text": "québécois",
+            "lemma": "québécois",
+            "gloss": "from Québec"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences: something you love, something you hate, and what you do every Saturday.",
+        "rubric": [
+          "Uses le/la/les after aimer and détester",
+          "Uses le + day for a habit",
+          "Countries or provinces take an article"
+        ],
+        "model": "J'aime le sport. Je déteste la neige. Le samedi, je joue au soccer.",
+        "model_translation": "I like sports. I hate snow. On Saturdays, I play soccer."
+      }
+    },
+    "A1-05-2": {
+      "examples": [
+        {
+          "french": "J'ai une voiture.",
+          "english": "I have a car."
+        },
+        {
+          "french": "Il y a des magasins près d'ici.",
+          "english": "There are stores near here."
+        },
+        {
+          "french": "Je suis étudiant.",
+          "english": "I'm a student."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Il y a __ magasins près d'ici.",
+          "choices": [
+            "Ø (nothing)",
+            "des",
+            "les"
+          ],
+          "answer": 1,
+          "why": "Some unspecified number: des."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je suis un étudiant.",
+            "Je suis étudiant.",
+            "Je suis des étudiant."
+          ],
+          "answer": 1,
+          "why": "No article for a job or role after être."
+        },
+        {
+          "prompt": "The apartment has two bedrooms: L'appartement a __ chambres.",
+          "choices": [
+            "des deux",
+            "deux",
+            "les deux"
+          ],
+          "answer": 1,
+          "why": "A number replaces the article."
+        },
+        {
+          "prompt": "J'ai __ voiture.",
+          "choices": [
+            "un",
+            "une",
+            "des"
+          ],
+          "answer": 1,
+          "why": "Voiture is feminine and singular: une."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Correct: Nous avons enfants.",
+          "answers": [
+            "Nous avons des enfants."
+          ],
+          "why": "Des can't be dropped."
+        },
+        {
+          "prompt": "Write in French: I have questions.",
+          "answers": [
+            "J'ai des questions."
+          ],
+          "why": "Des, even where English has no article."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The apartment has a kitchen and two bedrooms.",
+          "answer": "L'appartement a une cuisine et deux chambres.",
+          "distractors": [
+            "des",
+            "un"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Bel appartement à louer à Gatineau. Il y a une cuisine, deux chambres et des fenêtres partout. Il y a aussi des magasins près d'ici.",
+        "english": "Nice apartment for rent in Gatineau. There's a kitchen, two bedrooms and windows everywhere. There are also stores nearby.",
+        "glosses": [
+          {
+            "text": "à louer",
+            "lemma": "louer",
+            "gloss": "for rent"
+          },
+          {
+            "text": "fenêtres",
+            "lemma": "fenêtre",
+            "gloss": "windows"
+          },
+          {
+            "text": "partout",
+            "lemma": "partout",
+            "gloss": "everywhere"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your home in three sentences: rooms, furniture and what's nearby.",
+        "rubric": [
+          "Uses un/une for one thing",
+          "Uses des for an unspecified number",
+          "A number replaces the article"
+        ],
+        "model": "J'ai un petit appartement. Il y a deux chambres et des placards. Il y a une épicerie près d'ici.",
+        "model_translation": "I have a small apartment. There are two bedrooms and closets. There's a grocery store nearby."
+      }
+    },
+    "A1-05-5": {
+      "examples": [
+        {
+          "french": "Le midi, je mange du riz.",
+          "english": "At lunch, I eat rice."
+        },
+        {
+          "french": "Elle boit de l'eau.",
+          "english": "She drinks water."
+        },
+        {
+          "french": "Il y a beaucoup de fruits.",
+          "english": "There's a lot of fruit."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Je mange __ riz.",
+          "choices": [
+            "le",
+            "du",
+            "un"
+          ],
+          "answer": 1,
+          "why": "An amount of rice: du riz."
+        },
+        {
+          "prompt": "Il y a __ soupe.",
+          "choices": [
+            "du",
+            "de la",
+            "des"
+          ],
+          "answer": 1,
+          "why": "Soupe is feminine: de la."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "beaucoup du café",
+            "beaucoup de café",
+            "beaucoup le café"
+          ],
+          "answer": 1,
+          "why": "After a quantity, plain de."
+        },
+        {
+          "prompt": "'I'm eating an apple.'",
+          "choices": [
+            "Je mange de la pomme.",
+            "Je mange une pomme."
+          ],
+          "answer": 1,
+          "why": "An apple is countable: une pomme."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Correct: J'achète un kilo des pommes.",
+          "answers": [
+            "J'achète un kilo de pommes."
+          ],
+          "why": "Quantity + de."
+        },
+        {
+          "prompt": "Write in French: I drink milk.",
+          "answers": [
+            "Je bois du lait."
+          ],
+          "why": "Lait is masculine and uncountable: du lait."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I'm buying bread, milk and a lot of fruit.",
+          "answer": "J'achète du pain, du lait et beaucoup de fruits.",
+          "distractors": [
+            "des",
+            "le"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au marché Jean-Talon, Sofia achète du pain, du fromage et de la confiture. Elle prend aussi une douzaine d'œufs et beaucoup de fraises.",
+        "english": "At the Jean-Talon market, Sofia buys bread, cheese and jam. She also takes a dozen eggs and a lot of strawberries.",
+        "glosses": [
+          {
+            "text": "confiture",
+            "lemma": "confiture",
+            "gloss": "jam"
+          },
+          {
+            "text": "douzaine",
+            "lemma": "douzaine",
+            "gloss": "dozen"
+          },
+          {
+            "text": "fraises",
+            "lemma": "fraise",
+            "gloss": "strawberries"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write your grocery list as a sentence: three things you don't count and two quantities.",
+        "rubric": [
+          "Du, de la or de l' for uncountable things",
+          "Plain de after a quantity",
+          "Un/une for single countable items"
+        ],
+        "model": "J'achète du riz, de la farine, de l'huile, un litre de lait et beaucoup de légumes.",
+        "model_translation": "I'm buying rice, flour, oil, a litre of milk and a lot of vegetables."
+      }
+    },
+    "A1-05-3": {
+      "examples": [
+        {
+          "french": "Je vais au supermarché.",
+          "english": "I'm going to the supermarket."
+        },
+        {
+          "french": "Elle parle aux clients.",
+          "english": "She talks to the customers."
+        },
+        {
+          "french": "Je viens de l'aéroport.",
+          "english": "I'm coming from the airport."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Je vais __ cinéma.",
+          "choices": [
+            "à le",
+            "au",
+            "à la"
+          ],
+          "answer": 1,
+          "why": "À + le = au."
+        },
+        {
+          "prompt": "Il est __ piscine.",
+          "choices": [
+            "au",
+            "à la",
+            "à le"
+          ],
+          "answer": 1,
+          "why": "À la doesn't change."
+        },
+        {
+          "prompt": "Je rentre __ bureau à 18 h.",
+          "choices": [
+            "de le",
+            "du",
+            "des"
+          ],
+          "answer": 1,
+          "why": "De + le = du."
+        },
+        {
+          "prompt": "Les enfants vont __ école.",
+          "choices": [
+            "au",
+            "à l'",
+            "à la"
+          ],
+          "answer": 1,
+          "why": "Before a vowel: à l'."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Complete: Elle parle __ clients.",
+          "answers": [
+            "Elle parle aux clients.",
+            "aux"
+          ],
+          "why": "À + les = aux."
+        },
+        {
+          "prompt": "Complete: C'est le chien __ voisin.",
+          "answers": [
+            "C'est le chien du voisin.",
+            "du"
+          ],
+          "why": "De + le = du."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I go to the bank, then to the market.",
+          "answer": "Je vais à la banque, puis au marché.",
+          "distractors": [
+            "le",
+            "du"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Après le travail, Jin va à la banque, puis au marché. Il parle aux vendeurs et il achète des légumes. Il rentre du marché à 18 h.",
+        "english": "After work, Jin goes to the bank, then to the market. He talks to the vendors and buys vegetables. He comes back from the market at 6 p.m.",
+        "glosses": [
+          {
+            "text": "puis",
+            "lemma": "puis",
+            "gloss": "then"
+          },
+          {
+            "text": "vendeurs",
+            "lemma": "vendeur",
+            "gloss": "vendors, sellers"
+          },
+          {
+            "text": "rentre",
+            "lemma": "rentrer",
+            "gloss": "comes back home"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write your Saturday errands: three places you go to and one place you come back from.",
+        "rubric": [
+          "Merges à + le to au and à + les to aux",
+          "Keeps à la and à l' unchanged",
+          "Uses du, de la or de l' for coming from"
+        ],
+        "model": "Le samedi, je vais à la pharmacie, au parc et aux magasins. Je rentre du centre-ville à 17 h.",
+        "model_translation": "On Saturdays, I go to the pharmacy, the park and the stores. I come back from downtown at 5 p.m."
+      }
+    },
+    "A1-05-4": {
+      "examples": [
+        {
+          "french": "J'adore le fromage.",
+          "english": "I love cheese."
+        },
+        {
+          "french": "Ce soir, je mange du fromage.",
+          "english": "Tonight, I'm eating some cheese."
+        },
+        {
+          "french": "Je veux un café.",
+          "english": "I want a (cup of) coffee."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Je déteste __ café.",
+          "choices": [
+            "le",
+            "du",
+            "un"
+          ],
+          "answer": 0,
+          "why": "After détester, use le/la/les."
+        },
+        {
+          "prompt": "Le matin, je bois __ café.",
+          "choices": [
+            "le",
+            "du",
+            "de"
+          ],
+          "answer": 1,
+          "why": "Drinking an amount: du."
+        },
+        {
+          "prompt": "J'achète __ ordinateur.",
+          "choices": [
+            "le",
+            "un",
+            "du"
+          ],
+          "answer": 1,
+          "why": "One countable thing: un."
+        },
+        {
+          "prompt": "Je veux du café and Je veux un café are…",
+          "choices": [
+            "both correct",
+            "only du is correct",
+            "only un is correct"
+          ],
+          "answer": 0,
+          "why": "Du = some coffee; un = a cup of coffee."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Il préfère __ musique classique.",
+          "answers": [
+            "Il préfère la musique classique.",
+            "la"
+          ],
+          "why": "Préférer takes the definite article."
+        },
+        {
+          "prompt": "Write in French: I eat bread every morning.",
+          "answers": [
+            "Je mange du pain tous les matins.",
+            "Je mange du pain chaque matin.",
+            "Tous les matins, je mange du pain."
+          ],
+          "why": "Eating an amount: du pain."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I love cheese, so tonight I'm eating some cheese.",
+          "answer": "J'adore le fromage, alors ce soir je mange du fromage.",
+          "distractors": [
+            "un",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "J'adore le fromage. Ce soir, je mange du fromage avec une baguette. Le fromage de Charlevoix est excellent !",
+        "english": "I love cheese. Tonight, I'm eating cheese with a baguette. The cheese from Charlevoix is excellent!",
+        "glosses": [
+          {
+            "text": "Ce soir",
+            "lemma": "ce soir",
+            "gloss": "tonight"
+          },
+          {
+            "text": "excellent",
+            "lemma": "excellent",
+            "gloss": "excellent"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about one food: that you like it (le), that you eat some (du/de la), and one specific one you recommend.",
+        "rubric": [
+          "Le/la after aimer, adorer, préférer",
+          "Du/de la for eating or buying an amount",
+          "Le/la for a specific item"
+        ],
+        "model": "J'aime le poisson. Le vendredi, je mange du poisson. Le saumon de la Colombie-Britannique est délicieux.",
+        "model_translation": "I like fish. On Fridays, I eat fish. Salmon from British Columbia is delicious."
+      }
+    }
+  }
+}

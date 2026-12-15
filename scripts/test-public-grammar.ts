@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { grammarSnapshot } from '../src/content/public-grammar';
 import { grammarLevelPath, grammarLevels, grammarTopicErrors, grammarTopicPath, publishedGrammarTopics } from '../src/presenters/grammar-page.presenter';
@@ -33,15 +33,18 @@ assert.equal(grammarRoutes(thin).length, 16, 'a thin topic is left out');
 assert.ok(!grammarRoutes(thin).some(route => route.path === '/grammar/b1/introduction-to-subjunctive'));
 assert.deepEqual(grammarRoutes({ topics: fixture.topics.map(topic => ({ ...topic, explanation: 'Short.' })) }), []);
 
-// FRA-281: every level. Today only B1 has common mistakes, so the gate publishes B1 alone,
-// and the sitemap lists only the topics that pass it.
+// FRA-281: every level. B1 and topics with authored practice (FRA-326, content/curriculum/practice)
+// have common mistakes; the rest fail the gate, and the sitemap lists only the topics that pass it.
 const drafts: GrammarSnapshot = { topics: (await Promise.all(grammarLevels.map(level => draftSnapshot(level, updated)))).flatMap(snapshot => snapshot.topics) };
 assert.equal(drafts.topics.length, 90, 'all 90 packs, A1 across its two files');
 for (const level of grammarLevels) assert.equal(drafts.topics.filter(topic => topic.level === level).length, 15, level);
-for (const topic of drafts.topics.filter(topic => topic.level !== 'B1')) assert.deepEqual(grammarTopicErrors(topic), ['fewer than 2 common mistakes'], topic.topicId);
-const draftRoutes = grammarRoutes(drafts);
+const practiced = new Set((await readdir('content/curriculum/practice').catch(() => [])).filter(name => name.endsWith('.json')).map(name => name.replace(/\.json$/, '')));
+for (const topic of drafts.topics.filter(topic => topic.level !== 'B1')) assert.deepEqual(grammarTopicErrors(topic), practiced.has(topic.topicId) ? [] : ['fewer than 2 common mistakes'], topic.topicId);
+// Drafts never publish on their own (export-public-grammar takes reviewed lessons only); this checks the gate.
+const draftRoutes = grammarRoutes({ topics: drafts.topics.filter(topic => !practiced.has(topic.topicId)) });
 assert.deepEqual(draftRoutes.map(route => route.path), routes.map(route => route.path));
 assert.doesNotMatch(renderSitemap(draftRoutes), /\/grammar\/(?:a1|a2|b2|c1|c2)\b/);
+for (const topic of drafts.topics.filter(topic => practiced.has(topic.topicId))) assert.ok(grammarRoutes(drafts).some(route => route.path === grammarTopicPath(topic)), `${topic.topicId}: authored practice passes the gate`);
 // With mistakes in place (test-only text, never published), all 90 topics and the six level hubs render.
 const filled: GrammarSnapshot = { topics: drafts.topics.map(topic => topic.mistakes.length ? topic : { ...topic, mistakes: [1, 2].map(n => ({ wrong: `Fixture wrong ${n} (${topic.topicId}).`, right: `Fixture right ${n}.`, why: `Fixture reason ${n}.` })) }) };
 const allRoutes = grammarRoutes(filled);

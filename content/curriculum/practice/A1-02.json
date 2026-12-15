@@ -1,0 +1,755 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je souvent bois du café.",
+      "right": "Je bois souvent du café.",
+      "why": "A short adverb like souvent or bien goes right after the verb."
+    },
+    {
+      "wrong": "J'aime danse.",
+      "right": "J'aime danser.",
+      "why": "Only the first verb is conjugated. The second stays in the infinitive."
+    },
+    {
+      "wrong": "Il est un médecin.",
+      "right": "Il est médecin.",
+      "why": "A job after il est takes no article. With an article, say c'est un médecin."
+    },
+    {
+      "wrong": "C'est sont mes amis.",
+      "right": "Ce sont mes amis.",
+      "why": "Use ce sont for a plural noun, never c'est sont."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Which sentence is in the right order?",
+        "choices": [
+          "Je souvent travaille le soir.",
+          "Je travaille souvent le soir.",
+          "Souvent je le soir travaille."
+        ],
+        "answer": 1,
+        "why": "Subject, verb, then the short adverb: je travaille souvent."
+      },
+      {
+        "prompt": "Which sentence is correct?",
+        "choices": [
+          "Elle veut manger.",
+          "Elle veut mange.",
+          "Veut manger."
+        ],
+        "answer": 0,
+        "why": "The second verb stays in the infinitive, and the sentence needs its subject."
+      },
+      {
+        "prompt": "Showing a photo: __ mes collègues.",
+        "choices": [
+          "C'est",
+          "Ce sont",
+          "Ils sont"
+        ],
+        "answer": 1,
+        "why": "Ce sont points out a plural noun with a determiner: mes collègues."
+      },
+      {
+        "prompt": "Your aunt is a dentist. Which is correct?",
+        "choices": [
+          "Elle est une dentiste.",
+          "Elle est dentiste.",
+          "C'est dentiste."
+        ],
+        "answer": 1,
+        "why": "After elle est, a job takes no article. C'est needs one: c'est une dentiste."
+      },
+      {
+        "prompt": "Which list is punctuated the French way?",
+        "choices": [
+          "Je parle anglais, punjabi, et français.",
+          "Je parle anglais, punjabi et français.",
+          "Je parle anglais punjabi et français."
+        ],
+        "answer": 1,
+        "why": "Commas between items, but no comma before et."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write in French: I often eat at home.",
+        "answers": [
+          "Je mange souvent à la maison.",
+          "Je mange souvent chez moi."
+        ],
+        "why": "The adverb souvent comes right after the verb."
+      },
+      {
+        "prompt": "Write in French: It's 9 o'clock.",
+        "answers": [
+          "Il est 9 h.",
+          "Il est neuf heures.",
+          "Il est 9 heures.",
+          "Il est 9 h 00."
+        ],
+        "why": "Time always uses il est."
+      },
+      {
+        "prompt": "Join with mais: J'aime l'hiver. Je n'aime pas le froid.",
+        "answers": [
+          "J'aime l'hiver, mais je n'aime pas le froid.",
+          "J'aime l'hiver mais je n'aime pas le froid."
+        ],
+        "why": "Mais joins two contrasting ideas, usually after a comma."
+      },
+      {
+        "prompt": "Write in French: He likes to play hockey.",
+        "answers": [
+          "Il aime jouer au hockey."
+        ],
+        "why": "Aime is conjugated; jouer stays in the infinitive."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "That's my brother. He's a nurse.",
+        "answer": "C'est mon frère. Il est infirmier.",
+        "distractors": [
+          "un",
+          "Elle"
+        ]
+      },
+      {
+        "prompt": "We often work on Saturday.",
+        "answer": "Nous travaillons souvent le samedi.",
+        "distractors": [
+          "sommes",
+          "travaille"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-02-1": {
+      "examples": [
+        {
+          "french": "Lina regarde le film.",
+          "english": "Lina is watching the film."
+        },
+        {
+          "french": "Je bois souvent du café.",
+          "english": "I often drink coffee."
+        },
+        {
+          "french": "Le matin, je prends le bus.",
+          "english": "In the morning, I take the bus."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Where does souvent go?",
+          "choices": [
+            "Je souvent mange au restaurant.",
+            "Je mange souvent au restaurant.",
+            "Souvent je mange restaurant au."
+          ],
+          "answer": 1,
+          "why": "A short adverb goes right after the conjugated verb."
+        },
+        {
+          "prompt": "How do you say 'I am working'?",
+          "choices": [
+            "Je suis travaille.",
+            "Je travaille.",
+            "Je suis travailler."
+          ],
+          "answer": 1,
+          "why": "French has one present tense: je travaille means both 'I work' and 'I am working'."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je aime le thé.",
+            "J'aime le thé.",
+            "Je'aime le thé."
+          ],
+          "answer": 1,
+          "why": "Before a vowel, je becomes j'."
+        },
+        {
+          "prompt": "Which sentence puts the time word in a correct place?",
+          "choices": [
+            "Le soir, je regarde la télé.",
+            "Je le soir regarde la télé.",
+            "Je regarde le soir la télé."
+          ],
+          "answer": 0,
+          "why": "Time words go at the start or at the end of the sentence."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Put in order: anglais / Marc / parle",
+          "answers": [
+            "Marc parle anglais."
+          ],
+          "why": "Subject, verb, object."
+        },
+        {
+          "prompt": "Correct the sentence: Elle toujours arrive à 8 h.",
+          "answers": [
+            "Elle arrive toujours à 8 h.",
+            "Elle arrive toujours à huit heures.",
+            "Elle arrive toujours à 8 heures."
+          ],
+          "why": "Toujours follows the verb arrive."
+        },
+        {
+          "prompt": "Write in French: They are looking for an apartment.",
+          "answers": [
+            "Ils cherchent un appartement.",
+            "Elles cherchent un appartement."
+          ],
+          "why": "One verb is enough: cherchent means 'are looking for'."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I often drink coffee in the morning.",
+          "answer": "Je bois souvent du café le matin.",
+          "distractors": [
+            "suis",
+            "Je'"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Amir habite à Calgary. Le matin, il prend souvent le train. Il travaille bien et il parle beaucoup avec ses collègues. Le soir, il regarde la télé.",
+        "english": "Amir lives in Calgary. In the morning, he often takes the train. He works well and he talks a lot with his colleagues. In the evening, he watches TV.",
+        "glosses": [
+          {
+            "text": "prend",
+            "lemma": "prendre",
+            "gloss": "takes"
+          },
+          {
+            "text": "beaucoup",
+            "lemma": "beaucoup",
+            "gloss": "a lot"
+          },
+          {
+            "text": "collègues",
+            "lemma": "collègue",
+            "gloss": "colleagues"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about your weekday: what you do in the morning, at work and in the evening. Use souvent or toujours once.",
+        "rubric": [
+          "Each sentence is subject + verb + rest",
+          "Souvent or toujours comes right after the verb",
+          "One time word starts or ends a sentence",
+          "No extra 'am' verb (je suis travaille)"
+        ],
+        "model": "Le matin, je prends toujours le bus. Je travaille dans un bureau. Le soir, je cuisine souvent avec ma sœur.",
+        "model_translation": "In the morning, I always take the bus. I work in an office. In the evening, I often cook with my sister."
+      }
+    },
+    "A1-02-2": {
+      "examples": [
+        {
+          "french": "Nous travaillons ici.",
+          "english": "We work here."
+        },
+        {
+          "french": "J'ai deux enfants.",
+          "english": "I have two children."
+        },
+        {
+          "french": "J'aime cuisiner.",
+          "english": "I like to cook."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is a complete French sentence?",
+          "choices": [
+            "Travaille à Toronto.",
+            "Il travaille à Toronto.",
+            "Il à Toronto."
+          ],
+          "answer": 1,
+          "why": "Every sentence needs a subject and a conjugated verb."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je veux mange.",
+            "Je veux manger.",
+            "Je veux mangé."
+          ],
+          "answer": 1,
+          "why": "After a first verb such as veux, the second verb is in the infinitive."
+        },
+        {
+          "prompt": "How do you say 'I'm hungry'?",
+          "choices": [
+            "Je suis faim.",
+            "J'ai faim.",
+            "Je faim."
+          ],
+          "answer": 1,
+          "why": "Hunger uses avoir: j'ai faim."
+        },
+        {
+          "prompt": "Choose the verb: Nous __ une voiture.",
+          "choices": [
+            "sommes",
+            "avons",
+            "avez"
+          ],
+          "answer": 1,
+          "why": "To have with nous is avons."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Add the subject 'she': __ habite à Regina.",
+          "answers": [
+            "Elle habite à Regina.",
+            "Elle"
+          ],
+          "why": "French doesn't drop the subject."
+        },
+        {
+          "prompt": "Write in French: She can come tomorrow.",
+          "answers": [
+            "Elle peut venir demain."
+          ],
+          "why": "Peut is conjugated, venir stays in the infinitive."
+        },
+        {
+          "prompt": "Write in French: I am tired.",
+          "answers": [
+            "Je suis fatigué.",
+            "Je suis fatiguée."
+          ],
+          "why": "Être describes how you are: je suis fatigué(e)."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Sam works in Toronto and he likes to play hockey.",
+          "answer": "Sam travaille à Toronto et il aime jouer au hockey.",
+          "distractors": [
+            "joue",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Nadia est infirmière. Elle a trente ans et elle habite à Moncton. Elle aime marcher et elle veut apprendre le français.",
+        "english": "Nadia is a nurse. She is thirty and she lives in Moncton. She likes to walk and she wants to learn French.",
+        "glosses": [
+          {
+            "text": "infirmière",
+            "lemma": "infirmier",
+            "gloss": "nurse (female)"
+          },
+          {
+            "text": "marcher",
+            "lemma": "marcher",
+            "gloss": "to walk"
+          },
+          {
+            "text": "apprendre",
+            "lemma": "apprendre",
+            "gloss": "to learn"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three or four sentences about yourself with je suis, j'ai and j'aime + an infinitive.",
+        "rubric": [
+          "Every sentence has a subject and a conjugated verb",
+          "Uses être and avoir correctly (age and hunger with avoir)",
+          "The verb after j'aime is in the infinitive"
+        ],
+        "model": "Je suis comptable. J'ai trente-quatre ans et j'ai un chat. J'aime lire et j'aime nager.",
+        "model_translation": "I'm an accountant. I'm thirty-four and I have a cat. I like to read and I like to swim."
+      }
+    },
+    "A1-02-3": {
+      "examples": [
+        {
+          "french": "Ce sont des amis.",
+          "english": "They are friends."
+        },
+        {
+          "french": "C'est mon frère.",
+          "english": "That's my brother."
+        },
+        {
+          "french": "C'est beau !",
+          "english": "It's beautiful!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "__ mes parents.",
+          "choices": [
+            "C'est",
+            "Ce sont",
+            "C'est sont"
+          ],
+          "answer": 1,
+          "why": "Ce sont goes with a plural noun."
+        },
+        {
+          "prompt": "About a pie you're eating: __ !",
+          "choices": [
+            "C'est bonne",
+            "C'est bon",
+            "Elle est bon"
+          ],
+          "answer": 1,
+          "why": "After c'est, an opinion adjective stays masculine: c'est bon."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "C'est café.",
+            "C'est un café.",
+            "Ce sont un café."
+          ],
+          "answer": 1,
+          "why": "C'est + a noun needs an article: c'est un café."
+        },
+        {
+          "prompt": "How do you ask 'Who is it?'",
+          "choices": [
+            "Qu'est-ce que c'est ?",
+            "Qui est-ce ?",
+            "C'est qui est ?"
+          ],
+          "answer": 1,
+          "why": "Qui est-ce ? asks about a person. Qu'est-ce que c'est ? asks about a thing."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Make it negative: C'est loin.",
+          "answers": [
+            "Ce n'est pas loin.",
+            "C'est pas loin."
+          ],
+          "why": "Ne becomes n' before est: ce n'est pas."
+        },
+        {
+          "prompt": "Ask what something is.",
+          "answers": [
+            "Qu'est-ce que c'est ?",
+            "C'est quoi ?"
+          ],
+          "why": "Qu'est-ce que c'est ? is the standard question."
+        },
+        {
+          "prompt": "Write in French: Those are my kids.",
+          "answers": [
+            "Ce sont mes enfants.",
+            "Ce sont mes enfants !",
+            "C'est mes enfants."
+          ],
+          "why": "Ce sont for a plural; in speech you also hear c'est mes enfants."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "That's my sister. Those are her kids.",
+          "answer": "C'est ma sœur. Ce sont ses enfants.",
+          "distractors": [
+            "est",
+            "sa"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Léo montre une photo à sa collègue. « C'est ma femme et ce sont nos enfants. » « Et ça, qu'est-ce que c'est ? » « C'est le lac Louise, c'est très beau ! »",
+        "english": "Léo shows a photo to his colleague. \"That's my wife and those are our children.\" \"And that, what is it?\" \"It's Lake Louise, it's very beautiful!\"",
+        "glosses": [
+          {
+            "text": "montre",
+            "lemma": "montrer",
+            "gloss": "shows"
+          },
+          {
+            "text": "femme",
+            "lemma": "femme",
+            "gloss": "wife, woman"
+          },
+          {
+            "text": "lac",
+            "lemma": "lac",
+            "gloss": "lake"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "You show a photo of your family or your city to a colleague. Write three sentences with c'est and ce sont, and one opinion.",
+        "rubric": [
+          "Uses c'est for one person or thing",
+          "Uses ce sont for a plural",
+          "Nouns after c'est have an article or a possessive",
+          "Includes an opinion such as c'est beau"
+        ],
+        "model": "C'est ma mère. Ce sont mes cousins. C'est à Vancouver. C'est très beau !",
+        "model_translation": "That's my mother. Those are my cousins. It's in Vancouver. It's very beautiful!"
+      }
+    },
+    "A1-02-5": {
+      "examples": [
+        {
+          "french": "Elle est infirmière.",
+          "english": "She is a nurse."
+        },
+        {
+          "french": "C'est une infirmière très gentille.",
+          "english": "She's a very kind nurse."
+        },
+        {
+          "french": "Il est 8 h.",
+          "english": "It's 8 o'clock."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Il est un médecin.",
+            "Il est médecin.",
+            "C'est médecin."
+          ],
+          "answer": 1,
+          "why": "Il est + job, no article. Or: c'est un médecin."
+        },
+        {
+          "prompt": "__ ma sœur.",
+          "choices": [
+            "Elle est",
+            "C'est",
+            "Il est"
+          ],
+          "answer": 1,
+          "why": "Before a possessive such as ma, use c'est."
+        },
+        {
+          "prompt": "How do you say 'It's 10:30'?",
+          "choices": [
+            "C'est 10 h 30.",
+            "Il est 10 h 30.",
+            "Elle est 10 h 30."
+          ],
+          "answer": 1,
+          "why": "Time always uses il est."
+        },
+        {
+          "prompt": "Your father? __ très drôle.",
+          "choices": [
+            "C'est",
+            "Il est",
+            "Il a"
+          ],
+          "answer": 1,
+          "why": "For a specific person + an adjective, use il est or elle est."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Correct: Il est un bon professeur.",
+          "answers": [
+            "C'est un bon professeur."
+          ],
+          "why": "With an article and an adjective, switch to c'est."
+        },
+        {
+          "prompt": "Write in French: She is an engineer.",
+          "answers": [
+            "Elle est ingénieure.",
+            "Elle est ingénieur.",
+            "C'est une ingénieure.",
+            "C'est une ingénieur."
+          ],
+          "why": "Elle est + job without an article, or c'est une + job."
+        },
+        {
+          "prompt": "Write in French: It's 7 o'clock.",
+          "answers": [
+            "Il est 7 h.",
+            "Il est sept heures.",
+            "Il est 7 heures."
+          ],
+          "why": "Time takes il est."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She's my neighbour. She's a nurse.",
+          "answer": "C'est ma voisine. Elle est infirmière.",
+          "distractors": [
+            "une",
+            "Il"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Voici Paul. C'est mon voisin. Il est plombier et il est très sympathique. C'est un bon cuisinier aussi !",
+        "english": "This is Paul. He's my neighbour. He's a plumber and he's very friendly. He's a good cook too!",
+        "glosses": [
+          {
+            "text": "voisin",
+            "lemma": "voisin",
+            "gloss": "neighbour"
+          },
+          {
+            "text": "plombier",
+            "lemma": "plombier",
+            "gloss": "plumber"
+          },
+          {
+            "text": "sympathique",
+            "lemma": "sympathique",
+            "gloss": "nice, friendly"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe a neighbour or a colleague in four short sentences: who they are to you, their job, what they are like and one extra detail with c'est un/une.",
+        "rubric": [
+          "Uses c'est before a possessive (c'est mon/ma)",
+          "Gives the job after il/elle est without an article",
+          "Uses il/elle est + adjective for personality",
+          "Uses c'est un/une + noun at least once"
+        ],
+        "model": "C'est ma collègue Rosa. Elle est comptable. Elle est très calme. C'est une bonne amie.",
+        "model_translation": "That's my colleague Rosa. She's an accountant. She's very calm. She's a good friend."
+      }
+    },
+    "A1-02-4": {
+      "examples": [
+        {
+          "french": "Le train arrive.",
+          "english": "The train is arriving."
+        },
+        {
+          "french": "J'ai deux enfants et un chien.",
+          "english": "I have two children and a dog."
+        },
+        {
+          "french": "C'est cher, mais c'est très bon.",
+          "english": "It's expensive, but it's very good."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Tu veux du thé __ du jus ?",
+          "choices": [
+            "et",
+            "mais",
+            "ou"
+          ],
+          "answer": 2,
+          "why": "Ou offers a choice: or."
+        },
+        {
+          "prompt": "J'aime Montréal, __ je n'aime pas l'hiver.",
+          "choices": [
+            "et",
+            "mais",
+            "ou"
+          ],
+          "answer": 1,
+          "why": "Mais joins two ideas that contrast."
+        },
+        {
+          "prompt": "Which list is correct?",
+          "choices": [
+            "pommes, poires, et bananes",
+            "pommes, poires et bananes",
+            "pommes poires, et bananes"
+          ],
+          "answer": 1,
+          "why": "In French there is no comma before et in a list."
+        },
+        {
+          "prompt": "Which word means 'or'?",
+          "choices": [
+            "ou",
+            "où",
+            "et"
+          ],
+          "answer": 0,
+          "why": "Ou has no accent. Où means where."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Punctuate: Je parle hindi anglais et français",
+          "answers": [
+            "Je parle hindi, anglais et français."
+          ],
+          "why": "Commas between items, none before et."
+        },
+        {
+          "prompt": "Join into one sentence: Elle habite à Winnipeg. Elle travaille à Winnipeg.",
+          "answers": [
+            "Elle habite et travaille à Winnipeg.",
+            "Elle habite à Winnipeg et elle travaille à Winnipeg.",
+            "Elle habite à Winnipeg et travaille à Winnipeg."
+          ],
+          "why": "Et joins the two verbs that share a subject."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I speak Arabic, but I don't speak French well.",
+          "answer": "Je parle arabe, mais je ne parle pas bien français.",
+          "distractors": [
+            "et",
+            "ou"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Je m'appelle Omar et j'habite à Edmonton. Je parle arabe, anglais et un peu français. Le français est difficile, mais j'aime beaucoup ça.",
+        "english": "My name is Omar and I live in Edmonton. I speak Arabic, English and a little French. French is hard, but I really like it.",
+        "glosses": [
+          {
+            "text": "un peu",
+            "lemma": "un peu",
+            "gloss": "a little"
+          },
+          {
+            "text": "difficile",
+            "lemma": "difficile",
+            "gloss": "difficult, hard"
+          },
+          {
+            "text": "j'aime beaucoup ça",
+            "lemma": "aimer",
+            "gloss": "I really like it"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write two sentences about yourself: one that lists three things with commas and et, and one with mais.",
+        "rubric": [
+          "The list has commas and no comma before et",
+          "Mais joins two contrasting ideas",
+          "Each part has a subject and a verb"
+        ],
+        "model": "Je parle espagnol, anglais et un peu français. J'aime Toronto, mais je n'aime pas le froid.",
+        "model_translation": "I speak Spanish, English and a little French. I like Toronto, but I don't like the cold."
+      }
+    }
+  }
+}

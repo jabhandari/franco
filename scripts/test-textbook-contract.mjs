@@ -79,6 +79,7 @@ assert.ok(lessonErrors({ ...lesson, textbook: { ...valid, tef_link: '' } }, true
 // Every authored textbook block in the built lesson packs is valid.
 const directory = new URL('../content/curriculum/', import.meta.url);
 let checked = 0;
+const practiceTopics = new Set((await readdir(new URL('../content/curriculum/practice/', import.meta.url)).catch(() => [])).filter(name => name.endsWith('.json')).map(name => name.slice(0, -'.json'.length)));
 // FRA-249: an enriched level's packs start at its enrichment version.
 const baseVersions = new Map();
 for (const name of (await readdir(directory)).filter(file => file.endsWith('.enrichment.json'))) {
@@ -96,7 +97,9 @@ for (const name of (await readdir(directory)).filter(file => file.endsWith('.les
     // enrichment version, so seed-concepts can replace a previously seeded
     // textbook pilot after its lesson content changes.
     const hasTextbook = Object.values(topic.subtopic_lessons ?? {}).some(subtopic => subtopic.textbook !== undefined);
-    assert.equal(topic.version, (baseVersions.get(topic.level) ?? 3) + (hasTextbook ? 2 : 0), `${topic.topic_id} version`);
+    // FRA-326: authored practice adds one more version.
+    const hasPractice = practiceTopics.has(topic.topic_id);
+    assert.equal(topic.version, (baseVersions.get(topic.level) ?? 3) + (hasTextbook ? 2 : 0) + (hasPractice ? 1 : 0), `${topic.topic_id} version`);
     for (const subtopic of Object.values(topic.subtopic_lessons ?? {})) assert.equal(subtopic.version, topic.version, `${topic.topic_id} subtopic version`);
   }
 }
