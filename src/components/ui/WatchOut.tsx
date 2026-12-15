@@ -5,7 +5,10 @@ export type WatchOutProps = {
   // A common mistake (FRA-249): the wrong French, the right French, why.
   wrong?: string | null;
   right?: string | null;
-  why: string;
+  // A string, or rich text (a textbook pitfall's headline).
+  why: React.ReactNode;
+  // Smaller traps listed under the advice (a textbook lesson's pitfalls).
+  points?: React.ReactNode[];
   title?: string;
   key?: React.Key;
 };
@@ -13,8 +16,9 @@ export type WatchOutProps = {
 // One common mistake, wrong → right + why (FRA-255, lesson Master it; the
 // grammar pages reuse it in M4). Without a pair it shows the advice alone.
 // A wrong answer alone (FRA-51, the mistake review) is the learner's own,
-// struck, before they try again: the right one stays hidden.
-export function WatchOut({ wrong = null, right = null, why, title = 'Watch out' }: WatchOutProps) {
+// struck, before they try again: the right one stays hidden. `points` adds
+// smaller traps under the advice (FRA-293, a textbook lesson's pitfalls).
+export function WatchOut({ wrong = null, right = null, why, points = [], title = 'Watch out' }: WatchOutProps) {
   const titleId = React.useId();
   return (
     <section className="v2-watch-out" aria-labelledby={titleId}>
@@ -33,6 +37,7 @@ export function WatchOut({ wrong = null, right = null, why, title = 'Watch out' 
           </p>
         ) : null}
         <p className="v2-watch-out__why">{why}</p>
+        {points.length ? <ul className="v2-watch-out__points">{points.map((point, index) => <li key={index}>{point}</li>)}</ul> : null}
       </div>
     </section>
   );

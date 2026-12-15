@@ -1,0 +1,402 @@
+{
+  "A2-06-1": {
+    "objectives": [
+      "replace a direct object (person or thing) with *le, la, l', les*",
+      "place the pronoun before the conjugated verb",
+      "choose the pronoun by the gender and number of the noun"
+    ],
+    "big_picture": "Repeating nouns sounds heavy: *Tu as la clé ? Oui, j'ai la clé.* French replaces the noun with a small pronoun placed *before* the verb: *Oui, je l'ai.* It's one of the biggest steps toward natural French.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Direct object** = the person or thing after the verb with no preposition: *Je vois **Marie**. J'achète **le pain**.*"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Noun",
+          "Pronoun",
+          "Example"
+        ],
+        "rows": [
+          [
+            "masculine singular",
+            "le (l')",
+            "Le bus ? Je le prends."
+          ],
+          [
+            "feminine singular",
+            "la (l')",
+            "La clé ? Je l'ai."
+          ],
+          [
+            "plural",
+            "les",
+            "Les billets ? Je les achète."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Position:** right before the conjugated verb: *Je **le** connais. Tu **la** vois ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Answer without repeating the nouns: **Tu connais mes parents ? Tu prends le métro ? Tu as la facture ?**",
+      "steps": [
+        "*mes parents* → plural → **les**: *Oui, je les connais.*",
+        "*le métro* → masculine → **le**: *Oui, je le prends.*",
+        "*la facture* → feminine, before a vowel → **l'**: *Oui, je l'ai.*"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Pronoun after the verb, English-style: *Je connais les.* It goes before: **Je les connais.**",
+      "points": [
+        "*Je la ai.* Elide before a vowel: **Je l'ai.**",
+        "Using *le / la* after verbs with *à* (*parler à*). Those take *lui / leur* (lesson 6.2)."
+      ]
+    },
+    "tef_link": "Pronouns are everywhere in listening dialogues (*Vous l'avez reçu ? — Oui, je l'ai reçu hier*) and are a frequent grammar item in the reading test.",
+    "canadian_note": "In casual Québec speech, you'll hear *je l'ai pas* and *je les connais pas*. The pronoun position is the same; only *ne* drops.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu as les billets pour le spectacle ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Oui, je les ai. Et la clé de l'auto ?"
+        },
+        {
+          "speaker": "A",
+          "text": "Je l'ai aussi. Tu connais le chemin ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Non, mais Lina le connaît."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Replace the noun.",
+      "items": [
+        {
+          "prompt": "Je regarde la télé.",
+          "answer": "Je la regarde."
+        },
+        {
+          "prompt": "Nous invitons nos voisins.",
+          "answer": "Nous les invitons."
+        },
+        {
+          "prompt": "Il prend le train.",
+          "answer": "Il le prend."
+        },
+        {
+          "prompt": "Tu aimes cette chanson ?",
+          "answer": "Tu l'aimes ?"
+        },
+        {
+          "prompt": "Correct: *Je vois la.*",
+          "answer": "Je la vois."
+        }
+      ]
+    }
+  },
+  "A2-06-2": {
+    "objectives": [
+      "replace *à* + person with *lui* or *leur*",
+      "recognise common verbs that take *à*: *parler à, téléphoner à, donner à, demander à*",
+      "remember that *lui* is both \"to him\" and \"to her\""
+    ],
+    "big_picture": "Many verbs about communication and giving connect to a person with *à*: you speak *to* someone, give something *to* someone. French replaces *à* + person with *lui* (one person) or *leur* (several).",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Noun",
+          "Pronoun",
+          "Example"
+        ],
+        "rows": [
+          [
+            "à Paul / à Marie",
+            "lui",
+            "Je lui parle."
+          ],
+          [
+            "à mes parents",
+            "leur",
+            "Je leur téléphone."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Common à verbs:** *parler à, téléphoner à, écrire à, répondre à, dire à, demander à, donner à, envoyer à, offrir à, expliquer à, ressembler à.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Lui** = to him **or** to her. **Leur** (pronoun) never takes -s."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Direct vs indirect test:** does the verb use *à* before the person? *Je vois Marie* → *je la vois*. *Je parle à Marie* → *je lui parle*."
+      }
+    ],
+    "worked_example": {
+      "task": "Replace: **J'écris à ma sœur. Je donne un cadeau à mes enfants. Je demande l'adresse au professeur.**",
+      "steps": [
+        "*à ma sœur* → one person → **lui**: *Je lui écris.*",
+        "*à mes enfants* → plural → **leur**: *Je leur donne un cadeau.*",
+        "*au professeur* → **lui**: *Je lui demande l'adresse.*"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je la téléphone.* *Téléphoner* takes *à*: **Je lui téléphone.**",
+      "points": [
+        "*Je leurs parle.* The pronoun *leur* has no -s.",
+        "*Je lui aide.* *Aider* is direct: **Je l'aide.**"
+      ]
+    },
+    "tef_link": "Indirect pronouns are common in workplace and service dialogues (*Je lui ai envoyé le formulaire*). They're also classic multiple-choice items: *lui* or *le*?",
+    "canadian_note": "In Québec speech, *je lui ai dit* often sounds like \"j'y ai dit\". Recognise it in listening; write *je lui ai dit*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu as parlé à ton propriétaire ? **B :** Oui, je lui ai téléphoné ce matin. Je lui ai expliqué le problème. **A :** Et tes colocataires ? **B :** Je leur envoie un message ce soir."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Replace with *lui* or *leur*.",
+      "items": [
+        {
+          "prompt": "Je réponds à mon patron.",
+          "answer": "Je lui réponds."
+        },
+        {
+          "prompt": "Elle écrit à ses grands-parents.",
+          "answer": "Elle leur écrit."
+        },
+        {
+          "prompt": "Nous parlons à la médecin.",
+          "answer": "Nous lui parlons."
+        },
+        {
+          "prompt": "*le* or *lui*: J'aide mon voisin.",
+          "answer": "Je l'aide (*aider* is direct)."
+        },
+        {
+          "prompt": "Correct: *Je leurs téléphone.*",
+          "answer": "Je leur téléphone."
+        }
+      ]
+    }
+  },
+  "A2-06-4": {
+    "objectives": [
+      "use *me, te, nous, vous* as direct and indirect objects",
+      "understand and ask questions like *Tu m'appelles ? Je vous écoute.*",
+      "use *moi, toi* after an affirmative command: *Appelle-moi.*"
+    ],
+    "big_picture": "For \"me\", \"you\" and \"us\", there's no direct/indirect choice: the same pronoun covers both. That makes these the easiest object pronouns, and among the most useful: *Vous pouvez m'aider ? Je vous remercie.*",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Pronoun",
+          "Direct example",
+          "Indirect example"
+        ],
+        "rows": [
+          [
+            "me (m')",
+            "Il me voit.",
+            "Il me parle."
+          ],
+          [
+            "te (t')",
+            "Je t'aime.",
+            "Je te téléphone."
+          ],
+          [
+            "nous",
+            "Elle nous invite.",
+            "Elle nous écrit."
+          ],
+          [
+            "vous",
+            "Je vous écoute.",
+            "Je vous réponds demain."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Affirmative commands:** *me* and *te* become **moi** and **toi** after the verb: *Appelle-moi ! Aidez-moi ! Lève-toi !* (In negative commands they stay before: *Ne m'appelle pas.*)"
+      }
+    ],
+    "worked_example": {
+      "task": "Write a message: **Can you help me? Call me tonight. I'll explain the problem to you.**",
+      "steps": [
+        "*help me* → *aider* + *me*, before the infinitive → **Tu peux m'aider ?**",
+        "*Call me* → affirmative command → **Appelle-moi ce soir.**",
+        "*I'll explain to you* → *te*, before the infinitive → **Je vais t'expliquer le problème.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Appelle-me.* After an affirmative command, use **moi**: *Appelle-moi.*",
+      "points": [
+        "*Il parle à moi.* Use the pronoun before the verb: **Il me parle.**",
+        "*Je te aime.* Elide: **Je t'aime.**"
+      ]
+    },
+    "tef_link": "In speaking Section A, polite formulas with *vous* are essential: *Pourriez-vous me dire… ? Je vous remercie.* In Section B: *Je vous assure que…*",
+    "canadian_note": "Canadian service phrases: *Je peux vous aider ?* (May I help you?), *On vous rappelle* (We'll call you back), *Laissez-moi votre numéro.*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Bonjour, vous pouvez m'aider ? Je cherche le bureau 204. **Réceptionniste :** Bien sûr, je vous accompagne. Laissez-moi votre nom, je vais vous annoncer."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *She calls us every day.*",
+          "answer": "Elle nous appelle tous les jours."
+        },
+        {
+          "prompt": "Translate: *I'll write to you (vous) tomorrow.*",
+          "answer": "Je vous écrirai demain. / Je vais vous écrire demain."
+        },
+        {
+          "prompt": "Make an affirmative command (tu): *Tu m'attends.*",
+          "answer": "Attends-moi !"
+        },
+        {
+          "prompt": "Translate: *Don't call me (tu).*",
+          "answer": "Ne m'appelle pas."
+        },
+        {
+          "prompt": "Correct: *Il donne à moi le livre.*",
+          "answer": "Il me donne le livre."
+        }
+      ]
+    }
+  },
+  "A2-06-3": {
+    "objectives": [
+      "place object pronouns with an infinitive: *Je vais le faire*",
+      "place them in negatives: *Je ne le vois pas*",
+      "place them in the passé composé and make the participle agree: *Je l'ai vue*",
+      "place them after affirmative commands: *Prends-le*"
+    ],
+    "big_picture": "The pronoun always goes right before the verb it belongs to. Once you see which verb that is, every sentence falls into place. The only exception is the affirmative command.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Structure",
+          "Position",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Present",
+            "before the verb",
+            "Je le prends."
+          ],
+          [
+            "Verb + infinitive",
+            "before the infinitive",
+            "Je vais le prendre. Je peux lui parler."
+          ],
+          [
+            "Negative",
+            "ne + pronoun + verb + pas",
+            "Je ne le prends pas."
+          ],
+          [
+            "Passé composé",
+            "before the auxiliary",
+            "Je l'ai pris. Je lui ai parlé."
+          ],
+          [
+            "Negative passé composé",
+            "ne + pronoun + auxiliary + pas",
+            "Je ne l'ai pas pris."
+          ],
+          [
+            "Affirmative command",
+            "after, with a hyphen",
+            "Prends-le ! Parle-lui !"
+          ],
+          [
+            "Negative command",
+            "before",
+            "Ne le prends pas !"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Agreement:** in the passé composé, the participle agrees with a *direct* pronoun before *avoir*: *La lettre ? Je l'ai écrit**e**. Les clés ? Je les ai trouvé**es**.* No agreement with *lui / leur*."
+      }
+    ],
+    "worked_example": {
+      "task": "Answer with pronouns: **Tu as envoyé la lettre à la propriétaire ? (yes) Tu vas appeler tes parents ? (no) Je prends ton parapluie ? (yes, command)**",
+      "steps": [
+        "*la lettre* → *l'*, before *ai*; feminine direct pronoun before *avoir* → agree: **Oui, je l'ai envoyée.**",
+        "*tes parents* → *les*, before the infinitive, negative on *aller* → **Non, je ne vais pas les appeler.**",
+        "Command → after, hyphen → **Oui, prends-le !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je le vais faire.* With an infinitive, the pronoun goes before the infinitive: **Je vais le faire.**",
+      "points": [
+        "*Je n'ai pas le vu.* Before the auxiliary: **Je ne l'ai pas vu.**",
+        "*Les photos ? Je les ai pris.* Agree with the preceding direct pronoun: **prises**."
+      ]
+    },
+    "tef_link": "Pronoun position is a classic accuracy marker in B1 writing and appears in reading grammar items. In listening, quick pronoun answers (*Je l'ai déjà fait*) are everywhere.",
+    "canadian_note": "In Québec speech, commands with two pronouns are often simplified, as in *Donne-moi-le*. Standard French is *Donne-le-moi*; double pronouns are a B1 topic.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu as envoyé la lettre à la propriétaire ? **B :** Oui, je l'ai envoyée lundi. Mais elle ne m'a pas répondu. **A :** Appelle-la ! Tu peux lui parler demain matin. **B :** Bonne idée, je vais l'appeler."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Replace the underlined noun.",
+      "items": [
+        {
+          "prompt": "Je vais acheter **les billets**.",
+          "answer": "Je vais les acheter."
+        },
+        {
+          "prompt": "Je n'ai pas vu **ta sœur**.",
+          "answer": "Je ne l'ai pas vue."
+        },
+        {
+          "prompt": "Command: *Mange **ta soupe** !*",
+          "answer": "Mange-la !"
+        },
+        {
+          "prompt": "Je peux parler **à ton frère** ?",
+          "answer": "Je peux lui parler ?"
+        },
+        {
+          "prompt": "Correct: *La maison ? Je l'ai vendu.*",
+          "answer": "Je l'ai vendue."
+        }
+      ]
+    }
+  }
+}

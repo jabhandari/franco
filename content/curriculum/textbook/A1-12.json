@@ -1,0 +1,1184 @@
+{
+  "A1-12-1": {
+    "objectives": [
+      "count from 0 to 100",
+      "handle the tricky numbers 70 to 99",
+      "say and understand prices in dollars and cents",
+      "write prices the Canadian French way: *12,99 $*"
+    ],
+    "big_picture": "Numbers are everywhere: prices, phone numbers, addresses, appointment times. French numbers are regular up to 69, then switch to a counting system based on 20. Learn that switch well and you'll never miss a phone number in a listening test.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**0 to 16: learn by heart.** zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**17 to 69: tens + units.** dix-sept, dix-huit, dix-neuf, vingt, vingt **et** un, vingt-deux… trente, quarante, cinquante, soixante. Use *et* only for 21, 31, 41, 51, 61."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**70 to 99: built on 60 and 80.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Number",
+          "French",
+          "Logic"
+        ],
+        "rows": [
+          [
+            "70",
+            "soixante-dix",
+            "60 + 10"
+          ],
+          [
+            "71",
+            "soixante et onze",
+            "60 + 11"
+          ],
+          [
+            "75",
+            "soixante-quinze",
+            "60 + 15"
+          ],
+          [
+            "80",
+            "quatre-vingts",
+            "4 × 20"
+          ],
+          [
+            "81",
+            "quatre-vingt-un",
+            "4 × 20 + 1 (no *et*, no -s)"
+          ],
+          [
+            "90",
+            "quatre-vingt-dix",
+            "4 × 20 + 10"
+          ],
+          [
+            "99",
+            "quatre-vingt-dix-neuf",
+            "4 × 20 + 19"
+          ],
+          [
+            "100",
+            "cent",
+            ""
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Prices.** *12,99 $* = *douze dollars quatre-vingt-dix-neuf*. The comma is the decimal mark and the $ goes after the number. Cents: *cents* or, casually in Québec, *sous*."
+      }
+    ],
+    "worked_example": {
+      "task": "Say this phone number the French way, in pairs: **514 798 7281**.",
+      "steps": [
+        "Area code, digit by digit or as one number: *cinq cent quatorze* or *cinq, un, quatre*.",
+        "Next, *sept cent quatre-vingt-dix-huit*, or digit by digit *sept, neuf, huit*.",
+        "Last four in pairs: *72* = **soixante-douze** (60 + 12), *81* = **quatre-vingt-un**."
+      ],
+      "result": "**cinq cent quatorze, sept cent quatre-vingt-dix-huit, soixante-douze, quatre-vingt-un.**"
+    },
+    "pitfalls": {
+      "headline": "Hearing *quatre-vingt-dix* as \"4, 20, 10\". It's one number: **90**. Train on 70–99 until it's automatic.",
+      "points": [
+        "*Vingt-et-un* vs *quatre-vingt-un*: *et* in 21–61 and 71, never in 81 or 91.",
+        "*Quatre-vingts* takes -s only when nothing follows: *quatre-vingts*, but *quatre-vingt-cinq*."
+      ]
+    },
+    "tef_link": "Numbers are among the most common listening targets: prices, times, room numbers, phone numbers. A single misheard *soixante-dix* can cost a question.",
+    "canadian_note": "Canada and France both say *soixante-dix* and *quatre-vingt-dix*. *Septante* and *nonante* are Belgian and Swiss, not Canadian. Sales tax is added at the till: *la TPS* (federal) and *la TVQ* in Québec, or *la TVH* in Ontario and the Atlantic provinces.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Le pain est à 3,49 $. Le fromage coûte 8,75 $. Au total, ça fait 12,24 $, plus les taxes. Mon numéro, c'est le 418 555-0197."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Write in words.",
+      "items": [
+        {
+          "prompt": "17",
+          "answer": "dix-sept"
+        },
+        {
+          "prompt": "71",
+          "answer": "soixante et onze"
+        },
+        {
+          "prompt": "80",
+          "answer": "quatre-vingts"
+        },
+        {
+          "prompt": "96",
+          "answer": "quatre-vingt-seize"
+        },
+        {
+          "prompt": "23,50 $",
+          "answer": "vingt-trois dollars cinquante"
+        }
+      ]
+    }
+  },
+  "A1-12-2": {
+    "objectives": [
+      "name the days and months, in lower case",
+      "give a date: *le 3 mars*, *le premier juillet*",
+      "say a year: *deux mille vingt-six*",
+      "ask *Quelle est la date ?*"
+    ],
+    "big_picture": "Appointments, deadlines, birthdays and forms all need dates. French dates follow one fixed pattern, and day and month names are written in lower case.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Days:** lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Months:** janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Date pattern:** *le* + number + month (+ year): *le 15 août 2026*. The first of the month is *le premier* (1er): *le 1er juillet*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Years:** *2026* = *deux mille vingt-six*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Asking:** *Quelle est la date aujourd'hui ? — C'est le 10 décembre.* or *On est le 10 décembre.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With days:** *lundi* = this Monday; *le lundi* = every Monday (lesson 5.1)."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **My appointment is on Tuesday, March 1st, 2027.**",
+      "steps": [
+        "*My appointment* = **Mon rendez-vous**.",
+        "*is on* = **est le**: the date starts with *le*.",
+        "*Tuesday* = **mardi**, lower case, placed before the number.",
+        "*March 1st* = **1er mars**; *2027* = **2027** (*deux mille vingt-sept*)."
+      ],
+      "result": "**Mon rendez-vous est le mardi 1er mars 2027.**"
+    },
+    "pitfalls": {
+      "headline": "*Mars 3* in English order. French is **le 3 mars**.",
+      "points": [
+        "Capital letters: *Lundi, Mars*. Write **lundi, mars** (except at the start of a sentence).",
+        "*le un juillet*. The first is **le premier** (1er)."
+      ]
+    },
+    "tef_link": "Dates appear in schedules, announcements and forms in reading and listening. In speaking Section A, you'll often ask *À partir de quelle date… ?* (From what date…?).",
+    "canadian_note": "Canadian forms often use the format AAAA-MM-JJ (year-month-day): *2026-12-10*. Key dates: *la fête du Canada* (1er juillet), *la Fête nationale du Québec* or *la Saint-Jean-Baptiste* (24 juin), *l'Action de grâce* (Thanksgiving, October), and in Québec, *le 1er juillet* is also moving day.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Réceptionniste",
+          "text": "Votre rendez-vous est le mardi 1er mars, à 10 h. **Patient :** Le premier mars ? Parfait. Et le suivant ? **Réceptionniste :** Le jeudi 17 mars."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Write in French: *Wednesday, June 24*.",
+          "answer": "le mercredi 24 juin"
+        },
+        {
+          "prompt": "Say *2031* in French.",
+          "answer": "deux mille trente et un"
+        },
+        {
+          "prompt": "Correct: *Le Samedi 5 Avril*.",
+          "answer": "le samedi 5 avril"
+        },
+        {
+          "prompt": "Ask today's date.",
+          "answer": "Quelle est la date aujourd'hui ?"
+        },
+        {
+          "prompt": "Write *2026-07-01* as a French sentence.",
+          "answer": "C'est le 1er juillet 2026."
+        }
+      ]
+    }
+  },
+  "A1-12-3": {
+    "objectives": [
+      "tell the time with *Il est… heure(s)*",
+      "use *et quart, et demie, moins le quart*",
+      "use the 24-hour clock for schedules",
+      "ask *À quelle heure… ?*"
+    ],
+    "big_picture": "Two systems coexist: the 12-hour clock in conversation and the 24-hour clock for schedules, transit and appointments. You need both, and in Canada you'll see the 24-hour clock written with an *h*: *14 h 30*.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Il est + number + heure(s).** *Il est une heure. Il est trois heures.*"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Time",
+          "Conversational",
+          "24-hour"
+        ],
+        "rows": [
+          [
+            "8:00",
+            "huit heures",
+            "8 h"
+          ],
+          [
+            "8:15",
+            "huit heures et quart",
+            "8 h 15"
+          ],
+          [
+            "8:30",
+            "huit heures et demie",
+            "8 h 30"
+          ],
+          [
+            "8:45",
+            "neuf heures moins le quart",
+            "8 h 45"
+          ],
+          [
+            "8:50",
+            "neuf heures moins dix",
+            "8 h 50"
+          ],
+          [
+            "12:00",
+            "midi / minuit",
+            "12 h / 0 h"
+          ],
+          [
+            "14:30",
+            "deux heures et demie de l'après-midi",
+            "14 h 30"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Parts of the day:** *du matin, de l'après-midi, du soir.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Questions:** *Quelle heure est-il ? À quelle heure commence le film ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "You read: **Bus 51 – départs : 7 h 45, 12 h 15, 18 h 30.** Say them conversationally.",
+      "steps": [
+        "*7 h 45* = 45 minutes past 7 = a quarter to 8 → **huit heures moins le quart du matin**.",
+        "*12 h 15* → **midi et quart**.",
+        "*18 h 30* = 6:30 p.m. → **six heures et demie du soir**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Il est huit.* Always add **heures**: *Il est huit heures.* (Except *midi* and *minuit*.)",
+      "points": [
+        "*et demi* vs *et demie*: after *heure(s)* (feminine), write **et demie**; after *midi/minuit*, *et demi* is also used.",
+        "*C'est trois heures.* Time takes **Il est**."
+      ]
+    },
+    "tef_link": "Schedules and opening hours are a staple of listening and reading. Expect the 24-hour clock in announcements: *Le train de 17 h 40 est en retard.*",
+    "canadian_note": "In Canadian French, the 24-hour time is written with *h* and spaces: *9 h*, *14 h 30*. In conversation, Québécois often use the 12-hour clock: *à deux heures et demie*. Note that in Québec, *le dîner* is lunch (around midi) and *le souper* is supper.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Mesdames et messieurs, le train de 17 h 40 à destination de Québec part avec dix minutes de retard. Départ prévu : 17 h 50."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Say *3:15* conversationally.",
+          "answer": "trois heures et quart"
+        },
+        {
+          "prompt": "Say *10:45* conversationally.",
+          "answer": "onze heures moins le quart"
+        },
+        {
+          "prompt": "Write *quatre heures et demie de l'après-midi* in the 24-hour format.",
+          "answer": "16 h 30"
+        },
+        {
+          "prompt": "Ask what time the store closes. (fermer)",
+          "answer": "À quelle heure est-ce que le magasin ferme ?"
+        },
+        {
+          "prompt": "Correct: *C'est midi et demie.*",
+          "answer": "Il est midi et demi (or midi et demie)."
+        }
+      ]
+    }
+  },
+  "A1-12-4": {
+    "objectives": [
+      "name immediate and extended family members",
+      "use *mon, ma, mes* with family words",
+      "describe your family in four sentences",
+      "know the Canadian term *conjoint de fait*"
+    ],
+    "big_picture": "Family is one of the first topics in any conversation, and in Canada it matters for forms and immigration too. The words are concrete and easy to practise with your own family.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Masculine",
+          "Feminine",
+          "English"
+        ],
+        "rows": [
+          [
+            "le père",
+            "la mère",
+            "father, mother"
+          ],
+          [
+            "le mari",
+            "la femme",
+            "husband, wife"
+          ],
+          [
+            "le conjoint",
+            "la conjointe",
+            "partner, spouse"
+          ],
+          [
+            "le fils",
+            "la fille",
+            "son, daughter"
+          ],
+          [
+            "le frère",
+            "la sœur",
+            "brother, sister"
+          ],
+          [
+            "le grand-père",
+            "la grand-mère",
+            "grandfather, grandmother"
+          ],
+          [
+            "l'oncle",
+            "la tante",
+            "uncle, aunt"
+          ],
+          [
+            "le cousin",
+            "la cousine",
+            "cousin"
+          ],
+          [
+            "le neveu",
+            "la nièce",
+            "nephew, niece"
+          ],
+          [
+            "le beau-père",
+            "la belle-mère",
+            "father-/mother-in-law; stepfather/stepmother"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Plurals:** *les parents* (parents, also relatives), *les enfants*, *les grands-parents*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**My:** *mon* (masc.), *ma* (fem.), *mes* (plural): *mon frère, ma sœur, mes parents*. Before a vowel, use *mon* even for feminine words: *mon amie, mon oncle*. (Topic 14 covers possession fully.)"
+      }
+    ],
+    "worked_example": {
+      "task": "Describe: **I'm married. My husband is called Raj. We have a son and two daughters. My parents live in India.**",
+      "steps": [
+        "*I'm married* → **Je suis mariée** (a woman speaking).",
+        "*My husband* → *mari* is masculine → **Mon mari s'appelle Raj.**",
+        "*a son and two daughters* → **un fils et deux filles**: *Nous avons un fils et deux filles.*",
+        "*My parents* → plural → **Mes parents habitent en Inde.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Ma ami* or *ma oncle*. Before a vowel, use **mon**: *mon amie*. And *oncle* is masculine anyway: **mon oncle**.",
+      "points": [
+        "*fils* (son): the *l* is silent and the *s* is pronounced: \"feess\".",
+        "*Les parents* can mean all your relatives, not only mother and father."
+      ]
+    },
+    "tef_link": "Family vocabulary is everywhere in A1–A2 listening and reading: messages, invitations, short stories. Talking about your family is a natural opening in speaking.",
+    "canadian_note": "*Conjoint de fait* (common-law partner) is an official status in Canada, used on immigration and tax forms. In Québec, *ma blonde* (my girlfriend) and *mon chum* (my boyfriend) are very common informally.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je m'appelle Priya. Je suis mariée. Mon mari s'appelle Raj. Nous avons un fils, Arjun, et deux filles, Maya et Diya. Mes parents habitent en Inde, mais mon frère habite à Toronto."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Feminine of *le neveu*.",
+          "answer": "la nièce"
+        },
+        {
+          "prompt": "*mon*, *ma* or *mes*: __ grands-parents",
+          "answer": "mes"
+        },
+        {
+          "prompt": "*mon*, *ma* or *mes*: __ épouse",
+          "answer": "mon (vowel)"
+        },
+        {
+          "prompt": "What is a *conjoint de fait*?",
+          "answer": "A common-law partner."
+        },
+        {
+          "prompt": "Describe your family in two sentences.",
+          "answer": "Example: J'ai deux frères. Mes parents habitent au Brésil."
+        }
+      ]
+    }
+  },
+  "A1-12-5": {
+    "objectives": [
+      "name 15 common jobs and workplaces",
+      "describe your job: where, when, full or part time",
+      "use key words: *emploi, poste, horaire, salaire, collègue*"
+    ],
+    "big_picture": "Work is one of the main reasons people learn French in Canada. Job ads, interviews and workplace conversation all rely on a core set of words, many of which you'll also see in TEF reading texts.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Jobs:** infirmier/infirmière, médecin, ingénieur/ingénieure, enseignant/enseignante, comptable, vendeur/vendeuse, caissier/caissière, cuisinier/cuisinière, chauffeur/chauffeuse, préposé/préposée aux bénéficiaires (care aide), électricien/électricienne, programmeur/programmeuse, étudiant/étudiante."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Workplaces:** un bureau, un hôpital, une école, un magasin, un restaurant, une usine (factory), un chantier (construction site), à la maison (en télétravail)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Key words.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "un emploi, un travail",
+            "a job"
+          ],
+          [
+            "un poste",
+            "a position"
+          ],
+          [
+            "à temps plein / à temps partiel",
+            "full time / part time"
+          ],
+          [
+            "un horaire",
+            "a schedule"
+          ],
+          [
+            "le salaire",
+            "salary, pay"
+          ],
+          [
+            "un collègue, une collègue",
+            "a colleague"
+          ],
+          [
+            "le patron, la patronne / le ou la gestionnaire",
+            "the boss / the manager"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Describe your job: **I'm a cashier at a grocery store. I work part time, in the evening. My colleagues are nice.**",
+      "steps": [
+        "Job with no article: **Je suis caissière** (woman) or **caissier** (man).",
+        "*at a grocery store* → **dans une épicerie**.",
+        "*I work part time, in the evening* → **Je travaille à temps partiel, le soir.**",
+        "*My colleagues are nice* → **Mes collègues sont sympathiques.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je travaille comme un caissier.* After *comme*, no article: **Je travaille comme caissier.**",
+      "points": [
+        "*J'ai un job* is informal. In writing, use **un emploi** or **un travail**.",
+        "*Temps partiel* without *à*: say **à temps partiel**."
+      ]
+    },
+    "tef_link": "Job ads are common in reading and in speaking Section A (asking about a position). Writing Section B prompts often touch on work: remote work, work-life balance, job markets.",
+    "canadian_note": "Canadian workplace words: *le NAS* (numéro d'assurance sociale, SIN), *le temps supplémentaire* (overtime), *une paie* (a paycheque; Québec), *les vacances annuelles*. *Préposé(e) aux bénéficiaires* is a high-demand job in Québec health care.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je m'appelle Lucas. Je suis caissier dans une épicerie à Longueuil. Je travaille à temps partiel, le soir et la fin de semaine. Le salaire n'est pas élevé, mais mes collègues sont très sympathiques."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Feminine of *enseignant*.",
+          "answer": "enseignante"
+        },
+        {
+          "prompt": "Translate: *full time*.",
+          "answer": "à temps plein"
+        },
+        {
+          "prompt": "Translate: *I work in a factory.*",
+          "answer": "Je travaille dans une usine."
+        },
+        {
+          "prompt": "Correct: *Je travaille comme un cuisinier.*",
+          "answer": "Je travaille comme cuisinier."
+        },
+        {
+          "prompt": "What is *le NAS*?",
+          "answer": "The Social Insurance Number (SIN)."
+        }
+      ]
+    }
+  },
+  "A1-12-6": {
+    "objectives": [
+      "name 30 common foods and drinks",
+      "name the meals, including the Canadian names",
+      "talk about what you eat with the right article"
+    ],
+    "big_picture": "Food vocabulary is used daily: groceries, restaurants, recipes, invitations. One Canadian twist matters a lot: in Québec, the names of the meals are different from France, so *dîner* at noon is not a mistake.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Meals.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Meal",
+          "Québec / Canada",
+          "France"
+        ],
+        "rows": [
+          [
+            "Breakfast",
+            "le déjeuner",
+            "le petit-déjeuner"
+          ],
+          [
+            "Lunch",
+            "le dîner",
+            "le déjeuner"
+          ],
+          [
+            "Supper",
+            "le souper",
+            "le dîner"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Foods.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Category",
+          "Words"
+        ],
+        "rows": [
+          [
+            "Bread and grains",
+            "le pain, le riz, les pâtes, les céréales"
+          ],
+          [
+            "Protein",
+            "la viande, le poulet, le bœuf, le poisson, les œufs, le tofu, les lentilles"
+          ],
+          [
+            "Dairy",
+            "le lait, le fromage, le yogourt, le beurre"
+          ],
+          [
+            "Fruit",
+            "la pomme, la banane, l'orange, les fraises, les bleuets (Canada: blueberries)"
+          ],
+          [
+            "Vegetables",
+            "la carotte, la pomme de terre / la patate, la tomate, la laitue, l'oignon"
+          ],
+          [
+            "Drinks",
+            "l'eau, le café, le thé, le jus, la bière, le vin"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Taste words:** *bon, délicieux, sucré, salé, épicé (spicy), végétarien, végétalien (vegan).*"
+      }
+    ],
+    "worked_example": {
+      "task": "Describe your day of eating: **For breakfast, I eat cereal with milk. For lunch, I have a chicken sandwich. For supper, we eat rice and fish.**",
+      "steps": [
+        "Canadian meal names: *déjeuner* (morning), *dîner* (noon), *souper* (evening).",
+        "*cereal with milk*: amounts → **des céréales avec du lait**: *Au déjeuner, je mange des céréales avec du lait.*",
+        "*a chicken sandwich*: one, countable → **un sandwich au poulet**: *Au dîner, je prends un sandwich au poulet.*",
+        "*rice and fish*: amounts → **du riz et du poisson**: *Au souper, nous mangeons du riz et du poisson.*"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Assuming *dîner* is always the evening meal. In Québec, **le dîner** is lunch. Check the context or ask *à quelle heure ?*",
+      "points": [
+        "*un sandwich de poulet*. Flavour or filling takes **à** + article: *un sandwich au poulet, une tarte aux pommes*.",
+        "Forgetting the partitive: *Je mange riz.* Write **Je mange du riz.**"
+      ]
+    },
+    "tef_link": "Recipes, menus and restaurant conversations are common in A1–A2 reading and listening. Questions often hinge on what someone ordered or what's in a dish.",
+    "canadian_note": "Canadian food words: *les bleuets* (blueberries), *la patate* (potato, very common), *le blé d'Inde* (corn), *la poutine*, *la tourtière* (meat pie), *le sirop d'érable*, *la cabane à sucre* (sugar shack in spring).",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Au déjeuner, je mange des céréales avec des bleuets. Au dîner, je prends un sandwich au poulet au travail. Le soir, au souper, nous mangeons du riz, du poisson et des légumes."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "In Québec, what is *le dîner*?",
+          "answer": "Lunch"
+        },
+        {
+          "prompt": "Translate: *an apple pie*.",
+          "answer": "une tarte aux pommes"
+        },
+        {
+          "prompt": "Translate: *I eat eggs for breakfast.* (Canadian meal name)",
+          "answer": "Au déjeuner, je mange des œufs."
+        },
+        {
+          "prompt": "What are *les bleuets*?",
+          "answer": "Blueberries"
+        },
+        {
+          "prompt": "Correct: *Je bois café le matin.*",
+          "answer": "Je bois du café le matin."
+        }
+      ]
+    }
+  },
+  "A1-12-7": {
+    "objectives": [
+      "name 15 clothes and accessories, including winter wear",
+      "ask for a size, a colour and a price",
+      "ask to try something on and to pay"
+    ],
+    "big_picture": "Shopping is one of the first real-world tasks you'll do in French. A small set of phrases (size, colour, price, fitting room, payment) covers almost every store visit.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Clothes.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "un pantalon (trousers)",
+            "une chemise (shirt)"
+          ],
+          [
+            "un chandail (Canada: sweater)",
+            "une jupe (skirt)"
+          ],
+          [
+            "un manteau (coat)",
+            "une robe (dress)"
+          ],
+          [
+            "un foulard (scarf)",
+            "une veste (jacket)"
+          ],
+          [
+            "un t-shirt",
+            "une tuque (winter hat)"
+          ],
+          [
+            "des souliers / des chaussures (shoes)",
+            "des bottes (boots)"
+          ],
+          [
+            "des gants (gloves)",
+            "des mitaines (mittens)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**At the store.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je cherche un manteau d'hiver.* (I'm looking for a winter coat.)",
+          "*Vous l'avez en noir ? En taille M ?* (Do you have it in black? In size M?)",
+          "*Je peux l'essayer ? Où sont les cabines d'essayage ?* (Can I try it on? Where are the fitting rooms?)",
+          "*Il coûte combien ?* (How much is it?)",
+          "*C'est trop grand / trop petit.*",
+          "*Je le prends.* (I'll take it.)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sales:** *les soldes* (sales), *un rabais* (Canada: discount), *-30 %*."
+      }
+    ],
+    "worked_example": {
+      "task": "You want winter boots in size 9, in brown. Build three requests.",
+      "steps": [
+        "Say what you're looking for: **Je cherche des bottes d'hiver.**",
+        "Size and colour: *bottes* is feminine plural → pronoun *les*, adjective *brunes*: **Vous les avez en pointure 9, en brun ?** (*pointure* = shoe size; colour after *en* stays masculine).",
+        "Try them on: **Je peux les essayer ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Un pantalons* or *des pantalons* for one pair of trousers. French uses the singular: **un pantalon**.",
+      "points": [
+        "*Taille* for shoes. Shoes use **la pointure**.",
+        "*Je le prends* refers to a masculine item; for a feminine one, *Je la prends*; plural, *Je les prends*."
+      ]
+    },
+    "tef_link": "Store dialogues are classic A1–A2 listening items. Ads with prices and discounts appear in reading.",
+    "canadian_note": "Québec words: *magasiner* (to shop), *un chandail* (sweater), *des souliers* (shoes), *des bas* (socks), *un rabais* (discount), *le Boxing Day* or *l'après-Noël* (Dec. 26 sales). Prices don't include tax.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Vendeuse",
+          "text": "Bonjour ! Je peux vous aider ?"
+        },
+        {
+          "speaker": "Client",
+          "text": "Oui, je cherche des bottes d'hiver, en pointure 9."
+        },
+        {
+          "speaker": "Vendeuse",
+          "text": "En noir ou en brun ?"
+        },
+        {
+          "speaker": "Client",
+          "text": "En brun. Je peux les essayer ?"
+        },
+        {
+          "speaker": "Vendeuse",
+          "text": "Bien sûr. Elles sont à -30 % cette semaine."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I'm looking for a scarf.*",
+          "answer": "Je cherche un foulard."
+        },
+        {
+          "prompt": "Ask if they have it in size L.",
+          "answer": "Vous l'avez en taille L ?"
+        },
+        {
+          "prompt": "What is *une tuque*?",
+          "answer": "A knitted winter hat."
+        },
+        {
+          "prompt": "Correct: *J'achète des pantalons noirs* (for one pair).",
+          "answer": "J'achète un pantalon noir."
+        },
+        {
+          "prompt": "Say you'll take it (a dress).",
+          "answer": "Je la prends."
+        }
+      ]
+    }
+  },
+  "A1-12-8": {
+    "objectives": [
+      "name 20 places in a town or city",
+      "say where you're going with *au, à la, à l'*",
+      "say what's in your neighbourhood with *il y a*"
+    ],
+    "big_picture": "Places vocabulary is the foundation for directions, plans and describing where you live. Combined with *aller à* and *il y a*, it gives you dozens of useful sentences.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "le centre-ville (downtown)",
+            "la banque"
+          ],
+          [
+            "le bureau de poste",
+            "la pharmacie"
+          ],
+          [
+            "l'hôpital",
+            "la clinique"
+          ],
+          [
+            "le parc",
+            "la bibliothèque"
+          ],
+          [
+            "le centre commercial (mall)",
+            "l'école"
+          ],
+          [
+            "le supermarché, l'épicerie (f.)",
+            "la gare (train station)"
+          ],
+          [
+            "le dépanneur (Québec: corner store)",
+            "la station de métro"
+          ],
+          [
+            "l'arrêt d'autobus",
+            "la mairie / l'hôtel de ville (city hall)"
+          ],
+          [
+            "le cinéma",
+            "la piscine"
+          ],
+          [
+            "le restaurant",
+            "l'église, la mosquée, le temple"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Going there:** *Je vais au parc, à la banque, à l'hôpital, aux toilettes.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**What's around:** *Dans mon quartier, il y a une épicerie et deux parcs. Il n'y a pas de cinéma.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Plan your Saturday: **First the bank, then the post office, and the library in the afternoon.**",
+      "steps": [
+        "*banque* is feminine → **à la banque**.",
+        "*bureau de poste* is masculine → **au bureau de poste**.",
+        "*bibliothèque* is feminine → **à la bibliothèque**.",
+        "Sequence words: *d'abord* (first), *ensuite* (then), *l'après-midi*."
+      ],
+      "result": "**Samedi, je vais d'abord à la banque, ensuite au bureau de poste, et l'après-midi, à la bibliothèque.**"
+    },
+    "pitfalls": {
+      "headline": "*Je vais à le parc.* Contract: **au parc**.",
+      "points": [
+        "*la poste* vs *le poste* (lesson 4.4): the post office is **la poste** or **le bureau de poste**.",
+        "*library* is *la bibliothèque*; *la librairie* is a bookstore."
+      ]
+    },
+    "tef_link": "City places appear in directions, announcements and descriptions across listening and reading. *Librairie / bibliothèque* is a classic false-friend trap.",
+    "canadian_note": "In Canada, mail goes through *Postes Canada*, often at a counter inside a pharmacy. *Le dépanneur* (\"dép\") is the Québec corner store. *Le CLSC* is a local community health clinic in Québec.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Dans mon quartier, à Gatineau, il y a une épicerie, une pharmacie avec un comptoir postal et un grand parc. Il y a aussi une bibliothèque, mais il n'y a pas de cinéma. Pour le cinéma, je vais au centre-ville."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*au*, *à la* or *à l'*: Je vais __ école.",
+          "answer": "à l'"
+        },
+        {
+          "prompt": "*au*, *à la* or *à l'*: Il est __ supermarché.",
+          "answer": "au"
+        },
+        {
+          "prompt": "What's the difference between *une librairie* and *une bibliothèque*?",
+          "answer": "A bookstore (you buy) / a library (you borrow)."
+        },
+        {
+          "prompt": "Translate: *There's a bus stop near my house.*",
+          "answer": "Il y a un arrêt d'autobus près de ma maison."
+        },
+        {
+          "prompt": "What is *un dépanneur*?",
+          "answer": "A corner store (Québec)."
+        }
+      ]
+    }
+  },
+  "A1-12-9": {
+    "objectives": [
+      "describe the weather with *il fait*, *il pleut*, *il neige*, *il y a*",
+      "give temperatures in degrees Celsius, including below zero",
+      "name the seasons with *au printemps*, *en été*, *en automne*, *en hiver*",
+      "understand Canadian winter words"
+    ],
+    "big_picture": "In Canada, the weather is everyone's favourite small talk, and it really matters: storms close schools, ice changes your commute. Four structures and a dozen words cover almost every forecast you'll hear.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Structure",
+          "Examples"
+        ],
+        "rows": [
+          [
+            "Il fait + adjective",
+            "Il fait beau, chaud, froid, doux, mauvais, humide."
+          ],
+          [
+            "Il fait + temperature",
+            "Il fait 25 degrés. Il fait moins 20."
+          ],
+          [
+            "Weather verbs",
+            "Il pleut. Il neige. Il vente (Canada)."
+          ],
+          [
+            "Il y a + noun",
+            "Il y a du soleil, du vent, des nuages, du brouillard, de l'orage."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Seasons:** *au* printemps, *en* été, *en* automne, *en* hiver. (*Au* only for *printemps*, the one starting with a consonant.)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Forecast words:** *la météo* (forecast), *la température*, *les précipitations*, *un avertissement* (warning)."
+      }
+    ],
+    "worked_example": {
+      "task": "Write a forecast: **Tomorrow, it'll be cold: minus 18. It's going to snow, and there will be a lot of wind.**",
+      "steps": [
+        "*Tomorrow*: **Demain**. For simple forecasts, the present or *il va* + infinitive both work.",
+        "*it'll be cold* → **il fait froid** / *il va faire froid*.",
+        "*minus 18* → **moins 18** (degrés).",
+        "*It's going to snow* → **il va neiger**.",
+        "*a lot of wind* → *beaucoup de vent* → **il va y avoir beaucoup de vent** (or simply *beaucoup de vent* in a forecast)."
+      ],
+      "result": "**Demain, il va faire froid : moins 18. Il va neiger et il va y avoir beaucoup de vent.**"
+    },
+    "pitfalls": {
+      "headline": "*C'est froid* for the weather. Use **Il fait froid.** (*C'est froid* = this object is cold.)",
+      "points": [
+        "*Il est pleut.* The verb alone: **Il pleut.**",
+        "*En printemps.* It's **au printemps**."
+      ]
+    },
+    "tef_link": "Weather reports are classic listening items, and climate and seasons come up in reading and writing prompts. Temperatures are a common numeric target.",
+    "canadian_note": "Canadian weather words: *la poudrerie* (blowing snow), *le verglas* (freezing rain, black ice), *la gadoue* or *la slush* (slush), *une tempête de neige*, *le facteur éolien* (windchill), *la canicule* or *chaleur accablante* (heat wave). Canada uses Celsius.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Voici la météo pour Montréal. Aujourd'hui, il fait moins 12 et il y a du soleil. Demain, attention : il va neiger et il va y avoir de la poudrerie. Avec le facteur éolien, on va sentir moins 25."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *It's raining.*",
+          "answer": "Il pleut."
+        },
+        {
+          "prompt": "Translate: *It's minus five.*",
+          "answer": "Il fait moins cinq."
+        },
+        {
+          "prompt": "Translate: *In winter, it's very cold.*",
+          "answer": "En hiver, il fait très froid."
+        },
+        {
+          "prompt": "What is *le verglas*?",
+          "answer": "Freezing rain / black ice."
+        },
+        {
+          "prompt": "Correct: *En printemps, c'est doux.*",
+          "answer": "Au printemps, il fait doux."
+        }
+      ]
+    }
+  },
+  "A1-12-10": {
+    "objectives": [
+      "name the rooms and key parts of a home",
+      "read a rental ad: rent, what's included, size",
+      "understand Québec apartment sizes such as *4 ½*",
+      "ask basic questions about a rental"
+    ],
+    "big_picture": "Finding housing is one of the first things newcomers do in Canada, and rental ads have their own vocabulary. Housing also appears in TEF reading and speaking, where ads for apartments are a typical Section A document.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Rooms:** *la cuisine, le salon (living room), la chambre (bedroom), la salle de bain, la salle à manger, le sous-sol (basement), le balcon, la cour (yard).*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Housing words.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "un logement",
+            "a dwelling, place to live"
+          ],
+          [
+            "un appartement, une maison, un condo",
+            "apartment, house, condo"
+          ],
+          [
+            "louer",
+            "to rent"
+          ],
+          [
+            "le loyer",
+            "the rent"
+          ],
+          [
+            "le bail",
+            "the lease"
+          ],
+          [
+            "le ou la propriétaire",
+            "the landlord, owner"
+          ],
+          [
+            "le ou la locataire",
+            "the tenant"
+          ],
+          [
+            "chauffé, éclairé",
+            "heating, electricity included"
+          ],
+          [
+            "meublé / non meublé",
+            "furnished / unfurnished"
+          ],
+          [
+            "les électros (Québec)",
+            "appliances"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Québec sizes:** count the rooms, and the bathroom counts as ½. A *3 ½* = kitchen, living room, one bedroom + bathroom. A *4 ½* has two bedrooms."
+      }
+    ],
+    "worked_example": {
+      "task": "Read this ad and say what it offers: **4 ½ à louer, Rosemont. 1 400 $/mois, chauffé, non meublé. Libre le 1er juillet. Pas d'animaux.**",
+      "steps": [
+        "*4 ½*: two bedrooms, a kitchen, a living room and a bathroom.",
+        "*1 400 $/mois*: rent is $1,400 a month (*par mois*).",
+        "*chauffé*: heating is included; *non meublé*: no furniture.",
+        "*Libre le 1er juillet*: available July 1.",
+        "*Pas d'animaux*: no pets."
+      ],
+      "note": "Say it: **C'est un appartement avec deux chambres. Le loyer est de 1 400 $ par mois, chauffage inclus. Il est libre le 1er juillet, mais les animaux ne sont pas acceptés.**"
+    },
+    "pitfalls": {
+      "headline": "*Une chambre* is a bedroom, not any room. A room in general is *une pièce*.",
+      "points": [
+        "*Le locataire* (tenant) vs *le propriétaire* (landlord): don't mix them up in a complaint letter.",
+        "*Louer* means both \"rent from\" and \"rent out\": *Je loue un appartement* (I rent one), *Il loue son appartement* (he rents his out)."
+      ]
+    },
+    "tef_link": "Apartment ads are typical documents for speaking Section A: you call to ask about rent, inclusions, the neighbourhood and the visit. Writing tasks may ask for a message to a landlord.",
+    "canadian_note": "In Québec, most leases end on June 30, so *le 1er juillet* is moving day across the province. The *Tribunal administratif du logement* handles landlord-tenant disputes in Québec. Ads use *électros inclus* for included appliances.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Locataire",
+          "text": "Bonjour, je vous appelle pour le 4 ½ à Rosemont. Est-ce qu'il est encore disponible ?"
+        },
+        {
+          "speaker": "Propriétaire",
+          "text": "Oui. Il est libre le 1er juillet."
+        },
+        {
+          "speaker": "Locataire",
+          "text": "Le chauffage est inclus ?"
+        },
+        {
+          "speaker": "Propriétaire",
+          "text": "Oui, il est chauffé. Mais l'électricité n'est pas incluse."
+        },
+        {
+          "speaker": "Locataire",
+          "text": "Est-ce que je peux le visiter samedi ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "How many bedrooms in a *5 ½*?",
+          "answer": "Three"
+        },
+        {
+          "prompt": "Translate: *the rent*.",
+          "answer": "le loyer"
+        },
+        {
+          "prompt": "What does *chauffé* mean in an ad?",
+          "answer": "Heating is included."
+        },
+        {
+          "prompt": "*chambre* or *pièce*: The apartment has five __ in total.",
+          "answer": "pièces"
+        },
+        {
+          "prompt": "Ask if the apartment is furnished.",
+          "answer": "Est-ce que l'appartement est meublé ?"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "A2-13-1": {
+    "objectives": [
+      "talk about childhood with *Quand j'étais petit(e)…*",
+      "use *se souvenir de* and *se rappeler*",
+      "describe what life used to be like with the imparfait"
+    ],
+    "big_picture": "Memories are told mostly in the imparfait: how things were, what you used to do. They're a common topic in conversation and in the exam, because they let you show the imparfait in a natural way.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Opening a memory.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Quand j'étais petit(e) / jeune / enfant…*",
+          "*À l'âge de dix ans…*",
+          "*Je me souviens de ma grand-mère. Je me souviens que nous habitions près de la mer.*",
+          "*Je me rappelle mon école.* (*se rappeler* + direct object)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The imparfait for memories:** habits (*tous les étés, nous allions…*), descriptions (*la maison était petite*), feelings (*j'avais peur du noir*)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Contrast with now:** *Avant…, maintenant… / À l'époque…, aujourd'hui…*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **When I was little, we lived in a small village. Every Sunday, we went to my grandparents' house. I remember that my grandmother made bread. Today, I live in a big city.**",
+      "steps": [
+        "*When I was little* → **Quand j'étais petite**.",
+        "*we lived* (background) → **nous habitions dans un petit village**.",
+        "*Every Sunday, we went* (habit) → **Tous les dimanches, nous allions chez mes grands-parents.**",
+        "*I remember that* → **Je me souviens que ma grand-mère faisait du pain.**",
+        "Contrast with now → **Aujourd'hui, j'habite dans une grande ville.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je me souviens ma grand-mère.* *Se souvenir* needs **de**: *Je me souviens de ma grand-mère.*",
+      "points": [
+        "*Quand j'ai été petit* → **Quand j'étais petit** (a state, so imparfait).",
+        "*Je me rappelle de* is very common in speech, but standard French is **Je me rappelle** + object."
+      ]
+    },
+    "tef_link": "Reading texts often contrast *avant* and *maintenant* (a town, a job, a habit). Writing Section A stories often start with a memory.",
+    "canadian_note": "Many Canadians' memories include *la cabane à sucre* (sugar shack) in spring, *le chalet* in summer, and skating on outdoor rinks (*la patinoire extérieure*) in winter. These are good vocabulary for personal stories.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Quand j'étais petite, j'habitais à Rimouski. Tous les hivers, mon père faisait une patinoire dans la cour. Je me souviens que nous patinions jusqu'au souper. Au printemps, nous allions à la cabane à sucre avec mes cousins. Aujourd'hui, j'habite à Montréal, mais je retourne à Rimouski chaque été."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *When I was young, I played the piano.*",
+          "answer": "Quand j'étais jeune, je jouais du piano."
+        },
+        {
+          "prompt": "Translate: *I remember my first teacher.* (two ways)",
+          "answer": "Je me souviens de ma première enseignante. / Je me rappelle ma première enseignante."
+        },
+        {
+          "prompt": "Correct: *Je me souviens mon école.*",
+          "answer": "Je me souviens de mon école."
+        },
+        {
+          "prompt": "In the script, where did she live as a child?",
+          "answer": "In Rimouski."
+        },
+        {
+          "prompt": "In the script, what did her father do every winter?",
+          "answer": "He made a skating rink in the yard."
+        }
+      ]
+    }
+  },
+  "A2-13-2": {
+    "objectives": [
+      "tell where you went, with whom, and for how long",
+      "describe the place and the weather in the past",
+      "give a short verdict on a trip"
+    ],
+    "big_picture": "*Qu'est-ce que tu as fait pendant les vacances ?* is one of the most common questions you'll hear. A good answer mixes the passé composé (what you did) and the imparfait (what it was like), with a short opinion at the end.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Part",
+          "Tense",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Where, with whom",
+            "PC",
+            "Je suis allé en Gaspésie avec des amis."
+          ],
+          [
+            "How long",
+            "PC + *pendant*",
+            "Nous sommes restés pendant une semaine."
+          ],
+          [
+            "The place, the weather",
+            "imparfait",
+            "Il faisait beau. L'hôtel était près de la plage."
+          ],
+          [
+            "Activities",
+            "PC",
+            "Nous avons fait de la randonnée."
+          ],
+          [
+            "Verdict",
+            "PC / imparfait",
+            "C'était magnifique ! J'ai adoré."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Useful vocabulary:** *faire du camping, faire de la randonnée, se baigner, visiter un musée, louer un chalet, se reposer.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Answer: **What did you do on holiday?** Say that you went to the Gaspé Peninsula with your sister for ten days, the weather was nice, you went hiking and saw whales, and it was great.",
+      "steps": [
+        "Where, with whom → **Je suis allée en Gaspésie avec ma sœur**.",
+        "How long → **Nous sommes restées dix jours.**",
+        "Weather → **Il faisait beau presque tous les jours.**",
+        "Activities → **Nous avons fait de la randonnée et nous avons vu des baleines.**",
+        "Verdict → **C'était génial !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Ça a été magnifique* is possible, but for a general impression **C'était magnifique** is more natural.",
+      "points": [
+        "*J'ai allé* → **Je suis allé(e)** (*être* verb).",
+        "*Il a fait beau* is fine for a short, closed period; *il faisait beau* sets the background. Both are correct; choose by focus."
+      ]
+    },
+    "tef_link": "Travel stories are common in listening (testimonies) and in writing Section A. Showing both tenses correctly is a clear sign of A2+ level.",
+    "canadian_note": "Popular Québec holiday spots: *la Gaspésie, Charlevoix, les Îles-de-la-Madeleine, le Saguenay*. *Les vacances de la construction* are two weeks in late July when many Québec workers take holidays at the same time.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "L'été dernier, je suis allé aux Îles-de-la-Madeleine avec ma blonde. Nous sommes restés une semaine dans un petit chalet. Il faisait beau, mais il y avait beaucoup de vent. Nous avons fait du vélo et nous nous sommes baignés tous les jours. C'était vraiment magnifique."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *We stayed for two weeks.*",
+          "answer": "Nous sommes restés (pendant) deux semaines."
+        },
+        {
+          "prompt": "Translate: *It was cold and it was raining.*",
+          "answer": "Il faisait froid et il pleuvait."
+        },
+        {
+          "prompt": "Correct: *J'ai allé au Mexique.*",
+          "answer": "Je suis allé(e) au Mexique."
+        },
+        {
+          "prompt": "In the script, where did they sleep?",
+          "answer": "In a small cottage (*chalet*)."
+        },
+        {
+          "prompt": "In the script, what was the weather like?",
+          "answer": "Nice, but very windy."
+        }
+      ]
+    }
+  },
+  "A2-13-3": {
+    "objectives": [
+      "order events with *d'abord, ensuite, puis, après, enfin*",
+      "use time markers: *il y a, pendant, depuis, avant de* + infinitive",
+      "add a turning point: *tout à coup, soudain*"
+    ],
+    "big_picture": "A story that jumps around is hard to follow. Sequencing words are the signposts that make your story clear. They are also exactly what writing markers look for: *cohérence* is part of the grading.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Sequence.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Step",
+          "Words"
+        ],
+        "rows": [
+          [
+            "Start",
+            "D'abord, Au début, Le matin"
+          ],
+          [
+            "Middle",
+            "Ensuite, Puis, Après, Plus tard"
+          ],
+          [
+            "Turning point",
+            "Tout à coup, Soudain, À ce moment-là"
+          ],
+          [
+            "End",
+            "Enfin, Finalement, À la fin"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Time markers.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*il y a* + time = ago: *Je suis arrivé il y a deux ans.*",
+          "*pendant* + time = for (finished): *J'ai attendu pendant une heure.*",
+          "*depuis* + time = since/for (still true): *J'habite ici depuis deux ans.*",
+          "*avant de* + infinitive: *Avant de partir, j'ai fermé la porte.*",
+          "*après* + noun: *Après le souper, nous sommes sortis.*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Tell a story in order: **First, I took the bus. Then I arrived at the office. Suddenly, I realised I had left my laptop at home. Finally, I went back home.**",
+      "steps": [
+        "*First* → **D'abord, j'ai pris le bus.**",
+        "*Then* → **Ensuite, je suis arrivé au bureau.**",
+        "*Suddenly* + realisation → **Tout à coup, j'ai remarqué que je n'avais pas mon ordinateur.** (*Je n'avais pas* is imparfait: it describes a state, not an event.)",
+        "*Finally* → **Finalement, je suis retourné à la maison.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*J'habite ici pendant deux ans.* For something still true, use **depuis**: *J'habite ici depuis deux ans.*",
+      "points": [
+        "*Avant de partir* (+ infinitive), not *avant partir*.",
+        "*Enfin* also means \"finally, at last\" with relief; *finalement* can mean \"in the end\" with a change of plan."
+      ]
+    },
+    "tef_link": "Writing Section A asks you to continue a story. Sequencing words make your continuation coherent. In listening, *il y a* vs *depuis* often decides the right answer about time.",
+    "canadian_note": "In Québec speech, *pis* (from *puis*) is everywhere as \"and then\": *J'ai mangé, pis je suis parti.* Write *puis* or *et ensuite*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Ce matin, d'abord, j'ai pris le bus comme d'habitude. Ensuite, je suis arrivé au bureau à 8 h 30. Tout à coup, j'ai remarqué que je n'avais pas mon ordinateur ! Il était sur la table de la cuisine. Finalement, je suis retourné à la maison et je suis arrivé au travail avec une heure de retard."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I arrived in Canada three years ago.*",
+          "answer": "Je suis arrivé(e) au Canada il y a trois ans."
+        },
+        {
+          "prompt": "Translate: *I've been studying French for six months.*",
+          "answer": "J'étudie le français depuis six mois."
+        },
+        {
+          "prompt": "Translate: *Before leaving, I called my mother.*",
+          "answer": "Avant de partir, j'ai appelé ma mère."
+        },
+        {
+          "prompt": "Choose: *J'ai dormi (pendant / depuis) huit heures.*",
+          "answer": "pendant"
+        },
+        {
+          "prompt": "In the script, how late was he?",
+          "answer": "One hour late."
+        }
+      ]
+    }
+  },
+  "A2-13-4": {
+    "objectives": [
+      "name common emotions with *être* and *avoir*",
+      "say why: *être content(e) de* + infinitive, *parce que*",
+      "describe feelings in a past story with the imparfait"
+    ],
+    "big_picture": "A story without feelings is a list of facts. A few emotion phrases turn it into a real experience, and markers notice the richer vocabulary. In the past, feelings are usually in the imparfait: *J'étais nerveux.*",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "With *être*",
+          "With *avoir*"
+        ],
+        "rows": [
+          [
+            "content(e), heureux / heureuse",
+            "avoir peur (de)"
+          ],
+          [
+            "triste, déçu(e)",
+            "avoir honte (de)"
+          ],
+          [
+            "fâché(e), en colère",
+            "avoir hâte (de)"
+          ],
+          [
+            "nerveux / nerveuse, stressé(e)",
+            "avoir le cafard (to feel down)"
+          ],
+          [
+            "surpris(e), fier / fière",
+            ""
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Giving the reason:** *Je suis content de te voir. Elle était déçue parce que le spectacle était annulé.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Reactions:** *Ça m'a fait plaisir. Ça m'a surpris. Quel soulagement !*"
+      }
+    ],
+    "worked_example": {
+      "task": "Add feelings to a story: **I was nervous before the interview. Afterward I was proud, and when they called me, I was very happy.**",
+      "steps": [
+        "*I was nervous before the interview* → imparfait, *avant* + noun → **J'étais nerveuse avant l'entrevue.**",
+        "*Afterward I was proud* → **Après, j'étais fière de moi.**",
+        "*when they called me* → event, PC → **quand ils m'ont appelée**.",
+        "*I was very happy* → **j'étais très heureuse**. (*J'ai été très heureuse* is also possible for a sudden reaction.)"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je suis excitée* often sounds sexual in French. For \"I'm excited\", say **J'ai hâte !** or **Je suis très content(e).**",
+      "points": [
+        "*Je suis peur.* It's **J'ai peur**.",
+        "Agreement: a woman says *Je suis contente, fière, heureuse*."
+      ]
+    },
+    "tef_link": "Listening items often ask how a speaker feels (*Comment se sent la personne ?*). Learn to hear tone and words like *déçu, soulagé, inquiet*.",
+    "canadian_note": "In Québec, *être tanné(e)* means to be fed up, and *avoir de la peine* is to be sad. *Être en beau fusil* means to be very angry. Understand these, but use standard forms in the exam.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "La semaine dernière, j'avais une entrevue pour un poste à la banque. J'étais très nerveuse ! Mais l'entrevue s'est bien passée. Après, j'étais fière de moi. Et hier, la directrice m'a appelée : j'ai le poste ! J'ai tellement hâte de commencer."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I'm afraid of dogs.*",
+          "answer": "J'ai peur des chiens."
+        },
+        {
+          "prompt": "Translate: *She was disappointed.*",
+          "answer": "Elle était déçue."
+        },
+        {
+          "prompt": "Say \"I can't wait to see you\".",
+          "answer": "J'ai hâte de te voir."
+        },
+        {
+          "prompt": "Correct: *Je suis excité pour les vacances.*",
+          "answer": "J'ai hâte d'être en vacances."
+        },
+        {
+          "prompt": "In the script, how did she feel before the interview?",
+          "answer": "Very nervous."
+        }
+      ]
+    }
+  }
+}

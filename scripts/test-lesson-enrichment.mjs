@@ -117,7 +117,9 @@ for (const topic of b1) {
 assert.equal(lessons, 62);
 for (const name of (await readdir(directory)).filter(file => file.endsWith('.lessons.json') && file !== 'B1.lessons.json')) {
   for (const topic of await read(name)) {
-    assert.equal(topic.version, 3, `${topic.topic_id}: other levels follow B1`);
+    // FRA-293: textbook blocks advance the seed version (scripts/test-textbook-contract.mjs).
+    const textbook = Object.values(topic.subtopic_lessons ?? {}).some(lesson => lesson.textbook !== undefined);
+    assert.equal(topic.version, textbook ? 5 : 3, `${topic.topic_id}: textbook version follows B1 enrichment`);
     assert.equal(topic.common_mistakes, undefined);
   }
 }

@@ -1,5 +1,6 @@
 // Offline authoring tool. Emits reviewable lesson packs; never publishes or writes the database.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { textbookErrors } from '../shared/textbook-contract.js';
 import { enrichLesson, enrichPack } from './curriculum-enrichment.mjs';
 const directory = new URL('../content/curriculum/', import.meta.url);
 const topics = JSON.parse(await readFile(new URL('topics.json', directory), 'utf8'));
@@ -16,6 +17,22 @@ for (const line of source.split('\n')) {
     const fields = line.split('|').map(value => value.trim());
     if (!current || fields.length !== 3 || fields.some(value => !value)) throw new Error(`Invalid authored row: ${line}`);
     authored.get(current).push(fields);
+  }
+}
+// Optional textbook blocks (Content Redesign): content/curriculum/textbook/<topic_id>.json
+// maps subtopic IDs to a `textbook` object. Every block is validated here.
+const textbookDirectory = new URL('textbook/', directory);
+const textbooks = new Map();
+for (const name of (await readdir(textbookDirectory).catch(error => { if (error.code === 'ENOENT') return []; throw error; })).filter(file => file.endsWith('.json')).sort()) {
+  const topicId = name.slice(0, -'.json'.length);
+  const topic = topics.find(row => row.topic_id === topicId);
+  if (!topic) throw new Error(`Textbook file for unknown topic: ${name}`);
+  const blocks = JSON.parse(await readFile(new URL(name, textbookDirectory), 'utf8'));
+  for (const [subtopicId, textbook] of Object.entries(blocks)) {
+    if (!topic.subtopics.some(subtopic => subtopic.subtopic_id === subtopicId)) throw new Error(`Textbook for unknown subtopic: ${subtopicId}`);
+    const errors = textbookErrors(textbook);
+    if (errors.length) throw new Error(`Invalid textbook ${subtopicId}: ${errors.join('; ')}`);
+    textbooks.set(subtopicId, textbook);
   }
 }
 // FRA-249: levels with an enrichment file (glossed passages, word banks with
@@ -41,7 +58,10 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
     if (enrichment && !topicEnrichment) throw new Error(`No enrichment for ${pack.topic_id}`);
     const rows = authored.get(pack.topic_id);
     if (!topic || rows?.length !== topic.subtopics.length) throw new Error(`Incomplete subtopic source: ${pack.topic_id}`);
-    pack.version = 3;
+    // Textbook-bearing packs advance one additional version so a rewritten
+    // pack can replace an already-seeded pilot at the same version.
+    const version = (topicEnrichment ? enrichment.version : 3) + (topic.subtopics.some(subtopic => textbooks.has(subtopic.subtopic_id)) ? 2 : 0);
+    pack.version = version;
     pack.review_status = 'generated';
     pack.subtopic_lessons = Object.fromEntries(topic.subtopics.map((subtopic, index) => {
       const [rule, french, english] = rows[index];
@@ -56,6 +76,7 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
         topic_id: pack.topic_id, subtopic_id: id, level: pack.level,
         outcome: `I can recognise and use ${subtopic.title.toLowerCase()} in French.`,
         explanation: rule,
+        ...(textbooks.has(id) ? { textbook: textbooks.get(id) } : {}),
         example_items: [{ french, english, provenance }],
         recognition: [
           question('meaning', `What does this mean? ${french}`, ['0'], choices(english, otherRows.map(row => row[2]))),
@@ -74,16 +95,16 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
         },
         feedback,
         mastery: [question('build', `Build the French sentence: ${english} Word bank: ${tokens.toReversed().join(' / ')}`, [french])],
-        review_status: 'generated', version: 3, review_due_policy: pack.review_due_policy,
+        review_status: 'generated', version, review_due_policy: pack.review_due_policy,
       };
-      return [id, topicEnrichment ? enrichLesson(lesson, topicEnrichment.subtopics?.[id], tokens, enrichment.version) : lesson];
+      return [id, topicEnrichment ? enrichLesson(lesson, topicEnrichment.subtopics?.[id], tokens, version) : lesson];
     }));
     // The topic overview remains available in editorial review, with honest typing instructions.
     for (const section of ['guided_production', 'mastery']) for (const question of pack[section]) {
       question.prompt = question.prompt.replace(/ Use the wording from the example, including accents and punctuation\./g, ' Use the expressions from the lesson.').replace(/, keeping accents and punctuation/g, '');
     }
     pack.reading.prompt = 'Try to understand the passage. Translate if you need a hand.';
-    if (topicEnrichment) packs[packIndex] = enrichPack(pack, topicEnrichment, enrichment.version);
+    if (topicEnrichment) packs[packIndex] = enrichPack(pack, topicEnrichment, version);
   }
   const serialized = `${JSON.stringify(packs, null, 2)}\n`;
   if (process.argv.includes('--check')) {

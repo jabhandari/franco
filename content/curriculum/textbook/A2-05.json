@@ -1,0 +1,447 @@
+{
+  "A2-05-1": {
+    "objectives": [
+      "conjugate reflexive verbs in the present without hesitation",
+      "use 10 new reflexives beyond the morning routine",
+      "recognise verbs whose meaning changes when reflexive"
+    ],
+    "big_picture": "At A1 you used reflexives for the daily routine. Many other everyday verbs are reflexive too, especially for feelings and activities: having fun, being bored, remembering, being interested in something.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Pronouns:** *me, te, se, nous, vous, se* (*m', t', s'* before a vowel)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Beyond the routine.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Verb",
+          "Meaning",
+          "Example"
+        ],
+        "rows": [
+          [
+            "se dépêcher",
+            "to hurry",
+            "Dépêche-toi !"
+          ],
+          [
+            "se préparer",
+            "to get ready",
+            "Je me prépare pour l'entrevue."
+          ],
+          [
+            "s'amuser",
+            "to have fun",
+            "Les enfants s'amusent."
+          ],
+          [
+            "s'ennuyer",
+            "to be bored, to miss",
+            "Je m'ennuie de ma famille. (Québec: to miss)"
+          ],
+          [
+            "s'inquiéter",
+            "to worry",
+            "Ne t'inquiète pas."
+          ],
+          [
+            "s'occuper de",
+            "to take care of",
+            "Elle s'occupe des enfants."
+          ],
+          [
+            "se souvenir de",
+            "to remember",
+            "Je me souviens de ce jour."
+          ],
+          [
+            "s'intéresser à",
+            "to be interested in",
+            "Il s'intéresse à la politique."
+          ],
+          [
+            "se sentir",
+            "to feel",
+            "Je me sens mieux."
+          ],
+          [
+            "s'habituer à",
+            "to get used to",
+            "Je m'habitue à l'hiver."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Meaning change:** *appeler* (to call) / *s'appeler* (to be named); *rendre* (give back) / *se rendre* (go to, formal); *trouver* (find) / *se trouver* (be located)."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I'm getting used to the cold, but I miss my family. My husband takes care of the kids and we have fun on weekends.**",
+      "steps": [
+        "*getting used to* → **je m'habitue au froid** (à + le = au).",
+        "*I miss my family* → Québec usage *s'ennuyer de* → **je m'ennuie de ma famille** (France: *ma famille me manque*).",
+        "*takes care of the kids* → **mon mari s'occupe des enfants**.",
+        "*we have fun* → **nous nous amusons** la fin de semaine."
+      ]
+    },
+    "pitfalls": {
+      "headline": "Forgetting the pronoun: *Je souviens de…* Write **Je me souviens de…**",
+      "points": [
+        "*Je m'intéresse de la musique.* The preposition is **à**: *à la musique*.",
+        "*Nous nous amusons* has two *nous*: the subject and the reflexive pronoun. Both are needed."
+      ]
+    },
+    "tef_link": "Reflexives for feelings (*s'inquiéter, se sentir, s'habituer*) are frequent in testimonies and opinion texts about life in Canada.",
+    "canadian_note": "*Je me souviens* is Québec's motto, on every licence plate. *S'ennuyer de quelqu'un* (to miss someone) is very Canadian; in France, people say *quelqu'un me manque*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Ça fait un an que je suis à Québec. Je m'habitue au froid, mais je m'ennuie de ma famille. Mon mari s'occupe des enfants le matin et, la fin de semaine, nous nous amusons au parc. Je me sens bien ici."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *Don't worry. (tu)*",
+          "answer": "Ne t'inquiète pas."
+        },
+        {
+          "prompt": "Translate: *She remembers her first day.*",
+          "answer": "Elle se souvient de son premier jour."
+        },
+        {
+          "prompt": "Fill in: Il s'intéresse __ sport.",
+          "answer": "au"
+        },
+        {
+          "prompt": "What does *s'ennuyer de* mean in Québec?",
+          "answer": "To miss someone or something."
+        },
+        {
+          "prompt": "Conjugate: nous + *se préparer*.",
+          "answer": "nous nous préparons"
+        }
+      ]
+    }
+  },
+  "A2-05-2": {
+    "objectives": [
+      "say \"each other\" with plural reflexive verbs",
+      "use common reciprocal verbs: *se parler, se voir, se téléphoner, s'écrire, se rencontrer*",
+      "tell reciprocal from ordinary reflexive meaning"
+    ],
+    "big_picture": "With a plural subject, a reflexive pronoun can mean \"each other\": *Ils se parlent* = they talk to each other. It's how French talks about relationships, friendships and keeping in touch.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Verb",
+          "Example",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "se parler",
+            "Nous nous parlons tous les jours.",
+            "We talk to each other every day."
+          ],
+          [
+            "se voir",
+            "On se voit samedi ?",
+            "Shall we see each other Saturday?"
+          ],
+          [
+            "se téléphoner",
+            "Elles se téléphonent souvent.",
+            "They call each other often."
+          ],
+          [
+            "s'écrire",
+            "Vous vous écrivez ?",
+            "Do you write to each other?"
+          ],
+          [
+            "se rencontrer",
+            "Ils se sont rencontrés à Montréal.",
+            "They met in Montréal."
+          ],
+          [
+            "s'aider",
+            "On s'aide entre voisins.",
+            "Neighbours help each other."
+          ],
+          [
+            "se connaître",
+            "Vous vous connaissez ?",
+            "Do you know each other?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Only with plural subjects** (*nous, vous, ils, elles, on*)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Clarifying:** if needed, add *l'un l'autre* or *mutuellement*, but usually context is enough."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **My sister and I live far apart, but we call each other every Sunday and we write to each other on WhatsApp. We see each other in the summer.**",
+      "steps": [
+        "*we call each other* → *se téléphoner*, *nous* → **nous nous téléphonons tous les dimanches**.",
+        "*we write to each other* → *s'écrire* → **nous nous écrivons sur WhatsApp**.",
+        "*We see each other* → casual *on* → **On se voit l'été.**"
+      ],
+      "result": "**Ma sœur et moi habitons loin, mais nous nous téléphonons tous les dimanches et nous nous écrivons sur WhatsApp. On se voit l'été.**"
+    },
+    "pitfalls": {
+      "headline": "*Nous parlons tous les jours* for \"we talk to each other\". Without the pronoun it just means \"we speak\". Write **nous nous parlons**.",
+      "points": [
+        "*On se voit* takes the *il* form: **on se voit**, not *on se voyons*.",
+        "Reciprocal with a singular subject is impossible: *Je me parle* means I talk to myself."
+      ]
+    },
+    "tef_link": "Relationship stories and community texts use reciprocals often (*Les voisins s'entraident*). In speaking, *On pourrait se voir…* helps you make plans.",
+    "canadian_note": "*S'entraider* (to help each other) is a key word in Canadian community life: *groupes d'entraide*, *la Semaine de l'entraide*. *On se revoit !* is a common friendly goodbye.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Ma sœur habite à Vancouver et moi à Moncton. Nous nous téléphonons tous les dimanches et nous nous écrivons presque tous les jours. On se voit chaque été au lac, avec nos enfants."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *They love each other.*",
+          "answer": "Ils s'aiment."
+        },
+        {
+          "prompt": "Translate: *Do you (vous) know each other?*",
+          "answer": "Vous vous connaissez ?"
+        },
+        {
+          "prompt": "Translate: *We help each other. (on)*",
+          "answer": "On s'aide (or on s'entraide)."
+        },
+        {
+          "prompt": "What's the difference between *ils parlent* and *ils se parlent*?",
+          "answer": "They speak / they speak to each other."
+        },
+        {
+          "prompt": "Correct: *On se téléphonons demain.*",
+          "answer": "On se téléphone demain."
+        }
+      ]
+    }
+  },
+  "A2-05-3": {
+    "objectives": [
+      "form the passé composé of reflexive verbs with *être*",
+      "place the pronoun and the negative correctly",
+      "ask questions about past routines"
+    ],
+    "big_picture": "All reflexive verbs take *être* in the passé composé. That's one rule with no exceptions, and it lets you tell your morning, your weekend or how you met someone.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Pronoun + être + participle.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "se lever"
+        ],
+        "rows": [
+          [
+            "je",
+            "me suis levé(e)"
+          ],
+          [
+            "tu",
+            "t'es levé(e)"
+          ],
+          [
+            "il, elle, on",
+            "s'est levé(e)"
+          ],
+          [
+            "nous",
+            "nous sommes levé(e)s"
+          ],
+          [
+            "vous",
+            "vous êtes levé(e)(s)"
+          ],
+          [
+            "ils, elles",
+            "se sont levé(e)s"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Negative:** *ne* before the pronoun, *pas* after *être*: *Je **ne** me suis **pas** levé.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Questions:** *Tu t'es levé à quelle heure ? / À quelle heure est-ce que tu t'es levé ? / À quelle heure t'es-tu levé ?*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Imparfait for habits:** *Avant, je me levais à 5 h.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write (a woman speaking): **This morning, I woke up late. I didn't shower; I got dressed quickly and I hurried.**",
+      "steps": [
+        "*I woke up* → *se réveiller*, être, feminine → **je me suis réveillée en retard**.",
+        "*I didn't shower* → negative around the pronoun and *être* → **je ne me suis pas douchée**.",
+        "*got dressed* → **je me suis habillée vite**.",
+        "*hurried* → **je me suis dépêchée**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je me ai levé.* Reflexives always take être: **Je me suis levé.**",
+      "points": [
+        "*Je ne suis pas me levé.* Order: **Je ne me suis pas levé.**",
+        "Forgetting the pronoun in the past: *Je suis levé à 7 h* (standard French needs *me*)."
+      ]
+    },
+    "tef_link": "Past routines and incidents (*Je me suis trompé de bus*, *Il s'est blessé*) are frequent in listening and in narrative writing.",
+    "canadian_note": "Useful Canadian phrase: *Je me suis trompé(e)* (I made a mistake), very common in apologies. *Se tromper de* = to take the wrong one: *Je me suis trompé d'adresse.*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu es en retard ! Qu'est-ce qui s'est passé ? **B :** Je me suis réveillée tard, je ne me suis pas douchée et, en plus, je me suis trompée de bus !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Put in the passé composé.",
+      "items": [
+        {
+          "prompt": "Il se couche tôt.",
+          "answer": "Il s'est couché tôt."
+        },
+        {
+          "prompt": "Nous nous rencontrons à Ottawa.",
+          "answer": "Nous nous sommes rencontrés à Ottawa."
+        },
+        {
+          "prompt": "Make negative: *Elle s'est amusée.*",
+          "answer": "Elle ne s'est pas amusée."
+        },
+        {
+          "prompt": "Ask: *At what time did you (vous) get up?*",
+          "answer": "À quelle heure vous êtes-vous levé(e) ? / À quelle heure est-ce que vous vous êtes levé(e) ?"
+        },
+        {
+          "prompt": "Correct: *Je me ai trompé.*",
+          "answer": "Je me suis trompé."
+        }
+      ]
+    }
+  },
+  "A2-05-4": {
+    "objectives": [
+      "make the participle of reflexive verbs agree in the usual case",
+      "leave it unchanged when a body part or other direct object follows",
+      "leave it unchanged when the pronoun means \"to each other\" (*se parler, se téléphoner*)"
+    ],
+    "big_picture": "In most cases, reflexive participles agree with the subject, like other *être* verbs: *elle s'est levée*. Two exceptions catch even advanced learners. You'll rarely hear the difference, but it shows in writing.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Usual case: agree.** The pronoun is the direct object (*she got herself up*):"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Elle s'est levé**e**. Ils se sont rencontré**s**. Elles se sont amusé**es**.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Exception 1: a direct object follows.** *Elle s'est lavé **les mains**.* The thing washed is *les mains*, so no agreement."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Exception 2: the pronoun means \"to\" (indirect).** Verbs built with *à* (*parler à, téléphoner à, écrire à, dire à, demander à*):"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Elles se sont parlé.* (spoken to each other)",
+          "*Ils se sont téléphoné.*",
+          "*Nous nous sommes écrit.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Quick test:** can you say \"*[verb] quelqu'un*\" with no *à*? *Rencontrer quelqu'un* → agree. *Parler à quelqu'un* → no agreement."
+      }
+    ],
+    "worked_example": {
+      "task": "Write about two friends, Ana and Sofia: **They met in 2022. They called each other every day. They had fun. Sofia broke her arm skiing.**",
+      "steps": [
+        "*met* → *rencontrer quelqu'un* (no *à*) → agree → **Elles se sont rencontrées en 2022.**",
+        "*called each other* → *téléphoner à* → no agreement → **Elles se sont téléphoné tous les jours.**",
+        "*had fun* → *s'amuser* → agree → **Elles se sont amusées.**",
+        "*broke her arm* → direct object *le bras* follows → no agreement → **Sofia s'est cassé le bras en faisant du ski.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Elles se sont téléphonées.* *Téléphoner à*: the pronoun is indirect, so **téléphoné**.",
+      "points": [
+        "*Elle s'est lavée les cheveux.* With a body part after: **lavé**.",
+        "*Ils se sont levé.* Usual case: **levés**."
+      ]
+    },
+    "tef_link": "This is a fine point that markers notice in B1-level writing. At A2, getting the usual case right (*elle s'est levée*) is what counts; learn the exceptions now so they become habits.",
+    "canadian_note": "The Office québécois de la langue française has a free online grammar reference (*Banque de dépannage linguistique*) with clear explanations of these agreements, widely used by teachers in Canada.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Ana et Sofia se sont rencontrées en 2022, dans un cours de français. Elles se sont tout de suite bien entendues. Elles se sont téléphoné tous les jours. L'hiver dernier, Sofia s'est cassé le bras en faisant du ski !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Agree or not?",
+      "items": [
+        {
+          "prompt": "Elles se sont (promené) __",
+          "answer": "promenées"
+        },
+        {
+          "prompt": "Ils se sont (écrit) __",
+          "answer": "écrit"
+        },
+        {
+          "prompt": "Elle s'est (brossé) __ les dents.",
+          "answer": "brossé"
+        },
+        {
+          "prompt": "Nous (women) nous sommes (perdu) __",
+          "answer": "perdues"
+        },
+        {
+          "prompt": "Elles se sont (dit) __ bonjour.",
+          "answer": "dit"
+        }
+      ]
+    }
+  }
+}

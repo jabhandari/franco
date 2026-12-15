@@ -1,0 +1,670 @@
+{
+  "A1-07-1": {
+    "objectives": [
+      "find a verb's infinitive, stem and ending",
+      "explain why French verbs change with the subject",
+      "name the three regular groups: -er, -ir, -re"
+    ],
+    "big_picture": "In English, *speak* barely changes: I speak, she speaks. In French, the ending changes for each person. That sounds like a lot to learn, but the changes follow patterns. Learn the pattern once and it works for hundreds of verbs.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Infinitive.** The dictionary form: *parler* (to speak), *finir* (to finish), *attendre* (to wait)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Stem + ending.** Remove the last two letters to get the stem, then add the ending that matches the subject:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Infinitive",
+          "Stem",
+          "Ending for *je*",
+          "Result"
+        ],
+        "rows": [
+          [
+            "parler",
+            "parl-",
+            "-e",
+            "je parle"
+          ],
+          [
+            "finir",
+            "fin-",
+            "-is",
+            "je finis"
+          ],
+          [
+            "attendre",
+            "attend-",
+            "-s",
+            "j'attends"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Three regular groups.**"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**-er verbs**: the biggest group, about 9 in 10 verbs (*parler, travailler, aimer*).",
+          "**-ir verbs like *finir***: a smaller group (*choisir, remplir*).",
+          "**-re verbs like *attendre***: a small group (*vendre, répondre*)."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "The most common verbs (*être, avoir, aller, faire*) are irregular. Topic 8 covers them one by one."
+      }
+    ],
+    "worked_example": {
+      "task": "Conjugate *travailler* (to work) for *nous*.",
+      "steps": [
+        "Find the infinitive ending: **-er**. It belongs to group 1.",
+        "Remove it to get the stem: **travaill-**.",
+        "The *nous* ending for -er verbs is **-ons** (lesson 3.4).",
+        "Result: **nous travaillons**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "Using the infinitive after a subject: *Je parler français.* Conjugate it: **Je parle français.**",
+      "points": [
+        "Thinking every -ir verb is like *finir*. Some, like *partir* and *dormir*, follow another pattern.",
+        "Treating *aller* as a regular -er verb. It's irregular: *je vais*."
+      ]
+    },
+    "tef_link": "Conjugation accuracy is part of every writing and speaking score. The present tense is the base for everything that follows, so getting it solid now pays off all the way to B2.",
+    "canadian_note": "Many Québec verbs are regular -er verbs built from English or local words, such as *magasiner* (to go shopping), *pelleter* (to shovel snow) and *clavarder* (to chat online). They conjugate like *parler*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je travaille à Montréal. Le samedi, je magasine avec ma sœur. Le dimanche, nous finissons nos devoirs et nous attendons le lundi."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "What is the stem of *chercher*?",
+          "answer": "cherch-"
+        },
+        {
+          "prompt": "Which group is *vendre* in?",
+          "answer": "-re verbs"
+        },
+        {
+          "prompt": "Which group is *choisir* in?",
+          "answer": "-ir verbs like *finir*"
+        },
+        {
+          "prompt": "Correct: *Il aimer le hockey.*",
+          "answer": "Il aime le hockey."
+        },
+        {
+          "prompt": "Is *être* regular?",
+          "answer": "No, it is irregular."
+        }
+      ]
+    }
+  },
+  "A1-07-2": {
+    "objectives": [
+      "conjugate any regular -er verb in the present",
+      "know which four forms sound the same",
+      "use 15 common -er verbs"
+    ],
+    "big_picture": "Learn one -er verb and you know nine in ten French verbs. And there's a bonus: four of the six forms sound identical, so speaking is easier than the spelling suggests.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "parler",
+          "Sound"
+        ],
+        "rows": [
+          [
+            "je",
+            "parle",
+            "\"parl\""
+          ],
+          [
+            "tu",
+            "parles",
+            "\"parl\""
+          ],
+          [
+            "il, elle, on",
+            "parle",
+            "\"parl\""
+          ],
+          [
+            "nous",
+            "parlons",
+            "\"par-lon\""
+          ],
+          [
+            "vous",
+            "parlez",
+            "\"par-lay\""
+          ],
+          [
+            "ils, elles",
+            "parlent",
+            "\"parl\""
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Endings:** -e, -es, -e, -ons, -ez, -ent. Only *nous* and *vous* sound different."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Common -er verbs:** *aimer, habiter, travailler, étudier, regarder, écouter, chercher, trouver, jouer, arriver, rester, donner, demander, penser, utiliser.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **My children study at home and they watch TV in the evening.**",
+      "steps": [
+        "*My children* = *mes enfants* → subject pronoun *ils*.",
+        "*study*: *étudier*, stem *étudi-*, ending for *ils* -ent → **étudient**.",
+        "*watch*: *regarder*, stem *regard-*, -ent → **regardent**.",
+        "*at home* = *à la maison*; *in the evening* = *le soir*."
+      ],
+      "result": "**Mes enfants étudient à la maison et ils regardent la télé le soir.**"
+    },
+    "pitfalls": {
+      "headline": "Pronouncing *-ent*: \"ils regard-ENT\". It's silent: *ils regardent* sounds like *il regarde*.",
+      "points": [
+        "*Tu parle* without -s. Write **tu parles**.",
+        "*J'étudie* has an *i* before the ending; keep it: *nous étudions*, *vous étudiez*."
+      ]
+    },
+    "tef_link": "Most verbs you'll use in your first written answers are -er verbs. Correct -es, -ons, -ez, -ent endings are an easy accuracy win.",
+    "canadian_note": "*Jouer au hockey*, *patiner*, *pelleter* and *magasiner* are everyday Canadian -er verbs. *Clavarder* is the Québec word for chatting online, though *chatter* is also heard.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Le soir, nous mangeons ensemble. Mes enfants étudient, mon mari écoute la radio et moi, je regarde un film. Et vous, vous regardez la télé le soir ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "tu + *habiter*",
+          "answer": "tu habites"
+        },
+        {
+          "prompt": "nous + *jouer*",
+          "answer": "nous jouons"
+        },
+        {
+          "prompt": "elles + *chercher*",
+          "answer": "elles cherchent"
+        },
+        {
+          "prompt": "vous + *aimer*",
+          "answer": "vous aimez"
+        },
+        {
+          "prompt": "Which forms of *parler* sound different from the others?",
+          "answer": "*parlons* and *parlez*"
+        }
+      ]
+    }
+  },
+  "A1-07-5": {
+    "objectives": [
+      "spell *nous mangeons* and *nous commençons* correctly",
+      "use the accent change in *acheter* and *préférer*",
+      "use the double consonant in *appeler*",
+      "remember the \"boot\": changes happen in *je, tu, il, ils*, not *nous, vous*"
+    ],
+    "big_picture": "Some -er verbs are regular in sound but adjust their spelling to keep that sound. The changes follow two simple ideas, and they always affect the same forms.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**1. Keep a soft g or c before -ons.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*manger* → *nous mang**e**ons* (add *e*)",
+          "*commencer* → *nous commen**ç**ons* (c → ç)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**2. The \"boot\" verbs.** In *je, tu, il, ils* (where the ending is silent), the stem changes. In *nous* and *vous*, it doesn't. Draw a boot around those four forms on a conjugation chart and you'll see why it's called that."
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "acheter (to buy)",
+          "préférer (to prefer)",
+          "appeler (to call)",
+          "payer (to pay)"
+        ],
+        "rows": [
+          [
+            "je",
+            "achète",
+            "préfère",
+            "appelle",
+            "paie"
+          ],
+          [
+            "tu",
+            "achètes",
+            "préfères",
+            "appelles",
+            "paies"
+          ],
+          [
+            "il",
+            "achète",
+            "préfère",
+            "appelle",
+            "paie"
+          ],
+          [
+            "nous",
+            "achetons",
+            "préférons",
+            "appelons",
+            "payons"
+          ],
+          [
+            "vous",
+            "achetez",
+            "préférez",
+            "appelez",
+            "payez"
+          ],
+          [
+            "ils",
+            "achètent",
+            "préfèrent",
+            "appellent",
+            "paient"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "*Payer* also allows *je paye*; both spellings are correct."
+      }
+    ],
+    "worked_example": {
+      "task": "Conjugate *s'appeler* for *je* and *nous*: **je m'… / nous nous…**",
+      "steps": [
+        "*Appeler* is a double-consonant boot verb.",
+        "*je* is inside the boot → double the L: **je m'appelle**.",
+        "*nous* is outside the boot → single L: **nous nous appelons**."
+      ],
+      "note": "This is why *Je m'appelle* has two Ls and *Vous vous appelez* has one."
+    },
+    "pitfalls": {
+      "headline": "*nous mangons*. Without the *e*, the g turns hard. Write **nous mangeons**.",
+      "points": [
+        "*J'achete*. The *e* gets a grave accent: **j'achète**.",
+        "*Vous appellez*. Outside the boot, one L: **vous appelez**."
+      ]
+    },
+    "tef_link": "*Acheter, préférer, appeler, payer, commencer* are high-frequency verbs in shopping, opinion and phone tasks. They're also classic spelling traps in written answers.",
+    "canadian_note": "*Pelleter* (to shovel snow), a very Canadian verb, follows the *appeler* pattern: *je pellette, nous pelletons*. You'll use it every winter.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je m'appelle Karim. Le samedi, j'achète du pain et je préfère payer comptant. En hiver, je pellette la neige et nous commençons à manger tard."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *voyager*",
+          "answer": "nous voyageons"
+        },
+        {
+          "prompt": "je + *préférer*",
+          "answer": "je préfère"
+        },
+        {
+          "prompt": "ils + *acheter*",
+          "answer": "ils achètent"
+        },
+        {
+          "prompt": "tu + *appeler*",
+          "answer": "tu appelles"
+        },
+        {
+          "prompt": "nous + *placer*",
+          "answer": "nous plaçons"
+        }
+      ]
+    }
+  },
+  "A1-07-3": {
+    "objectives": [
+      "conjugate *finir* and verbs like it",
+      "recognise the *-iss-* in the plural forms",
+      "know that some -ir verbs (*partir, dormir*) follow another pattern"
+    ],
+    "big_picture": "The second regular group is small, but it includes useful verbs like *choisir* (to choose) and *remplir* (to fill in), which you'll need for every form you complete in Canada. The giveaway is the *-iss-* in the plural.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "finir"
+        ],
+        "rows": [
+          [
+            "je",
+            "finis"
+          ],
+          [
+            "tu",
+            "finis"
+          ],
+          [
+            "il, elle, on",
+            "finit"
+          ],
+          [
+            "nous",
+            "finissons"
+          ],
+          [
+            "vous",
+            "finissez"
+          ],
+          [
+            "ils, elles",
+            "finissent"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Endings:** -is, -is, -it, -issons, -issez, -issent."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Verbs like finir:** *choisir* (choose), *remplir* (fill in), *réussir* (succeed), *réfléchir* (think it over), *grandir* (grow up), *obéir* (obey)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Another -ir pattern.** *Partir, sortir, dormir* drop a letter in the singular and have no -iss-: *je pars, il part, nous partons, ils partent*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **We fill in the form, then we choose a date.**",
+      "steps": [
+        "*fill in* = *remplir*, like *finir*. For *nous*: stem *rempl-* + *-issons* → **nous remplissons**.",
+        "*the form* = **le formulaire**.",
+        "*choose* = *choisir*, like *finir* → **nous choisissons**.",
+        "*then* = **puis**; *a date* = **une date**."
+      ],
+      "result": "**Nous remplissons le formulaire, puis nous choisissons une date.**"
+    },
+    "pitfalls": {
+      "headline": "*Nous finons.* The plural needs -iss-: **nous finissons**.",
+      "points": [
+        "*Je partis* for \"I leave\". *Partir* doesn't follow *finir*: **je pars**.",
+        "Pronouncing *il finit* and *ils finissent* the same. The plural has an audible \"ss\"."
+      ]
+    },
+    "tef_link": "*Remplir un formulaire*, *choisir une option* and *réussir un examen* appear in instructions, ads and official texts. Read the instructions of each TEF section carefully: they often use these verbs.",
+    "canadian_note": "Forms are everywhere in Canadian life: *remplir le formulaire de demande*, *remplir sa déclaration de revenus* (fill in your tax return). The noun is *un formulaire*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Agent",
+          "text": "Vous remplissez ce formulaire, s'il vous plaît. Ensuite, vous choisissez une date pour le rendez-vous. **Client :** D'accord. Je finis à 17 h ; je choisis le jeudi soir."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "tu + *choisir*",
+          "answer": "tu choisis"
+        },
+        {
+          "prompt": "ils + *réussir*",
+          "answer": "ils réussissent"
+        },
+        {
+          "prompt": "vous + *remplir*",
+          "answer": "vous remplissez"
+        },
+        {
+          "prompt": "il + *finir*",
+          "answer": "il finit"
+        },
+        {
+          "prompt": "je + *partir*",
+          "answer": "je pars"
+        }
+      ]
+    }
+  },
+  "A1-07-6": {
+    "objectives": [
+      "conjugate *attendre* and verbs like it",
+      "remember that the *il* form has no ending",
+      "use *répondre, vendre, entendre, perdre, descendre*"
+    ],
+    "big_picture": "The third regular group is the smallest, but its verbs are everyday ones: waiting, answering, hearing, selling. The pattern is easy: the stem stays the same, and *il* gets no ending at all.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "attendre"
+        ],
+        "rows": [
+          [
+            "j'",
+            "attends"
+          ],
+          [
+            "tu",
+            "attends"
+          ],
+          [
+            "il, elle, on",
+            "attend"
+          ],
+          [
+            "nous",
+            "attendons"
+          ],
+          [
+            "vous",
+            "attendez"
+          ],
+          [
+            "ils, elles",
+            "attendent"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Endings:** -s, -s, (nothing), -ons, -ez, -ent."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Verbs like attendre:** *répondre* (answer), *vendre* (sell), *entendre* (hear), *perdre* (lose), *descendre* (go down, get off)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound.** In the singular the *d* is silent: *j'attends* = \"ja-tahn\". In the plural it's heard: *ils attendent* = \"eel-za-tahnd\"."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** *Prendre* ends in -re but is irregular: *nous prenons*. See topic 8."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I'm waiting for the bus. Where do I get off?**",
+      "steps": [
+        "*wait for* = *attendre*, with no word for \"for\": **J'attends le bus.**",
+        "*get off* = *descendre*. For *je*: *descend-* + -s → **je descends**.",
+        "*Where* = *où*: **Où est-ce que je descends ?**"
+      ],
+      "result": "**J'attends le bus. Où est-ce que je descends ?**"
+    },
+    "pitfalls": {
+      "headline": "*J'attends pour le bus.* *Attendre* already includes \"for\": **J'attends le bus.**",
+      "points": [
+        "*Il attendt*. The *il* form has no ending: **il attend**.",
+        "*Répondre à*: you answer **to** someone: *Je réponds au professeur.*"
+      ]
+    },
+    "tef_link": "Transit announcements in listening use *descendre*, *attendre* and *entendre* often. *Répondre aux questions* appears in test instructions.",
+    "canadian_note": "On Montréal's métro or OC Transpo buses in Ottawa-Gatineau, you'll hear *Prochain arrêt* (next stop) and see *Descendez par l'arrière* (exit at the back).",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Passagère",
+          "text": "Pardon, j'attends le bus 11. Où est-ce que je descends pour l'hôpital ? **Chauffeur :** Vous descendez au prochain arrêt. Vous entendez l'annonce ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *vendre*",
+          "answer": "nous vendons"
+        },
+        {
+          "prompt": "il + *répondre*",
+          "answer": "il répond"
+        },
+        {
+          "prompt": "tu + *perdre*",
+          "answer": "tu perds"
+        },
+        {
+          "prompt": "ils + *entendre*",
+          "answer": "ils entendent"
+        },
+        {
+          "prompt": "Correct: *Elle attend pour le train.*",
+          "answer": "Elle attend le train."
+        }
+      ]
+    }
+  },
+  "A1-07-4": {
+    "objectives": [
+      "translate \"I work\", \"I am working\" and \"I do work\" with one form",
+      "use *être en train de* to stress an action happening right now",
+      "use the present + *depuis* for \"have been doing\"",
+      "use the present for a planned near future"
+    ],
+    "big_picture": "English has several present tenses. French has one, and it covers all of them. That simplifies your life, but it also means you must stop translating word for word: *Je suis travaille* is a very common beginner error.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "English",
+          "French"
+        ],
+        "rows": [
+          [
+            "I work",
+            "je travaille"
+          ],
+          [
+            "I am working",
+            "je travaille"
+          ],
+          [
+            "I do work",
+            "je travaille"
+          ],
+          [
+            "I am working (right now, stressed)",
+            "je suis en train de travailler"
+          ],
+          [
+            "I have been working here for 2 years",
+            "je travaille ici depuis 2 ans"
+          ],
+          [
+            "I'm leaving tomorrow",
+            "je pars demain"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Depuis.** For something that started in the past and continues now, French uses the **present** + *depuis*: *J'habite au Canada depuis 2023.* English uses \"have been\"."
+      }
+    ],
+    "worked_example": {
+      "task": "Translate: **I've been living in Calgary for three years, and I'm learning French.**",
+      "steps": [
+        "*I've been living … for three years*: still true now → present + *depuis*: **J'habite à Calgary depuis trois ans**.",
+        "*I'm learning*: ongoing action → plain present: **j'apprends le français**.",
+        "Join with *et*."
+      ],
+      "result": "**J'habite à Calgary depuis trois ans et j'apprends le français.**"
+    },
+    "pitfalls": {
+      "headline": "*Je suis travaille* or *Je suis travailler* for \"I am working\". Just **je travaille**.",
+      "points": [
+        "Using a past tense with *depuis* for ongoing situations: *J'ai habité ici depuis 3 ans*. Use the present: **J'habite ici depuis 3 ans.**",
+        "Overusing *en train de*. Keep it for stressing \"right now\"."
+      ]
+    },
+    "tef_link": "*Depuis* + present is one of the most useful structures for talking about your life in Canada: how long you've lived, worked or studied here. It comes up in speaking and in personal writing.",
+    "canadian_note": "Immigration and job forms in Canada ask *Depuis quand habitez-vous au Canada ?* (Since when have you lived in Canada?). Answer with the present: *J'habite au Canada depuis 2024.*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu habites à Calgary depuis longtemps ? **B :** Depuis trois ans. Je travaille dans un hôpital et j'apprends le français. Là, je suis en train de faire mes devoirs !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *She is reading.* (to read = lire, elle lit)",
+          "answer": "Elle lit."
+        },
+        {
+          "prompt": "Translate: *We've been waiting for 20 minutes.*",
+          "answer": "Nous attendons depuis 20 minutes."
+        },
+        {
+          "prompt": "Correct: *Je suis parle avec ma mère.*",
+          "answer": "Je parle avec ma mère."
+        },
+        {
+          "prompt": "Translate (stress right now): *I'm cooking!*",
+          "answer": "Je suis en train de cuisiner !"
+        },
+        {
+          "prompt": "Translate: *I'm leaving on Friday.*",
+          "answer": "Je pars vendredi."
+        }
+      ]
+    }
+  }
+}

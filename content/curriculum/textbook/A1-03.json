@@ -1,0 +1,691 @@
+{
+  "A1-03-1": {
+    "objectives": [
+      "use *je* to talk about yourself",
+      "shorten *je* to *j'* before a vowel or a silent h",
+      "write *je* in lower case in the middle of a sentence",
+      "recognise the spoken shortcut *j'suis*"
+    ],
+    "big_picture": "*Je* is the word you will say most in your first months of French. It has one small rule that English doesn't have: it drops its *e* when the next word starts with a vowel sound. Get that rule automatic now and a whole class of spelling errors disappears.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Elision.** Before a vowel (a, e, i, o, u, y) or a silent **h**, *je* becomes **j'**:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Before a consonant",
+          "Before a vowel or silent h"
+        ],
+        "rows": [
+          [
+            "je parle",
+            "j'aime"
+          ],
+          [
+            "je suis",
+            "j'ai"
+          ],
+          [
+            "je travaille",
+            "j'habite"
+          ],
+          [
+            "je mange",
+            "j'étudie"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "The same rule shortens *me*, *te* and *se*: *je m'appelle*, *tu t'appelles*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Lower case.** Unlike English *I*, *je* is written with a small *j* unless it starts the sentence: *Demain, je travaille.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I'm Ana. I live in Victoria. I love the ocean, and I work at a hotel.**",
+      "steps": [
+        "*I'm Ana* = *je* + *m'appelle* (consonant M after *je*): **Je m'appelle Ana.**",
+        "*I live*: *habite* starts with a silent h, so **J'habite à Victoria.**",
+        "*I love*: *aime* starts with a vowel, so **j'aime l'océan**.",
+        "*I work*: *travaille* starts with a consonant, so **je travaille dans un hôtel**."
+      ],
+      "result": "**Je m'appelle Ana. J'habite à Victoria. J'aime l'océan et je travaille dans un hôtel.**"
+    },
+    "pitfalls": {
+      "headline": "*Je aime*, *Je habite*. Always elide before a vowel sound: **J'aime**, **J'habite**.",
+      "points": [
+        "Capital *Je* mid-sentence: *Le soir, Je lis.* Write **je**.",
+        "Writing the spoken form *J'suis* in a test. Write **Je suis**."
+      ]
+    },
+    "tef_link": "Elision errors are counted as spelling mistakes in the writing test, and *je* appears in nearly every sentence of a personal message. Fixing this one habit cleans up a whole text.",
+    "canadian_note": "In fast speech, everywhere but especially in Québec, *je suis* often sounds like \"chu\" and *je sais* like \"ché\". Recognise these in listening; don't write them.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je m'appelle Ana. J'habite à Victoria. J'aime l'océan et je travaille dans un hôtel. Le week-end, je fais du kayak."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*je* or *j'*: __ ai deux sœurs.",
+          "answer": "J'"
+        },
+        {
+          "prompt": "*je* or *j'*: __ parle chinois.",
+          "answer": "Je"
+        },
+        {
+          "prompt": "*je* or *j'*: __ habite à Moncton.",
+          "answer": "J'"
+        },
+        {
+          "prompt": "Correct: *Le matin, Je écoute la radio.*",
+          "answer": "Le matin, j'écoute la radio."
+        },
+        {
+          "prompt": "Write three sentences about yourself, two of them starting with *j'*.",
+          "answer": "Example: J'ai 40 ans. J'habite à Halifax. Je suis chauffeur."
+        }
+      ]
+    }
+  },
+  "A1-03-2": {
+    "objectives": [
+      "spot the ending that goes with *tu* (usually -s) and with *vous* (usually -ez)",
+      "conjugate a regular verb with both",
+      "remember the three *vous* exceptions: *êtes*, *faites*, *dites*",
+      "switch a sentence from *tu* to *vous*"
+    ],
+    "big_picture": "Lesson 1.6 covered *when* to use *tu* or *vous*. This lesson covers the verb that follows. The endings are very regular, so once you know them you can address anyone correctly.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Verb",
+          "tu",
+          "vous"
+        ],
+        "rows": [
+          [
+            "parler (to speak)",
+            "tu parles",
+            "vous parlez"
+          ],
+          [
+            "finir (to finish)",
+            "tu finis",
+            "vous finissez"
+          ],
+          [
+            "avoir (to have)",
+            "tu as",
+            "vous avez"
+          ],
+          [
+            "aller (to go)",
+            "tu vas",
+            "vous allez"
+          ],
+          [
+            "être (to be)",
+            "tu es",
+            "vous **êtes**"
+          ],
+          [
+            "faire (to do)",
+            "tu fais",
+            "vous **faites**"
+          ],
+          [
+            "dire (to say)",
+            "tu dis",
+            "vous **dites**"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The tu ending** is almost always a silent **-s** (or -x in *tu peux*, *tu veux*). **The vous ending** is almost always **-ez**, pronounced \"ay\". Only three verbs break it: *vous êtes*, *vous faites*, *vous dites*."
+      }
+    ],
+    "worked_example": {
+      "task": "Change to *vous*: **Tu parles anglais ? Tu fais quoi ce soir ? Tu es libre ?**",
+      "steps": [
+        "*Tu parles* → regular -er verb, ending -ez: **Vous parlez anglais ?**",
+        "*Tu fais* → *faire* is an exception: **Vous faites quoi ce soir ?**",
+        "*Tu es* → *être* is an exception: **Vous êtes libre ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Vous faisez*, *vous disez*, *vous êtez*. These three are irregular: **faites**, **dites**, **êtes**.",
+      "points": [
+        "Writing *tu parle* without the -s. You can't hear it, but it must be written.",
+        "*Vous parles*: the *tu* ending with *vous*. Match the pronoun."
+      ]
+    },
+    "tef_link": "In speaking Section A you ask the examiner questions with *vous*: *Vous avez… ? Vous pouvez… ? C'est combien ?* Correct *-ez* endings make those questions sound natural.",
+    "canadian_note": "You will hear *tu* used as a question marker in Québec speech: *Tu viens-tu ?* or *C'est-tu loin ?* (Are you coming? Is it far?). It is very informal; recognise it but don't write it.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Ami",
+          "text": "Salut ! Tu es libre ce soir ? Tu fais quoi ? **Réception :** Bonjour, madame. Vous êtes Mme Diallo ? Vous avez rendez-vous à 15 h ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "vous + *habiter*",
+          "answer": "vous habitez"
+        },
+        {
+          "prompt": "tu + *finir*",
+          "answer": "tu finis"
+        },
+        {
+          "prompt": "vous + *faire*",
+          "answer": "vous faites"
+        },
+        {
+          "prompt": "tu + *avoir*",
+          "answer": "tu as"
+        },
+        {
+          "prompt": "Change to *vous*: *Tu peux répéter ? Tu dis « merci » ?*",
+          "answer": "Vous pouvez répéter ? Vous dites « merci » ?"
+        }
+      ]
+    }
+  },
+  "A1-03-3": {
+    "objectives": [
+      "use *il* and *elle* for people and for things, by grammatical gender",
+      "use *on* to mean \"we\" in everyday speech",
+      "use *on* to mean \"people in general\"",
+      "use *il* in fixed expressions: *il pleut*, *il fait froid*, *il y a*"
+    ],
+    "big_picture": "English has *he*, *she* and *it*. French has no \"it\": every thing is either masculine or feminine, so a table is *elle* and a book is *il*. French also has *on*, a small word that Canadians and French speakers use constantly instead of *nous*.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Il and elle replace any noun by its gender.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Noun",
+          "Pronoun",
+          "Example"
+        ],
+        "rows": [
+          [
+            "le bus (masc.)",
+            "il",
+            "Le bus ? Il arrive."
+          ],
+          [
+            "la voiture (fem.)",
+            "elle",
+            "La voiture ? Elle est neuve."
+          ],
+          [
+            "mon père",
+            "il",
+            "Il travaille à Saint-Jean."
+          ],
+          [
+            "ma mère",
+            "elle",
+            "Elle est retraitée."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**On** takes the same verb form as *il* and has two common meanings:"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**we** (everyday speech): *On va au cinéma ?* = Shall we go to the movies?",
+          "**people, one, they** (general): *Au Québec, on parle français.* = In Québec, people speak French."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Impersonal il** means \"it\" with no real subject: *Il pleut.* (It's raining.) *Il fait froid.* (It's cold.) *Il est 9 h.* (It's 9 o'clock.) *Il y a un problème.* (There is a problem.)"
+      }
+    ],
+    "worked_example": {
+      "task": "Rewrite, replacing the nouns: **La bibliothèque est fermée. Le musée est ouvert. Mon amie et moi, nous allons au musée.**",
+      "steps": [
+        "*La bibliothèque* is feminine: **Elle est fermée.**",
+        "*Le musée* is masculine: **Il est ouvert.**",
+        "*Mon amie et moi* = we. In speech, use *on* with the *il* form of the verb: **On va au musée.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*On allons.* *On* always takes the *il/elle* form: **on va**, **on parle**, **on a**.",
+      "points": [
+        "Calling a feminine thing *il*. Check the article: *la* or *une* means *elle*.",
+        "Using *on* in formal writing for \"we\". In the TEF writing test, prefer *nous*."
+      ]
+    },
+    "tef_link": "*On* is everywhere in listening items and ads (*On recrute !* = We're hiring!). Recognising that it can mean \"we\" or \"people\" avoids big misunderstandings. *Il y a* and *il fait* are core to describing places and weather.",
+    "canadian_note": "In Canadian French speech, *on* has almost fully replaced *nous* for \"we\": *On reste à la maison.* You will rarely hear *nous allons* in conversation, but you will see it in written and official French.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Il fait beau aujourd'hui ! On va au parc ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Bonne idée. Mais la piscine ? Elle est ouverte ?"
+        },
+        {
+          "speaker": "A",
+          "text": "Non, elle est fermée le lundi. On prend le bus ? Il arrive dans cinq minutes."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*Il* or *elle*: La maison ? __ est grande.",
+          "answer": "Elle"
+        },
+        {
+          "prompt": "*Il* or *elle*: Le parc ? __ est loin.",
+          "answer": "Il"
+        },
+        {
+          "prompt": "Correct: *On sommes en retard.*",
+          "answer": "On est en retard."
+        },
+        {
+          "prompt": "Translate (casual): *We're eating at 7.*",
+          "answer": "On mange à 19 h. (or à 7 h)"
+        },
+        {
+          "prompt": "Translate: *It's snowing.* (to snow = neiger)",
+          "answer": "Il neige."
+        }
+      ]
+    }
+  },
+  "A1-03-4": {
+    "objectives": [
+      "conjugate verbs with *nous* using the -ons ending",
+      "remember the exception *nous sommes*",
+      "make the liaison in *nous avons*, *nous habitons*",
+      "choose *nous* (writing) or *on* (speech)"
+    ],
+    "big_picture": "*Nous* is \"we\" in formal and written French. Its verb ending, *-ons*, is the most regular in the language: nearly every verb uses it. That makes *nous* an easy win, and it is the form a marker expects in a formal letter.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The -ons ending.** Take the verb's stem and add **-ons**:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Verb",
+          "nous"
+        ],
+        "rows": [
+          [
+            "parler",
+            "nous parlons"
+          ],
+          [
+            "habiter",
+            "nous habitons"
+          ],
+          [
+            "finir",
+            "nous finissons"
+          ],
+          [
+            "prendre",
+            "nous prenons"
+          ],
+          [
+            "avoir",
+            "nous avons"
+          ],
+          [
+            "aller",
+            "nous allons"
+          ],
+          [
+            "être",
+            "nous **sommes** (exception)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Two spelling tweaks** keep the sound soft: *nous mangeons* (keep the *e* after *g*) and *nous commençons* (ç before *o*). Topic 7 covers them."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Liaison.** Before a vowel or silent h, the *s* of *nous* is pronounced as \"z\": *nous‿avons* = \"noo-za-von\", *nous‿habitons* = \"noo-za-bi-ton\"."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Nous or on?** Same meaning. Speak with *on*; write formal texts with *nous*. Don't mix them in one sentence."
+      }
+    ],
+    "worked_example": {
+      "task": "Write formally, as in a letter to a landlord: **We live in apartment 12. We have a problem with the heating. We are available on Monday.**",
+      "steps": [
+        "Formal letter: use *nous*, not *on*.",
+        "*live* = *habiter* + -ons: **Nous habitons dans l'appartement 12.**",
+        "*have* = *avoir*: **Nous avons un problème avec le chauffage.**",
+        "*are* = *être*, the exception: **Nous sommes disponibles lundi.** The adjective takes -s because *nous* is plural."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Nous êtons.* The only *nous* form without -ons is **nous sommes**.",
+      "points": [
+        "Forgetting the liaison: \"noo avon\". Link it: **nous‿avons**.",
+        "Mixing: *Nous allons au parc et on mange.* Pick one pronoun per text."
+      ]
+    },
+    "tef_link": "Writing Section A continues a news article, often about a group or a community. *Nous* + -ons forms show you can write in a neutral, formal register.",
+    "canadian_note": "In Canada, *nous* is common in signs and official texts (*Nous sommes ouverts*, *Nous recrutons*), but rare in conversation, where *on* dominates.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour, nous sommes vos nouveaux voisins. Nous habitons au troisième étage. Nous avons deux enfants et un chat. Nous organisons une petite fête samedi : vous êtes invités !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *travailler*",
+          "answer": "nous travaillons"
+        },
+        {
+          "prompt": "nous + *être*",
+          "answer": "nous sommes"
+        },
+        {
+          "prompt": "nous + *finir*",
+          "answer": "nous finissons"
+        },
+        {
+          "prompt": "Rewrite formally: *On a une question.*",
+          "answer": "Nous avons une question."
+        },
+        {
+          "prompt": "Where is the liaison in *Nous arrivons à midi*?",
+          "answer": "Between *nous* and *arrivons*: \"noo-za-ri-von\"."
+        }
+      ]
+    }
+  },
+  "A1-03-5": {
+    "objectives": [
+      "tell when *vous* means one polite person and when it means a group",
+      "address a group of friends with *vous*, even if you say *tu* to each of them",
+      "make adjectives agree with the person or people *vous* stands for",
+      "use *vous deux* and *vous tous* to make a group clear"
+    ],
+    "big_picture": "Lesson 3.2 gave you the *-ez* verb form. This lesson is about who *vous* points to. In Canada you will hear *vous* from a clerk talking to you alone and from a teacher talking to the whole class. The verb is the same; the context and the adjective endings tell you which one it is.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Two meanings, one form.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Situation",
+          "Who *vous* means",
+          "Example"
+        ],
+        "rows": [
+          [
+            "A clerk speaks to you",
+            "one person, politely",
+            "*Vous avez votre carte, madame ?*"
+          ],
+          [
+            "A teacher speaks to the class",
+            "several people",
+            "*Vous ouvrez vos livres, s'il vous plaît.*"
+          ],
+          [
+            "You speak to two friends",
+            "several people, informally",
+            "*Vous venez ce soir ?*"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Plural you is always vous.** Even with close friends or children, two or more people means *vous*. There is no plural *tu*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Adjectives follow the real people.** The verb never changes, but an adjective after *vous êtes* agrees with who you are talking to:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Talking to",
+          "Adjective"
+        ],
+        "rows": [
+          [
+            "one man, politely",
+            "*Vous êtes prêt ?*"
+          ],
+          [
+            "one woman, politely",
+            "*Vous êtes prête ?*"
+          ],
+          [
+            "a group of men or a mixed group",
+            "*Vous êtes prêts ?*"
+          ],
+          [
+            "a group of women",
+            "*Vous êtes prêtes ?*"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Making the group clear.** Add *vous deux* (you two), *vous trois* (you three) or *vous tous / vous toutes* (all of you) when it matters: *Vous deux, vous êtes en retard !*"
+      }
+    ],
+    "worked_example": {
+      "task": "Your two neighbours, Karim and Léa, are leaving for Québec. You want to ask: **Are you ready? Are you going by train?**",
+      "steps": [
+        "Two people → plural, so *vous*, even though you say *tu* to each of them.",
+        "*Are you ready* → *être* with *vous* → **vous êtes**.",
+        "Karim and Léa are a mixed group → masculine plural adjective → **prêts**.",
+        "*going by train* → *aller* with *vous* → **vous allez en train**."
+      ],
+      "result": "**Vous êtes prêts ? Vous allez en train ?**"
+    },
+    "pitfalls": {
+      "headline": "Saying *tu* to a group of friends. *Tu viens ?* to two people sounds like you are inviting only one of them. Use **Vous venez ?**",
+      "points": [
+        "Forgetting the adjective ending: to a woman, *Vous êtes prête* (not *prêt*).",
+        "Adding *-s* to the adjective for polite singular *vous*: to one man, *Vous êtes content* (not *contents*).",
+        "Mixing forms in one question: *Vous es prêt ?* The verb is always **êtes** with *vous*."
+      ]
+    },
+    "tef_link": "Listening items often include announcements to groups (*Vous êtes priés de…*, *Vous pouvez…*). In speaking Section A, you use polite *vous* with the examiner from your first question.",
+    "canadian_note": "In Québec, *tu* is common with people your own age, even in shops, but *vous* stays normal with older people, in offices and with officials. A group always gets *vous*, in every region.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Enseignante",
+          "text": "Bonjour à tous ! Vous êtes prêts ?"
+        },
+        {
+          "speaker": "Étudiants",
+          "text": "Oui !"
+        },
+        {
+          "speaker": "Enseignante",
+          "text": "Alors vous ouvrez vos livres à la page 12. Karim et Léa, vous deux, vous lisez le dialogue."
+        },
+        {
+          "speaker": "Léa",
+          "text": "Madame, vous parlez un peu plus lentement, s'il vous plaît ?"
+        },
+        {
+          "speaker": "Enseignante",
+          "text": "Bien sûr."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "A clerk says *Vous êtes prête ?* Is the clerk talking to one person or a group? How do you know it is a woman?",
+          "answer": "One person: *prête* is singular and feminine."
+        },
+        {
+          "prompt": "Ask two friends if they are coming tonight (*venir*).",
+          "answer": "Vous venez ce soir ?"
+        },
+        {
+          "prompt": "Complete for a group of women: *Vous êtes __ ?* (contente)",
+          "answer": "Vous êtes contentes ?"
+        },
+        {
+          "prompt": "Correct this, said to three friends: *Tu es en retard !*",
+          "answer": "Vous êtes en retard !"
+        },
+        {
+          "prompt": "Your turn: you are a teacher. Tell the class to listen (*écouter*).",
+          "answer": "Vous écoutez, s'il vous plaît. (or *Écoutez, s'il vous plaît.*)"
+        }
+      ]
+    }
+  },
+  "A1-03-6": {
+    "objectives": [
+      "choose *ils* or *elles* for a group of people or things",
+      "use *ils* for a mixed group",
+      "recognise that *il parle* and *ils parlent* sound the same",
+      "hear the difference between *ils ont* and *ils sont*"
+    ],
+    "big_picture": "French splits \"they\" in two. The rule is simple and a little old-fashioned: one masculine member in the group, and the whole group is *ils*. The harder part is listening, because the plural often sounds exactly like the singular.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Group",
+          "Pronoun",
+          "Example"
+        ],
+        "rows": [
+          [
+            "all masculine",
+            "ils",
+            "Mes frères ? Ils habitent à Toronto."
+          ],
+          [
+            "all feminine",
+            "elles",
+            "Mes sœurs ? Elles habitent à Ottawa."
+          ],
+          [
+            "mixed",
+            "ils",
+            "Mes parents ? Ils sont retraités."
+          ],
+          [
+            "feminine things",
+            "elles",
+            "Les pommes ? Elles sont bonnes."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The silent -ent.** *Ils parlent* sounds exactly like *il parle*. Context, or a liaison, tells you which one you hear."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Liaison helps.** Before a vowel, *ils* is linked with a \"z\":"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*il aime* = \"ee-lem\" ↔ *ils‿aiment* = \"eel-zem\"",
+          "*ils‿ont* (they have) = \"eel-zon\" ↔ *ils sont* (they are) = \"eel-son\""
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "You hear: \"eel-zon dua-zan-fan\". Is it *ils ont deux enfants* or *ils sont deux enfants*?",
+      "steps": [
+        "Listen for the sound after *ils*: **z** or **s**?",
+        "A \"z\" means a liaison into a vowel: *ils‿ont*.",
+        "An \"s\" means the next word starts with S: *ils sont*.",
+        "You heard \"z\", so: **Ils ont deux enfants.** (They have two children.)"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Using *elles* for a group of nine women and one man. Any masculine member makes it **ils**.",
+      "points": [
+        "Pronouncing the -ent of *ils parlent*. It is silent.",
+        "Writing *ils parle*. The -ent must be written even though you can't hear it."
+      ]
+    },
+    "tef_link": "In listening, *ils ont* and *ils sont* are a classic trap, and so are singular/plural pairs that sound the same. Train your ear on the liaison now.",
+    "canadian_note": "In casual Québec speech, *ils* is often pronounced \"y\" and *elles* can sound like \"a\": *Y sont là* (Ils sont là). Write the full forms.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Mes parents habitent à Trois-Rivières. Ils sont retraités. Ils ont une petite maison. Mes sœurs, elles, habitent à Montréal. Elles aiment la ville."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*Ils* or *elles*: Marie et Julie ? __ sont ici.",
+          "answer": "Elles"
+        },
+        {
+          "prompt": "*Ils* or *elles*: Marie et Paul ? __ sont ici.",
+          "answer": "Ils"
+        },
+        {
+          "prompt": "*Ils* or *elles*: Les clés (fem.) ? __ sont sur la table.",
+          "answer": "Elles"
+        },
+        {
+          "prompt": "Write the plural: *Il travaille le soir.*",
+          "answer": "Ils travaillent le soir."
+        },
+        {
+          "prompt": "*ils ont* or *ils sont*: \"eel-son fa-ti-gay\"",
+          "answer": "Ils sont fatigués."
+        }
+      ]
+    }
+  }
+}

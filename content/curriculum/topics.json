@@ -6,27 +6,31 @@
     "subtopics": [
       {
         "subtopic_id": "A1-01-1",
-        "title": "Alphabet"
+        "title": "The alphabet and spelling aloud"
       },
       {
         "subtopic_id": "A1-01-2",
-        "title": "pronunciation"
+        "title": "The sounds of French"
       },
       {
         "subtopic_id": "A1-01-3",
-        "title": "accents"
+        "title": "Accents and the cedilla"
       },
       {
         "subtopic_id": "A1-01-4",
-        "title": "greetings"
+        "title": "Greetings and goodbyes"
       },
       {
         "subtopic_id": "A1-01-5",
-        "title": "introductions"
+        "title": "Introducing yourself"
       },
       {
         "subtopic_id": "A1-01-6",
-        "title": "tu versus vous"
+        "title": "Tu or vous"
+      },
+      {
+        "subtopic_id": "A1-01-7",
+        "title": "Survival phrases"
       }
     ],
     "order_index": 0,
@@ -41,19 +45,23 @@
     "subtopics": [
       {
         "subtopic_id": "A1-02-1",
-        "title": "Subject-verb-object"
+        "title": "Subject + verb + object"
       },
       {
         "subtopic_id": "A1-02-2",
-        "title": "basic statements"
+        "title": "Basic statements"
       },
       {
         "subtopic_id": "A1-02-3",
-        "title": "c'est and ce sont"
+        "title": "C'est and ce sont"
+      },
+      {
+        "subtopic_id": "A1-02-5",
+        "title": "C'est or il est"
       },
       {
         "subtopic_id": "A1-02-4",
-        "title": "short sentences"
+        "title": "Short sentences joined with et, mais, ou"
       }
     ],
     "order_index": 1,
@@ -70,27 +78,27 @@
     "subtopics": [
       {
         "subtopic_id": "A1-03-1",
-        "title": "Je"
+        "title": "Je and j'"
       },
       {
         "subtopic_id": "A1-03-2",
-        "title": "tu"
+        "title": "Tu and vous: the verb forms"
       },
       {
         "subtopic_id": "A1-03-3",
-        "title": "il/elle/on"
+        "title": "Il, elle and on"
       },
       {
         "subtopic_id": "A1-03-4",
-        "title": "nous"
+        "title": "Nous"
       },
       {
         "subtopic_id": "A1-03-5",
-        "title": "vous"
+        "title": "Vous for one person or many"
       },
       {
         "subtopic_id": "A1-03-6",
-        "title": "ils/elles"
+        "title": "Ils and elles"
       }
     ],
     "order_index": 2,
@@ -107,15 +115,19 @@
     "subtopics": [
       {
         "subtopic_id": "A1-04-1",
-        "title": "Masculine and feminine nouns"
+        "title": "What gender means"
       },
       {
         "subtopic_id": "A1-04-2",
-        "title": "gender patterns"
+        "title": "Endings that predict gender"
       },
       {
         "subtopic_id": "A1-04-3",
-        "title": "people and objects"
+        "title": "People: masculine and feminine nouns"
+      },
+      {
+        "subtopic_id": "A1-04-4",
+        "title": "Objects: learning every noun with its article"
       }
     ],
     "order_index": 3,
@@ -132,19 +144,23 @@
     "subtopics": [
       {
         "subtopic_id": "A1-05-1",
-        "title": "Definite"
+        "title": "Definite articles: le, la, l', les"
       },
       {
         "subtopic_id": "A1-05-2",
-        "title": "indefinite"
+        "title": "Indefinite articles: un, une, des"
+      },
+      {
+        "subtopic_id": "A1-05-5",
+        "title": "Partitive articles: du, de la, de l'"
       },
       {
         "subtopic_id": "A1-05-3",
-        "title": "contracted articles introduction"
+        "title": "Contractions: au, aux, du, des"
       },
       {
         "subtopic_id": "A1-05-4",
-        "title": "articles in context"
+        "title": "Choosing the right article"
       }
     ],
     "order_index": 4,
@@ -161,19 +177,23 @@
     "subtopics": [
       {
         "subtopic_id": "A1-06-1",
-        "title": "Plural nouns"
+        "title": "Regular plurals with -s"
       },
       {
         "subtopic_id": "A1-06-2",
-        "title": "plural articles"
+        "title": "Plural articles and liaison"
       },
       {
         "subtopic_id": "A1-06-3",
-        "title": "spelling patterns"
+        "title": "Spelling patterns: -eau, -eu, -al"
       },
       {
         "subtopic_id": "A1-06-4",
-        "title": "exceptions"
+        "title": "Exceptions and words that never change"
+      },
+      {
+        "subtopic_id": "A1-06-5",
+        "title": "Hearing the plural"
       }
     ],
     "order_index": 5,
@@ -190,19 +210,27 @@
     "subtopics": [
       {
         "subtopic_id": "A1-07-1",
-        "title": "Conjugation concepts"
+        "title": "What conjugation is"
       },
       {
         "subtopic_id": "A1-07-2",
-        "title": "regular -ER"
+        "title": "Regular -ER verbs"
+      },
+      {
+        "subtopic_id": "A1-07-5",
+        "title": "-ER verbs with spelling changes"
       },
       {
         "subtopic_id": "A1-07-3",
-        "title": "beginner -IR/-RE"
+        "title": "Regular -IR verbs (finir)"
+      },
+      {
+        "subtopic_id": "A1-07-6",
+        "title": "Regular -RE verbs (attendre)"
       },
       {
         "subtopic_id": "A1-07-4",
-        "title": "subject agreement"
+        "title": "One present for \"I speak\" and \"I am speaking\""
       }
     ],
     "order_index": 6,
@@ -219,35 +247,39 @@
     "subtopics": [
       {
         "subtopic_id": "A1-08-1",
-        "title": "Être"
+        "title": "Être (to be)"
       },
       {
         "subtopic_id": "A1-08-2",
-        "title": "avoir"
+        "title": "Avoir (to have)"
       },
       {
         "subtopic_id": "A1-08-3",
-        "title": "aller"
+        "title": "Aller (to go)"
       },
       {
         "subtopic_id": "A1-08-4",
-        "title": "faire"
+        "title": "Faire (to do, to make)"
       },
       {
         "subtopic_id": "A1-08-5",
-        "title": "venir"
+        "title": "Venir (to come)"
       },
       {
         "subtopic_id": "A1-08-6",
-        "title": "prendre"
+        "title": "Prendre (to take)"
       },
       {
         "subtopic_id": "A1-08-7",
-        "title": "pouvoir"
+        "title": "Pouvoir (can, to be able to)"
       },
       {
         "subtopic_id": "A1-08-8",
-        "title": "vouloir"
+        "title": "Vouloir and je voudrais"
+      },
+      {
+        "subtopic_id": "A1-08-9",
+        "title": "Devoir (must, to have to)"
       }
     ],
     "order_index": 7,
@@ -268,19 +300,19 @@
       },
       {
         "subtopic_id": "A1-09-2",
-        "title": "placement"
+        "title": "Placement"
       },
       {
         "subtopic_id": "A1-09-3",
-        "title": "colours"
+        "title": "Colours"
       },
       {
         "subtopic_id": "A1-09-4",
-        "title": "nationalities"
+        "title": "Nationalities"
       },
       {
         "subtopic_id": "A1-09-5",
-        "title": "simple description"
+        "title": "Describing people and places"
       }
     ],
     "order_index": 8,
@@ -297,19 +329,23 @@
     "subtopics": [
       {
         "subtopic_id": "A1-10-1",
-        "title": "Ne...pas"
+        "title": "Ne…pas"
+      },
+      {
+        "subtopic_id": "A1-10-5",
+        "title": "Ne…pas de"
       },
       {
         "subtopic_id": "A1-10-2",
-        "title": "ne...jamais"
+        "title": "Ne…jamais"
       },
       {
         "subtopic_id": "A1-10-3",
-        "title": "ne...plus"
+        "title": "Ne…plus"
       },
       {
         "subtopic_id": "A1-10-4",
-        "title": "short negative responses"
+        "title": "Short answers: non, si, moi non plus, pas du tout"
       }
     ],
     "order_index": 9,
@@ -330,15 +366,19 @@
       },
       {
         "subtopic_id": "A1-11-2",
-        "title": "est-ce que"
+        "title": "Est-ce que"
       },
       {
         "subtopic_id": "A1-11-3",
-        "title": "question words"
+        "title": "Question words"
       },
       {
         "subtopic_id": "A1-11-4",
-        "title": "introductory inversion"
+        "title": "Inversion, introduced"
+      },
+      {
+        "subtopic_id": "A1-11-5",
+        "title": "Asking for information politely"
       }
     ],
     "order_index": 10,
@@ -355,39 +395,43 @@
     "subtopics": [
       {
         "subtopic_id": "A1-12-1",
-        "title": "Numbers"
+        "title": "Numbers 0 to 100 and prices"
       },
       {
         "subtopic_id": "A1-12-2",
-        "title": "dates"
+        "title": "Days, months and dates"
       },
       {
         "subtopic_id": "A1-12-3",
-        "title": "time"
+        "title": "Telling the time"
       },
       {
         "subtopic_id": "A1-12-4",
-        "title": "family"
+        "title": "Family"
       },
       {
         "subtopic_id": "A1-12-5",
-        "title": "work"
+        "title": "Work and jobs"
       },
       {
         "subtopic_id": "A1-12-6",
-        "title": "food"
+        "title": "Food"
       },
       {
         "subtopic_id": "A1-12-7",
-        "title": "shopping"
+        "title": "Shopping and clothes"
       },
       {
         "subtopic_id": "A1-12-8",
-        "title": "places"
+        "title": "Places in town"
       },
       {
         "subtopic_id": "A1-12-9",
-        "title": "weather"
+        "title": "Weather and seasons"
+      },
+      {
+        "subtopic_id": "A1-12-10",
+        "title": "Home and housing"
       }
     ],
     "order_index": 11,
@@ -404,23 +448,23 @@
     "subtopics": [
       {
         "subtopic_id": "A1-13-1",
-        "title": "Reflexive verbs introduction"
+        "title": "Reflexive verbs, introduced"
       },
       {
         "subtopic_id": "A1-13-2",
-        "title": "routine"
+        "title": "My daily routine"
       },
       {
         "subtopic_id": "A1-13-3",
-        "title": "frequency"
+        "title": "How often: frequency words"
       },
       {
         "subtopic_id": "A1-13-4",
-        "title": "hobbies"
+        "title": "Hobbies and free time"
       },
       {
         "subtopic_id": "A1-13-5",
-        "title": "preferences"
+        "title": "Likes and dislikes"
       }
     ],
     "order_index": 12,
@@ -441,35 +485,39 @@
       },
       {
         "subtopic_id": "A1-14-2",
-        "title": "de"
+        "title": "De"
       },
       {
         "subtopic_id": "A1-14-3",
-        "title": "en"
+        "title": "Countries and cities: en, au, aux, à"
+      },
+      {
+        "subtopic_id": "A1-14-10",
+        "title": "Transport: en bus, à pied"
       },
       {
         "subtopic_id": "A1-14-4",
-        "title": "chez"
+        "title": "Chez"
       },
       {
         "subtopic_id": "A1-14-5",
-        "title": "location"
+        "title": "Location words"
       },
       {
         "subtopic_id": "A1-14-6",
-        "title": "directions"
+        "title": "Directions"
       },
       {
         "subtopic_id": "A1-14-7",
-        "title": "il y a"
+        "title": "Il y a"
       },
       {
         "subtopic_id": "A1-14-8",
-        "title": "possession"
+        "title": "Possession: mon, ma, mes and de"
       },
       {
         "subtopic_id": "A1-14-9",
-        "title": "connectors"
+        "title": "Connectors: parce que, alors, puis"
       }
     ],
     "order_index": 13,
@@ -485,28 +533,36 @@
     "topic_title": "Practical Communication",
     "subtopics": [
       {
+        "subtopic_id": "A1-15-5",
+        "title": "Futur proche"
+      },
+      {
         "subtopic_id": "A1-15-1",
-        "title": "Self-introduction"
+        "title": "A full self-introduction"
       },
       {
         "subtopic_id": "A1-15-2",
-        "title": "restaurant"
+        "title": "At the café or restaurant"
       },
       {
         "subtopic_id": "A1-15-3",
-        "title": "shops"
+        "title": "Shops and services"
+      },
+      {
+        "subtopic_id": "A1-15-7",
+        "title": "Phone calls: getting information"
       },
       {
         "subtopic_id": "A1-15-4",
-        "title": "messages"
+        "title": "Short messages and emails"
       },
       {
-        "subtopic_id": "A1-15-5",
-        "title": "futur proche"
+        "subtopic_id": "A1-15-8",
+        "title": "Filling in a form"
       },
       {
         "subtopic_id": "A1-15-6",
-        "title": "guided listening and speaking"
+        "title": "Guided listening and speaking"
       }
     ],
     "order_index": 14,
@@ -523,19 +579,19 @@
     "subtopics": [
       {
         "subtopic_id": "A2-01-1",
-        "title": "-ER/-IR/-RE"
+        "title": "Regular -er, -ir, -re review"
       },
       {
         "subtopic_id": "A2-01-2",
-        "title": "spelling-change verbs"
+        "title": "Spelling-change verbs"
       },
       {
         "subtopic_id": "A2-01-3",
-        "title": "irregular present"
+        "title": "Irregular present"
       },
       {
         "subtopic_id": "A2-01-4",
-        "title": "review"
+        "title": "Uses of the present"
       }
     ],
     "order_index": 15,
@@ -552,23 +608,27 @@
     "subtopics": [
       {
         "subtopic_id": "A2-02-1",
-        "title": "Avoir/être auxiliaries"
+        "title": "Passé composé with avoir"
       },
       {
         "subtopic_id": "A2-02-2",
-        "title": "participles"
+        "title": "Past participles"
+      },
+      {
+        "subtopic_id": "A2-02-6",
+        "title": "Passé composé with être"
       },
       {
         "subtopic_id": "A2-02-3",
-        "title": "agreement"
+        "title": "Agreement"
       },
       {
         "subtopic_id": "A2-02-4",
-        "title": "negatives"
+        "title": "Negatives in the past"
       },
       {
         "subtopic_id": "A2-02-5",
-        "title": "questions"
+        "title": "Questions in the past"
       }
     ],
     "order_index": 16,
@@ -589,15 +649,15 @@
       },
       {
         "subtopic_id": "A2-03-2",
-        "title": "habits"
+        "title": "Habits in the past"
       },
       {
         "subtopic_id": "A2-03-3",
-        "title": "background description"
+        "title": "Background description"
       },
       {
         "subtopic_id": "A2-03-4",
-        "title": "contrasted past"
+        "title": "Passé composé or imparfait"
       }
     ],
     "order_index": 17,
@@ -618,11 +678,11 @@
       },
       {
         "subtopic_id": "A2-04-2",
-        "title": "futur simple introduction"
+        "title": "Futur simple, introduced"
       },
       {
         "subtopic_id": "A2-04-3",
-        "title": "planning"
+        "title": "Planning and time markers"
       }
     ],
     "order_index": 18,
@@ -639,19 +699,19 @@
     "subtopics": [
       {
         "subtopic_id": "A2-05-1",
-        "title": "Routine"
+        "title": "Routine review and common reflexives"
       },
       {
         "subtopic_id": "A2-05-2",
-        "title": "reciprocal actions"
+        "title": "Reciprocal actions"
       },
       {
         "subtopic_id": "A2-05-3",
-        "title": "past tense"
+        "title": "Reflexives in the past"
       },
       {
         "subtopic_id": "A2-05-4",
-        "title": "agreement"
+        "title": "Agreement"
       }
     ],
     "order_index": 19,
@@ -668,15 +728,19 @@
     "subtopics": [
       {
         "subtopic_id": "A2-06-1",
-        "title": "Direct le/la/les"
+        "title": "Direct object pronouns: le, la, les"
       },
       {
         "subtopic_id": "A2-06-2",
-        "title": "indirect lui/leur"
+        "title": "Indirect object pronouns: lui, leur"
+      },
+      {
+        "subtopic_id": "A2-06-4",
+        "title": "Me, te, nous, vous"
       },
       {
         "subtopic_id": "A2-06-3",
-        "title": "position"
+        "title": "Position"
       }
     ],
     "order_index": 20,
@@ -693,15 +757,19 @@
     "subtopics": [
       {
         "subtopic_id": "A2-07-1",
-        "title": "Plus/moins/aussi"
+        "title": "Plus, moins, aussi"
+      },
+      {
+        "subtopic_id": "A2-07-4",
+        "title": "Comparing amounts: plus de, autant de"
       },
       {
         "subtopic_id": "A2-07-2",
-        "title": "le plus/le moins"
+        "title": "Superlatives: le plus, le moins"
       },
       {
         "subtopic_id": "A2-07-3",
-        "title": "meilleur/mieux"
+        "title": "Meilleur or mieux"
       }
     ],
     "order_index": 21,
@@ -718,19 +786,19 @@
     "subtopics": [
       {
         "subtopic_id": "A2-08-1",
-        "title": "-ment formation"
+        "title": "Forming -ment adverbs"
       },
       {
         "subtopic_id": "A2-08-2",
-        "title": "degree"
+        "title": "Degree"
       },
       {
         "subtopic_id": "A2-08-3",
-        "title": "frequency"
+        "title": "Frequency"
       },
       {
         "subtopic_id": "A2-08-4",
-        "title": "placement"
+        "title": "Placement"
       }
     ],
     "order_index": 22,
@@ -751,15 +819,19 @@
       },
       {
         "subtopic_id": "A2-09-2",
-        "title": "demonstratives"
+        "title": "Demonstratives"
       },
       {
         "subtopic_id": "A2-09-3",
-        "title": "stressed pronouns"
+        "title": "Stressed pronouns"
       },
       {
         "subtopic_id": "A2-09-4",
-        "title": "y/en introduction"
+        "title": "Y"
+      },
+      {
+        "subtopic_id": "A2-09-5",
+        "title": "En"
       }
     ],
     "order_index": 23,
@@ -776,19 +848,19 @@
     "subtopics": [
       {
         "subtopic_id": "A2-10-1",
-        "title": "Movement"
+        "title": "Movement verbs"
       },
       {
         "subtopic_id": "A2-10-2",
-        "title": "cities/countries"
+        "title": "Cities and countries review"
       },
       {
         "subtopic_id": "A2-10-3",
-        "title": "directions"
+        "title": "Directions and maps"
       },
       {
         "subtopic_id": "A2-10-4",
-        "title": "travel"
+        "title": "Travel"
       }
     ],
     "order_index": 24,
@@ -809,7 +881,11 @@
       },
       {
         "subtopic_id": "A2-11-2",
-        "title": "jamais/rien/personne/plus"
+        "title": "Ne…rien, ne…personne"
+      },
+      {
+        "subtopic_id": "A2-11-3",
+        "title": "Ne…que and negation review"
       }
     ],
     "order_index": 25,
@@ -830,19 +906,19 @@
       },
       {
         "subtopic_id": "A2-12-2",
-        "title": "travel"
+        "title": "Getting around town"
       },
       {
         "subtopic_id": "A2-12-3",
-        "title": "appointments"
+        "title": "Appointments"
       },
       {
         "subtopic_id": "A2-12-4",
-        "title": "restaurants"
+        "title": "Restaurants"
       },
       {
         "subtopic_id": "A2-12-5",
-        "title": "help requests"
+        "title": "Asking for help"
       }
     ],
     "order_index": 26,
@@ -863,15 +939,15 @@
       },
       {
         "subtopic_id": "A2-13-2",
-        "title": "vacations"
+        "title": "Vacations"
       },
       {
         "subtopic_id": "A2-13-3",
-        "title": "chronological narration"
+        "title": "Telling events in order"
       },
       {
         "subtopic_id": "A2-13-4",
-        "title": "emotion"
+        "title": "Emotions"
       }
     ],
     "order_index": 27,
@@ -892,15 +968,15 @@
       },
       {
         "subtopic_id": "A2-14-2",
-        "title": "comparisons"
+        "title": "Comparing options"
       },
       {
         "subtopic_id": "A2-14-3",
-        "title": "reasons"
+        "title": "Giving reasons"
       },
       {
         "subtopic_id": "A2-14-4",
-        "title": "suggestions"
+        "title": "Making suggestions"
       }
     ],
     "order_index": 28,
@@ -917,23 +993,23 @@
     "subtopics": [
       {
         "subtopic_id": "A2-15-1",
-        "title": "Basic connectors"
+        "title": "Connectors"
       },
       {
         "subtopic_id": "A2-15-2",
-        "title": "short emails"
+        "title": "Short emails"
       },
       {
         "subtopic_id": "A2-15-3",
-        "title": "narratives"
+        "title": "Short narratives"
       },
       {
         "subtopic_id": "A2-15-4",
-        "title": "dialogues"
+        "title": "Dialogues"
       },
       {
         "subtopic_id": "A2-15-5",
-        "title": "listening"
+        "title": "Listening practice"
       }
     ],
     "order_index": 29,

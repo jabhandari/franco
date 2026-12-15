@@ -1,0 +1,518 @@
+{
+  "A1-13-1": {
+    "objectives": [
+      "conjugate a reflexive verb: *je me lève, tu te lèves…*",
+      "use the eight most common reflexive verbs for daily routines",
+      "make them negative: *je ne me lève pas*",
+      "use them after another verb: *je vais me coucher*"
+    ],
+    "big_picture": "Many daily actions in French are \"done to yourself\": you wake *yourself* up, wash *yourself*, dress *yourself*. French marks this with a small pronoun before the verb. You already know one: *je m'appelle*. The rest work the same way.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Pronoun + verb.** The reflexive pronoun matches the subject:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "se lever (to get up)"
+        ],
+        "rows": [
+          [
+            "je",
+            "me lève"
+          ],
+          [
+            "tu",
+            "te lèves"
+          ],
+          [
+            "il, elle, on",
+            "se lève"
+          ],
+          [
+            "nous",
+            "nous levons"
+          ],
+          [
+            "vous",
+            "vous levez"
+          ],
+          [
+            "ils, elles",
+            "se lèvent"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Before a vowel: *m', t', s'*: *je m'habille, il s'appelle*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Daily reflexive verbs:** *se réveiller* (wake up), *se lever* (get up), *se laver* (wash), *se doucher* (shower), *s'habiller* (get dressed), *se brosser les dents* (brush your teeth), *se reposer* (rest), *se coucher* (go to bed)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Negative:** *ne* goes before the pronoun: *Je **ne** me lève **pas** tôt.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**After another verb:** the pronoun matches the subject and stays with the infinitive: *Je vais **me** coucher. Tu dois **te** lever.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I wake up at 6, but I don't get up right away. My husband showers first.**",
+      "steps": [
+        "*I wake up* → *se réveiller*, *je* form → **je me réveille** à 6 h.",
+        "*I don't get up* → *ne* before *me*, *pas* after the verb → **je ne me lève pas tout de suite**.",
+        "*My husband showers* → *il* form → **Mon mari se douche en premier.**"
+      ],
+      "result": "**Je me réveille à 6 h, mais je ne me lève pas tout de suite. Mon mari se douche en premier.**"
+    },
+    "pitfalls": {
+      "headline": "Forgetting the pronoun: *Je lève à 7 h.* That means \"I lift (something)\". Say **Je me lève à 7 h.**",
+      "points": [
+        "*Je me vais coucher.* The pronoun goes with the infinitive: **Je vais me coucher.**",
+        "*Je ne lève me pas.* Order: **Je ne me lève pas.**"
+      ]
+    },
+    "tef_link": "Routines are a classic A1–A2 topic in listening and writing. Reflexive verbs are also tested in reading grammar items.",
+    "canadian_note": "In Québec, *se garrocher* (to rush) and *se coucher tard* are common in talk about busy routines. With *on*, keep *se*: *On se lève tôt le lundi.*",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Le matin, je me réveille à 6 h. Je ne me lève pas tout de suite ! Mon mari se douche en premier, puis je me lave et je m'habille. Les enfants se lèvent à 7 h."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *se lever*",
+          "answer": "nous nous levons"
+        },
+        {
+          "prompt": "elle + *s'habiller*",
+          "answer": "elle s'habille"
+        },
+        {
+          "prompt": "Make negative: *Je me couche tôt.*",
+          "answer": "Je ne me couche pas tôt."
+        },
+        {
+          "prompt": "Translate: *I'm going to rest.*",
+          "answer": "Je vais me reposer."
+        },
+        {
+          "prompt": "Correct: *Tu laves à quelle heure ?* (yourself)",
+          "answer": "Tu te laves à quelle heure ?"
+        }
+      ]
+    }
+  },
+  "A1-13-2": {
+    "objectives": [
+      "describe a whole day in order",
+      "use sequence words: *d'abord, ensuite, puis, après, enfin*",
+      "add times: *à 7 h, vers midi, le soir*"
+    ],
+    "big_picture": "Describing your day is one of the most common A1 tasks. It pulls together verbs, times and reflexives. Sequence words make it flow and show the marker you can organise a text.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Sequence words.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "d'abord",
+            "first"
+          ],
+          [
+            "ensuite, puis",
+            "then, next"
+          ],
+          [
+            "après",
+            "after that"
+          ],
+          [
+            "vers + time",
+            "around"
+          ],
+          [
+            "enfin",
+            "finally"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Times of day:** *le matin, à midi, l'après-midi, le soir, la nuit.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Typical actions:** *prendre le déjeuner, aller au travail, commencer/finir le travail, rentrer à la maison, faire la cuisine, souper, regarder la télé, se coucher.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Turn these notes into a paragraph: **6 h 30 wake up – shower – breakfast – 8 h bus – work until 16 h – cook – bed 22 h 30.**",
+      "steps": [
+        "Open with the time: **Je me réveille à 6 h 30.**",
+        "Sequence the morning: **D'abord, je me douche. Ensuite, je prends le déjeuner.**",
+        "Leave: **À 8 h, je prends le bus.**",
+        "Work: **Je travaille jusqu'à 16 h.**",
+        "Evening: **Après, je rentre et je fais la cuisine.**",
+        "Close: **Enfin, je me couche vers 22 h 30.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Starting every sentence with *et puis*. Vary: *d'abord, ensuite, après, enfin*.",
+      "points": [
+        "*Je travaille à 16 h* means \"at 16:00\". For \"until\", use **jusqu'à**.",
+        "*Je prends mon petit-déjeuner* is fine in France; in Québec say *je déjeune* or *je prends mon déjeuner*."
+      ]
+    },
+    "tef_link": "A well-sequenced routine is a perfect A1–A2 writing sample. The same sequence words carry over to Section A article continuations later.",
+    "canadian_note": "Québec verbs for meals: *déjeuner* (have breakfast), *dîner* (have lunch), *souper* (have supper). *Je soupe à 18 h* is perfectly natural in Canada.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je me réveille à 6 h 30. D'abord, je me douche. Ensuite, je déjeune avec mes enfants. À 8 h, je prends le bus. Je travaille jusqu'à 16 h. Après, je rentre et je fais la cuisine. Nous soupons à 18 h. Enfin, je me couche vers 22 h 30."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *First, I get dressed.*",
+          "answer": "D'abord, je m'habille."
+        },
+        {
+          "prompt": "Translate: *I work until 5 p.m.*",
+          "answer": "Je travaille jusqu'à 17 h."
+        },
+        {
+          "prompt": "Give a Québec verb for \"have supper\".",
+          "answer": "souper"
+        },
+        {
+          "prompt": "Put in order: *enfin, d'abord, ensuite*.",
+          "answer": "d'abord, ensuite, enfin"
+        },
+        {
+          "prompt": "Write three sentences about your morning.",
+          "answer": "Example: Je me lève à 7 h. D'abord, je bois un café. Ensuite, je m'habille."
+        }
+      ]
+    }
+  },
+  "A1-13-3": {
+    "objectives": [
+      "say how often with *tous les jours, chaque semaine, une fois par mois*",
+      "place *souvent, toujours, parfois, rarement* after the verb",
+      "contrast with *ne…jamais*"
+    ],
+    "big_picture": "Routines are about repetition. Frequency expressions turn a list of actions into a real description of your life: what you do every day, once a week, never.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Expressions (start or end of sentence):**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "tous les jours",
+            "every day"
+          ],
+          [
+            "toutes les semaines / chaque semaine",
+            "every week"
+          ],
+          [
+            "le lundi",
+            "on Mondays"
+          ],
+          [
+            "une fois par semaine",
+            "once a week"
+          ],
+          [
+            "deux fois par mois",
+            "twice a month"
+          ],
+          [
+            "le week-end / la fin de semaine",
+            "on weekends"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Adverbs (after the verb):** *toujours, souvent, parfois / quelquefois, rarement*. **Never:** *ne…jamais* (lesson 10.3)."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je vais **souvent** au parc.*",
+          "***Tous les jours**, je marche 30 minutes.*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I go to the gym three times a week and I always eat breakfast, but I rarely cook.**",
+      "steps": [
+        "*three times a week* → **trois fois par semaine**, at the end: *Je vais au gym trois fois par semaine.*",
+        "*always eat breakfast* → adverb after the verb: **je déjeune toujours**.",
+        "*rarely cook* → **je cuisine rarement**."
+      ],
+      "result": "**Je vais au gym trois fois par semaine et je déjeune toujours, mais je cuisine rarement.**"
+    },
+    "pitfalls": {
+      "headline": "*Je souvent vais au parc.* Adverbs follow the verb: **Je vais souvent au parc.**",
+      "points": [
+        "*Tous les semaines.* *Semaine* is feminine: **toutes les semaines**.",
+        "*Une fois une semaine.* Use **par**: *une fois par semaine*."
+      ]
+    },
+    "tef_link": "Survey-style reading texts report frequencies (*30 % des Canadiens lisent tous les jours…*). In speaking, frequency words make your answers precise and natural.",
+    "canadian_note": "*La fin de semaine* is the Canadian word for weekend; *le week-end* is understood too. *Le gym* is common in Canadian French for a fitness centre (*le centre de conditionnement physique* is the formal term).",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je vais au gym trois fois par semaine. Tous les jours, je marche avec mon chien. Le samedi, je fais l'épicerie. Je vais rarement au cinéma, mais je regarde souvent des films à la maison."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *twice a week*.",
+          "answer": "deux fois par semaine"
+        },
+        {
+          "prompt": "Translate: *every month* (use *tous / toutes*).",
+          "answer": "tous les mois"
+        },
+        {
+          "prompt": "Correct: *Elle toujours arrive en retard.*",
+          "answer": "Elle arrive toujours en retard."
+        },
+        {
+          "prompt": "Translate: *I sometimes work on Saturdays.*",
+          "answer": "Je travaille parfois le samedi."
+        },
+        {
+          "prompt": "Say how often you cook.",
+          "answer": "Example: Je cuisine tous les soirs."
+        }
+      ]
+    }
+  },
+  "A1-13-4": {
+    "objectives": [
+      "talk about sports and activities with *faire du / de la*",
+      "use *jouer à* for sports and games and *jouer de* for instruments",
+      "describe what you do on weekends"
+    ],
+    "big_picture": "Hobbies are a friendly, everyday topic, and they show up in introductions, interviews and TEF listening. Two verbs, *faire* and *jouer*, do most of the work, and each takes a specific preposition.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Verb + preposition",
+          "Use",
+          "Examples"
+        ],
+        "rows": [
+          [
+            "faire du / de la / de l'",
+            "sports and activities",
+            "faire du vélo, du ski, de la natation, de la randonnée, du yoga"
+          ],
+          [
+            "jouer au / à la / aux",
+            "sports and games",
+            "jouer au hockey, au soccer, aux cartes, aux jeux vidéo"
+          ],
+          [
+            "jouer du / de la",
+            "instruments",
+            "jouer de la guitare, du piano"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Other hobbies:** *lire, écouter de la musique, regarder des séries, cuisiner, jardiner, dessiner, voyager, sortir avec des amis.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **On weekends, I play soccer and my daughter plays the violin. In winter, we go skating.**",
+      "steps": [
+        "*play soccer*: a sport with *jouer* → **jouer au soccer**: *je joue au soccer*.",
+        "*plays the violin*: an instrument → **jouer du violon**: *ma fille joue du violon*.",
+        "*go skating*: an activity with *faire* → **faire du patin**: *nous faisons du patin*."
+      ],
+      "result": "**La fin de semaine, je joue au soccer et ma fille joue du violon. En hiver, nous faisons du patin.**"
+    },
+    "pitfalls": {
+      "headline": "*Je joue le piano.* Instruments take **de**: *Je joue du piano.*",
+      "points": [
+        "*Je joue de hockey.* Sports take **à**: *Je joue au hockey.*",
+        "*Je fais natation.* Keep the article: **Je fais de la natation.**"
+      ]
+    },
+    "tef_link": "Listening items about leisure (club ads, a friend's plans) often test whether you caught the activity. In speaking Section B, hobbies make good examples for an argument.",
+    "canadian_note": "In Canada, *le soccer* is football; *le football* (or *le football canadien*) is Canadian football. Popular winter activities: *le patin*, *le ski de fond* (cross-country), *la raquette* (snowshoeing).",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "La fin de semaine, je joue au soccer avec des amis. Ma fille joue du violon et mon fils joue aux jeux vidéo. En hiver, nous faisons du patin et de la raquette au parc."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*faire* or *jouer*: __ du yoga",
+          "answer": "faire"
+        },
+        {
+          "prompt": "Fill in: Il joue __ guitare.",
+          "answer": "de la"
+        },
+        {
+          "prompt": "Fill in: Nous jouons __ cartes.",
+          "answer": "aux"
+        },
+        {
+          "prompt": "What is *la raquette* in winter?",
+          "answer": "Snowshoeing"
+        },
+        {
+          "prompt": "Describe two of your hobbies.",
+          "answer": "Example: Je fais de la randonnée et je joue du piano."
+        }
+      ]
+    }
+  },
+  "A1-13-5": {
+    "objectives": [
+      "grade your feelings from *adorer* to *détester*",
+      "use these verbs with *le / la / les* + noun or with an infinitive",
+      "give a reason with *parce que*"
+    ],
+    "big_picture": "Saying what you like and why is the first step toward giving opinions, which is the heart of TEF speaking Section B and writing Section B. At A1, a like plus a simple reason is already a mini-argument.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The scale.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "adorer",
+          "aimer beaucoup",
+          "aimer bien",
+          "ne pas aimer beaucoup",
+          "ne pas aimer du tout",
+          "détester"
+        ],
+        "rows": [
+          [
+            "love",
+            "really like",
+            "like",
+            "don't like much",
+            "don't like at all",
+            "hate"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Préférer** = prefer: *Je préfère le thé au café.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Two patterns:**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "- definite article + noun: *J'adore **la** musique. Je déteste **les** épinards.*",
+          "- infinitive: *J'aime **lire**. Je déteste **attendre**.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Reason:** *parce que* + sentence: *J'aime l'hiver parce que je fais du ski.* (*parce qu'* before a vowel.)"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I really like cooking, but I hate doing the dishes because it's boring.**",
+      "steps": [
+        "*really like cooking* → **J'aime beaucoup cuisiner** (infinitive after *aimer*).",
+        "*but I hate doing the dishes* → *faire la vaisselle* → **mais je déteste faire la vaisselle**.",
+        "*because it's boring* → **parce que c'est ennuyant** (Canada) or *ennuyeux*."
+      ],
+      "result": "**J'aime beaucoup cuisiner, mais je déteste faire la vaisselle parce que c'est ennuyant.**"
+    },
+    "pitfalls": {
+      "headline": "*J'aime du chocolat.* Likes are general: **J'aime le chocolat** (lesson 5.5).",
+      "points": [
+        "*J'aime de nager.* No *de* before the infinitive: **J'aime nager.**",
+        "*parce que* vs *à cause de*: *parce que* + sentence; *à cause de* + noun (A2)."
+      ]
+    },
+    "tef_link": "Likes + reasons are the seed of argument. In speaking Section B you'll say *Je pense que… parce que…* to convince; practising *J'aime… parce que…* now builds the habit.",
+    "canadian_note": "*Ennuyant* (boring) is standard in Canada; France says *ennuyeux*. *J'aime ça !* and *C'est le fun !* (Québec, informal) are everyday reactions.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu aimes cuisiner ? **B :** Oui, j'adore cuisiner ! Mais je déteste faire la vaisselle parce que c'est ennuyant. **A :** Moi, je préfère la vaisselle à la cuisine !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I love to travel.*",
+          "answer": "J'adore voyager."
+        },
+        {
+          "prompt": "Translate: *She doesn't like football at all.*",
+          "answer": "Elle n'aime pas du tout le football."
+        },
+        {
+          "prompt": "Correct: *J'aime bien de lire.*",
+          "answer": "J'aime bien lire."
+        },
+        {
+          "prompt": "Give a reason: *J'aime l'été parce que…*",
+          "answer": "Example: … parce qu'il fait chaud."
+        },
+        {
+          "prompt": "Translate: *I prefer the bus to the car.*",
+          "answer": "Je préfère le bus à la voiture."
+        }
+      ]
+    }
+  }
+}

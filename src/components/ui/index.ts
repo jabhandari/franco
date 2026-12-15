@@ -222,3 +222,8 @@ export { ConversationThread, ChatTranscript, ChatBubble, TurnNote } from './Conv
 export type { ConversationThreadProps, ChatTranscriptProps, ChatBubbleProps, TurnNoteProps } from './ConversationThread';
 export { VoiceComposer } from './VoiceComposer';
 export type { VoiceComposerProps } from './VoiceComposer';
+// Textbook lessons (Content Redesign, FRA-293)
+export { RichText, LessonObjectives, ConceptBlocks, WorkedExample, SelfCheck } from './Textbook';
+export type { RichTextProps, LessonObjectivesProps, ConceptBlocksProps, WorkedExampleProps, SelfCheckProps } from './Textbook';
+export { ListeningScript } from './ListeningScript';
+export type { ListeningScriptProps } from './ListeningScript';

@@ -1,9 +1,10 @@
 import React from 'react';
-import type { FixDiff, FixProposal } from '../types';
+import type { CurriculumTextbook, FixDiff, FixProposal } from '../types';
 import { aiReports, auditNote, diffValue, type AiReview, type AuditEntry } from '../presenters/review-studio.presenter';
 import { CheckCircle2, KeyRound, RefreshCw, Sparkles, TriangleAlert } from 'lucide-react';
 import { apiGet, apiPost, getErrorMessage } from '../api/client';
 import { Box, Button, Callout, CollapsibleSection, EmptyState, ErrorMessage, Field, PageHeader, PageSkeleton, Pagination, Panel, ReviewEntry, ReviewFixDiff, ReviewNoteList, ReviewPipeline, ReviewQuestionList, ReviewReports, SectionHeader, Tabs, Text, Textarea } from '../components/ui';
+import { TextbookListening, TextbookTeaching } from '../components/TextbookLesson';
 
 export const REVIEW_KEY_STORAGE = 'franco_review_key';
 export const REVIEWER_STORAGE = 'franco_review_name';
@@ -11,7 +12,9 @@ type Stage = 'ai_1' | 'ai_2' | 'final' | 'needs_fixes' | 'published';
 type ReviewKind = 'content' | 'lesson' | 'drill';
 type ReviewQuestion = { id: string; prompt: string; context: string; answer: string; choices: { id?: string; key?: string; text: string }[] };
 type Duplicate = { question_id: string; other_kind: string; other_id: string; other_prompt: string; other_answer: string; kind: string; similarity: number; other_status?: string };
-type QueueEntry = { kind: ReviewKind; id: string; version: string; level: string; status: string; blockers?: string[]; report_count?: number; fix_proposal?: FixProposal; fix_diff?: FixDiff[]; revision_json?: string; audit?: AuditEntry[]; questions: ReviewQuestion[]; reviews: AiReview[]; duplicates: Duplicate[]; lesson: { explanation?: string; outcome?: string } | null };
+type QueueEntry = { kind: ReviewKind; id: string; version: string; level: string; status: string; blockers?: string[]; report_count?: number; fix_proposal?: FixProposal; fix_diff?: FixDiff[]; revision_json?: string; audit?: AuditEntry[]; questions: ReviewQuestion[]; reviews: AiReview[]; duplicates: Duplicate[]; lesson: LessonReviewContext | null };
+// FRA-293: a lesson's textbook blocks, keyed by the lesson that carries each one.
+type LessonReviewContext = { explanation?: string; outcome?: string; textbooks?: Record<string, CurriculumTextbook> };
 type StudioAction = 'force-publish' | 'resubmit' | 'accept-fix' | 'reject-fix';
 type Queue = { total: number; items: QueueEntry[] };
 const PAGE_SIZE = 40;
@@ -178,6 +181,9 @@ function ReviewCard({ entry, selected, selectable, returnable, canReturn, onTogg
       {entry.blockers.map(blocker => <Text key={blocker}>{blocker}</Text>)}
     </Callout> : null}
     {entry.lesson?.outcome && <Text>{entry.lesson.outcome}</Text>}
+    {Object.entries(entry.lesson?.textbooks ?? {}).map(([lessonId, textbook]) => <CollapsibleSection key={lessonId} variant="v2" title={`Textbook teaching · ${lessonId} · review as learners will read it`}>
+      <Box direction="column" gap="lg"><TextbookTeaching textbook={textbook} /><TextbookListening textbook={textbook} transcriptOpen /></Box>
+    </CollapsibleSection>)}
     <ReviewQuestionList heading={entry.questions.length === 1 ? 'Question and answer' : `${entry.questions.length} questions and answers`}
       questions={entry.questions.map(question => ({ id: question.id, prompt: question.prompt, context: question.context, answer: question.answer, choices: (question.choices ?? []).map((choice, index) => `${choice.id ?? choice.key ?? index + 1}. ${choice.text}`) }))} />
     <ReviewReports reports={aiReports(entry.reviews)} />

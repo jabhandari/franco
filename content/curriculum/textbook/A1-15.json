@@ -1,0 +1,932 @@
+{
+  "A1-15-5": {
+    "objectives": [
+      "talk about plans with *aller* + infinitive",
+      "make it negative: *je ne vais pas partir*",
+      "use future time words: *demain, ce soir, la semaine prochaine, dans deux jours*",
+      "use it with reflexive verbs: *je vais me lever*"
+    ],
+    "big_picture": "The *futur proche* (near future) is the easiest way to talk about the future in French, and it's the one people use most in conversation. If you know *aller* (lesson 8.3), you already know it: just add an infinitive.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Aller (present) + infinitive.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "Example"
+        ],
+        "rows": [
+          [
+            "je",
+            "Je vais travailler demain."
+          ],
+          [
+            "tu",
+            "Tu vas venir ?"
+          ],
+          [
+            "il, elle, on",
+            "Il va pleuvoir."
+          ],
+          [
+            "nous",
+            "Nous allons déménager."
+          ],
+          [
+            "vous",
+            "Vous allez aimer Québec."
+          ],
+          [
+            "ils, elles",
+            "Ils vont arriver à 18 h."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Negative:** wrap *aller*: *Je **ne** vais **pas** travailler.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Reflexive:** the pronoun stays with the infinitive: *Je vais **me** coucher tôt.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Time words:** *demain, ce soir, ce week-end / cette fin de semaine, la semaine prochaine, le mois prochain, l'année prochaine, dans trois jours.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Next week, we're going to move. My husband isn't going to work on Friday. I'm going to get up early.**",
+      "steps": [
+        "*Next week* → **La semaine prochaine**; *we're going to move* → *aller* (nous) + *déménager* → **nous allons déménager**.",
+        "*isn't going to work* → negative around *va* → **Mon mari ne va pas travailler vendredi.**",
+        "*I'm going to get up* → reflexive, pronoun with infinitive → **Je vais me lever tôt.**"
+      ],
+      "result": "**La semaine prochaine, nous allons déménager. Mon mari ne va pas travailler vendredi. Je vais me lever tôt.**"
+    },
+    "pitfalls": {
+      "headline": "Conjugating the second verb: *Je vais travaille.* It stays in the infinitive: **Je vais travailler.**",
+      "points": [
+        "*Je ne vais travailler pas.* Wrap *aller* only: **Je ne vais pas travailler.**",
+        "*Je me vais lever.* Pronoun with the infinitive: **Je vais me lever.**"
+      ]
+    },
+    "tef_link": "Plans and intentions come up across all four tests. In speaking Section B, *Vous allez voir, c'est une excellente idée !* is a natural persuasive move. In writing, the near future lets you talk about consequences.",
+    "canadian_note": "In Québec speech, *je vais* often becomes \"m'as\": *M'as t'appeler demain* (I'm going to call you tomorrow). Very informal; recognise it, don't write it.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Qu'est-ce que tu vas faire cette fin de semaine ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Samedi, je vais aider mon frère. Il va déménager à Laval. Dimanche, je ne vais rien faire : je vais me reposer !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *She's going to call tomorrow.*",
+          "answer": "Elle va appeler demain."
+        },
+        {
+          "prompt": "Make negative: *Nous allons partir.*",
+          "answer": "Nous n'allons pas partir."
+        },
+        {
+          "prompt": "Translate: *I'm going to go to bed.*",
+          "answer": "Je vais me coucher."
+        },
+        {
+          "prompt": "Correct: *Ils vont arrivent ce soir.*",
+          "answer": "Ils vont arriver ce soir."
+        },
+        {
+          "prompt": "Write one sentence about your plans for next week.",
+          "answer": "Example: La semaine prochaine, je vais commencer un nouveau cours."
+        }
+      ]
+    }
+  },
+  "A1-15-1": {
+    "objectives": [
+      "give a one-minute introduction with a clear structure",
+      "include where you're from, how long you've been in Canada, family, work, hobbies and goals",
+      "adapt it for *tu* and *vous* situations"
+    ],
+    "big_picture": "Lesson 1.5 gave you five sentences. Now, with 14 topics behind you, you can say much more: how long you've been here, what you like, what you plan. A polished one-minute introduction is a confidence anchor for interviews, classes and exam days.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**A seven-part structure.**"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "Greeting and name: *Bonjour, je m'appelle…*",
+          "Origin: *Je viens de / du / des…*",
+          "Time in Canada: *J'habite à… depuis…*",
+          "Family: *Je suis marié(e). J'ai deux enfants.*",
+          "Work or studies: *Je suis… / Je travaille comme… / J'étudie…*",
+          "Hobbies: *J'aime… parce que…*",
+          "Goal: *J'apprends le français parce que… Je vais…*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Build Kwame's introduction: from Ghana, in Winnipeg for two years, married, one son, electrician, plays soccer, wants to work in Québec.",
+      "steps": [
+        "**Bonjour, je m'appelle Kwame Mensah.**",
+        "Ghana is masculine → **Je viens du Ghana.**",
+        "*depuis* + present → **J'habite à Winnipeg depuis deux ans.**",
+        "**Je suis marié et j'ai un fils de six ans.**",
+        "Job, no article → **Je suis électricien.**",
+        "Sport with *jouer au* + reason → **J'aime jouer au soccer parce que c'est un sport d'équipe.**",
+        "Goal with *futur proche* → **J'apprends le français parce que je vais travailler au Québec.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Listing facts with no links. Add *et, mais, parce que* to show you can connect ideas.",
+      "points": [
+        "Past tense with *depuis*: *J'ai habité ici depuis deux ans.* Use **J'habite ici depuis deux ans.**",
+        "Memorising so rigidly that one question throws you off. Know the parts, not just the script."
+      ]
+    },
+    "tef_link": "The TEF speaking test doesn't have a separate self-introduction section, but a confident start calms nerves, and the same sentences recur in listening items and in personal writing.",
+    "canadian_note": "In Canadian interviews, a short professional version works best: name, field, experience, why this job. For a community setting, the friendlier version with family and hobbies is ideal.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour, je m'appelle Kwame Mensah. Je viens du Ghana. J'habite à Winnipeg depuis deux ans avec ma femme et mon fils. Je suis électricien. Le week-end, j'aime jouer au soccer parce que c'est un sport d'équipe. J'apprends le français parce que je vais travailler au Québec. Merci !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I've been living in Canada for one year.*",
+          "answer": "J'habite au Canada depuis un an."
+        },
+        {
+          "prompt": "Translate: *I come from the Philippines.*",
+          "answer": "Je viens des Philippines."
+        },
+        {
+          "prompt": "Give a goal with *parce que* + *futur proche*.",
+          "answer": "Example: J'apprends le français parce que je vais passer le TEF."
+        },
+        {
+          "prompt": "Which part of the structure answers *Qu'est-ce que vous faites dans la vie ?*",
+          "answer": "Part 5: work or studies."
+        },
+        {
+          "prompt": "Write your own seven-part introduction.",
+          "answer": "Check: *depuis* + present, correct *du/de/des*, job without article."
+        }
+      ]
+    }
+  },
+  "A1-15-2": {
+    "objectives": [
+      "book a table and order a meal",
+      "use *la carte, l'entrée, le plat principal, le dessert*",
+      "ask for the bill and pay, including the tip"
+    ],
+    "big_picture": "Restaurants are where many learners first use French in real life. The exchange follows a predictable script: greeting, ordering, checking, paying. Learn the script and you'll understand almost every restaurant dialogue in a listening test.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Step",
+          "Customer",
+          "Server"
+        ],
+        "rows": [
+          [
+            "Booking",
+            "Je voudrais réserver une table pour quatre, ce soir à 19 h.",
+            "Bien sûr, à quel nom ?"
+          ],
+          [
+            "Arriving",
+            "Bonsoir, j'ai une réservation au nom de Diallo.",
+            "Suivez-moi."
+          ],
+          [
+            "Ordering",
+            "Comme entrée, je vais prendre la soupe. Comme plat principal, le saumon.",
+            "Et comme boisson ?"
+          ],
+          [
+            "During",
+            "Excusez-moi, est-ce qu'on peut avoir de l'eau ?",
+            "Tout de suite."
+          ],
+          [
+            "Paying",
+            "L'addition, s'il vous plaît. On peut payer séparément ?",
+            "Oui, je vous apporte le terminal."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Menu words:** *la carte* (menu), *le menu du jour* or *la table d'hôte* (fixed-price menu), *l'entrée* (starter), *le plat principal* (main), *le dessert*, *végétarien*, *sans gluten*."
+      }
+    ],
+    "worked_example": {
+      "task": "Order for two: **A soup and a salad to start, then the chicken and the vegetarian pasta. Two glasses of water, please.**",
+      "steps": [
+        "Starters, polite *nous allons prendre* → **Comme entrées, nous allons prendre une soupe et une salade.**",
+        "Mains → **Ensuite, le poulet et les pâtes végétariennes.**",
+        "Drinks → **Et deux verres d'eau, s'il vous plaît.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Le menu, s'il vous plaît* to ask for the menu card in France. There, *le menu* is a fixed-price set; the card is **la carte**. In Québec, *le menu* for the card is common and understood.",
+      "points": [
+        "*Je veux le poulet.* A bit blunt; prefer **Je vais prendre** or **Je voudrais**.",
+        "*Entrée* is a starter, not a main course (unlike in American English)."
+      ]
+    },
+    "tef_link": "Restaurant dialogues and menus appear in A1–A2 listening and reading: what someone ordered, how much it cost, whether a dish is vegetarian.",
+    "canadian_note": "In Canada, the bill is often called *la facture* as well as *l'addition*. Tipping (*le pourboire*) is expected: about 15 to 20 %, usually entered on the card terminal. *La table d'hôte* (starter, main, dessert at a set price) is a Québec tradition.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Serveuse",
+          "text": "Bonsoir ! Vous avez choisi ?"
+        },
+        {
+          "speaker": "Client",
+          "text": "Oui. Comme entrée, je vais prendre la soupe du jour, et comme plat principal, le saumon."
+        },
+        {
+          "speaker": "Serveuse",
+          "text": "Et comme boisson ?"
+        },
+        {
+          "speaker": "Client",
+          "text": "Un verre de vin blanc, s'il vous plaît."
+        },
+        {
+          "speaker": "Client (plus tard)",
+          "text": "L'addition, s'il vous plaît. On peut payer séparément ?"
+        },
+        {
+          "speaker": "Serveuse",
+          "text": "Bien sûr. Je vous apporte le terminal."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Book a table for two at 8 p.m.",
+          "answer": "Je voudrais réserver une table pour deux, à 20 h."
+        },
+        {
+          "prompt": "Order the salad as a starter.",
+          "answer": "Comme entrée, je vais prendre la salade."
+        },
+        {
+          "prompt": "Ask for the bill.",
+          "answer": "L'addition, s'il vous plaît. / La facture, s'il vous plaît."
+        },
+        {
+          "prompt": "What is *la table d'hôte*?",
+          "answer": "A fixed-price meal with several courses."
+        },
+        {
+          "prompt": "What percentage is a usual tip in Canada?",
+          "answer": "About 15 to 20 %."
+        }
+      ]
+    }
+  },
+  "A1-15-3": {
+    "objectives": [
+      "make requests at a bank, pharmacy, post office and hair salon",
+      "book an appointment",
+      "exchange or return an item with a receipt"
+    ],
+    "big_picture": "Newcomers spend their first months in service queues: opening a bank account, sending parcels, picking up medication. Each service has its own handful of key words, but the polite request pattern is always the same: *Bonjour, je voudrais…*",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Service",
+          "Useful requests"
+        ],
+        "rows": [
+          [
+            "Bank",
+            "Je voudrais ouvrir un compte. / Déposer un chèque. / Retirer de l'argent."
+          ],
+          [
+            "Post office",
+            "Je voudrais envoyer ce colis en Inde. / Combien ça coûte ? / Il arrive quand ?"
+          ],
+          [
+            "Pharmacy",
+            "Je viens chercher mes médicaments. / Vous avez quelque chose pour la toux ?"
+          ],
+          [
+            "Hair salon",
+            "Je voudrais prendre rendez-vous pour une coupe."
+          ],
+          [
+            "Store returns",
+            "Je voudrais échanger ce chandail. / Est-ce que je peux être remboursé(e) ? J'ai le reçu."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Appointments:** *prendre rendez-vous, annuler un rendez-vous (cancel), déplacer un rendez-vous (move).*"
+      }
+    ],
+    "worked_example": {
+      "task": "At a store: **I'd like to exchange this sweater. It's too small. Here's the receipt. Do you have it in medium?**",
+      "steps": [
+        "Polite request → **Je voudrais échanger ce chandail.**",
+        "Reason → **Il est trop petit.**",
+        "Proof → **Voici le reçu.**",
+        "Size question → **Vous l'avez en taille M ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je voudrais retourner* to mean \"return an item\". *Retourner* = go back. Say **rapporter** or **échanger**, or ask *Je peux être remboursé ?*",
+      "points": [
+        "*faire un rendez-vous*. Say **prendre rendez-vous**.",
+        "*la facture* vs *le reçu*: the receipt you keep is usually *le reçu*."
+      ]
+    },
+    "tef_link": "Service exchanges are core A1–A2 listening material, and *prendre / annuler / déplacer un rendez-vous* appear in messages and voicemails.",
+    "canadian_note": "In Canada: *un compte chèques* (chequing account), *un compte d'épargne* (savings), *un guichet automatique* (ATM), *Postes Canada*. Many stores have a *politique de retour* (return policy) of 30 days with receipt.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Bonjour, je voudrais échanger ce chandail. Il est trop petit. **Vendeur :** Vous avez le reçu ? **Client :** Oui, voici. **Vendeur :** Parfait. Vous voulez une autre taille ou un remboursement ? **Client :** Une autre taille, en M, s'il vous plaît."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "At a bank, say you want to open an account.",
+          "answer": "Je voudrais ouvrir un compte."
+        },
+        {
+          "prompt": "At the post office, ask how much it costs to send a parcel to France.",
+          "answer": "Combien ça coûte pour envoyer un colis en France ?"
+        },
+        {
+          "prompt": "Book a haircut.",
+          "answer": "Je voudrais prendre rendez-vous pour une coupe."
+        },
+        {
+          "prompt": "Cancel an appointment.",
+          "answer": "Je voudrais annuler mon rendez-vous."
+        },
+        {
+          "prompt": "Correct: *Je voudrais faire un rendez-vous.*",
+          "answer": "Je voudrais prendre rendez-vous."
+        }
+      ]
+    }
+  },
+  "A1-15-7": {
+    "objectives": [
+      "open and close a phone call politely",
+      "ask for information and confirm details: names, numbers, times",
+      "understand phone phrases: *Ne quittez pas*, *Je vous le passe*",
+      "leave a short voicemail"
+    ],
+    "big_picture": "Phone calls are harder than face-to-face conversation: no gestures, sometimes poor sound. They're also exactly the setting of TEF speaking Section A, where you play a caller asking for information. This lesson brings together spelling, numbers, questions and politeness into one routine.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Call structure.**"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**Open:** *Bonjour, je vous appelle au sujet de…* / *Bonjour, je voudrais parler à…, s'il vous plaît.*",
+          "**Ask:** *Je voudrais savoir… / Est-ce que… ? / Pourriez-vous me dire… ?*",
+          "**Confirm:** *Donc, c'est le mardi à 19 h, c'est ça ? / Vous pouvez répéter le numéro ?*",
+          "**Close:** *Merci beaucoup pour ces renseignements. Bonne journée !*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Phrases you'll hear.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Allô ? / Oui, bonjour ?",
+            "Hello?"
+          ],
+          [
+            "C'est de la part de qui ?",
+            "Who's calling?"
+          ],
+          [
+            "Ne quittez pas. / Un instant.",
+            "Please hold."
+          ],
+          [
+            "Je vous le / la passe.",
+            "I'll put you through to him / her."
+          ],
+          [
+            "Il est en ligne.",
+            "He's on another call."
+          ],
+          [
+            "Vous voulez laisser un message ?",
+            "Would you like to leave a message?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Voicemail:** *Bonjour, c'est [nom]. Je vous appelle au sujet de… Mon numéro, c'est le… Merci, au revoir.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Leave a voicemail: **You're Leila Haddad. You're calling about the yoga class. You'd like to know the price. Your number is 613 555-0142.**",
+      "steps": [
+        "Identify yourself → **Bonjour, c'est Leila Haddad.**",
+        "Purpose → **Je vous appelle au sujet du cours de yoga.**",
+        "Request → **Je voudrais savoir le prix.**",
+        "Number, slowly in groups → **Mon numéro, c'est le six cent treize, cinq cent cinquante-cinq, zéro un, quarante-deux.** (Or digit by digit for the last four: *zéro, un, quatre, deux*.)",
+        "Close → **Merci et bonne journée !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Rushing your number. Say it slowly, in groups, and repeat it once.",
+      "points": [
+        "Not confirming. Repeat key details back: *Donc, mardi à 19 h ?*",
+        "*Je téléphone pour…* is fine, but *Je vous appelle au sujet de…* is more natural for official calls."
+      ]
+    },
+    "tef_link": "Speaking Section A is a simulated information call lasting 5 minutes. Use this structure: open politely, ask many varied questions, confirm details and close. A short reaction to each answer (*D'accord, parfait*) keeps it natural.",
+    "canadian_note": "Canadian phone numbers have 10 digits: a 3-digit area code (*indicatif régional*) like 514, 613 or 418, then 7 digits. People often say them digit by digit or in small groups. Many offices answer with both languages: *Bonjour, hello !*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Réceptionniste",
+          "text": "Centre communautaire, bonjour !"
+        },
+        {
+          "speaker": "Leila",
+          "text": "Bonjour, je vous appelle au sujet du cours de yoga. Je voudrais savoir le prix, s'il vous plaît."
+        },
+        {
+          "speaker": "Réceptionniste",
+          "text": "Ne quittez pas, je vous passe la responsable."
+        },
+        {
+          "speaker": "Responsable",
+          "text": "Bonjour ! Le cours coûte 80 $ pour huit semaines."
+        },
+        {
+          "speaker": "Leila",
+          "text": "Donc, 80 $ pour huit semaines, c'est ça ?"
+        },
+        {
+          "speaker": "Responsable",
+          "text": "C'est ça."
+        },
+        {
+          "speaker": "Leila",
+          "text": "Merci beaucoup. Bonne journée !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "What does *Ne quittez pas* mean?",
+          "answer": "Please hold."
+        },
+        {
+          "prompt": "Open a call about an apartment ad.",
+          "answer": "Bonjour, je vous appelle au sujet de l'appartement à louer."
+        },
+        {
+          "prompt": "Confirm that the appointment is Thursday at 10.",
+          "answer": "Donc, c'est jeudi à 10 h, c'est ça ?"
+        },
+        {
+          "prompt": "Translate: *Who's calling?*",
+          "answer": "C'est de la part de qui ?"
+        },
+        {
+          "prompt": "Leave a two-sentence voicemail.",
+          "answer": "Example: Bonjour, c'est Ali Khan. Je vous appelle au sujet de mon rendez-vous ; mon numéro est le 416 555-0177."
+        }
+      ]
+    }
+  },
+  "A1-15-4": {
+    "objectives": [
+      "choose formal or informal openings and closings",
+      "structure a short message: purpose, details, request, close",
+      "write a 40 to 60 word email to a school, a landlord or a friend",
+      "recognise common text-message abbreviations"
+    ],
+    "big_picture": "Short written messages are everyday tasks in Canada, and they're the first step toward TEF writing. A clear four-part structure and the right opening and closing make even a simple message sound competent.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Openings and closings.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Register",
+          "Opening",
+          "Closing"
+        ],
+        "rows": [
+          [
+            "Formal (unknown person, office)",
+            "Bonjour, Madame, / Bonjour, Monsieur, / Madame, Monsieur,",
+            "Cordialement, / Merci d'avance, / Bonne journée,"
+          ],
+          [
+            "Semi-formal (teacher, colleague)",
+            "Bonjour Mme Roy, / Bonjour Paul,",
+            "Merci et bonne journée, / À bientôt,"
+          ],
+          [
+            "Informal (friend)",
+            "Salut Lina ! / Coucou !",
+            "À plus ! / Bises, / À bientôt !"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Four-part structure.**"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**Purpose:** *Je vous écris au sujet de… / pour…*",
+          "**Details:** who, what, when, where.",
+          "**Request or question:** *Pourriez-vous… ? / Est-ce que… ?*",
+          "**Close:** thanks and closing formula."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Text abbreviations** (informal only): *slt* (salut), *stp / svp* (s'il te / vous plaît), *bcp* (beaucoup), *mdr* (lol), *dsl* (désolé), *pk* (pourquoi), *rdv* (rendez-vous)."
+      }
+    ],
+    "worked_example": {
+      "task": "Write to your child's teacher: **Your son Adam will be absent on Friday because of a medical appointment. Ask what homework he needs to do.**",
+      "steps": [
+        "Semi-formal opening → **Bonjour Madame Roy,**",
+        "Purpose → **Je vous écris au sujet de mon fils, Adam.**",
+        "Details with *futur proche* and *parce que* → **Il va être absent vendredi parce qu'il a un rendez-vous médical.**",
+        "Request → **Pourriez-vous me dire quels devoirs il doit faire ?**",
+        "Close → **Merci beaucoup et bonne journée, Sara Ahmed**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Cher Monsieur* to a stranger. It sounds overly familiar in Canada. Use **Bonjour, Monsieur,** or **Madame, Monsieur,**.",
+      "points": [
+        "Text abbreviations in a formal email or in the TEF. Never.",
+        "Mixing *tu* and *vous* in one message (lesson 1.6)."
+      ]
+    },
+    "tef_link": "TEF writing tasks are longer (80 and 200 words minimum), but they're built from the same skills: a clear purpose, organised details, connectors and the right register. Practise 40 to 60 words now; add a paragraph at a time later.",
+    "canadian_note": "In Canada, email is *le courriel*, and formal emails commonly close with *Cordialement* or *Bonne journée*. Québec's language office recommends *courriel* over *e-mail* or *mail*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour Madame Roy, c'est Sara Ahmed, la mère d'Adam. Adam va être absent vendredi : il a un rendez-vous médical. Est-ce que vous pouvez me dire quels devoirs il doit faire ? Merci beaucoup !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Formal closing for an email to an office.",
+          "answer": "Cordialement,"
+        },
+        {
+          "prompt": "Informal greeting for a friend.",
+          "answer": "Salut ! / Coucou !"
+        },
+        {
+          "prompt": "What does *stp* mean?",
+          "answer": "s'il te plaît"
+        },
+        {
+          "prompt": "Write a purpose sentence for an email to a landlord about a broken heater (*le chauffage ne marche pas*).",
+          "answer": "Je vous écris parce que le chauffage ne marche pas dans mon appartement."
+        },
+        {
+          "prompt": "Is *Cher Monsieur* a good opening for a first email to a company?",
+          "answer": "No. Use *Bonjour, Monsieur,* or *Madame, Monsieur,*."
+        }
+      ]
+    }
+  },
+  "A1-15-8": {
+    "objectives": [
+      "understand the labels on a standard French form",
+      "fill in personal details correctly: names, dates, address, marital status",
+      "follow form instructions: *cochez, en lettres moulées, signez*"
+    ],
+    "big_picture": "In Canada you'll fill in forms constantly: for a library card, a health card, school registration, a job application, immigration. The vocabulary is small and repetitive, so a little study makes every form manageable.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Label",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Nom (de famille)",
+            "Last name"
+          ],
+          [
+            "Prénom(s)",
+            "First name(s)"
+          ],
+          [
+            "Date de naissance (AAAA-MM-JJ)",
+            "Date of birth (YYYY-MM-DD)"
+          ],
+          [
+            "Lieu de naissance",
+            "Place of birth"
+          ],
+          [
+            "Adresse, ville, province, code postal",
+            "Address, city, province, postal code"
+          ],
+          [
+            "Téléphone, courriel",
+            "Phone, email"
+          ],
+          [
+            "Sexe / Genre",
+            "Sex / Gender"
+          ],
+          [
+            "État civil",
+            "Marital status: célibataire, marié(e), conjoint(e) de fait, divorcé(e), veuf / veuve"
+          ],
+          [
+            "Citoyenneté / Nationalité",
+            "Citizenship / Nationality"
+          ],
+          [
+            "Langue maternelle",
+            "First language"
+          ],
+          [
+            "Profession",
+            "Occupation"
+          ],
+          [
+            "Signature, date",
+            "Signature, date"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Instructions.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Cochez la case.* = Tick the box.",
+          "*Remplissez en lettres moulées.* = Fill in using block / print letters (Québec). *En majuscules* = in capitals.",
+          "*Encerclez.* = Circle.",
+          "*Joignez une copie de…* = Attach a copy of…",
+          "*Champ obligatoire* = Required field (often marked with *)."
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Fill in for Miguel Torres, born in Bogotá on March 5, 1990, common-law partner, lives at 22 rue King, Sherbrooke (Québec) J1H 1P8.",
+      "steps": [
+        "*Nom* → **TORRES** (last name; often in capitals).",
+        "*Prénom* → **Miguel**.",
+        "*Date de naissance (AAAA-MM-JJ)* → **1990-03-05** (year first, not 03/05/1990).",
+        "*Lieu de naissance* → **Bogotá, Colombie**.",
+        "*État civil* → tick **conjoint de fait**.",
+        "*Adresse* → **22, rue King, Sherbrooke (Québec) J1H 1P8**. In French addresses, the number is followed by a comma, and *rue* is lower case."
+      ]
+    },
+    "pitfalls": {
+      "headline": "Swapping *nom* and *prénom*. *Nom* is the family name; *prénom* is the first name.",
+      "points": [
+        "Writing the date in another format. Follow the format shown: **AAAA-MM-JJ** means year-month-day.",
+        "*Célibataire* means single (not married), not \"celibate\"."
+      ]
+    },
+    "tef_link": "Forms and official documents appear in the reading test, often with questions about who can apply, what to attach or the deadline. Knowing the labels lets you find the answer fast.",
+    "canadian_note": "Canadian postal codes alternate letters and numbers: *A1A 1A1*. In Québec, *Nom* on official forms is your birth surname: Québec law has women keep their own name after marriage. *Conjoint de fait* is a recognised status for immigration and taxes.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Employée",
+          "text": "Votre nom de famille, s'il vous plaît ?"
+        },
+        {
+          "speaker": "Miguel",
+          "text": "Torres. T-O-R-R-E-S."
+        },
+        {
+          "speaker": "Employée",
+          "text": "Et votre date de naissance ?"
+        },
+        {
+          "speaker": "Miguel",
+          "text": "Le 5 mars 1990."
+        },
+        {
+          "speaker": "Employée",
+          "text": "Votre état civil ?"
+        },
+        {
+          "speaker": "Miguel",
+          "text": "Conjoint de fait."
+        },
+        {
+          "speaker": "Employée",
+          "text": "Merci. Signez ici, s'il vous plaît."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "What goes in *Prénom*?",
+          "answer": "Your first name."
+        },
+        {
+          "prompt": "Write July 14, 1985 in the format AAAA-MM-JJ.",
+          "answer": "1985-07-14"
+        },
+        {
+          "prompt": "What does *Cochez la case* mean?",
+          "answer": "Tick the box."
+        },
+        {
+          "prompt": "Translate *état civil*.",
+          "answer": "Marital status."
+        },
+        {
+          "prompt": "What does *célibataire* mean on a form?",
+          "answer": "Single (not married)."
+        }
+      ]
+    }
+  },
+  "A1-15-6": {
+    "objectives": [
+      "prepare before listening: read questions, predict, spot key words",
+      "listen for numbers, names, places and times",
+      "plan a short spoken answer in 30 seconds",
+      "use repair strategies when you're stuck"
+    ],
+    "big_picture": "At A1, you won't understand every word of a recording, and you don't need to. Good listeners prepare, listen for specific targets and ignore the rest. Good speakers plan a simple structure and keep going. This lesson turns everything from topics 1 to 15 into test-ready habits.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Listening: before, during, after.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Stage",
+          "What to do"
+        ],
+        "rows": [
+          [
+            "Before",
+            "Read the question and choices. Underline the target: a time? a price? a place? Predict words you might hear."
+          ],
+          [
+            "During",
+            "Listen for the target only. Write numbers as digits. Note names and key nouns."
+          ],
+          [
+            "After",
+            "Check your note against the choices. Eliminate the wrong ones."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Common listening traps.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "A number that's mentioned but then corrected: *à 15 h… non, pardon, à 16 h*.",
+          "*ne…pas* hidden in fast speech: listen for *pas*.",
+          "Singular vs plural: listen to the article (lesson 6.5)."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Speaking: a 4-step plan.**"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**Answer** the question in one sentence.",
+          "**Add** one detail (where, when, who).",
+          "**Explain** with *parce que*.",
+          "**Close** or ask back: *Et vous ?*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Repair strategies:** *Comment dire… / C'est un mot pour… / Je veux dire…* (I mean…). Paraphrase instead of stopping."
+      }
+    ],
+    "worked_example": {
+      "task": "Question: *À quelle heure le cours commence-t-il ?* Choices: (A) 18 h (B) 18 h 30 (C) 19 h. You hear: *Le cours de cuisine commence normalement à 18 h, mais cette semaine, il commence une demi-heure plus tard.*",
+      "steps": [
+        "Before: the target is a **time**. Choices differ by 30 minutes.",
+        "During: you hear *18 h*, then *mais* (a change is coming), then *une demi-heure plus tard*.",
+        "After: 18 h + 30 minutes = **18 h 30**.",
+        "Answer: **(B)**. The trap was choice (A), the first number you heard."
+      ]
+    },
+    "pitfalls": {
+      "headline": "Choosing the first number you hear. Wait for *mais*, *non*, *pardon* or *plutôt*: the speaker may correct it.",
+      "points": [
+        "Trying to translate every word while listening. Listen for the target only.",
+        "Freezing when a word is missing. Use a repair phrase and keep talking."
+      ]
+    },
+    "tef_link": "The listening test plays each recording once, with questions that often turn on a detail: a time, a price, a reason. The speaking test rewards keeping the conversation going. These strategies apply at every level from A1 up.",
+    "canadian_note": "TEF Canada recordings can include different francophone accents. Practise with Canadian sources too: Radio-Canada's *Ohdio*, local news and transit announcements are free and authentic.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour, ici Marie du centre sportif. Votre cours de natation est déplacé : il n'est plus le mardi, il est maintenant le jeudi, à la même heure, 19 h. Le prix ne change pas : 90 $. Merci et bonne soirée !"
+        },
+        {
+          "text": "Questions: (1) What day is the class now? (2) What time? (3) Does the price change?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Before listening, what should you underline in a question?",
+          "answer": "The target: what kind of information (time, price, place…)."
+        },
+        {
+          "prompt": "Which word often signals a correction?",
+          "answer": "*mais* (also *non, pardon, plutôt*)."
+        },
+        {
+          "prompt": "Give the four steps of a short spoken answer.",
+          "answer": "Answer, add a detail, explain with *parce que*, close or ask back."
+        },
+        {
+          "prompt": "In the worked example, how much later does the cooking class start this week?",
+          "answer": "Thirty minutes later: 18 h 30 instead of 18 h."
+        },
+        {
+          "prompt": "Give one repair phrase.",
+          "answer": "*Comment dire…* / *Je veux dire…*"
+        }
+      ]
+    }
+  }
+}

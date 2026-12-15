@@ -8,6 +8,8 @@ import { Text } from './Text';
 export type ReadAloudProps = {
   text: string;
   onSentence?: (index: number | null) => void;
+  /** Accessible name of the start button. Defaults to the stories wording. */
+  startLabel?: string;
   key?: React.Key;
 };
 
@@ -26,7 +28,7 @@ const SPEECH_RATE = 0.8;
 // sentence is predictable on every browser. There is no Stop button:
 // pause already holds the place, and finishing resets to the start.
 // Leaving the page cancels playback via the cleanup below.
-export function ReadAloud({ text, onSentence }: ReadAloudProps) {
+export function ReadAloud({ text, onSentence, startLabel = 'Read story aloud' }: ReadAloudProps) {
   const sentences = React.useMemo(() => splitSentences(text), [text]);
   const [status, setStatus] = React.useState<ReadAloudStatus>('idle');
   const [current, setCurrent] = React.useState<number | null>(null);
@@ -79,7 +81,14 @@ export function ReadAloud({ text, onSentence }: ReadAloudProps) {
     };
     utterance.onerror = (event) => {
       if (request !== generationRef.current) return;
-      if (event.error === 'canceled' || event.error === 'interrupted') return;
+      // Our own pause/unmount paths bump the generation first, so a cancel
+      // that reaches the current request came from elsewhere (another
+      // speech control on the page). Hold the place as paused, so the
+      // control never shows Pause while nothing is playing.
+      if (event.error === 'canceled' || event.error === 'interrupted') {
+        setStatus('paused');
+        return;
+      }
       setError(true);
       setStatus('idle');
       setCurrent(null);
@@ -106,7 +115,7 @@ export function ReadAloud({ text, onSentence }: ReadAloudProps) {
 
   return (
     <div className="v2-read-aloud">
-      <Button variant="secondary" icon={status === 'playing' ? Pause : Play} onClick={toggle} aria-label={status === 'playing' ? 'Pause read aloud' : status === 'paused' ? 'Resume read aloud' : 'Read story aloud'}>
+      <Button variant="secondary" icon={status === 'playing' ? Pause : Play} onClick={toggle} aria-label={status === 'playing' ? 'Pause read aloud' : status === 'paused' ? 'Resume read aloud' : startLabel}>
         {status === 'playing' ? 'Pause' : status === 'paused' ? 'Resume' : 'Read aloud'}
       </Button>
       {current !== null && <Text variant="muted" size="sm">Sentence {current + 1} of {sentences.length}</Text>}

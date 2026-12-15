@@ -1,0 +1,505 @@
+{
+  "A1-11-1": {
+    "objectives": [
+      "turn a statement into a question by raising your voice at the end",
+      "write it with a question mark",
+      "answer with *oui*, *non* or *si*"
+    ],
+    "big_picture": "The easiest French question is a statement said with a rising voice. No word order changes, no extra words. It's how most questions are asked in everyday conversation in Canada and France.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Same words, rising pitch.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "Statement: *Tu parles anglais.* ↘ (voice falls)",
+          "Question: *Tu parles anglais ?* ↗ (voice rises on the last syllable)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With question words**, put the word at the end in casual speech: *Tu habites où ? C'est combien ? Tu arrives quand ?*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Answers:** *oui*, *non*, or *si* to contradict a negative question (lesson 10.5)."
+      }
+    ],
+    "worked_example": {
+      "task": "Ask a friend casually: **Are you free tonight? What time do you finish?**",
+      "steps": [
+        "Start from the statement *Tu es libre ce soir.* Raise your voice at the end: **Tu es libre ce soir ?**",
+        "*What time* = *à quelle heure*. Put it at the end: **Tu finis à quelle heure ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Adding English \"do\": *Fais-tu parler anglais ?* French has no helper verb. Say **Tu parles anglais ?**",
+      "points": [
+        "A flat voice. Without the rise, *Tu viens* sounds like a statement.",
+        "Using intonation questions in a formal letter. Use *est-ce que* or inversion in writing."
+      ]
+    },
+    "tef_link": "In listening, the only clue that something is a question may be the rising pitch. In speaking, intonation questions are fine, but mix in *est-ce que* to show range.",
+    "canadian_note": "In Québec speech you'll hear *-tu* added to make a question: *C'est-tu loin ? Tu viens-tu ?* (lesson 3.2). It's informal; a plain rising voice is the standard.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Tu es libre ce soir. / Tu es libre ce soir ?"
+        },
+        {
+          "text": "Il fait froid. / Il fait froid ?"
+        },
+        {
+          "text": "Vous avez une carte. / Vous avez une carte ?"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make intonation questions.",
+      "items": [
+        {
+          "prompt": "Tu aimes le hockey.",
+          "answer": "Tu aimes le hockey ?"
+        },
+        {
+          "prompt": "Vous êtes canadien.",
+          "answer": "Vous êtes canadien ?"
+        },
+        {
+          "prompt": "Ask casually where someone works.",
+          "answer": "Tu travailles où ?"
+        },
+        {
+          "prompt": "Ask casually how much it costs.",
+          "answer": "C'est combien ?"
+        },
+        {
+          "prompt": "Answer \"yes\" to: *Tu n'as pas froid ?*",
+          "answer": "Si !"
+        }
+      ]
+    }
+  },
+  "A1-11-2": {
+    "objectives": [
+      "put *est-ce que* in front of any statement to make a question",
+      "shorten it to *est-ce qu'* before a vowel",
+      "combine it with question words: *Où est-ce que… ?*"
+    ],
+    "big_picture": "*Est-ce que* (literally \"is it that\") is a question flag. Put it in front of a normal sentence and you have a clear, neutral question that works in speech and in writing. It's the safest choice when you're not sure.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Yes/no:** *Est-ce que* + statement."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Est-ce que vous avez un formulaire ?*",
+          "*Est-ce qu'il est là ?* (before a vowel)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With question words:** question word + *est-ce que* + statement."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Où est-ce que vous habitez ?*",
+          "*Quand est-ce que le cours commence ?*",
+          "*Qu'est-ce que vous faites ?* (*que* + *est-ce que* = *qu'est-ce que*, \"what\")"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Pronunciation: \"ess-kuh\"."
+      }
+    ],
+    "worked_example": {
+      "task": "Ask at a library: **Do you have French books for children? When does the library close?**",
+      "steps": [
+        "Yes/no question: *Est-ce que* + *vous avez des livres en français pour enfants* → **Est-ce que vous avez des livres en français pour enfants ?**",
+        "*When*: question word first, then *est-ce que*, then the statement *la bibliothèque ferme* → **Quand est-ce que la bibliothèque ferme ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Changing the word order after *est-ce que*: *Est-ce que avez-vous… ?* Keep the statement order: **Est-ce que vous avez… ?**",
+      "points": [
+        "*Est-ce que il…* Elide: **Est-ce qu'il…**",
+        "*Quoi est-ce que tu fais ?* \"What\" here is **Qu'est-ce que**."
+      ]
+    },
+    "tef_link": "*Est-ce que* questions are ideal for speaking Section A: clear, polite and correct. In the reading test, *qu'est-ce que* appears in many instructions and questions.",
+    "canadian_note": "In Québec, *qu'est-ce que* often sounds like \"késsé\" or \"kossa\": *Kossa tu fais ?* (What are you doing?). Recognise it; write *Qu'est-ce que tu fais ?*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Usager",
+          "text": "Bonjour ! Est-ce que vous avez des livres en français pour enfants ? **Bibliothécaire :** Oui, au deuxième étage. **Usager :** Et quand est-ce que la bibliothèque ferme ? **Bibliothécaire :** À 20 h, sauf le dimanche."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make questions with *est-ce que*.",
+      "items": [
+        {
+          "prompt": "Il habite ici.",
+          "answer": "Est-ce qu'il habite ici ?"
+        },
+        {
+          "prompt": "Vous acceptez les cartes.",
+          "answer": "Est-ce que vous acceptez les cartes ?"
+        },
+        {
+          "prompt": "Ask where the station is (use *où est-ce que…* + *se trouve*).",
+          "answer": "Où est-ce que la gare se trouve ?"
+        },
+        {
+          "prompt": "Ask what they are eating (tu).",
+          "answer": "Qu'est-ce que tu manges ?"
+        },
+        {
+          "prompt": "Correct: *Est-ce que elle vient ?*",
+          "answer": "Est-ce qu'elle vient ?"
+        }
+      ]
+    }
+  },
+  "A1-11-3": {
+    "objectives": [
+      "use *qui, que/quoi, où, quand, comment, pourquoi, combien, quel*",
+      "make *quel* agree with its noun",
+      "answer *pourquoi* with *parce que*"
+    ],
+    "big_picture": "Yes/no questions only get you so far. To get real information (times, prices, places, reasons) you need question words. There are only eight, and they work with all three question styles.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Word",
+          "Meaning",
+          "Example"
+        ],
+        "rows": [
+          [
+            "qui",
+            "who",
+            "Qui est-ce ?"
+          ],
+          [
+            "que / quoi",
+            "what",
+            "Qu'est-ce que tu veux ? / Tu veux quoi ?"
+          ],
+          [
+            "où",
+            "where",
+            "Tu habites où ?"
+          ],
+          [
+            "quand",
+            "when",
+            "Quand est-ce que tu pars ?"
+          ],
+          [
+            "comment",
+            "how",
+            "Comment ça va ?"
+          ],
+          [
+            "pourquoi",
+            "why",
+            "Pourquoi tu apprends le français ?"
+          ],
+          [
+            "combien (de)",
+            "how much / many",
+            "Combien de personnes ? C'est combien ?"
+          ],
+          [
+            "quel, quelle, quels, quelles",
+            "which, what",
+            "Quelle heure est-il ?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Quel agrees:** *quel jour, quelle heure, quels documents, quelles langues*. All four sound the same."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Pourquoi → parce que:** *Pourquoi tu es en retard ? — Parce que le bus est en retard.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Quoi or que?** *Que* goes at the start (*Qu'est-ce que…*); *quoi* goes at the end or after a preposition (*Tu fais quoi ? Avec quoi ?*)."
+      }
+    ],
+    "worked_example": {
+      "task": "You see an ad for a yoga class. Ask: **What days? At what time? How much? Why do I need a mat?**",
+      "steps": [
+        "*What days*: *jour* is masculine plural → **Quels jours ?**",
+        "*At what time*: *heure* is feminine → **À quelle heure ?**",
+        "*How much* → **C'est combien ?** or **Combien ça coûte ?**",
+        "*Why do I need* → **Pourquoi est-ce que j'ai besoin d'un tapis ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Quel heure ?* *Heure* is feminine: **Quelle heure ?**",
+      "points": [
+        "*Combien des personnes ?* After *combien*, use **de**: *combien de personnes*.",
+        "*Que tu fais ?* At the start, use **Qu'est-ce que tu fais ?** At the end, **Tu fais quoi ?**"
+      ]
+    },
+    "tef_link": "Speaking Section A asks you to get several pieces of information from the examiner. A ready set of question words (when, where, how much, which) lets you ask ten different questions in five minutes.",
+    "canadian_note": "Canadians often ask *C'est combien ?* or *Ça coûte combien ?* for prices. Taxes are added at the till, so you may hear *taxes incluses ?* (tax included?).",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Vous",
+          "text": "Bonjour, j'ai une question sur le cours de yoga. Quels jours est-ce qu'il y a des cours ? **Employé :** Le mardi et le jeudi. **Vous :** À quelle heure ? Et c'est combien ? **Employé :** À 18 h. C'est 12 $ par cours, taxes incluses."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "__ est ton anniversaire ? (when)",
+          "answer": "Quand"
+        },
+        {
+          "prompt": "__ langues parlez-vous ? (which)",
+          "answer": "Quelles"
+        },
+        {
+          "prompt": "__ coûte le billet ? (how much)",
+          "answer": "Combien"
+        },
+        {
+          "prompt": "Answer: *Pourquoi tu apprends le français ?*",
+          "answer": "Parce que je veux travailler au Québec. (example)"
+        },
+        {
+          "prompt": "Correct: *Combien des enfants vous avez ?*",
+          "answer": "Combien d'enfants vous avez ? / Combien d'enfants avez-vous ?"
+        }
+      ]
+    }
+  },
+  "A1-11-4": {
+    "objectives": [
+      "form a question by putting the verb before the pronoun, with a hyphen",
+      "add *-t-* between two vowels: *Parle-t-il ?*",
+      "recognise common fixed inversions: *Comment allez-vous ? Quelle heure est-il ?*"
+    ],
+    "big_picture": "Inversion is the formal way to ask a question. You'll see it in written French and hear it in fixed phrases. At A1 you mainly need to recognise it and use a handful of set questions, but knowing the rule makes many formal texts easier to read.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Verb + hyphen + pronoun.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Statement",
+          "Inversion"
+        ],
+        "rows": [
+          [
+            "Vous parlez anglais.",
+            "Parlez-vous anglais ?"
+          ],
+          [
+            "Tu as une voiture.",
+            "As-tu une voiture ?"
+          ],
+          [
+            "Vous habitez où.",
+            "Où habitez-vous ?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**-t- between vowels.** When the verb ends in a vowel and the pronoun is *il, elle, on*, add **-t-** for sound: *Parle-t-il ? A-t-elle ? Va-t-on ?*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Fixed phrases you'll use as-is:** *Comment allez-vous ? Quelle heure est-il ? Comment vous appelez-vous ? Que voulez-vous ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write formally: **Do you accept international students? Does the course start in September?**",
+      "steps": [
+        "*Do you accept*: *vous acceptez* → invert → **Acceptez-vous les étudiants internationaux ?**",
+        "*Does the course start*: with a noun subject, keep it and add the matching pronoun after the verb: *Le cours commence-t-il… ?* That's A2-level. At A1, use *est-ce que*: **Est-ce que le cours commence en septembre ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Forgetting the hyphen: *Parlez vous anglais ?* Write **Parlez-vous**.",
+      "points": [
+        "*Parle-il ?* Add the sound bridge: **Parle-t-il ?**",
+        "Using inversion with *je*: *Parle-je ?* Avoid it; use *Est-ce que je parle… ?*"
+      ]
+    },
+    "tef_link": "Reading texts and official instructions use inversion. In speaking, one or two well-placed inversions (*Pourriez-vous… ?*) sound polished, but *est-ce que* is always safe.",
+    "canadian_note": "Inversion is rare in everyday Canadian speech outside fixed phrases. You'll see it in government forms and letters: *Avez-vous un numéro d'assurance sociale ?* (Do you have a SIN?).",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Agent",
+          "text": "Bonjour. Comment vous appelez-vous ? **Client :** Ana Silva. **Agent :** Avez-vous un numéro d'assurance sociale ? **Client :** Oui, voilà. **Agent :** Parlez-vous anglais ou français à la maison ?"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Invert.",
+      "items": [
+        {
+          "prompt": "Vous êtes prêt.",
+          "answer": "Êtes-vous prêt ?"
+        },
+        {
+          "prompt": "Tu veux un café.",
+          "answer": "Veux-tu un café ?"
+        },
+        {
+          "prompt": "Il a un rendez-vous.",
+          "answer": "A-t-il un rendez-vous ?"
+        },
+        {
+          "prompt": "Vous travaillez où.",
+          "answer": "Où travaillez-vous ?"
+        },
+        {
+          "prompt": "Correct: *Mange-elle ici ?*",
+          "answer": "Mange-t-elle ici ?"
+        }
+      ]
+    }
+  },
+  "A1-11-5": {
+    "objectives": [
+      "open a request with *Je voudrais savoir…* or *Pourriez-vous me dire… ?*",
+      "ask the standard questions about an ad: price, schedule, place, conditions, registration",
+      "keep a 5-minute information call going, as in TEF speaking Section A"
+    ],
+    "big_picture": "This lesson is the bridge to the exam. In speaking Section A, you read a document (usually an ad) and ask the examiner for information about it. The task rewards polite, varied, well-formed questions. This lesson gives you the toolkit.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Polite openers** (use as fixed phrases):"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Excusez-moi de vous déranger.* (Sorry to bother you.)",
+          "*Je vous appelle au sujet de…* (I'm calling about…)",
+          "*Je voudrais savoir si… / quand… / combien…* (I'd like to know if / when / how much…)",
+          "*Pourriez-vous me dire… ?* (Could you tell me…?)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**What to ask about an ad:**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Topic",
+          "Question"
+        ],
+        "rows": [
+          [
+            "Price",
+            "Quel est le prix ? Est-ce que c'est taxes incluses ?"
+          ],
+          [
+            "Schedule",
+            "Quels sont les horaires ? Le cours commence quand ?"
+          ],
+          [
+            "Place",
+            "Où se trouve… ? Comment est-ce que je peux y aller ?"
+          ],
+          [
+            "Conditions",
+            "Est-ce qu'il faut… ? Qu'est-ce que je dois apporter ?"
+          ],
+          [
+            "Registration",
+            "Comment est-ce que je peux m'inscrire ?"
+          ],
+          [
+            "Payment",
+            "Est-ce que je peux payer par carte ?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Keep it going:** *Et… ? / J'ai une autre question. / D'accord, et pour… ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Ad: *Cours de natation pour adultes – Centre sportif de Laval*. Plan your first four questions.",
+      "steps": [
+        "Open politely: **Bonjour, je vous appelle au sujet du cours de natation pour adultes.**",
+        "Schedule, with a soft opener: **Je voudrais savoir quels sont les horaires.**",
+        "Price, direct question: **Quel est le prix du cours ?**",
+        "Conditions: **Est-ce qu'il faut savoir nager un peu ?**",
+        "Registration: **Comment est-ce que je peux m'inscrire ?**"
+      ],
+      "note": "Five question styles, no repetition: exactly what Section A rewards."
+    },
+    "pitfalls": {
+      "headline": "Asking the same question type five times (*Est-ce que… ? Est-ce que… ?*). Vary openers and question words.",
+      "points": [
+        "*Je voudrais savoir quelle est l'heure ?* After *Je voudrais savoir*, the sentence is a statement: **Je voudrais savoir l'heure du cours.** No question mark.",
+        "*Pourriez-vous me dire où est-ce que c'est ?* Drop *est-ce que* after *dire*: **Pourriez-vous me dire où c'est ?**"
+      ]
+    },
+    "tef_link": "Section A lasts 5 minutes and is about obtaining information. Aim for about ten clear questions on different points of the document, and react to the answers (*D'accord*, *Parfait*, *Ah bon ?*).",
+    "canadian_note": "Municipal sports and community centres across Canada offer classes listed in a *programmation* or *guide des loisirs*. You'll often register online: *L'inscription se fait en ligne.*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Vous",
+          "text": "Bonjour, madame. Je vous appelle au sujet du cours de natation pour adultes. **Employée :** Oui, bien sûr. **Vous :** Je voudrais savoir quels sont les horaires. **Employée :** Le lundi et le mercredi, de 19 h à 20 h. **Vous :** Parfait. Et quel est le prix ? **Employée :** 90 $ pour dix semaines. **Vous :** Est-ce qu'il faut savoir nager ? **Employée :** Non, c'est un cours pour débutants. **Vous :** Comment est-ce que je peux m'inscrire ? **Employée :** En ligne ou ici, à l'accueil."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Open a call about an apartment ad.",
+          "answer": "Bonjour, je vous appelle au sujet de l'appartement à louer."
+        },
+        {
+          "prompt": "Ask, with *Je voudrais savoir*, if pets are allowed. (pets allowed = les animaux sont acceptés)",
+          "answer": "Je voudrais savoir si les animaux sont acceptés."
+        },
+        {
+          "prompt": "Ask, with *Pourriez-vous me dire*, where the building is.",
+          "answer": "Pourriez-vous me dire où se trouve l'immeuble ?"
+        },
+        {
+          "prompt": "Ask what you need to bring.",
+          "answer": "Qu'est-ce que je dois apporter ?"
+        },
+        {
+          "prompt": "Correct: *Je voudrais savoir est-ce que le chauffage est inclus ?*",
+          "answer": "Je voudrais savoir si le chauffage est inclus."
+        }
+      ]
+    }
+  }
+}

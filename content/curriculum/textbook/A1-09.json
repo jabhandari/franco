@@ -1,0 +1,591 @@
+{
+  "A1-09-1": {
+    "objectives": [
+      "add -e for feminine and -s for plural",
+      "leave adjectives ending in -e unchanged in the feminine",
+      "use the main irregular patterns: -eux → -euse, -if → -ive, doubled consonants",
+      "use *beau, nouveau, vieux* in the feminine"
+    ],
+    "big_picture": "In French, an adjective changes to match its noun, like the article does. *Un petit chien*, *une petite maison*, *des petits chiens*. Most of the time you just add letters, and often you can hear the difference, so this is a skill for both writing and speaking.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The basic rule.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "Singular",
+            "petit",
+            "petit**e**"
+          ],
+          [
+            "Plural",
+            "petit**s**",
+            "petit**es**"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Already ends in -e:** no change for feminine: *un homme jeune / une femme jeune*, *rouge, calme, sympathique*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Patterns.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Ending",
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "-eux → -euse",
+            "heureux, sérieux",
+            "heureuse, sérieuse"
+          ],
+          [
+            "-if → -ive",
+            "sportif, actif",
+            "sportive, active"
+          ],
+          [
+            "-er → -ère",
+            "cher, premier",
+            "chère, première"
+          ],
+          [
+            "doubled consonant",
+            "bon, gentil, canadien, cruel",
+            "bonne, gentille, canadienne, cruelle"
+          ],
+          [
+            "irregular",
+            "beau, nouveau, vieux, blanc, long",
+            "belle, nouvelle, vieille, blanche, longue"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Mixed group:** masculine plural: *Paul et Marie sont contents.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound.** Adding -e often makes a silent consonant heard: *petit* (\"puh-tee\") → *petite* (\"puh-teet\")."
+      }
+    ],
+    "worked_example": {
+      "task": "Describe: **My new neighbour (a woman) is very nice and sporty.**",
+      "steps": [
+        "*new* = *nouveau*, irregular → feminine **nouvelle**: *ma nouvelle voisine*.",
+        "*very nice* = *très gentil* → doubled consonant: **très gentille**.",
+        "*sporty* = *sportif* → -if becomes -ive: **sportive**."
+      ],
+      "result": "**Ma nouvelle voisine est très gentille et sportive.**"
+    },
+    "pitfalls": {
+      "headline": "Forgetting agreement after *être*: *Elle est content.* Write **Elle est contente.**",
+      "points": [
+        "*Une jeunee femme.* Adjectives ending in -e don't add another: **jeune**.",
+        "*Bonne* with one N: *une bone idée*. Write **une bonne idée**."
+      ]
+    },
+    "tef_link": "Agreement errors are among the most frequent in TEF writing. Each noun-adjective pair is a chance to show accuracy. Check every adjective against its noun before you submit.",
+    "canadian_note": "*Sympathique* is often shortened to *sympa* everywhere; in Québec you'll also hear *fin* / *fine* for \"nice, kind\": *Il est ben fin* (He's really nice). Write *gentil* or *sympathique*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "J'ai une nouvelle voisine. Elle est très gentille et sportive. Son mari est sérieux mais drôle. Leurs enfants sont petits et très actifs !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make feminine.",
+      "items": [
+        {
+          "prompt": "grand",
+          "answer": "grande"
+        },
+        {
+          "prompt": "heureux",
+          "answer": "heureuse"
+        },
+        {
+          "prompt": "canadien",
+          "answer": "canadienne"
+        },
+        {
+          "prompt": "vieux",
+          "answer": "vieille"
+        },
+        {
+          "prompt": "Correct: *Mes sœurs sont grand.*",
+          "answer": "Mes sœurs sont grandes."
+        }
+      ]
+    }
+  },
+  "A1-09-2": {
+    "objectives": [
+      "put most adjectives after the noun",
+      "put the short \"BAGS\" adjectives before the noun",
+      "use *bel, nouvel, vieil* before a vowel",
+      "change *des* to *de* before a plural adjective"
+    ],
+    "big_picture": "English puts adjectives before the noun: a red car. French usually puts them after: *une voiture rouge*. A short list of very common adjectives goes before. Remember the list, and the rest takes care of itself.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Default: after the noun.** *un livre intéressant, une ville calme, un restaurant chinois.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**BAGS: before the noun.** Short, common adjectives of:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Category",
+          "Adjectives",
+          "Example"
+        ],
+        "rows": [
+          [
+            "**B**eauty",
+            "beau, joli",
+            "une jolie maison"
+          ],
+          [
+            "**A**ge",
+            "jeune, vieux, nouveau",
+            "un vieux quartier"
+          ],
+          [
+            "**G**ood / bad",
+            "bon, mauvais",
+            "un bon restaurant"
+          ],
+          [
+            "**S**ize",
+            "grand, petit, gros",
+            "une petite chambre"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Before a vowel:** *beau, nouveau, vieux* become **bel, nouvel, vieil**: *un bel appartement, un nouvel ami, un vieil hôtel*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**des → de** before a plural adjective: *des maisons* → **de** *belles maisons*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **It's a beautiful old apartment with a big kitchen and modern windows.**",
+      "steps": [
+        "*beautiful* and *old* are both BAGS, so both go before the noun. *Old* comes right before *appartement*, a vowel, so *vieux* becomes **vieil**; *beau* stays *beau* because the next word, *vieil*, starts with a consonant → **un beau vieil appartement**.",
+        "*big kitchen*: size, before → **une grande cuisine**.",
+        "*modern windows*: not BAGS, after → **des fenêtres modernes**."
+      ],
+      "result": "**C'est un beau vieil appartement avec une grande cuisine et des fenêtres modernes.**"
+    },
+    "pitfalls": {
+      "headline": "*une rouge voiture*. Colours always come after: **une voiture rouge**.",
+      "points": [
+        "*un beau appartement*. Before a vowel: **un bel appartement**.",
+        "*des grandes maisons* in writing. Standard French: **de grandes maisons**."
+      ]
+    },
+    "tef_link": "Housing ads and descriptions of places use exactly these patterns. In writing, correct placement and *bel / nouvel / vieil* show a precise command of French.",
+    "canadian_note": "In everyday Canadian speech, *des grandes maisons* is common. Write *de grandes maisons*. Québec ads love *bel appartement éclairé* (bright) and *grand 5 ½*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "À louer : bel appartement dans un vieux quartier de Québec. Grande cuisine, petite salle de bain, fenêtres modernes. Un bon prix pour un logement calme !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Put the adjective in the right place.",
+      "items": [
+        {
+          "prompt": "une maison (blanc)",
+          "answer": "une maison blanche"
+        },
+        {
+          "prompt": "un restaurant (bon)",
+          "answer": "un bon restaurant"
+        },
+        {
+          "prompt": "un ami (nouveau)",
+          "answer": "un nouvel ami"
+        },
+        {
+          "prompt": "des voitures (petit)",
+          "answer": "de petites voitures"
+        },
+        {
+          "prompt": "un quartier (tranquille)",
+          "answer": "un quartier tranquille"
+        }
+      ]
+    }
+  },
+  "A1-09-3": {
+    "objectives": [
+      "name 12 colours",
+      "make colours agree with the noun",
+      "recognise colours that never change: *orange, marron*",
+      "place colours after the noun"
+    ],
+    "big_picture": "Colours are everyday vocabulary: clothes, cars, buses, signs. They follow the normal agreement rules, with two small exceptions, and they always go after the noun.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Masculine",
+          "Feminine",
+          "English"
+        ],
+        "rows": [
+          [
+            "noir",
+            "noire",
+            "black"
+          ],
+          [
+            "blanc",
+            "blanche",
+            "white"
+          ],
+          [
+            "vert",
+            "verte",
+            "green"
+          ],
+          [
+            "bleu",
+            "bleue",
+            "blue"
+          ],
+          [
+            "gris",
+            "grise",
+            "grey"
+          ],
+          [
+            "violet",
+            "violette",
+            "purple"
+          ],
+          [
+            "rouge",
+            "rouge",
+            "red"
+          ],
+          [
+            "jaune",
+            "jaune",
+            "yellow"
+          ],
+          [
+            "rose",
+            "rose",
+            "pink"
+          ],
+          [
+            "beige",
+            "beige",
+            "beige"
+          ],
+          [
+            "orange",
+            "orange (never changes)",
+            "orange"
+          ],
+          [
+            "marron",
+            "marron (never changes)",
+            "brown (objects)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Plural:** add -s, except *orange* and *marron*: *des chaussures noires*, *des sacs orange*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Shades never change:** *bleu clair* (light blue), *vert foncé* (dark green): *une veste bleu clair*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Hair and eyes:** *brun* for brown hair, *les yeux bruns* or *marron*."
+      }
+    ],
+    "worked_example": {
+      "task": "Describe: **I'm wearing a white shirt, black shoes and a light-blue jacket.**",
+      "steps": [
+        "*shirt* = *une chemise* (fem.) → **une chemise blanche**.",
+        "*shoes* = *des chaussures* (fem. pl.) → **des chaussures noires**.",
+        "*jacket* = *une veste*; *light blue* is a shade → no agreement: **une veste bleu clair**.",
+        "*I'm wearing* = **je porte**."
+      ],
+      "result": "**Je porte une chemise blanche, des chaussures noires et une veste bleu clair.**"
+    },
+    "pitfalls": {
+      "headline": "*une chemise blanc*. *Blanc* has an irregular feminine: **blanche**.",
+      "points": [
+        "*des sacs oranges*. *Orange* stays the same: **des sacs orange**.",
+        "*une veste bleue claire*. Shades stay invariable: **bleu clair**."
+      ]
+    },
+    "tef_link": "Listening items describing lost objects, clothes or people often hinge on a colour. Practise hearing *vert / verte*, *gris / grise*.",
+    "canadian_note": "In Québec, *brun* is commonly used for brown objects too (*un sac brun*), where France prefers *marron*. Both are understood.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Attention, s'il vous plaît : nous avons trouvé un sac à dos vert foncé et une tuque rouge à l'entrée. Merci de passer à l'accueil."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "une voiture (vert)",
+          "answer": "une voiture verte"
+        },
+        {
+          "prompt": "des pantalons (gris)",
+          "answer": "des pantalons gris"
+        },
+        {
+          "prompt": "une robe (violet)",
+          "answer": "une robe violette"
+        },
+        {
+          "prompt": "des chaussures (marron)",
+          "answer": "des chaussures marron"
+        },
+        {
+          "prompt": "une chemise (bleu foncé)",
+          "answer": "une chemise bleu foncé"
+        }
+      ]
+    }
+  },
+  "A1-09-4": {
+    "objectives": [
+      "give nationalities in masculine and feminine",
+      "write nationality adjectives in lower case and nouns in upper case",
+      "name languages, which use the masculine form"
+    ],
+    "big_picture": "You met nationalities briefly in lesson 1.5. This lesson covers the full patterns and one spelling rule that often appears in tests: *un Canadien* (a person, capital) versus *un acteur canadien* (an adjective, lower case).",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Pattern",
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "+ e",
+            "français, chinois, mexicain, américain",
+            "française, chinoise, mexicaine, américaine"
+          ],
+          [
+            "-ien → -ienne",
+            "canadien, indien, haïtien, italien",
+            "canadienne, indienne, haïtienne, italienne"
+          ],
+          [
+            "-ois → -oise",
+            "québécois, suédois",
+            "québécoise, suédoise"
+          ],
+          [
+            "already -e",
+            "russe, belge, suisse",
+            "russe, belge, suisse"
+          ],
+          [
+            "other",
+            "grec, turc",
+            "grecque, turque"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Capitals.** Adjective: lower case. Person (noun): capital."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Il est canadien.* (adjective)",
+          "*C'est un Canadien.* (noun)",
+          "*Les Québécois aiment l'hiver.* (noun)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Languages** are masculine and lower case: *le français, l'anglais, le pendjabi, l'arabe.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **My wife is Haitian and I'm Mexican. We speak Spanish, Creole and French.**",
+      "steps": [
+        "*My wife is Haitian*: adjective after *est*, feminine, -ien → -ienne: **Ma femme est haïtienne**.",
+        "*I'm Mexican* (a man): **je suis mexicain**.",
+        "Languages, masculine, lower case: **l'espagnol, le créole et le français** (after *parler*, the article is optional: *nous parlons espagnol, créole et français*)."
+      ],
+      "result": "**Ma femme est haïtienne et je suis mexicain. Nous parlons espagnol, créole et français.**"
+    },
+    "pitfalls": {
+      "headline": "*Je suis Canadienne.* After *être*, it's an adjective: **je suis canadienne**.",
+      "points": [
+        "*une femme italiene*. Double N: **italienne**.",
+        "*Je parle Français.* Languages are lower case: **français**."
+      ]
+    },
+    "tef_link": "Nationalities and languages come up in reading texts about communities and in personal introductions. The capital-letter rule is a common spelling check.",
+    "canadian_note": "In Canada you'll hear *Québécois*, *Franco-Ontarien(ne)*, *Acadien(ne)* (from the Maritimes) and *Fransaskois(e)* (Saskatchewan). *Les Premières Nations* (First Nations) and *les Inuit* are also part of Canada's linguistic map.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Dans mon cours de français à Moncton, il y a une étudiante indienne, un étudiant chinois, deux Philippines et un Acadien. Nous parlons anglais, mais nous apprenons le français ensemble."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Feminine of *italien*.",
+          "answer": "italienne"
+        },
+        {
+          "prompt": "Feminine of *québécois*.",
+          "answer": "québécoise"
+        },
+        {
+          "prompt": "Capital or not: *Elle est _rançaise.*",
+          "answer": "lower case: française"
+        },
+        {
+          "prompt": "Capital or not: *Les _anadiens aiment le hockey.*",
+          "answer": "capital: Canadiens (a noun)"
+        },
+        {
+          "prompt": "Translate: *I speak Punjabi and English.*",
+          "answer": "Je parle pendjabi et anglais."
+        }
+      ]
+    }
+  },
+  "A1-09-5": {
+    "objectives": [
+      "describe appearance with *être* and *avoir*",
+      "describe personality with common adjectives",
+      "describe a neighbourhood or city",
+      "soften or strengthen with *un peu, assez, très, trop*"
+    ],
+    "big_picture": "This lesson puts the topic together. Describing someone or somewhere is a core A1 skill and appears across TEF reading, listening and speaking. Two verbs, *être* and *avoir*, and a good bank of adjectives are all you need.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Appearance.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "With être",
+          "With avoir"
+        ],
+        "rows": [
+          [
+            "Il est grand, petit, mince.",
+            "Il a les cheveux courts, longs, bruns."
+          ],
+          [
+            "Elle est blonde, brune, rousse.",
+            "Elle a les yeux verts, bleus, bruns."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Personality:** *sympathique, gentil, drôle, sérieux, timide, patient, travailleur, calme.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Places:** *calme, animé (lively), bruyant (noisy), propre (clean), sécuritaire (Canada: safe), moderne, ancien, cher, abordable.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Intensity:** *un peu* (a bit) < *assez* (quite) < *très* (very) < *trop* (too)."
+      }
+    ],
+    "worked_example": {
+      "task": "Describe a friend: **Ali is tall and thin. He has short black hair. He's very funny but a bit shy.**",
+      "steps": [
+        "Height, build → *être*: **Ali est grand et mince.**",
+        "Hair → *avoir les cheveux* + adjectives after: **Il a les cheveux courts et noirs.**",
+        "Personality with intensity: **Il est très drôle, mais un peu timide.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Il est les cheveux noirs.* Hair and eyes take **avoir**: *Il a les cheveux noirs.*",
+      "points": [
+        "*Il a des cheveux noirs.* With body parts, use **les**: *il a les cheveux noirs*.",
+        "*Trop* means \"too\" (negative), not \"very\": *C'est trop cher* = it's too expensive."
+      ]
+    },
+    "tef_link": "Describing a neighbourhood is a classic writing and speaking prompt: *Décrivez votre quartier.* A good mix of *c'est*, *il y a* and two or three adjectives makes a solid A1–A2 answer.",
+    "canadian_note": "*Sécuritaire* (safe) is a Canadian French word you'll see in housing and school contexts. In France, people say *sûr*. Both are understood.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "J'habite dans le quartier Rosemont, à Montréal. C'est un quartier calme et sécuritaire, avec beaucoup de parcs. Mon voisin, Ali, est grand et mince. Il a les cheveux courts et noirs. Il est très drôle, mais un peu timide."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *She has green eyes.*",
+          "answer": "Elle a les yeux verts."
+        },
+        {
+          "prompt": "Translate: *The neighbourhood is quite noisy.*",
+          "answer": "Le quartier est assez bruyant."
+        },
+        {
+          "prompt": "Correct: *Il est les yeux bleus.*",
+          "answer": "Il a les yeux bleus."
+        },
+        {
+          "prompt": "Opposite of *calme* for a place.",
+          "answer": "animé or bruyant"
+        },
+        {
+          "prompt": "Describe yourself in two sentences.",
+          "answer": "Example: Je suis petite et brune. J'ai les yeux noirs et je suis assez patiente."
+        }
+      ]
+    }
+  }
+}

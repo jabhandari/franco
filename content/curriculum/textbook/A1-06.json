@@ -1,0 +1,539 @@
+{
+  "A1-06-1": {
+    "objectives": [
+      "add -s to make most nouns plural",
+      "change the article to its plural form",
+      "remember that the plural -s is silent"
+    ],
+    "big_picture": "Most French plurals work like English: add **-s**. The big difference is sound. In English you hear the -s; in French you usually don't. So the plural shows up mostly in spelling, and in the words around the noun.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Singular",
+          "Plural"
+        ],
+        "rows": [
+          [
+            "le livre",
+            "les livres"
+          ],
+          [
+            "la table",
+            "les tables"
+          ],
+          [
+            "l'ami",
+            "les amis"
+          ],
+          [
+            "un enfant",
+            "des enfants"
+          ],
+          [
+            "une voiture",
+            "des voitures"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Silent -s.** *Livre* and *livres* sound the same. The article does the talking: *le* (luh) versus *les* (lay)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Everything agrees.** The article, the adjective and the verb all switch to plural with the noun: *Le petit chien dort.* → *Les petits chiens dorment.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Make plural: **Le voisin a une voiture rouge.** (Assume each neighbour has one car.)",
+      "steps": [
+        "*Le voisin* → article *les*, noun + s: **Les voisins**.",
+        "The verb follows: *a* (il) → **ont** (ils).",
+        "*une voiture* → **des voitures** if they have several cars between them.",
+        "Adjective + s: **rouges**."
+      ],
+      "result": "**Les voisins ont des voitures rouges.**"
+    },
+    "pitfalls": {
+      "headline": "Pronouncing the -s: \"lay leev-ruh-ss\". The final -s is silent: *les livres* = \"lay leevr\".",
+      "points": [
+        "Changing only the noun: *le livres*. The article changes too: **les livres**.",
+        "Forgetting the -s in writing because you can't hear it."
+      ]
+    },
+    "tef_link": "Agreement in number is checked throughout the writing test. Each forgotten -s is a separate error, so build the habit of checking every noun and its neighbours.",
+    "canadian_note": "Signs in Canada often show the plural on bilingual labels: *Sorties / Exits*, *Toilettes / Washrooms*. Notice that *toilettes* is plural in French even for one room.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Dans la classe, il y a des tables, des chaises et des ordinateurs. Les étudiants sont nouveaux. Le professeur parle avec les étudiants."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make plural.",
+      "items": [
+        {
+          "prompt": "la maison",
+          "answer": "les maisons"
+        },
+        {
+          "prompt": "un stylo",
+          "answer": "des stylos"
+        },
+        {
+          "prompt": "l'école",
+          "answer": "les écoles"
+        },
+        {
+          "prompt": "Le chat est noir.",
+          "answer": "Les chats sont noirs."
+        },
+        {
+          "prompt": "Une amie arrive.",
+          "answer": "Des amies arrivent."
+        }
+      ]
+    }
+  },
+  "A1-06-2": {
+    "objectives": [
+      "use the plural determiners *les, des, mes, tes, ses, ces*",
+      "make the \"z\" liaison between a plural word and a vowel",
+      "use numbers with liaison: *deux‿enfants*"
+    ],
+    "big_picture": "Since the noun's -s is silent, French uses the words before the noun to signal the plural. Many of them end in -s, and that -s comes alive as a \"z\" before a vowel. That sound is often the only way your listener knows you mean more than one.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Singular",
+          "Plural",
+          "Example"
+        ],
+        "rows": [
+          [
+            "le, la, l'",
+            "les",
+            "les amis"
+          ],
+          [
+            "un, une",
+            "des",
+            "des enfants"
+          ],
+          [
+            "mon, ma",
+            "mes",
+            "mes élèves"
+          ],
+          [
+            "ce, cette",
+            "ces",
+            "ces hôtels"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Liaison in \"z\".** Before a vowel or silent h, the final -s or -x of the plural word is pronounced \"z\":"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*les‿amis* = \"lay-za-mee\"",
+          "*des‿enfants* = \"day-zahn-fahn\"",
+          "*mes‿élèves* = \"may-zay-lev\"",
+          "*deux‿enfants* = \"duh-zahn-fahn\"",
+          "*trois‿heures* = \"trwa-zuhr\""
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Read aloud: **Mes amis ont deux enfants et trois hôtels.**",
+      "steps": [
+        "*Mes amis*: plural + vowel → \"may-za-mee\".",
+        "*ont*: after *amis*, the -s of *amis* links to *ont* in careful speech: \"za-mee-zon\". This liaison is optional.",
+        "*deux enfants*: required liaison → \"duh-zahn-fahn\".",
+        "*trois hôtels*: silent h, required liaison → \"trwa-zo-tel\"."
+      ]
+    },
+    "pitfalls": {
+      "headline": "No liaison after the article: \"lay ah-mee\". It must be **les‿amis**.",
+      "points": [
+        "Making an \"s\" sound instead of \"z\": \"lay-sa-mee\". The liaison sound is always **z** for -s and -x.",
+        "*Mes amies* vs *mes amis*: same sound; only spelling shows the gender."
+      ]
+    },
+    "tef_link": "In listening, the \"z\" liaison is your clearest plural signal. *Il y a deux‿hôtels* versus *un hôtel* can decide an answer.",
+    "canadian_note": "Liaisons after *les, des, mes* and numbers are made everywhere. Optional liaisons (like *amis‿ont*) are less common in everyday Canadian speech than in formal French.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Ces hôtels sont près du lac. Mes amis ont deux enfants. Nous partons à trois heures avec les enfants."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Plural of *ce livre*.",
+          "answer": "ces livres"
+        },
+        {
+          "prompt": "Plural of *mon ami*.",
+          "answer": "mes amis"
+        },
+        {
+          "prompt": "Where are the liaisons in *Les étudiants ont six examens*?",
+          "answer": "les‿étudiants and six‿examens (\"see-zeg-za-man\"); étudiants‿ont is optional."
+        },
+        {
+          "prompt": "Is there a liaison in *les chats*?",
+          "answer": "No: *chats* starts with a consonant."
+        },
+        {
+          "prompt": "How do you pronounce *deux heures*?",
+          "answer": "\"duh-zuhr\""
+        }
+      ]
+    }
+  },
+  "A1-06-3": {
+    "objectives": [
+      "write plurals in -x for nouns ending in -eau and -eu",
+      "change -al to -aux",
+      "remember the most common exceptions"
+    ],
+    "big_picture": "A few noun endings take **-x** instead of -s. These are spelling rules, and one of them, *-al* to *-aux*, also changes the sound. They cover many everyday words like *bateau*, *cheveu* and *journal*.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Ending",
+          "Plural",
+          "Examples",
+          "Exceptions"
+        ],
+        "rows": [
+          [
+            "-eau",
+            "-eaux",
+            "un bateau → des bateaux, un gâteau → des gâteaux",
+            "—"
+          ],
+          [
+            "-eu",
+            "-eux",
+            "un jeu → des jeux, un cheveu → des cheveux",
+            "un pneu → des pneus, un bleu → des bleus"
+          ],
+          [
+            "-al",
+            "-aux",
+            "un journal → des journaux, un animal → des animaux, un hôpital → des hôpitaux",
+            "un festival → des festivals, un carnaval → des carnavals"
+          ],
+          [
+            "-ail",
+            "-ails (mostly)",
+            "un détail → des détails",
+            "un travail → des travaux"
+          ],
+          [
+            "-ou",
+            "-ous (mostly)",
+            "un trou → des trous",
+            "7 words take -x: bijou, caillou, chou, genou, hibou, joujou, pou"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound change.** *-eau* and *-eu* plurals sound the same as the singular. *-al* → *-aux* does change: *journal* (\"zhoor-nal\") → *journaux* (\"zhoor-no\")."
+      }
+    ],
+    "worked_example": {
+      "task": "Make plural: **un cheval, un gâteau, un festival, un genou.**",
+      "steps": [
+        "*cheval* ends in -al → **des chevaux**.",
+        "*gâteau* ends in -eau → **des gâteaux**.",
+        "*festival* is an -al exception → **des festivals**.",
+        "*genou* is one of the seven -ou words with -x → **des genoux**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*des journals*, *des animals*. The -al plural is **-aux**.",
+      "points": [
+        "*des bateaus*. After -eau, always **-x**.",
+        "*des festivaux*. Festival is an exception: **des festivals**."
+      ]
+    },
+    "tef_link": "News and community texts in the reading test use *journaux, hôpitaux, travaux, festivals* often. *Les travaux* (roadwork, construction) is everywhere in Canadian notices.",
+    "canadian_note": "The *Carnaval de Québec* is famous, and its plural is *carnavals*. In Canadian cities, signs saying *Travaux* (roadwork) are a daily sight in summer.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Cet été, il y a des festivals partout et des travaux sur toutes les routes ! Dans les journaux, on parle des nouveaux hôpitaux et des animaux du zoo."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "un bureau →",
+          "answer": "des bureaux"
+        },
+        {
+          "prompt": "un local →",
+          "answer": "des locaux"
+        },
+        {
+          "prompt": "un pneu →",
+          "answer": "des pneus"
+        },
+        {
+          "prompt": "un bijou →",
+          "answer": "des bijoux"
+        },
+        {
+          "prompt": "un travail →",
+          "answer": "des travaux"
+        }
+      ]
+    }
+  },
+  "A1-06-4": {
+    "objectives": [
+      "leave nouns ending in -s, -x or -z unchanged",
+      "use irregular plurals: *yeux*, *messieurs*, *mesdames*",
+      "use nouns that are always plural: *les gens*, *les vacances*",
+      "leave family names unchanged: *les Tremblay*"
+    ],
+    "big_picture": "A small set of nouns doesn't follow the -s rule. Some can't take another -s; a few change completely; some exist only in the plural. Learn this short list once and you'll handle almost every plural you meet at A1.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Already ending in -s, -x, -z: no change.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Singular",
+          "Plural"
+        ],
+        "rows": [
+          [
+            "un bus",
+            "des bus"
+          ],
+          [
+            "un prix",
+            "des prix"
+          ],
+          [
+            "un nez",
+            "des nez"
+          ],
+          [
+            "un fils",
+            "des fils"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Irregular.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Singular",
+          "Plural"
+        ],
+        "rows": [
+          [
+            "un œil (eye)",
+            "des yeux"
+          ],
+          [
+            "monsieur",
+            "messieurs"
+          ],
+          [
+            "madame",
+            "mesdames"
+          ],
+          [
+            "mademoiselle",
+            "mesdemoiselles"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Always plural:** *les gens* (people), *les vacances* (holidays), *les lunettes* (glasses), *les toilettes* (washroom), *les frais* (fees)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Family names don't change:** *les Tremblay*, *les Nguyen*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Ladies and gentlemen, the buses are free during the holidays.**",
+      "steps": [
+        "*Ladies and gentlemen*: irregular plurals → **Mesdames et messieurs**.",
+        "*the buses*: *bus* already ends in -s → **les bus**.",
+        "*are free*: plural verb and adjective → **sont gratuits**.",
+        "*during the holidays*: always plural → **pendant les vacances**."
+      ],
+      "result": "**Mesdames et messieurs, les bus sont gratuits pendant les vacances.**"
+    },
+    "pitfalls": {
+      "headline": "*des œils* for eyes. The plural is **des yeux**: *J'ai les yeux bleus.*",
+      "points": [
+        "*la vacance* for a holiday. It's always **les vacances**.",
+        "*Les Tremblays*. Family names stay singular in form: **les Tremblay**."
+      ]
+    },
+    "tef_link": "Announcements in the listening test often begin with *Mesdames et messieurs*. Fees (*les frais*), glasses and holidays come up in everyday reading texts.",
+    "canadian_note": "*Tremblay*, *Gagnon* and *Roy* are among the most common family names in Québec. You'll hear *chez les Tremblay* (at the Tremblays') often. *Les frais de scolarité* (tuition fees) is a key phrase for students.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Mesdames et messieurs, bienvenue à bord. Les bus de la ville sont gratuits pendant les vacances de Noël. Attention : les frais de stationnement changent le 1er janvier."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "un repas →",
+          "answer": "des repas"
+        },
+        {
+          "prompt": "un œil →",
+          "answer": "des yeux"
+        },
+        {
+          "prompt": "Correct: *Je pars en vacance.*",
+          "answer": "Je pars en vacances."
+        },
+        {
+          "prompt": "Correct: *Les Gagnons arrivent.*",
+          "answer": "Les Gagnon arrivent."
+        },
+        {
+          "prompt": "un choix →",
+          "answer": "des choix"
+        }
+      ]
+    }
+  },
+  "A1-06-5": {
+    "objectives": [
+      "find the plural by listening to the article, not the noun",
+      "use liaison and verb forms as plural clues",
+      "tell apart *il a / ils ont* and *il finit / ils finissent*"
+    ],
+    "big_picture": "In listening, *livre* and *livres* are identical. You need other clues, and French gives you several. This lesson trains you to listen for them, because a missed plural is a common wrong answer in multiple-choice listening.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Clue",
+          "Singular",
+          "Plural"
+        ],
+        "rows": [
+          [
+            "The article",
+            "le livre (luh)",
+            "les livres (lay)"
+          ],
+          [
+            "Liaison",
+            "un‿ami",
+            "des‿amis (z)"
+          ],
+          [
+            "-al → -aux",
+            "un journal",
+            "des journaux"
+          ],
+          [
+            "Irregular verbs",
+            "il a, il est, il va",
+            "ils ont, ils sont, ils vont"
+          ],
+          [
+            "Verbs with a stem change",
+            "il finit, il prend",
+            "ils finissent, ils prennent"
+          ],
+          [
+            "Liaison on ils",
+            "il aime",
+            "ils‿aiment"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**What doesn't help:** most -er verbs (*il parle / ils parlent*) and the noun itself."
+      }
+    ],
+    "worked_example": {
+      "task": "You hear: \"lay zan-fahn fee-neess luh-ruh day-voir\". One child or several?",
+      "steps": [
+        "The article sounds like \"lay\" → *les*: plural.",
+        "A \"z\" links it to *enfants* → confirms plural.",
+        "The verb is \"fee-neess\" with an audible -ss → *finissent*: plural.",
+        "*Les enfants finissent leurs devoirs.* Three clues, one answer: several children."
+      ]
+    },
+    "pitfalls": {
+      "headline": "Listening for a final -s on the noun. It is almost never pronounced.",
+      "points": [
+        "Confusing *le* (luh) and *les* (lay). Practise this pair until it is automatic.",
+        "Missing *ils ont* (z) versus *ils sont* (s) (lesson 3.5)."
+      ]
+    },
+    "tef_link": "Listening questions often hinge on number: how many tickets, rooms or people. Train on the article and verb, not the noun.",
+    "canadian_note": "In quick Québec speech, *les* can sound a little closer to \"lè\" and *ils* to \"y\". The \"z\" liaison stays clear, so rely on it.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Le livre est sur la table. / Les livres sont sur la table. Il finit à cinq heures. / Ils finissent à cinq heures. L'enfant arrive. / Les‿enfants arrivent. Il a un journal. / Ils ont des journaux."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Singular or plural?",
+      "items": [
+        {
+          "prompt": "\"luh bus a-reev\"",
+          "answer": "Singular: *Le bus arrive.*"
+        },
+        {
+          "prompt": "\"eel-zon fan\"",
+          "answer": "Plural: *Ils ont faim.*"
+        },
+        {
+          "prompt": "\"lay zo-tel\"",
+          "answer": "Plural: *les hôtels*"
+        },
+        {
+          "prompt": "\"eel pran luh tran\"",
+          "answer": "Singular: *Il prend le train.*"
+        },
+        {
+          "prompt": "\"eel pren luh tran\"",
+          "answer": "Plural: *Ils prennent le train.*"
+        }
+      ]
+    }
+  }
+}

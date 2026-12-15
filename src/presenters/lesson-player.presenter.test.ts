@@ -22,6 +22,16 @@ assert.deepEqual(steps[4].scoreKeys, ['watch_out', 'master_it']);
 assert.deepEqual(steps[1].questionIds, ['r1', 'r2', 'r3']);
 // Steps without questions drop out; Learn and Read stay.
 assert.deepEqual(playerSteps({ recognition: [], guided_production: [q('g1')], mastery: [] }).map(step => step.id), ['learn', 'your_turn', 'read']);
+// FRA-293: a textbook lesson says what Learn and Read hold; the steps stay the same.
+{
+  const textbook = { objectives: ['a', 'b'], big_picture: 'b', core_concepts: [], worked_example: { task: 't', steps: ['s'] }, pitfalls: { headline: 'h', points: [] }, tef_link: 't', canadian_note: 'c', listening_script: { lines: [{ text: 'Bonjour.' }] } };
+  const plain = playerSteps({ recognition: [], guided_production: [q('g1')], mastery: [] });
+  const taught = playerSteps({ recognition: [], guided_production: [q('g1')], mastery: [], textbook });
+  assert.deepEqual(taught.map(step => step.id), plain.map(step => step.id));
+  assert.equal(plain[0].detail, 'The idea and examples');
+  assert.equal(taught[0].detail, 'Rules, a worked example and pitfalls');
+  assert.equal(taught.at(-1)?.detail, 'A short passage, then listen');
+}
 
 // Resume at the first step without a saved score.
 const seen = { correct: 1, total: 1 };

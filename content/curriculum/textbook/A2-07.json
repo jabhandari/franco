@@ -1,0 +1,384 @@
+{
+  "A2-07-1": {
+    "objectives": [
+      "compare with *plus… que, moins… que, aussi… que*",
+      "make the adjective agree with the noun it describes",
+      "use stressed pronouns after *que*: *plus grand que moi*"
+    ],
+    "big_picture": "Comparing is at the heart of decisions: which apartment, which city, which job. French uses three little words, *plus, moins, aussi*, around any adjective or adverb, so one pattern covers every comparison of qualities.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Meaning",
+          "Pattern",
+          "Example"
+        ],
+        "rows": [
+          [
+            "more … than",
+            "plus + adj + que",
+            "Montréal est plus grande que Québec."
+          ],
+          [
+            "less … than",
+            "moins + adj + que",
+            "Le bus est moins rapide que le métro."
+          ],
+          [
+            "as … as",
+            "aussi + adj + que",
+            "Calgary est aussi froide que Winnipeg."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Agreement:** the adjective still agrees: *Cette maison est plus grand**e**.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Adverbs too:** *Il parle plus lentement que moi.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**After que, use stressed pronouns:** *moi, toi, lui, elle, nous, vous, eux, elles*. *Elle est plus âgée que **moi**.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Compare two apartments: **Apartment A is bigger than apartment B, but it's less bright. It's as expensive as B.**",
+      "steps": [
+        "*bigger* → *plus grand que* (appartement is masculine) → **L'appartement A est plus grand que l'appartement B**.",
+        "*less bright* → *moins lumineux* → **mais il est moins lumineux**.",
+        "*as expensive as* → *aussi cher que* → **Il est aussi cher que le B.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*plus grand de moi*. The comparison word is **que**: *plus grand que moi*.",
+      "points": [
+        "*que je* after a comparison: *plus âgé que je*. Use the stressed pronoun: **que moi**.",
+        "Forgetting agreement: *La ville est plus grand.* Write **plus grande**."
+      ]
+    },
+    "tef_link": "Comparisons are a natural tool in speaking Section B (*C'est moins cher et plus pratique*) and in opinion writing about options or lifestyles.",
+    "canadian_note": "Classic Canadian comparisons: *Il fait plus froid à Winnipeg qu'à Vancouver. Le loyer est moins cher à Québec qu'à Toronto.* Note *qu'* before a vowel.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Alors, quel appartement tu préfères ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Le premier est plus grand que le deuxième, mais il est moins lumineux. Et il est aussi cher."
+        },
+        {
+          "speaker": "A",
+          "text": "Le deuxième est plus près du métro, non ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *Toronto is bigger than Ottawa.*",
+          "answer": "Toronto est plus grande qu'Ottawa."
+        },
+        {
+          "prompt": "Translate: *The train is less expensive than the plane.*",
+          "answer": "Le train est moins cher que l'avion."
+        },
+        {
+          "prompt": "Translate: *She is as tall as me.*",
+          "answer": "Elle est aussi grande que moi."
+        },
+        {
+          "prompt": "Correct: *Il est plus vieux que je.*",
+          "answer": "Il est plus vieux que moi."
+        },
+        {
+          "prompt": "Agree: *Ma voiture est plus (petit) __ que ta voiture.*",
+          "answer": "petite"
+        }
+      ]
+    }
+  },
+  "A2-07-4": {
+    "objectives": [
+      "compare quantities of things: *plus de, moins de, autant de* + noun",
+      "compare actions: verb + *plus que, moins que, autant que*",
+      "tell *aussi* (qualities) from *autant* (amounts, actions)"
+    ],
+    "big_picture": "You compare not only qualities but also amounts (more rooms, fewer buses) and actions (she works more than me). French uses *de* before nouns, and swaps *aussi* for *autant* when it's about quantity.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "What you compare",
+          "more",
+          "less",
+          "as much / as many"
+        ],
+        "rows": [
+          [
+            "Quality (adjective)",
+            "plus … que",
+            "moins … que",
+            "aussi … que"
+          ],
+          [
+            "Amount (noun)",
+            "plus de … que",
+            "moins de … que",
+            "autant de … que"
+          ],
+          [
+            "Action (verb)",
+            "verb + plus que",
+            "verb + moins que",
+            "verb + autant que"
+          ]
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Il y a **plus de** parcs à Ottawa **qu'**à Gatineau.*",
+          "*J'ai **autant de** travail **que** toi.*",
+          "*Elle travaille **plus que** moi. Je dors **autant que** lui.*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Compare two jobs: **Job A has more holidays than job B. Job B pays as much, but you work more.**",
+      "steps": [
+        "*more holidays* (noun) → **plus de vacances que** → *Le poste A offre plus de vacances que le poste B.*",
+        "*pays as much* (verb) → **autant** → *Le poste B paie autant*.",
+        "*you work more* (verb) → **on travaille plus**."
+      ],
+      "result": "**Le poste A offre plus de vacances que le poste B. Le poste B paie autant, mais on travaille plus.**"
+    },
+    "pitfalls": {
+      "headline": "*aussi de* or *aussi que* with nouns and verbs. Use **autant**: *autant de temps, il travaille autant que moi*.",
+      "points": [
+        "*plus des parcs*. Before a noun: **plus de parcs**.",
+        "*Je travaille plus que toi* is fine; *Je travaille plus fort que toi* (Québec \"work harder\") is informal."
+      ]
+    },
+    "tef_link": "Surveys and statistics in reading texts use these forms constantly: *Les jeunes lisent moins de livres qu'avant. Il y a autant de femmes que d'hommes.*",
+    "canadian_note": "In Québec, *travailler fort* means \"to work hard\", so *travailler plus fort* = work harder. Standard French says *travailler davantage* or *plus dur*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "À Ottawa, il y a plus de parcs qu'à Gatineau, mais à Gatineau, il y a autant de pistes cyclables. Les gens de Gatineau paient moins de taxes municipales, mais ils prennent plus la voiture."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I have as many books as you.*",
+          "answer": "J'ai autant de livres que toi."
+        },
+        {
+          "prompt": "Translate: *She sleeps less than me.*",
+          "answer": "Elle dort moins que moi."
+        },
+        {
+          "prompt": "*aussi* or *autant*: Il est __ grand que moi.",
+          "answer": "aussi"
+        },
+        {
+          "prompt": "*aussi* or *autant*: Il mange __ que moi.",
+          "answer": "autant"
+        },
+        {
+          "prompt": "Correct: *Il y a plus des voitures ici.*",
+          "answer": "Il y a plus de voitures ici."
+        }
+      ]
+    }
+  },
+  "A2-07-2": {
+    "objectives": [
+      "say \"the most\" and \"the least\" with *le / la / les plus / moins*",
+      "place superlatives correctly with nouns: *la ville la plus froide*",
+      "use *de* to name the group: *le plus grand du Canada*"
+    ],
+    "big_picture": "Superlatives single out the top or bottom of a group: the biggest city, the cheapest option, the most important reason. They're useful in descriptions, recommendations and arguments.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Article + plus / moins + adjective.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*C'est le quartier **le plus** calme.* (adjective after the noun: repeat the article)",
+          "*C'est **le plus** beau quartier.* (BAGS adjective before the noun)",
+          "*C'est la solution **la moins** chère.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The group: de** (contracts): *la ville la plus froide **du** Canada, le plus grand parc **de la** ville.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With verbs:** *C'est elle qui travaille **le plus**.* (*le plus / le moins* stay invariable.)"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Montréal is the biggest city in Québec. Winter is the coldest season. It's the least expensive option.**",
+      "steps": [
+        "*the biggest city* → *grande* is BAGS, before the noun → **la plus grande ville**; *in Québec* → **du Québec**.",
+        "*the coldest season* → *froid* after the noun → **la saison la plus froide**.",
+        "*the least expensive option* → **l'option la moins chère**."
+      ],
+      "result": "**Montréal est la plus grande ville du Québec. L'hiver est la saison la plus froide. C'est l'option la moins chère.**"
+    },
+    "pitfalls": {
+      "headline": "*la ville plus froide*. When the adjective follows, repeat the article: **la ville la plus froide**.",
+      "points": [
+        "*le plus grand dans le Canada*. The group takes **de**: *du Canada*.",
+        "*les plus belles maisons* is right; don't forget agreement in the superlative too."
+      ]
+    },
+    "tef_link": "Superlatives appear in reading (*le pays le plus visité, la ville la plus chère*) and are effective in speaking Section B: *C'est la meilleure façon de…*",
+    "canadian_note": "Canadian facts to practise: *Le Canada est le deuxième plus grand pays du monde. Le lac Supérieur est le plus grand lac d'eau douce. Toronto est la ville la plus peuplée du Canada.*",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Le Canada est le deuxième plus grand pays du monde. Toronto est la ville la plus peuplée. Et selon beaucoup de gens, Victoria a l'hiver le plus doux du pays !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *the most interesting book*.",
+          "answer": "le livre le plus intéressant"
+        },
+        {
+          "prompt": "Translate: *the smallest room* (petite, BAGS).",
+          "answer": "la plus petite chambre (or pièce)"
+        },
+        {
+          "prompt": "Translate: *the cheapest restaurant in the city*.",
+          "answer": "le restaurant le moins cher de la ville"
+        },
+        {
+          "prompt": "Translate: *He's the one who talks the most.*",
+          "answer": "C'est lui qui parle le plus."
+        },
+        {
+          "prompt": "Correct: *C'est la rue plus calme.*",
+          "answer": "C'est la rue la plus calme."
+        }
+      ]
+    }
+  },
+  "A2-07-3": {
+    "objectives": [
+      "use *meilleur* (adjective, from *bon*) and *mieux* (adverb, from *bien*)",
+      "form *le meilleur* and *le mieux*",
+      "avoid *plus bon* and *plus bien*"
+    ],
+    "big_picture": "\"Better\" has two French translations, and choosing between them is one of the most common A2 errors. The test is simple: is it describing a noun (good → *meilleur*) or a verb (well → *mieux*)?",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Base",
+          "Comparative",
+          "Superlative",
+          "Describes"
+        ],
+        "rows": [
+          [
+            "bon (good)",
+            "meilleur(e)(s) (better)",
+            "le / la / les meilleur(e)(s) (the best)",
+            "a noun"
+          ],
+          [
+            "bien (well)",
+            "mieux (better)",
+            "le mieux (the best)",
+            "a verb"
+          ],
+          [
+            "mauvais (bad)",
+            "pire / plus mauvais (worse)",
+            "le pire (the worst)",
+            "a noun"
+          ]
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Ce café est **meilleur**.* (adjective: agrees: *cette soupe est meilleure*)",
+          "*Elle chante **mieux** que moi.* (adverb: never agrees)",
+          "*C'est **la meilleure** solution. C'est elle qui danse **le mieux**.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**After être with c'est:** *C'est mieux* (it's better, as a general idea): *C'est mieux de réserver.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **This restaurant is better than the other one. The chef cooks better. It's the best restaurant in the neighbourhood.**",
+      "steps": [
+        "*restaurant is better* → describes a noun → **meilleur**: *Ce restaurant est meilleur que l'autre.*",
+        "*cooks better* → describes a verb → **mieux**: *Le chef cuisine mieux.*",
+        "*the best restaurant* → **le meilleur restaurant du quartier**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*plus bon* and *plus bien*. Use **meilleur** and **mieux**.",
+      "points": [
+        "*Il parle meilleur français.* Adverb needed with a verb? Here *meilleur* describes *français*: *Il parle un meilleur français* is correct; *Il parle mieux français* is also correct. Ask: noun or verb?",
+        "*Cette solution est meilleur.* Agree: **meilleure**."
+      ]
+    },
+    "tef_link": "*Meilleur / mieux* is a high-frequency grammar trap. In speaking Section B, *C'est la meilleure option* and *C'est mieux pour toi* are two of your most useful phrases.",
+    "canadian_note": "Common Canadian phrases: *Bonne chance, meilleure chance la prochaine fois !* (better luck next time, very Québec). *Ça va mieux ?* (feeling better?).",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Ce restaurant est meilleur que l'autre, non ? **B :** Oui ! Le chef cuisine beaucoup mieux. C'est le meilleur restaurant du quartier. **A :** Alors, c'est mieux de réserver pour samedi."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*meilleur* or *mieux*: Elle conduit __ que moi.",
+          "answer": "mieux"
+        },
+        {
+          "prompt": "*meilleur* or *mieux*: Ce gâteau est __.",
+          "answer": "meilleur"
+        },
+        {
+          "prompt": "Agree: C'est la __ idée. (meilleur)",
+          "answer": "meilleure"
+        },
+        {
+          "prompt": "Translate: *I feel better.*",
+          "answer": "Je me sens mieux."
+        },
+        {
+          "prompt": "Correct: *Ton français est plus bon.*",
+          "answer": "Ton français est meilleur."
+        }
+      ]
+    }
+  }
+}

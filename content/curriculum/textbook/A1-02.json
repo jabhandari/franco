@@ -1,0 +1,571 @@
+{
+  "A1-02-1": {
+    "objectives": [
+      "build a sentence in the order subject + verb + object",
+      "place a short adverb such as *bien* or *souvent* after the verb",
+      "put time words at the start or end of a sentence",
+      "avoid adding an English \"do\" or \"am\" that French does not use"
+    ],
+    "big_picture": "Good news: the basic French word order is the same as English. *Marie mange une pomme* lines up word for word with *Marie eats an apple*. Most early mistakes come from a few small places where the orders differ, and this lesson shows you those places.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The core order.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "Verb",
+          "Object",
+          "English"
+        ],
+        "rows": [
+          [
+            "Je",
+            "parle",
+            "français.",
+            "I speak French."
+          ],
+          [
+            "Marc",
+            "aime",
+            "le hockey.",
+            "Marc likes hockey."
+          ],
+          [
+            "Nous",
+            "cherchons",
+            "un appartement.",
+            "We are looking for an apartment."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Short adverbs go right after the verb.** In English they often go before it; in French, never."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je parle **bien** français.* = I speak French well.",
+          "*Elle mange **souvent** au restaurant.* = She often eats at restaurants."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Time words go at the start or the end.** *Le matin, je bois du café.* = *Je bois du café le matin.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**No helper verbs.** English adds \"do\" in questions and \"am\" for actions in progress. French uses the verb alone: *Je travaille* = I work / I am working."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** Two patterns break the order, and later topics teach them: most adjectives come **after** the noun (*une voiture rouge*, topic 9), and object pronouns come **before** the verb (*je le mange*, A2)."
+      }
+    ],
+    "worked_example": {
+      "task": "Translate: **I often drink coffee in the morning.**",
+      "steps": [
+        "Subject: *I* = **je**.",
+        "Verb: *drink* = **bois** (from *boire*; just learn this form for now).",
+        "Adverb: *often* = **souvent**. It goes right after the verb, not before it.",
+        "Object: *coffee*, an amount you drink = **du café** (the article *du* is taught in topic 5).",
+        "Time: *in the morning* = **le matin**, at the end."
+      ],
+      "result": "**Je bois souvent du café le matin.**"
+    },
+    "pitfalls": {
+      "headline": "*Je souvent bois du café.* The adverb follows the verb: **Je bois souvent du café.**",
+      "points": [
+        "Translating \"I am working\" as *Je suis travaille*. One verb is enough: **Je travaille.**",
+        "*Je aime.* Before a vowel, *je* becomes **j'**: *J'aime.*"
+      ]
+    },
+    "tef_link": "In the reading test, spotting subject and verb first is the fastest way into a hard sentence. In your own writing, correct word order is the first thing a marker notices.",
+    "canadian_note": "Word order is the same in Canada and France. In casual Québec speech you will hear the subject repeated, as in *Moi, je parle français* or *Mon frère, il travaille à Laval*. That is normal speech for emphasis, but keep to the plain order in writing.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je m'appelle Léa. Je travaille à Laval. Le matin, je bois du café. Je parle bien anglais et je parle un peu espagnol. Le soir, je regarde souvent le hockey."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Put the words in order.",
+      "items": [
+        {
+          "prompt": "français / Paul / parle",
+          "answer": "Paul parle français."
+        },
+        {
+          "prompt": "bien / cuisine / Sara",
+          "answer": "Sara cuisine bien."
+        },
+        {
+          "prompt": "le soir / je / la télé / regarde",
+          "answer": "Le soir, je regarde la télé. (or: Je regarde la télé le soir.)"
+        },
+        {
+          "prompt": "Translate: *They are looking for a job.* (looking for = cherchent; a job = un emploi)",
+          "answer": "Ils cherchent un emploi."
+        },
+        {
+          "prompt": "Correct: *Il toujours travaille le samedi.*",
+          "answer": "Il travaille toujours le samedi."
+        }
+      ]
+    }
+  },
+  "A1-02-2": {
+    "objectives": [
+      "make sure every sentence has a subject and a conjugated verb",
+      "make statements with *être* (to be) and *avoir* (to have)",
+      "add a second verb in the infinitive: *J'aime danser*",
+      "describe yourself in three to four simple statements"
+    ],
+    "big_picture": "A statement is the simplest kind of sentence: it says something is true. Almost everything you write at A1 is a string of short statements. If each one has a subject and a correctly conjugated verb, you already write clear French.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Every sentence needs a subject.** English drops it in notes (\"Works in Toronto\"); French does not. Write *Il travaille à Toronto.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Two verbs carry most statements.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "être (to be)",
+          "avoir (to have)"
+        ],
+        "rows": [
+          [
+            "Je suis à Montréal.",
+            "J'ai un chat."
+          ],
+          [
+            "Il est étudiant.",
+            "Elle a deux enfants."
+          ],
+          [
+            "Nous sommes prêts.",
+            "Nous avons une voiture."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "The full forms come in topic 8. For now, use them with *je*, *il* and *elle*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Verb + infinitive.** When two verbs follow each other, only the first is conjugated. The second stays in its dictionary form, the **infinitive**:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*J'aime **danser**.* = I like to dance.",
+          "*Je veux **partir**.* = I want to leave.",
+          "*Elle peut **venir**.* = She can come."
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write in French: **Sam works in Toronto. He has two kids. He likes to play hockey.**",
+      "steps": [
+        "*Sam works*: subject *Sam*, verb *travailler* with one person = **Sam travaille**.",
+        "*in Toronto*: a city takes *à* = **à Toronto**.",
+        "*He has two kids*: **Il a deux enfants.** *Il* replaces Sam; *a* is *avoir* for *il*.",
+        "*He likes to play hockey*: first verb conjugated, **Il aime**; second verb in the infinitive, **jouer**; the sport takes **au**: *jouer au hockey*."
+      ],
+      "result": "**Sam travaille à Toronto. Il a deux enfants. Il aime jouer au hockey.**"
+    },
+    "pitfalls": {
+      "headline": "Conjugating both verbs: *J'aime danse.* Only the first verb changes: **J'aime danser.**",
+      "points": [
+        "Dropping the subject: *Travaille à Toronto.* Always write **Il travaille**.",
+        "Using *être* for age or hunger. French says *J'ai 30 ans*, *J'ai faim*."
+      ]
+    },
+    "tef_link": "Short, correct statements are the backbone of the writing test's Section A. A marker reads accuracy first: four correct simple sentences beat one long sentence full of errors.",
+    "canadian_note": "In spoken Québec French, *il* and *elle* often sound shortened (*il a* can sound like \"y a\"). Write the full form; recognise the short one when you hear it.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Voici Sam. Sam travaille à Toronto. Il a deux enfants, Maya et Theo. Il aime jouer au hockey. Le samedi, il est à l'aréna avec ses enfants."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Add the missing subject: *__ habite à Regina.* (she)",
+          "answer": "Elle habite à Regina."
+        },
+        {
+          "prompt": "Correct: *Je veux mange.*",
+          "answer": "Je veux manger."
+        },
+        {
+          "prompt": "*être* or *avoir*? Nous __ une maison. / Je __ fatigué.",
+          "answer": "avons; suis."
+        },
+        {
+          "prompt": "Translate: *She can come tomorrow.* (tomorrow = demain)",
+          "answer": "Elle peut venir demain."
+        },
+        {
+          "prompt": "Your turn: write three statements about yourself with *je suis*, *j'ai* and *j'aime* + infinitive.",
+          "answer": "Example: Je suis infirmier. J'ai un chien. J'aime cuisiner."
+        }
+      ]
+    }
+  },
+  "A1-02-3": {
+    "objectives": [
+      "point out and name people and things with *c'est* and *ce sont*",
+      "give a quick opinion: *C'est beau*, *C'est cher*",
+      "ask *Qu'est-ce que c'est ?* and *Qui est-ce ?*",
+      "make both negative: *Ce n'est pas…*"
+    ],
+    "big_picture": "*C'est* is one of the most used phrases in French. It means \"it is\", \"this is\" or \"that is\", and it lets you name, point and react with very little grammar. Learn it now and you can talk about almost anything around you.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Pattern",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Name one thing or person",
+            "c'est + article + noun",
+            "C'est un café. C'est ma sœur."
+          ],
+          [
+            "Name a person by name",
+            "c'est + name",
+            "C'est Paul."
+          ],
+          [
+            "Name several",
+            "ce sont + plural noun",
+            "Ce sont mes enfants."
+          ],
+          [
+            "React or judge",
+            "c'est + adjective",
+            "C'est beau ! C'est cher."
+          ],
+          [
+            "Point to someone",
+            "c'est + moi, toi, lui, elle",
+            "C'est moi."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Questions.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Qu'est-ce que c'est ?* = What is it? → *C'est un cadeau.*",
+          "*Qui est-ce ?* or *C'est qui ?* = Who is it? → *C'est mon voisin.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Negative.** *C'est* becomes **ce n'est pas**; *ce sont* becomes **ce ne sont pas**: *Ce n'est pas cher.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** After *c'est*, an adjective is always masculine singular, even about a feminine noun: *La soupe ? C'est bon !* The *c'* means \"it, this situation\", not the soup itself."
+      }
+    ],
+    "worked_example": {
+      "task": "Showing a photo to a colleague, say: **That's my brother. Those are his kids. It's in Halifax. It's beautiful!**",
+      "steps": [
+        "One person, with *my*: **C'est mon frère.**",
+        "Several people: plural verb, **Ce sont ses enfants.**",
+        "The place in the photo: **C'est à Halifax.**",
+        "A reaction: *c'est* + masculine adjective, **C'est beau !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*C'est sont mes amis.* Choose one: **Ce sont mes amis.**",
+      "points": [
+        "*C'est bonne* about food. Keep the adjective masculine: **C'est bon.**",
+        "Forgetting the article: *C'est café.* Say **C'est un café.**"
+      ]
+    },
+    "tef_link": "Listening items often start with *C'est…* to identify a speaker or a place: *C'est la réception de l'hôtel*. Hearing it fast tells you what the whole message is about. In speaking, *C'est intéressant* or *C'est un peu cher* are easy ways to react to an ad.",
+    "canadian_note": "In everyday speech across Canada and France, *c'est* is often used for plurals too: *C'est mes enfants.* That is fine when talking; write *ce sont*. In Québec, *c'est* often sounds like \"sé\" and *qu'est-ce que c'est* can sound like \"késsé\".",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Qu'est-ce que c'est ?"
+        },
+        {
+          "speaker": "B",
+          "text": "C'est une photo de ma famille. Ça, c'est mon frère, et ce sont ses enfants."
+        },
+        {
+          "speaker": "A",
+          "text": "C'est où ?"
+        },
+        {
+          "speaker": "B",
+          "text": "C'est à Halifax. C'est beau, non ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*C'est* or *ce sont*: __ mes parents. / __ un bon restaurant.",
+          "answer": "Ce sont; C'est."
+        },
+        {
+          "prompt": "Make negative: *C'est loin.*",
+          "answer": "Ce n'est pas loin."
+        },
+        {
+          "prompt": "Correct: *La tarte ? C'est délicieuse !*",
+          "answer": "C'est délicieux !"
+        },
+        {
+          "prompt": "Ask what something is.",
+          "answer": "Qu'est-ce que c'est ?"
+        },
+        {
+          "prompt": "Translate: *It's me!*",
+          "answer": "C'est moi !"
+        }
+      ]
+    }
+  },
+  "A1-02-5": {
+    "objectives": [
+      "choose *c'est* or *il est / elle est* to describe a person",
+      "say someone's job with and without an article, correctly",
+      "use *il est* to tell the time",
+      "fix the common error *Il est un médecin*"
+    ],
+    "big_picture": "Both *c'est* and *il est* can mean \"he is\" or \"it is\", and learners mix them up for years. One test settles most cases: look at the word that comes next. A noun with an article takes *c'est*; an adjective or a bare job title takes *il est*.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Next word",
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Article or *mon, ma, ce…* + noun",
+            "c'est",
+            "C'est un médecin. C'est ma voisine."
+          ],
+          [
+            "A name or *moi, lui…*",
+            "c'est",
+            "C'est Ana. C'est lui."
+          ],
+          [
+            "Adjective about a specific person or thing",
+            "il est / elle est",
+            "Il est grand. Elle est sympa."
+          ],
+          [
+            "Job, nationality or religion with no article",
+            "il est / elle est",
+            "Il est médecin. Elle est canadienne."
+          ],
+          [
+            "Clock time",
+            "il est",
+            "Il est 8 h."
+          ],
+          [
+            "Adjective about a general idea",
+            "c'est",
+            "Le français ? C'est difficile !"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Jobs two ways.** Both are correct; just don't mix them:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Il est médecin.* (no article) = He is a doctor.",
+          "*C'est un médecin.* (article) = He's a doctor.",
+          "With an adjective, you need the article, so you need *c'est*: **C'est un bon médecin.**"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Describe your neighbour: **She's my neighbour. She's a nurse. She's very nice. She's a good cook.**",
+      "steps": [
+        "*my neighbour* starts with *ma*, a determiner: **C'est ma voisine.**",
+        "A job with no article: **Elle est infirmière.**",
+        "An adjective about her: **Elle est très gentille.**",
+        "*a good cook* has an article and an adjective: **C'est une bonne cuisinière.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Il est un médecin.* Either drop the article (*Il est médecin*) or switch to *c'est* (*C'est un médecin*).",
+      "points": [
+        "*Elle est ma sœur.* With *ma*, use **C'est ma sœur.**",
+        "*C'est 8 h.* Time always takes **Il est 8 h.**",
+        "*C'est grand* about a specific man. For a person, use **Il est grand.**"
+      ]
+    },
+    "tef_link": "Describing people is a frequent task in writing and speaking. The *il est un* error is so common that getting it right stands out. Use the article test every time you describe someone.",
+    "canadian_note": "Job titles in Canada are usually written in the feminine for women: *infirmière*, *ingénieure*, *professeure*. Québec adopted feminine job titles earlier than France, so *une ingénieure* is standard here.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Voici Nadia. C'est ma voisine. Elle est infirmière à l'hôpital. Elle est très gentille. Et c'est une excellente cuisinière ! Il est 19 h : on mange chez elle ce soir."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "__ un ami de Paul.",
+          "answer": "C'est"
+        },
+        {
+          "prompt": "__ ingénieure. (she)",
+          "answer": "Elle est"
+        },
+        {
+          "prompt": "__ 10 h 30.",
+          "answer": "Il est"
+        },
+        {
+          "prompt": "Correct: *Il est un bon professeur.*",
+          "answer": "C'est un bon professeur."
+        },
+        {
+          "prompt": "*Mon père ? __ très drôle.*",
+          "answer": "Il est"
+        }
+      ]
+    }
+  },
+  "A1-02-4": {
+    "objectives": [
+      "join two ideas with *et* (and), *mais* (but) and *ou* (or)",
+      "list three or more items with commas and *et*",
+      "use a comma before *mais*",
+      "turn four choppy sentences into two smooth ones"
+    ],
+    "big_picture": "A string of very short sentences sounds robotic. Three tiny words, *et*, *mais* and *ou*, let you connect ideas so your French flows. They are also the first step toward the longer, linked answers the TEF rewards.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Word",
+          "Meaning",
+          "Example"
+        ],
+        "rows": [
+          [
+            "et",
+            "and",
+            "J'aime le thé **et** le café."
+          ],
+          [
+            "mais",
+            "but",
+            "J'aime le thé, **mais** je préfère le café."
+          ],
+          [
+            "ou",
+            "or",
+            "Du thé **ou** du café ?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Lists.** Put commas between items and *et* before the last one, with no comma before *et*: *Je parle anglais, arabe et français.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Comma before mais.** When *mais* joins two full sentences, put a comma before it: *Il est fatigué, mais il travaille.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Same subject, one mention.** With *et*, you can drop a repeated subject: *Elle habite à Ottawa et elle travaille à Gatineau* can become *Elle habite à Ottawa et travaille à Gatineau.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** Don't confuse *ou* (or) with *où* (where). See lesson 1.3."
+      }
+    ],
+    "worked_example": {
+      "task": "Join these into two sentences: **Je m'appelle Omar. J'habite à Edmonton. Je parle arabe. Je ne parle pas bien français.**",
+      "steps": [
+        "The first two facts belong together and add up: link them with **et**. *Je m'appelle Omar et j'habite à Edmonton.*",
+        "The last two contrast (*arabe* well, *français* not well): link them with **mais**, with a comma. *Je parle arabe, mais je ne parle pas bien français.*"
+      ],
+      "result": "**Je m'appelle Omar et j'habite à Edmonton. Je parle arabe, mais je ne parle pas bien français.**"
+    },
+    "pitfalls": {
+      "headline": "A comma before *et* in a list, as in English: *pommes, poires, et bananes*. French drops it: **pommes, poires et bananes**.",
+      "points": [
+        "Using *mais* for things that don't contrast: *J'aime le café, mais j'aime le thé.* Use **et**.",
+        "Writing *où* for \"or\". \"Or\" is **ou**, with no accent."
+      ]
+    },
+    "tef_link": "TEF writing and speaking are marked partly on how well ideas connect. At A1, *et*, *mais* and *ou* are your connectors; *parce que*, *alors* and *puis* follow in topic 14.",
+    "canadian_note": "In casual Québec speech, *mais* often opens a sentence for emphasis: *Mais oui !* (Of course!). You will also hear *pis* (from *puis*) for \"and then\" in Québec conversation; write *puis* or *et*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour ! Je m'appelle Omar et j'habite à Edmonton. Je parle arabe et anglais, mais je ne parle pas bien français. Le samedi, je joue au soccer ou je regarde un film."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*et*, *mais* or *ou*: Tu veux du thé __ du jus ?",
+          "answer": "ou"
+        },
+        {
+          "prompt": "*et*, *mais* or *ou*: C'est cher, __ c'est très bon.",
+          "answer": "mais"
+        },
+        {
+          "prompt": "Punctuate: *Je parle hindi anglais et français*",
+          "answer": "Je parle hindi, anglais et français."
+        },
+        {
+          "prompt": "Join: *Elle habite à Winnipeg. Elle travaille à Winnipeg.*",
+          "answer": "Elle habite et travaille à Winnipeg."
+        },
+        {
+          "prompt": "Your turn: write two sentences about yourself, one with *et* and one with *mais*.",
+          "answer": "Example: J'ai deux enfants et un chien. J'aime l'hiver, mais je n'aime pas le froid."
+        }
+      ]
+    }
+  }
+}

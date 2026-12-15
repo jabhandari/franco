@@ -1,0 +1,503 @@
+{
+  "A1-04-1": {
+    "objectives": [
+      "explain that every French noun is masculine or feminine",
+      "find a noun's gender from its article: *un, le* or *une, la*",
+      "see why *l'* hides the gender",
+      "know what gender changes in a sentence"
+    ],
+    "big_picture": "In French, every noun has a grammatical gender, even a table or an idea. For objects, gender has nothing to do with meaning: *une chaise* (a chair) is feminine and *un fauteuil* (an armchair) is masculine. It is just a label, and it matters because articles, adjectives and pronouns all change to match it.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The article shows the gender.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "a, an",
+            "un livre",
+            "une table"
+          ],
+          [
+            "the",
+            "le livre",
+            "la table"
+          ],
+          [
+            "it",
+            "il",
+            "elle"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**L' hides it.** Before a vowel or silent h, both *le* and *la* become *l'*: *l'hôtel* (masc.), *l'école* (fem.). Always learn such nouns with *un* or *une*: **un** hôtel, **une** école."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**What gender changes.** One noun's gender ripples through the sentence:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "article: *un* petit café / *une* petite maison",
+          "adjective: *un* café *froid* / *une* soupe *froide*",
+          "pronoun: *Le café ? Il est froid.* / *La soupe ? Elle est froide.*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Is *problème* masculine or feminine? It ends in -e, which often signals feminine.",
+      "steps": [
+        "Don't guess from the ending alone; check a dictionary or the article you heard: **un problème**.",
+        "So it's masculine. The article is *un* or *le*.",
+        "An adjective stays masculine: *un **gros** problème*.",
+        "The pronoun is *il*: *Le problème ? Il est réglé.*"
+      ],
+      "note": "Lesson 4.2 shows which endings you *can* trust."
+    },
+    "pitfalls": {
+      "headline": "Learning a noun as *l'école* or *les clés*. You lose the gender. Learn **une école**, **une clé**.",
+      "points": [
+        "Assuming objects are masculine, like English \"it\". Half of all nouns are feminine.",
+        "Thinking gender is about meaning. *Une personne* is feminine even for a man."
+      ]
+    },
+    "tef_link": "Gender errors spread: one wrong article causes a wrong adjective and a wrong pronoun. Markers see them all. Getting gender right early is one of the most efficient ways to raise accuracy.",
+    "canadian_note": "Some English loanwords used in Québec have a gender that surprises learners: *une job* (fem.) is common in Québec speech, while France says *un job*. The standard word is *un emploi*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Dans mon sac, il y a un livre, une clé, un téléphone et une bouteille d'eau. Le livre ? Il est dans mon sac. La clé ? Elle est dans ma poche !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Masculine or feminine: *une maison*?",
+          "answer": "Feminine"
+        },
+        {
+          "prompt": "Masculine or feminine: *le bureau*?",
+          "answer": "Masculine"
+        },
+        {
+          "prompt": "Why should you learn *une école* and not *l'école*?",
+          "answer": "*L'* hides the gender; *une* shows it is feminine."
+        },
+        {
+          "prompt": "Replace with a pronoun: *La voiture est rouge.*",
+          "answer": "Elle est rouge."
+        },
+        {
+          "prompt": "Fill in *un* or *une*: __ table, __ livre.",
+          "answer": "une table, un livre"
+        }
+      ]
+    }
+  },
+  "A1-04-2": {
+    "objectives": [
+      "predict gender from about a dozen reliable endings",
+      "name the most common exceptions",
+      "treat a final -e as a hint, not a rule"
+    ],
+    "big_picture": "You don't need to memorise thousands of genders one by one. Many endings predict gender with high reliability. Learn the patterns and you will be right most of the time, then memorise the exceptions as you meet them.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Usually masculine",
+          "Examples",
+          "Common exceptions"
+        ],
+        "rows": [
+          [
+            "-age",
+            "le fromage, le voyage",
+            "la page, la plage, l'image (f.)"
+          ],
+          [
+            "-ment",
+            "le moment, l'appartement",
+            "—"
+          ],
+          [
+            "-eau",
+            "le bureau, le gâteau",
+            "l'eau (f.), la peau"
+          ],
+          [
+            "-isme",
+            "le tourisme",
+            "—"
+          ],
+          [
+            "-oir",
+            "le miroir, le soir",
+            "—"
+          ],
+          [
+            "-er, -ier",
+            "le dîner, le papier",
+            "la mer, la cuillère (spelled -ère)"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Usually feminine",
+          "Examples",
+          "Common exceptions"
+        ],
+        "rows": [
+          [
+            "-tion, -sion",
+            "la question, la télévision",
+            "—"
+          ],
+          [
+            "-té",
+            "la liberté, la société",
+            "l'été (m.), le côté"
+          ],
+          [
+            "-ure",
+            "la voiture, la culture",
+            "—"
+          ],
+          [
+            "-ette",
+            "la baguette, la fourchette",
+            "le squelette"
+          ],
+          [
+            "-ance, -ence",
+            "la chance, la différence",
+            "le silence"
+          ],
+          [
+            "-ée",
+            "la journée, l'arrivée",
+            "le musée, le lycée"
+          ],
+          [
+            "-ie",
+            "la boulangerie, la pharmacie",
+            "le génie, l'incendie (m.)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Final -e on its own is only a hint.** *La table*, *la porte* fit it; *le problème*, *le livre*, *le dictionnaire* don't."
+      }
+    ],
+    "worked_example": {
+      "task": "Guess the gender of *la station*, *le garage*, *la réunion*, *le parlement* — if you saw them without an article.",
+      "steps": [
+        "*station* ends in -tion: feminine, **une station**.",
+        "*garage* ends in -age: masculine, **un garage**.",
+        "*réunion* ends in -ion (-sion/-tion family): feminine, **une réunion**.",
+        "*parlement* ends in -ment: masculine, **un parlement**."
+      ],
+      "note": "All four predictions are right."
+    },
+    "pitfalls": {
+      "headline": "*La fromage*, *la message*. Words in -age are masculine: **le fromage**, **le message**.",
+      "points": [
+        "*Le eau*. Water is feminine and elides: **l'eau**, **une eau**.",
+        "Trusting -e alone: *la problème* is wrong; it's **le problème**."
+      ]
+    },
+    "tef_link": "The reading and writing tests use a lot of abstract nouns: *la situation, la société, le développement, la pollution*. These are exactly the words whose endings predict gender best.",
+    "canadian_note": "Canadian news and government texts are full of -tion and -ment words: *l'immigration*, *la résidence*, *le gouvernement*, *le logement*. Their endings tell you the gender every time.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "À la télévision ce soir : la situation du logement à Montréal, une question sur le tourisme en été, et le fromage du Québec à la journée de la culture."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Masculine or feminine?",
+      "items": [
+        {
+          "prompt": "*nation*",
+          "answer": "Feminine (-tion): la nation"
+        },
+        {
+          "prompt": "*voyage*",
+          "answer": "Masculine (-age): le voyage"
+        },
+        {
+          "prompt": "*qualité*",
+          "answer": "Feminine (-té): la qualité"
+        },
+        {
+          "prompt": "*chapeau*",
+          "answer": "Masculine (-eau): le chapeau"
+        },
+        {
+          "prompt": "*ouverture*",
+          "answer": "Feminine (-ure): l'ouverture, une ouverture"
+        }
+      ]
+    }
+  },
+  "A1-04-3": {
+    "objectives": [
+      "make the feminine of most job and role nouns",
+      "use nouns that have one form for both: *un/une collègue*",
+      "use family words that change completely: *père / mère*",
+      "use Canadian feminine job titles"
+    ],
+    "big_picture": "For people, gender usually follows the person: a male student is *un étudiant*, a female one *une étudiante*. A handful of ending patterns cover almost every job title you will need for work in Canada.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Pattern",
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "add -e",
+            "un ami, un étudiant",
+            "une amie, une étudiante"
+          ],
+          [
+            "-ien → -ienne",
+            "un pharmacien",
+            "une pharmacienne"
+          ],
+          [
+            "-er, -ier → -ère, -ière",
+            "un boulanger, un infirmier",
+            "une boulangère, une infirmière"
+          ],
+          [
+            "-eur → -euse",
+            "un vendeur, un serveur",
+            "une vendeuse, une serveuse"
+          ],
+          [
+            "-teur → -trice",
+            "un directeur, un acteur",
+            "une directrice, une actrice"
+          ],
+          [
+            "same form, article changes",
+            "un collègue, un dentiste",
+            "une collègue, une dentiste"
+          ],
+          [
+            "different word",
+            "un homme, un père, un frère, un oncle",
+            "une femme, une mère, une sœur, une tante"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Canadian titles in -eure.** In Canada, *professeur*, *ingénieur*, *auteur* and *docteur* usually take **-eure** for women: *une professeure*, *une ingénieure*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound change.** Adding -e often makes a silent consonant heard: *étudian(t)* → *étudiante* (T pronounced)."
+      }
+    ],
+    "worked_example": {
+      "task": "Describe a woman's job: **She is a sales clerk at a pharmacy, and her sister is a pharmacist.**",
+      "steps": [
+        "*sales clerk* = *vendeur*, ending -eur → **vendeuse**.",
+        "Job after *elle est*, no article: **Elle est vendeuse dans une pharmacie.**",
+        "*pharmacist* = *pharmacien*, ending -ien → **pharmacienne** (double N).",
+        "**Sa sœur est pharmacienne.**"
+      ],
+      "result": "**Elle est vendeuse dans une pharmacie, et sa sœur est pharmacienne.**"
+    },
+    "pitfalls": {
+      "headline": "*une directeuse*. Words in -teur usually become -trice: **une directrice**.",
+      "points": [
+        "*une pharmaciene* with one N. The pattern is **-ienne**.",
+        "*une infirmier*. Change the ending too: **une infirmière**."
+      ]
+    },
+    "tef_link": "Job ads are a staple of TEF reading and of speaking Section A (*Le poste de serveur/serveuse…*). Ads in Canada often write both forms, *serveur/serveuse*, so you'll see both regularly.",
+    "canadian_note": "Canadian job ads commonly use both forms or inclusive spellings: *infirmier(-ère)*, *conseiller ou conseillère*. Québec's language office has recommended feminine job titles since the 1970s, so *une auteure* or *une chercheuse* is normal here.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Dans ma famille, ma mère est infirmière, mon père est boulanger, ma sœur est ingénieure et mon frère est serveur. Et moi ? Je suis étudiante !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Give the feminine.",
+      "items": [
+        {
+          "prompt": "un serveur",
+          "answer": "une serveuse"
+        },
+        {
+          "prompt": "un acteur",
+          "answer": "une actrice"
+        },
+        {
+          "prompt": "un musicien",
+          "answer": "une musicienne"
+        },
+        {
+          "prompt": "un journaliste",
+          "answer": "une journaliste"
+        },
+        {
+          "prompt": "un oncle",
+          "answer": "une tante"
+        }
+      ]
+    }
+  },
+  "A1-04-4": {
+    "objectives": [
+      "build a habit of learning nouns with *un* or *une*",
+      "know the gender of 20 everyday objects",
+      "notice words whose meaning changes with gender"
+    ],
+    "big_picture": "The single best habit for French gender is free: never learn a noun alone. Learn *une clé*, not *clé*. Your brain stores the pair as one sound, and the right article starts to come out automatically.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Everyday objects.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Masculine",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "un téléphone",
+            "une clé"
+          ],
+          [
+            "un ordinateur",
+            "une chaise"
+          ],
+          [
+            "un sac",
+            "une fenêtre"
+          ],
+          [
+            "un lit",
+            "une porte"
+          ],
+          [
+            "un billet",
+            "une carte"
+          ],
+          [
+            "un manteau",
+            "une tuque (Québec: winter hat)"
+          ],
+          [
+            "un stylo",
+            "une bouteille"
+          ],
+          [
+            "un vélo",
+            "une voiture"
+          ],
+          [
+            "un appartement",
+            "une maison"
+          ],
+          [
+            "un bus",
+            "une rue"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Same spelling, different gender, different meaning.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*le livre* = the book · *la livre* = the pound",
+          "*le tour* = the tour, the turn · *la tour* = the tower",
+          "*le poste* = the job, the position · *la poste* = the post office"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Study tip.** Write every noun with its article. Some learners colour-code: blue for masculine, red for feminine. Flashcards should show *une fenêtre*, never just *fenêtre*."
+      }
+    ],
+    "worked_example": {
+      "task": "You read a new word in an ad: **Poste de caissier disponible.**",
+      "steps": [
+        "*Poste* has no article here. Look it up or find it elsewhere in the text with an article: *un poste*.",
+        "Masculine *poste* means a job or position, not the post office.",
+        "Note it as **un poste** = a job, position.",
+        "Meaning: *Cashier position available.*"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Flashcards with bare nouns. You'll know the meaning and still get the article wrong for years.",
+      "points": [
+        "*Le voiture*. It ends in -ure: **la voiture**.",
+        "*La vélo*. Despite the final -o sound, it is **le vélo**."
+      ]
+    },
+    "tef_link": "In writing, every noun you use needs a correct article and matching adjectives. A vocabulary bank learned with articles turns directly into accurate sentences.",
+    "canadian_note": "Some everyday Canadian words to learn with their gender: *une tuque* (winter hat), *un dépanneur* (corner store, Québec), *une crèmerie* (ice-cream shop), *un cellulaire* (mobile phone), *un courriel* (email).",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Avant de partir : j'ai mon téléphone, ma clé, mon portefeuille, ma carte de bus, mon manteau et ma tuque. Il fait moins vingt dehors !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*un* or *une*: __ ordinateur",
+          "answer": "un"
+        },
+        {
+          "prompt": "*un* or *une*: __ fenêtre",
+          "answer": "une"
+        },
+        {
+          "prompt": "*un* or *une*: __ courriel",
+          "answer": "un"
+        },
+        {
+          "prompt": "What is the difference between *le poste* and *la poste*?",
+          "answer": "*le poste* = a job or position; *la poste* = the post office."
+        },
+        {
+          "prompt": "Write five objects in your bag with their articles.",
+          "answer": "Example: un portefeuille, une clé, un stylo, une carte, un téléphone."
+        }
+      ]
+    }
+  }
+}

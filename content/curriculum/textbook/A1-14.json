@@ -1,0 +1,1148 @@
+{
+  "A1-14-1": {
+    "objectives": [
+      "use *à* for cities, places and destinations",
+      "use *à* with clock times",
+      "use *à* in fixed expressions: *à pied, à bientôt, une tarte aux pommes*",
+      "use *à* after verbs like *parler à, téléphoner à*"
+    ],
+    "big_picture": "*À* is one of the most frequent words in French. It covers \"to\", \"at\" and \"in\", depending on context. You already know it merges into *au* and *aux* (lesson 5.4); this lesson shows its main jobs.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "City (to / in)",
+            "Je vais à Ottawa. J'habite à Ottawa."
+          ],
+          [
+            "Place (to / at)",
+            "Je suis à la maison. Il va au travail."
+          ],
+          [
+            "Time",
+            "Le cours commence à 18 h."
+          ],
+          [
+            "On foot / by bike",
+            "Je vais au travail à pied, à vélo."
+          ],
+          [
+            "Flavour, feature",
+            "une tarte aux pommes, un café au lait"
+          ],
+          [
+            "To a person",
+            "Je parle à mon voisin. Je téléphone à ma mère."
+          ],
+          [
+            "Goodbyes",
+            "À bientôt ! À demain ! À lundi !"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I'm at home. At 3 p.m., I'm going to the dentist's on foot, then I'll call my sister.**",
+      "steps": [
+        "*at home* → **à la maison**.",
+        "*At 3 p.m.* → **À 15 h**.",
+        "*on foot* → **à pied**. (*To the dentist's* uses *chez*, lesson 14.5.)",
+        "*call my sister* → *téléphoner à* → **je téléphone à ma sœur**."
+      ],
+      "result": "**Je suis à la maison. À 15 h, je vais chez le dentiste à pied, puis je téléphone à ma sœur.**"
+    },
+    "pitfalls": {
+      "headline": "*Je téléphone ma mère.* The verb needs **à**: *Je téléphone à ma mère.*",
+      "points": [
+        "*dans Montréal* for \"in Montréal\". With a city, use **à**.",
+        "*à le* / *à les*. Contract: **au** / **aux**."
+      ]
+    },
+    "tef_link": "*À* appears in almost every schedule, address and plan in listening and reading. Verb + *à* combinations are frequent grammar items.",
+    "canadian_note": "In Québec, people say *à matin* (this morning) and *à soir* (tonight) in casual speech. Standard forms: *ce matin*, *ce soir*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu es où ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Je suis à la maison. À 15 h, je vais en ville à pied."
+        },
+        {
+          "speaker": "A",
+          "text": "D'accord. Tu peux téléphoner à Maman ce soir ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Oui. À plus tard !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "J'habite __ Halifax.",
+          "answer": "à"
+        },
+        {
+          "prompt": "Le film commence __ 20 h.",
+          "answer": "à"
+        },
+        {
+          "prompt": "Je parle __ professeur. (le)",
+          "answer": "au"
+        },
+        {
+          "prompt": "Translate: *a chocolate cake* (gâteau, chocolat)",
+          "answer": "un gâteau au chocolat"
+        },
+        {
+          "prompt": "Translate: *See you Friday!*",
+          "answer": "À vendredi !"
+        }
+      ]
+    }
+  },
+  "A1-14-2": {
+    "objectives": [
+      "use *de* for origin: *Je viens de…*",
+      "use *de* for possession: *la voiture de Marc*",
+      "use *de* to describe a type: *un cours de français*",
+      "use *de… à…* for ranges of time and place"
+    ],
+    "big_picture": "*De* means \"of\" or \"from\", and French uses it far more than English. Where English puts two nouns side by side (\"a French class\", \"Marc's car\"), French connects them with *de*.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example",
+          "English"
+        ],
+        "rows": [
+          [
+            "Origin",
+            "Je viens de Lagos.",
+            "I'm from Lagos."
+          ],
+          [
+            "Possession",
+            "la voiture de Marc",
+            "Marc's car"
+          ],
+          [
+            "Type, purpose",
+            "un cours de français, une salle de bain",
+            "a French class, a bathroom"
+          ],
+          [
+            "Quantity",
+            "beaucoup de temps, un kilo de pommes",
+            "a lot of time"
+          ],
+          [
+            "Range",
+            "de 9 h à 17 h, de Toronto à Montréal",
+            "from 9 to 5"
+          ],
+          [
+            "After some verbs",
+            "J'ai besoin de…, Je parle de…",
+            "I need…, I'm talking about…"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "*De* + vowel = **d'**: *d'Alger, le livre d'Ana*. *De* + *le* = **du**, *de* + *les* = **des**."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Marc's bus pass is on the kitchen table. The office is open from 8 to 4.**",
+      "steps": [
+        "*Marc's bus pass* → French puts the owner after *de*: **la carte d'autobus de Marc**. (*carte d'autobus* = bus pass: type with *de*.)",
+        "*the kitchen table* → type: **la table de la cuisine**.",
+        "*from 8 to 4* → **de 8 h à 16 h**."
+      ],
+      "result": "**La carte d'autobus de Marc est sur la table de la cuisine. Le bureau est ouvert de 8 h à 16 h.**"
+    },
+    "pitfalls": {
+      "headline": "*Marc's voiture* or *la Marc voiture*. French has no 's: **la voiture de Marc**.",
+      "points": [
+        "*un français cours*. Type comes after with *de*: **un cours de français**.",
+        "*de le*: always **du**."
+      ]
+    },
+    "tef_link": "Noun + *de* + noun is everywhere in TEF reading: *le prix du loyer, la qualité de vie, le marché du travail*. Learn to read them right to left.",
+    "canadian_note": "Canadian institutions use this pattern: *la Société de transport de Montréal (STM)*, *le ministère de l'Immigration*, *la Ville de Gatineau*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour, ici le bureau des inscriptions de l'école de langues. Nous sommes ouverts du lundi au vendredi, de 8 h à 16 h. Pour un cours de français, apportez une pièce d'identité."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *Sara's phone*.",
+          "answer": "le téléphone de Sara"
+        },
+        {
+          "prompt": "Translate: *a history class*.",
+          "answer": "un cours d'histoire"
+        },
+        {
+          "prompt": "Translate: *from Monday to Friday*. (careful: days take *du… au…*)",
+          "answer": "du lundi au vendredi"
+        },
+        {
+          "prompt": "Fill in: Il vient __ Iran.",
+          "answer": "d'"
+        },
+        {
+          "prompt": "Correct: *le prix de le billet*.",
+          "answer": "le prix du billet"
+        }
+      ]
+    }
+  },
+  "A1-14-3": {
+    "objectives": [
+      "say \"in\" or \"to\" a country: *en France, au Canada, aux États-Unis*",
+      "use *à* with cities",
+      "say \"from\" a country: *de France, du Canada, des États-Unis*",
+      "use the right preposition with Canadian provinces"
+    ],
+    "big_picture": "In English, \"in\" and \"to\" work the same for any place. In French, the preposition depends on the type of place and its gender. It sounds complicated, but there are only four cases.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Place",
+          "In / to",
+          "From",
+          "Examples"
+        ],
+        "rows": [
+          [
+            "City",
+            "à",
+            "de, d'",
+            "à Toronto / de Toronto"
+          ],
+          [
+            "Feminine country (most end in -e)",
+            "en",
+            "de, d'",
+            "en France, en Inde / de France, d'Inde"
+          ],
+          [
+            "Masculine country starting with a vowel",
+            "en",
+            "d'",
+            "en Iran / d'Iran"
+          ],
+          [
+            "Masculine country",
+            "au",
+            "du",
+            "au Canada, au Maroc / du Canada"
+          ],
+          [
+            "Plural country",
+            "aux",
+            "des",
+            "aux États-Unis, aux Philippines / des Philippines"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Provinces and territories.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "au",
+          "en"
+        ],
+        "rows": [
+          [
+            "au Québec, au Manitoba, au Nouveau-Brunswick, au Yukon, au Nunavut",
+            "en Ontario, en Alberta, en Saskatchewan, en Colombie-Britannique, en Nouvelle-Écosse"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Also: *à l'Île-du-Prince-Édouard*, *à Terre-Neuve*, *dans les Territoires du Nord-Ouest*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I'm from Mexico. I lived in the United States, and now I live in British Columbia, in Vancouver.**",
+      "steps": [
+        "*from Mexico*: *le Mexique* is masculine (an exception despite the -e) → **du Mexique**.",
+        "*in the United States*: plural → **aux États-Unis**.",
+        "*in British Columbia*: feminine province → **en Colombie-Britannique**.",
+        "*in Vancouver*: city → **à Vancouver**."
+      ],
+      "result": "**Je viens du Mexique. J'ai habité aux États-Unis et maintenant j'habite en Colombie-Britannique, à Vancouver.** (*J'ai habité* is the past tense, taught at A2.)"
+    },
+    "pitfalls": {
+      "headline": "*à Canada*, *en Canada*. Canada is masculine: **au Canada**.",
+      "points": [
+        "*au Ontario*. Before a vowel, use **en**: *en Ontario*.",
+        "*Le Mexique* and *le Cambodge* are masculine despite the -e: **au Mexique**."
+      ]
+    },
+    "tef_link": "Place prepositions are tested in reading grammar items and are constant in listening (where people live, travel or come from).",
+    "canadian_note": "The city and the province share a name: *à Québec* (the city) vs *au Québec* (the province). Learn the provinces in the table; they appear in every Canadian context.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je m'appelle Diego. Je viens du Mexique. Ma femme vient des Philippines. Nous habitons au Canada depuis trois ans, d'abord en Ontario, à Toronto, et maintenant au Québec, à Sherbrooke."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Je vais __ Japon.",
+          "answer": "au"
+        },
+        {
+          "prompt": "Elle habite __ Italie.",
+          "answer": "en"
+        },
+        {
+          "prompt": "Nous allons __ Pays-Bas.",
+          "answer": "aux"
+        },
+        {
+          "prompt": "Il vient __ Brésil.",
+          "answer": "du"
+        },
+        {
+          "prompt": "J'habite __ Alberta, __ Calgary.",
+          "answer": "en, à"
+        }
+      ]
+    }
+  },
+  "A1-14-10": {
+    "objectives": [
+      "say how you travel with *en* and *à*",
+      "use *prendre* with transport",
+      "talk about your commute"
+    ],
+    "big_picture": "The choice between *en* and *à* with transport follows a simple picture: if you sit *in* it, use *en*; if you sit *on* it or use your own feet, use *à*.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "en (inside)",
+          "à (on, or on foot)"
+        ],
+        "rows": [
+          [
+            "en voiture",
+            "à pied"
+          ],
+          [
+            "en bus / en autobus",
+            "à vélo"
+          ],
+          [
+            "en métro",
+            "à moto"
+          ],
+          [
+            "en train",
+            "à cheval"
+          ],
+          [
+            "en avion",
+            "à trottinette (scooter)"
+          ],
+          [
+            "en taxi",
+            ""
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Or with prendre:** *Je prends le bus, le métro, le train, l'avion.* (Use the article.)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Commute questions:** *Comment tu vas au travail ? — J'y vais en métro.* *Ça prend combien de temps ? — Vingt minutes.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Describe a commute: **I take the bus to the station, then the train. In summer, I go by bike.**",
+      "steps": [
+        "*take the bus* → **je prends le bus** (or *je vais en bus*).",
+        "*to the station* → **jusqu'à la gare**.",
+        "*then the train* → **puis le train**.",
+        "*by bike* → you sit on it → **à vélo**."
+      ],
+      "result": "**Je prends le bus jusqu'à la gare, puis le train. En été, j'y vais à vélo.**"
+    },
+    "pitfalls": {
+      "headline": "*en pied*. It's **à pied**.",
+      "points": [
+        "*par bus*. Use **en bus** or **je prends le bus**.",
+        "*Je prends bus.* Keep the article: **le bus**."
+      ]
+    },
+    "tef_link": "Transport and commute details are a staple of listening (announcements, messages) and come up in housing and job questions in speaking Section A: *Il y a un arrêt de bus près de l'appartement ?*",
+    "canadian_note": "*L'autobus* is more common than *le bus* in Québec writing and signs. Informally, *le char* means car in Québec. Transit agencies: *la STM* (Montréal), *OC Transpo* (Ottawa), *la STO* (Gatineau), *la TTC* (Toronto).",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Comment tu vas au travail ? **B :** En hiver, je prends l'autobus jusqu'à la station, puis le métro. En été, j'y vais à vélo. Et toi ? **A :** Moi, j'y vais à pied. J'habite tout près !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*en* or *à*: __ avion",
+          "answer": "en"
+        },
+        {
+          "prompt": "*en* or *à*: __ vélo",
+          "answer": "à"
+        },
+        {
+          "prompt": "*en* or *à*: __ métro",
+          "answer": "en"
+        },
+        {
+          "prompt": "Correct: *Je vais au travail en pied.*",
+          "answer": "Je vais au travail à pied."
+        },
+        {
+          "prompt": "Say how you get to work or school.",
+          "answer": "Example: Je vais au travail en autobus."
+        }
+      ]
+    }
+  },
+  "A1-14-4": {
+    "objectives": [
+      "use *chez* + person to mean \"at / to someone's place\"",
+      "use *chez* with professionals: *chez le médecin*",
+      "use stressed pronouns after *chez*: *chez moi, chez eux*"
+    ],
+    "big_picture": "English needs \"at Marie's house\" or \"to the doctor's\". French has one compact word: *chez*. It always goes before a person, never before a place.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Chez + person:** *chez Marie, chez mes parents, chez le dentiste, chez le coiffeur.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Chez + stressed pronoun:**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "moi",
+          "toi",
+          "lui",
+          "elle",
+          "nous",
+          "vous",
+          "eux",
+          "elles"
+        ],
+        "rows": [
+          [
+            "chez moi (at my place, home)",
+            "chez toi",
+            "chez lui",
+            "chez elle",
+            "chez nous",
+            "chez vous",
+            "chez eux",
+            "chez elles"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "*Je rentre chez moi* = I'm going home."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Place vs person:** *à la pharmacie* (a place) but *chez le pharmacien* (a person)."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Tonight, we're eating at my brother's. Tomorrow, I'm going to the doctor's, then home.**",
+      "steps": [
+        "*at my brother's* → person → **chez mon frère**.",
+        "*to the doctor's* → person → **chez le médecin**.",
+        "*home* → **chez moi**."
+      ],
+      "result": "**Ce soir, nous mangeons chez mon frère. Demain, je vais chez le médecin, puis je rentre chez moi.**"
+    },
+    "pitfalls": {
+      "headline": "*Je vais à la maison de Marie.* Correct but heavy. Say **Je vais chez Marie.**",
+      "points": [
+        "*chez la pharmacie*. *Chez* goes with people: **à la pharmacie** or *chez le pharmacien*.",
+        "*chez je*, *chez il*. Use stressed pronouns: **chez moi, chez lui**."
+      ]
+    },
+    "tef_link": "*Chez* is very frequent in invitations and plans in listening and reading: *On se retrouve chez moi ?* It's also part of many company names: *Chez Ginette* (a restaurant).",
+    "canadian_note": "Québec restaurant and shop names often use *Chez* (*Chez Cora*, *Chez Gatsby*). Saying *chez nous* can also mean \"in our country / province\": *Chez nous, il neige beaucoup.*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "On mange où ce soir ? **B :** Chez mon frère, à Laval. Et demain, je vais chez le dentiste à 9 h. **A :** Bon, je rentre chez moi. Bonne soirée !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *at my parents' place*.",
+          "answer": "chez mes parents"
+        },
+        {
+          "prompt": "Translate: *I'm going home.*",
+          "answer": "Je rentre chez moi."
+        },
+        {
+          "prompt": "*chez* or *à la*: Je vais __ coiffeuse.",
+          "answer": "chez la"
+        },
+        {
+          "prompt": "*chez* or *à la*: Je vais __ banque.",
+          "answer": "à la"
+        },
+        {
+          "prompt": "Correct: *On va chez ils.*",
+          "answer": "On va chez eux."
+        }
+      ]
+    }
+  },
+  "A1-14-5": {
+    "objectives": [
+      "say where things are: *sur, sous, dans, devant, derrière, entre*",
+      "use location phrases with *de*: *à côté de, en face de, près de, loin de*",
+      "contract *de* with the article: *à côté du parc*"
+    ],
+    "big_picture": "Where's the bank? Where did I put my keys? Location words answer these everyday questions. Some are single words; others end in *de*, and that *de* follows the contraction rules you already know.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Single words.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "sur",
+            "on"
+          ],
+          [
+            "sous",
+            "under"
+          ],
+          [
+            "dans",
+            "in, inside"
+          ],
+          [
+            "devant",
+            "in front of"
+          ],
+          [
+            "derrière",
+            "behind"
+          ],
+          [
+            "entre",
+            "between"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Phrases with de** (de + le = du, de + les = des)."
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English",
+          "Example"
+        ],
+        "rows": [
+          [
+            "à côté de",
+            "next to",
+            "à côté **du** café"
+          ],
+          [
+            "en face de",
+            "across from",
+            "en face **de la** gare"
+          ],
+          [
+            "près de",
+            "near",
+            "près **de l'**école"
+          ],
+          [
+            "loin de",
+            "far from",
+            "loin **du** centre-ville"
+          ],
+          [
+            "à gauche de / à droite de",
+            "to the left / right of",
+            "à droite **de la** porte"
+          ],
+          [
+            "au coin de",
+            "at the corner of",
+            "au coin **de la** rue Sainte-Catherine"
+          ],
+          [
+            "au bout de",
+            "at the end of",
+            "au bout **du** couloir"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Describe: **The pharmacy is across from the bank, next to the park. The keys are on the table, under the newspaper.**",
+      "steps": [
+        "*across from the bank* → *en face de* + *la banque* → **en face de la banque**.",
+        "*next to the park* → *à côté de* + *le parc* → contract → **à côté du parc**.",
+        "*on the table* → **sur la table**; *under the newspaper* → **sous le journal**."
+      ],
+      "result": "**La pharmacie est en face de la banque, à côté du parc. Les clés sont sur la table, sous le journal.**"
+    },
+    "pitfalls": {
+      "headline": "*à côté de le parc*. Contract: **à côté du parc**.",
+      "points": [
+        "*en face la gare*. Keep the *de*: **en face de la gare**.",
+        "*sur* (on) vs *sous* (under): the sounds are close; practise \"sür\" vs \"soo\"."
+      ]
+    },
+    "tef_link": "Listening items often ask where something is located: an office, a meeting point, a lost object. In speaking Section A, *C'est près de… ?* is a useful question about any address.",
+    "canadian_note": "In Canadian cities, addresses often involve corners: *au coin de Saint-Laurent et Mont-Royal*. Underground networks are common too: *dans le réseau souterrain* (Montréal's underground city).",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Pardon, la pharmacie, c'est où ?"
+        },
+        {
+          "speaker": "B",
+          "text": "C'est en face de la banque, à côté du parc. Au coin de la rue."
+        },
+        {
+          "speaker": "A",
+          "text": "C'est loin d'ici ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Non, c'est tout près !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *behind the house*.",
+          "answer": "derrière la maison"
+        },
+        {
+          "prompt": "Translate: *near the station* (la gare).",
+          "answer": "près de la gare"
+        },
+        {
+          "prompt": "Fill in: à côté __ magasins.",
+          "answer": "des"
+        },
+        {
+          "prompt": "Correct: *loin de le centre*.",
+          "answer": "loin du centre"
+        },
+        {
+          "prompt": "Where is your phone right now? Answer in French.",
+          "answer": "Example: Il est sur le bureau, à côté de l'ordinateur."
+        }
+      ]
+    }
+  },
+  "A1-14-6": {
+    "objectives": [
+      "ask for directions politely",
+      "understand and give directions: *tournez, allez tout droit, traversez*",
+      "use ordinal numbers for streets: *la première rue à gauche*"
+    ],
+    "big_picture": "Asking the way is a real-life survival skill and a classic listening task. Directions use the *vous* command form, which is easy: it's the *vous* present tense without *vous*.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Asking.** *Pardon, où se trouve la bibliothèque ? / Excusez-moi, comment aller à la gare ? / Il y a une banque près d'ici ?*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Giving (commands with vous).**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "Allez tout droit.",
+            "Go straight ahead."
+          ],
+          [
+            "Tournez à gauche / à droite.",
+            "Turn left / right."
+          ],
+          [
+            "Prenez la première rue à gauche.",
+            "Take the first street on the left."
+          ],
+          [
+            "Traversez le pont / la rue.",
+            "Cross the bridge / the street."
+          ],
+          [
+            "Continuez jusqu'au feu.",
+            "Continue to the traffic light."
+          ],
+          [
+            "C'est sur votre droite.",
+            "It's on your right."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Ordinals:** premier / première, deuxième, troisième, quatrième… (add *-ième*)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The command form:** *vous tournez* → **Tournez !** *vous prenez* → **Prenez !** *vous allez* → **Allez !**"
+      }
+    ],
+    "worked_example": {
+      "task": "Give directions: **Go straight ahead to the traffic light. Turn right. Take the second street on the left. The library is on your right.**",
+      "steps": [
+        "*Go straight ahead* → **Allez tout droit**; *to the traffic light* → **jusqu'au feu**.",
+        "*Turn right* → **Tournez à droite.**",
+        "*the second street on the left* → **Prenez la deuxième rue à gauche.**",
+        "*on your right* → **La bibliothèque est sur votre droite.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*à la gauche*. Say **à gauche** (no article) after *tourner*.",
+      "points": [
+        "*Vous tournez à droite* is fine, but signs and instructions use the command: **Tournez à droite.**",
+        "*premier rue*. *Rue* is feminine: **la première rue**."
+      ]
+    },
+    "tef_link": "Directions are a classic A1–A2 listening task, often with a map. Train yourself to note each step: straight, left, right, ordinal, landmark.",
+    "canadian_note": "In Québec, a traffic light is often called *les lumières* (*Tournez à droite aux lumières*); *le feu* is the standard term. A four-way stop is *un arrêt à quatre voies* or *un arrêt obligatoire*. Street signs say *ARRÊT* (stop) in Québec.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Touriste",
+          "text": "Excusez-moi, comment aller à la bibliothèque, s'il vous plaît ?"
+        },
+        {
+          "speaker": "Passante",
+          "text": "Allez tout droit jusqu'aux lumières. Tournez à droite. Ensuite, prenez la deuxième rue à gauche. La bibliothèque est sur votre droite, en face du parc."
+        },
+        {
+          "speaker": "Touriste",
+          "text": "Merci beaucoup !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *Turn left.*",
+          "answer": "Tournez à gauche."
+        },
+        {
+          "prompt": "Translate: *Cross the street.*",
+          "answer": "Traversez la rue."
+        },
+        {
+          "prompt": "Translate: *Take the third street on the right.*",
+          "answer": "Prenez la troisième rue à droite."
+        },
+        {
+          "prompt": "Ask politely where the post office is.",
+          "answer": "Pardon, où se trouve le bureau de poste, s'il vous plaît ?"
+        },
+        {
+          "prompt": "What are *les lumières* in Québec directions?",
+          "answer": "Traffic lights."
+        }
+      ]
+    }
+  },
+  "A1-14-7": {
+    "objectives": [
+      "say \"there is / there are\" with *il y a*",
+      "ask *Est-ce qu'il y a… ?* and *Qu'est-ce qu'il y a ?*",
+      "make it negative: *il n'y a pas de*",
+      "recognise *il y a* + time = \"ago\""
+    ],
+    "big_picture": "*Il y a* is a fixed expression that never changes: one form for singular and plural. It's the easiest way to describe a place, list what's available and ask what's wrong.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "There is / are",
+            "Il y a un parc. Il y a trois écoles."
+          ],
+          [
+            "Question",
+            "Est-ce qu'il y a un ascenseur ? / Il y a un ascenseur ?"
+          ],
+          [
+            "What's there? / What's wrong?",
+            "Qu'est-ce qu'il y a dans le sac ? / Qu'est-ce qu'il y a ?"
+          ],
+          [
+            "Negative",
+            "Il n'y a pas de parc. Il n'y a plus de pain."
+          ],
+          [
+            "Ago (A2 preview)",
+            "Je suis arrivé il y a deux ans."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Il y a vs c'est:** *Il y a* introduces something new; *c'est* identifies or describes it: *Il y a un restaurant au coin. C'est un restaurant vietnamien.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Describe a building for a friend: **There's an elevator and two laundry rooms, but there's no parking. What's in the basement? A gym!**",
+      "steps": [
+        "*There's an elevator* → **Il y a un ascenseur**.",
+        "*and two laundry rooms* → **et deux buanderies**.",
+        "*there's no parking* → negative, article → *de* → **il n'y a pas de stationnement**.",
+        "*What's in the basement?* → **Qu'est-ce qu'il y a au sous-sol ?** → **Un gym !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Il y ont deux parcs.* *Il y a* never changes: **Il y a deux parcs.**",
+      "points": [
+        "*Il n'y a pas un parc.* After a negative: **pas de parc**.",
+        "*Il y a* (there is) vs *il a* (he has): listen for the *y*."
+      ]
+    },
+    "tef_link": "*Il y a* is the backbone of any description in writing Section A and of questions in speaking Section A. *Est-ce qu'il y a… ?* is one of the most useful question openers.",
+    "canadian_note": "In Québec speech, *il y a* is often pronounced \"y'a\": *Y'a pas de problème.* *Une buanderie* (laundry room) is a common feature listed in Canadian apartment ads.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Dans mon immeuble, il y a un ascenseur et deux buanderies. Il n'y a pas de stationnement, mais il y a un arrêt d'autobus devant la porte. Et au sous-sol, il y a un petit gym !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *There are two bedrooms.*",
+          "answer": "Il y a deux chambres."
+        },
+        {
+          "prompt": "Ask if there's a pharmacy nearby.",
+          "answer": "Est-ce qu'il y a une pharmacie près d'ici ?"
+        },
+        {
+          "prompt": "Make negative: *Il y a un balcon.*",
+          "answer": "Il n'y a pas de balcon."
+        },
+        {
+          "prompt": "Ask \"What's wrong?\"",
+          "answer": "Qu'est-ce qu'il y a ?"
+        },
+        {
+          "prompt": "*Il y a* or *c'est*: __ une boulangerie dans ma rue. __ une très bonne boulangerie.",
+          "answer": "Il y a ; C'est"
+        }
+      ]
+    }
+  },
+  "A1-14-8": {
+    "objectives": [
+      "use all possessive adjectives: *mon, ton, son, notre, votre, leur* and their forms",
+      "match *son / sa / ses* to the thing owned, not the owner",
+      "use *mon, ton, son* before a feminine word starting with a vowel",
+      "show possession with *de*: *la maison de Paul*"
+    ],
+    "big_picture": "Possessives are everyday words: my keys, your address, their children. The one surprise for English speakers is that *son* and *sa* both mean \"his\" and \"her\": they agree with the thing owned, not with the person who owns it.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Owner",
+          "Masc. singular",
+          "Fem. singular",
+          "Plural"
+        ],
+        "rows": [
+          [
+            "my",
+            "mon",
+            "ma",
+            "mes"
+          ],
+          [
+            "your (tu)",
+            "ton",
+            "ta",
+            "tes"
+          ],
+          [
+            "his / her / its",
+            "son",
+            "sa",
+            "ses"
+          ],
+          [
+            "our",
+            "notre",
+            "notre",
+            "nos"
+          ],
+          [
+            "your (vous)",
+            "votre",
+            "votre",
+            "vos"
+          ],
+          [
+            "their",
+            "leur",
+            "leur",
+            "leurs"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Agreement with the object.** *Sa voiture* = his car **or** her car (*voiture* is feminine). *Son téléphone* = his or her phone."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Before a vowel:** *ma, ta, sa* become *mon, ton, son*: *mon amie, ton école, son adresse*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With a name:** *de* + owner: *la maison de Paul, les enfants de mes voisins*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Anna lives with her brother. Her apartment is small, but her address is easy. Their parents live in Lima.**",
+      "steps": [
+        "*her brother*: *frère* is masculine → **son frère** (even though Anna is a woman).",
+        "*Her apartment*: masculine → **son appartement**.",
+        "*her address*: *adresse* is feminine but starts with a vowel → **son adresse**.",
+        "*Their parents*: plural owner, plural thing → **leurs parents**."
+      ],
+      "result": "**Anna habite avec son frère. Son appartement est petit, mais son adresse est facile. Leurs parents habitent à Lima.**"
+    },
+    "pitfalls": {
+      "headline": "*Anna habite avec sa frère* because Anna is female. The possessive agrees with *frère*: **son frère**.",
+      "points": [
+        "*ma amie*. Before a vowel: **mon amie**.",
+        "*leur enfants*. Plural thing: **leurs enfants**."
+      ]
+    },
+    "tef_link": "Possessives are frequent in reading texts and are a classic grammar-item trap (*son / sa*). In forms and calls: *votre nom, votre adresse, vos documents*.",
+    "canadian_note": "Canadian forms ask for *votre nom de famille* (last name), *votre adresse postale*, *votre code postal* (like *H2X 1Y4*) and *votre NAS*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Agent",
+          "text": "Votre nom, s'il vous plaît ?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "Anna Quispe."
+        },
+        {
+          "speaker": "Agent",
+          "text": "Et votre adresse ?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "J'habite avec mon frère, au 120, rue Rachel. Notre code postal, c'est H2J 2H8."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*his* sister: __ sœur",
+          "answer": "sa"
+        },
+        {
+          "prompt": "*her* father: __ père",
+          "answer": "son"
+        },
+        {
+          "prompt": "*my* friend (f.): __ amie",
+          "answer": "mon"
+        },
+        {
+          "prompt": "*their* house: __ maison",
+          "answer": "leur"
+        },
+        {
+          "prompt": "Translate: *Sami's car*.",
+          "answer": "la voiture de Sami"
+        }
+      ]
+    }
+  },
+  "A1-14-9": {
+    "objectives": [
+      "give a reason with *parce que*",
+      "give a consequence with *alors* or *donc*",
+      "order events with *d'abord, puis, ensuite, enfin*",
+      "add with *aussi* and illustrate with *par exemple*"
+    ],
+    "big_picture": "Connectors are the glue of a text. Lesson 2.5 gave you *et, mais, ou*. This lesson adds the words that explain why, show what follows and give examples, which is exactly what TEF markers look for when they assess how well ideas connect.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Function",
+          "Connectors",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Reason",
+            "parce que",
+            "Je reste à la maison parce qu'il neige."
+          ],
+          [
+            "Consequence",
+            "alors, donc",
+            "Il neige, alors je reste à la maison."
+          ],
+          [
+            "Order",
+            "d'abord, puis, ensuite, enfin",
+            "D'abord je mange, puis je pars."
+          ],
+          [
+            "Addition",
+            "aussi, en plus",
+            "Le loyer est bas. En plus, c'est près du métro."
+          ],
+          [
+            "Example",
+            "par exemple",
+            "J'aime les sports d'hiver, par exemple le ski."
+          ],
+          [
+            "Contrast",
+            "mais",
+            "C'est cher, mais c'est beau."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "*Parce que* becomes *parce qu'* before a vowel."
+      }
+    ],
+    "worked_example": {
+      "task": "Connect: **I like Montréal. There are many festivals. Life is expensive. I want to stay.**",
+      "steps": [
+        "Reason for liking it → **J'aime Montréal parce qu'il y a beaucoup de festivals.**",
+        "A contrast → **Mais la vie est chère.**",
+        "Conclusion despite that → add *quand même* (anyway) or simply *alors*: **Je veux quand même rester.**"
+      ],
+      "result": "**J'aime Montréal parce qu'il y a beaucoup de festivals. Mais la vie est chère. Je veux quand même rester.**"
+    },
+    "pitfalls": {
+      "headline": "Starting a sentence with *Parce que* as a full answer in writing: *Parce que j'aime le froid.* Fine in speech; in writing, join it to a main clause.",
+      "points": [
+        "*parce que* + noun: *parce que la neige*. Use a full sentence: *parce qu'il y a de la neige*.",
+        "Overusing *et puis*. Vary with *ensuite* and *après*."
+      ]
+    },
+    "tef_link": "Speaking Section B and writing Section B both reward linked reasoning: an opinion, a reason, an example, a conclusion. *Je pense que… parce que… Par exemple… Donc…* is a simple frame that works.",
+    "canadian_note": "In Québec speech, *fait que* (often \"fak\") is used for *alors* / *donc*: *Il neige, fait que je reste.* Use *alors* or *donc* in tests.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Moi, j'aime beaucoup Montréal parce qu'il y a des festivals tout l'été, par exemple les Francos et le Festival de jazz. En plus, le métro est pratique. Mais la vie est chère, alors je partage un appartement."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Join with a reason: *Je prends le métro. C'est rapide.*",
+          "answer": "Je prends le métro parce que c'est rapide."
+        },
+        {
+          "prompt": "Join with a consequence: *Il pleut. Je prends mon parapluie.*",
+          "answer": "Il pleut, alors (donc) je prends mon parapluie."
+        },
+        {
+          "prompt": "Translate: *for example*.",
+          "answer": "par exemple"
+        },
+        {
+          "prompt": "Order: *ensuite, d'abord, enfin*.",
+          "answer": "d'abord, ensuite, enfin"
+        },
+        {
+          "prompt": "Write one sentence with *parce que* about why you learn French.",
+          "answer": "Example: J'apprends le français parce que je veux immigrer au Canada."
+        }
+      ]
+    }
+  }
+}

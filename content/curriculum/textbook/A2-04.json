@@ -1,0 +1,394 @@
+{
+  "A2-04-1": {
+    "objectives": [
+      "use *aller* + infinitive fluently, including negatives and questions",
+      "place pronouns correctly: *je vais me coucher, je vais l'appeler*",
+      "choose between the present, the futur proche and the futur simple"
+    ],
+    "big_picture": "The futur proche is still the most common way to talk about the future in conversation. At A2 you use it with more complex sentences: negatives, pronouns and questions. It's also the bridge to the futur simple.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Form",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Affirmative",
+            "Je vais déménager en juillet."
+          ],
+          [
+            "Negative",
+            "Je ne vais pas déménager."
+          ],
+          [
+            "Question",
+            "Est-ce que tu vas venir ? / Vas-tu venir ?"
+          ],
+          [
+            "With a pronoun",
+            "Je vais l'appeler. Nous allons nous marier."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Which future?**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Present",
+          "Futur proche",
+          "Futur simple"
+        ],
+        "rows": [
+          [
+            "fixed schedule: *Le train part à 8 h.*",
+            "intention, near or certain: *Je vais chercher un emploi.*",
+            "prediction, promise, formal: *Il fera beau demain. Je t'appellerai.*"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Tomorrow I'm going to call the landlord. I'm not going to sign the lease today. Are you going to help me?**",
+      "steps": [
+        "*going to call him* → pronoun before the infinitive → **Demain, je vais appeler le propriétaire.** (or *je vais l'appeler*)",
+        "Negative around *aller* → **Je ne vais pas signer le bail aujourd'hui.**",
+        "Question, casual → **Tu vas m'aider ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Pronoun before *aller*: *Je le vais appeler.* It goes before the infinitive: **Je vais l'appeler.**",
+      "points": [
+        "*Je vais aller aller.* To say \"I'm going to go\", *je vais aller* is fine; just don't double it again.",
+        "*Je ne vais appeler pas.* Wrap *aller*: **Je ne vais pas appeler.**"
+      ]
+    },
+    "tef_link": "In speaking Section B, the futur proche makes persuasive points concrete: *Tu vas économiser de l'argent. Tu vas rencontrer des gens.*",
+    "canadian_note": "In Québec, the futur proche is used even more than in France, including for distant plans: *L'année prochaine, je vais retourner aux études.*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu vas signer le bail aujourd'hui ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Non, je ne vais pas le signer tout de suite. Je vais appeler le propriétaire demain. Tu vas m'aider à lire le contrat ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Make negative: *Nous allons partir tôt.*",
+          "answer": "Nous n'allons pas partir tôt."
+        },
+        {
+          "prompt": "Add the pronoun *la*: *Je vais appeler (ma mère).*",
+          "answer": "Je vais l'appeler."
+        },
+        {
+          "prompt": "Translate: *Are you going to come? (vous)*",
+          "answer": "Est-ce que vous allez venir ? / Allez-vous venir ?"
+        },
+        {
+          "prompt": "Which form for a train schedule?",
+          "answer": "The present."
+        },
+        {
+          "prompt": "Correct: *Il se va coucher.*",
+          "answer": "Il va se coucher."
+        }
+      ]
+    }
+  },
+  "A2-04-2": {
+    "objectives": [
+      "form the futur simple of regular verbs from the infinitive",
+      "use 12 common irregular stems",
+      "use the futur simple for predictions, promises and forecasts",
+      "use *quand* + futur where English uses the present"
+    ],
+    "big_picture": "The futur simple is a one-word future: *je parlerai*. It's common in writing, news, forecasts, instructions and promises. Its endings are the present of *avoir*, which makes them easy to remember.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Infinitive + endings** (-re verbs drop the final *e*):"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "Ending",
+          "parler",
+          "finir",
+          "prendre"
+        ],
+        "rows": [
+          [
+            "je",
+            "-ai",
+            "parlerai",
+            "finirai",
+            "prendrai"
+          ],
+          [
+            "tu",
+            "-as",
+            "parleras",
+            "finiras",
+            "prendras"
+          ],
+          [
+            "il, elle, on",
+            "-a",
+            "parlera",
+            "finira",
+            "prendra"
+          ],
+          [
+            "nous",
+            "-ons",
+            "parlerons",
+            "finirons",
+            "prendrons"
+          ],
+          [
+            "vous",
+            "-ez",
+            "parlerez",
+            "finirez",
+            "prendrez"
+          ],
+          [
+            "ils, elles",
+            "-ont",
+            "parleront",
+            "finiront",
+            "prendront"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Irregular stems** (same endings):"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Verb",
+          "Stem",
+          "Verb",
+          "Stem"
+        ],
+        "rows": [
+          [
+            "être",
+            "ser-",
+            "venir",
+            "viendr-"
+          ],
+          [
+            "avoir",
+            "aur-",
+            "pouvoir",
+            "pourr-"
+          ],
+          [
+            "aller",
+            "ir-",
+            "vouloir",
+            "voudr-"
+          ],
+          [
+            "faire",
+            "fer-",
+            "devoir",
+            "devr-"
+          ],
+          [
+            "savoir",
+            "saur-",
+            "voir",
+            "verr-"
+          ],
+          [
+            "envoyer",
+            "enverr-",
+            "il faut",
+            "il faudra"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Quand + futur.** When both actions are in the future, French uses the future after *quand*: *Quand j'**arriverai**, je t'**appellerai**.* (English: \"When I arrive\".)"
+      }
+    ],
+    "worked_example": {
+      "task": "Write a forecast and a promise: **Tomorrow it will be cold and it will snow. When I get home, I'll call you.**",
+      "steps": [
+        "*it will be cold* → *faire*, stem *fer-* → **Demain, il fera froid**.",
+        "*it will snow* → *neiger* → **il neigera**.",
+        "*When I get home* → future after *quand* → **Quand je rentrerai**.",
+        "*I'll call you* → *appeler* (double L in the futur) → **je t'appellerai**."
+      ],
+      "result": "**Demain, il fera froid et il neigera. Quand je rentrerai, je t'appellerai.**"
+    },
+    "pitfalls": {
+      "headline": "*Quand j'arrive, je t'appellerai.* After *quand* about the future, use the future: **Quand j'arriverai**.",
+      "points": [
+        "*Je allerai.* *Aller* has the stem **ir-**: *j'irai*.",
+        "*Je prendreai.* Drop the *e* of -re verbs: **je prendrai**."
+      ]
+    },
+    "tef_link": "News articles and announcements in the reading and listening tests use the futur simple a lot: *Les travaux commenceront lundi. Le service sera interrompu.*",
+    "canadian_note": "Weather forecasts from Environnement Canada use the futur simple: *Ciel variable. Il y aura des averses de neige. Les vents souffleront du nord-ouest.*",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Voici la météo pour demain. Il fera froid sur l'ensemble du Québec. Il neigera en soirée et il y aura de forts vents. Les températures descendront jusqu'à moins vingt."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *finir* (futur)",
+          "answer": "nous finirons"
+        },
+        {
+          "prompt": "je + *aller* (futur)",
+          "answer": "j'irai"
+        },
+        {
+          "prompt": "ils + *avoir* (futur)",
+          "answer": "ils auront"
+        },
+        {
+          "prompt": "Translate: *When she comes, we will eat.*",
+          "answer": "Quand elle viendra, nous mangerons."
+        },
+        {
+          "prompt": "Correct: *Demain, il faira beau.*",
+          "answer": "Demain, il fera beau."
+        }
+      ]
+    }
+  },
+  "A2-04-3": {
+    "objectives": [
+      "place future events with *demain, après-demain, dans trois jours, la semaine prochaine*",
+      "express deadlines and starting points: *d'ici vendredi, à partir de lundi, jusqu'à*",
+      "make a plan with someone and confirm it"
+    ],
+    "big_picture": "Plans need precise times: when you'll start, until when, by when. These time markers combine with any future form and appear in nearly every appointment, message and announcement.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Marker",
+          "Meaning",
+          "Example"
+        ],
+        "rows": [
+          [
+            "demain, après-demain",
+            "tomorrow, day after",
+            "Je commence après-demain."
+          ],
+          [
+            "dans + duration",
+            "in (from now)",
+            "Le bus arrive dans 10 minutes."
+          ],
+          [
+            "la semaine prochaine, le mois prochain",
+            "next week, next month",
+            "Je déménage le mois prochain."
+          ],
+          [
+            "à partir de",
+            "starting from",
+            "À partir de lundi, je travaille de nuit."
+          ],
+          [
+            "jusqu'à",
+            "until",
+            "Le bureau est fermé jusqu'au 3 janvier."
+          ],
+          [
+            "d'ici",
+            "by",
+            "Envoyez le formulaire d'ici vendredi."
+          ],
+          [
+            "bientôt, plus tard",
+            "soon, later",
+            "On se voit bientôt."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** *Dans* + duration = \"in\" from now (*dans deux jours*). *En* + duration = time needed (*Je fais ça en deux jours*)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Making a plan:** *On se voit quand ? — Samedi, ça te va ? — Parfait, à samedi !*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write to your manager: **Starting Monday, I will work from home. I will send the report by Friday. I will be on vacation from the 20th to the 30th.**",
+      "steps": [
+        "*Starting Monday* → **À partir de lundi**, *I will work* → futur simple in a formal message → **je travaillerai de la maison**.",
+        "*by Friday* → **d'ici vendredi**; *send* → *envoyer*, stem *enverr-* → **J'enverrai le rapport d'ici vendredi.**",
+        "*from the 20th to the 30th* → **du 20 au 30** → **Je serai en vacances du 20 au 30.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*En deux jours* to mean \"two days from now\". Use **dans deux jours**.",
+      "points": [
+        "*Jusqu'à le 3*. Contract: **jusqu'au 3**.",
+        "*La prochaine semaine* sounds odd for \"next week\". Use **la semaine prochaine**."
+      ]
+    },
+    "tef_link": "Deadlines and starting dates are classic listening targets (*à partir du 1er mars*, *d'ici la fin du mois*). In speaking Section A, ask *À partir de quand… ?* and *Jusqu'à quand… ?*",
+    "canadian_note": "Canadian notices often say *Fermeture pour les Fêtes du 24 décembre au 2 janvier* (closed for the holidays) and *Date limite d'inscription : 15 mars*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour, ici la bibliothèque municipale. À partir de lundi, nous serons ouverts jusqu'à 21 h. Attention : la bibliothèque sera fermée du 24 décembre au 2 janvier. Les inscriptions au club de lecture se font d'ici vendredi."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *in three days* (from now).",
+          "answer": "dans trois jours"
+        },
+        {
+          "prompt": "Translate: *starting from March 1*.",
+          "answer": "à partir du 1er mars"
+        },
+        {
+          "prompt": "Translate: *until Friday*.",
+          "answer": "jusqu'à vendredi"
+        },
+        {
+          "prompt": "*dans* or *en*: Je lis ce livre __ une semaine (time needed).",
+          "answer": "en"
+        },
+        {
+          "prompt": "Propose a meeting and confirm it in two lines.",
+          "answer": "Example: On se voit jeudi à 18 h ? — Parfait, à jeudi !"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "A2-09-1": {
+    "objectives": [
+      "use all possessive determiners without hesitation: *mon, ton, son, notre, votre, leur*",
+      "recognise possessive pronouns: *le mien, la tienne, les nôtres*",
+      "avoid the *son / sa* trap with any owner"
+    ],
+    "big_picture": "You met possessive determiners at A1. At A2 you need them in longer sentences, with several owners, and you start to meet possessive pronouns (\"mine, yours\") which let you avoid repeating nouns when comparing.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Determiners (before a noun)** agree with the thing owned:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Owner",
+          "masc.",
+          "fem.",
+          "plural"
+        ],
+        "rows": [
+          [
+            "je",
+            "mon",
+            "ma",
+            "mes"
+          ],
+          [
+            "tu",
+            "ton",
+            "ta",
+            "tes"
+          ],
+          [
+            "il, elle",
+            "son",
+            "sa",
+            "ses"
+          ],
+          [
+            "nous",
+            "notre",
+            "notre",
+            "nos"
+          ],
+          [
+            "vous",
+            "votre",
+            "votre",
+            "vos"
+          ],
+          [
+            "ils, elles",
+            "leur",
+            "leur",
+            "leurs"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Pronouns (replace the noun):**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Owner",
+          "masc. sing.",
+          "fem. sing.",
+          "plural"
+        ],
+        "rows": [
+          [
+            "je",
+            "le mien",
+            "la mienne",
+            "les miens / les miennes"
+          ],
+          [
+            "tu",
+            "le tien",
+            "la tienne",
+            "les tiens / les tiennes"
+          ],
+          [
+            "il, elle",
+            "le sien",
+            "la sienne",
+            "les siens / les siennes"
+          ],
+          [
+            "nous",
+            "le nôtre",
+            "la nôtre",
+            "les nôtres"
+          ],
+          [
+            "vous",
+            "le vôtre",
+            "la vôtre",
+            "les vôtres"
+          ],
+          [
+            "ils, elles",
+            "le leur",
+            "la leur",
+            "les leurs"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Also common:** *à moi, à toi…* (C'est à qui ? — C'est à moi.)"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Your car is red; mine is blue. Their apartment is bigger than ours.**",
+      "steps": [
+        "*Your car* (tu) → *voiture* feminine → **Ta voiture est rouge**.",
+        "*mine* → replaces *ma voiture* → feminine → **la mienne est bleue**.",
+        "*Their apartment* → **Leur appartement**.",
+        "*ours* → replaces *notre appartement* → **le nôtre** → *plus grand que le nôtre*."
+      ],
+      "result": "**Ta voiture est rouge ; la mienne est bleue. Leur appartement est plus grand que le nôtre.**"
+    },
+    "pitfalls": {
+      "headline": "*sa mari* for \"her husband\". Agree with the thing owned (*mari*, masculine): **son mari**.",
+      "points": [
+        "*Le mien voiture.* A possessive pronoun replaces the noun; don't add it: **la mienne**.",
+        "*notre / nôtre*: the determiner has no accent (*notre maison*); the pronoun does (*la nôtre*)."
+      ]
+    },
+    "tef_link": "Possessive pronouns are useful in comparisons in speaking Section B (*Ta solution est bonne, mais la mienne est moins chère*) and appear in reading texts.",
+    "canadian_note": "In Québec speech, *à moi* is often used to show possession: *C'est mon char à moi* (It's my own car). *Le mien* and *la mienne* are standard everywhere.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "C'est à qui, ce manteau ?"
+        },
+        {
+          "speaker": "B",
+          "text": "C'est le mien ! Le tien est noir, non ?"
+        },
+        {
+          "speaker": "A",
+          "text": "Non, le mien est gris. Les nôtres sont dans l'entrée."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *her brother*.",
+          "answer": "son frère"
+        },
+        {
+          "prompt": "Translate: *their children*.",
+          "answer": "leurs enfants"
+        },
+        {
+          "prompt": "Replace: *C'est ma clé.* → C'est __.",
+          "answer": "la mienne"
+        },
+        {
+          "prompt": "Replace: *Ce sont vos billets ?* → Ce sont __ ?",
+          "answer": "les vôtres"
+        },
+        {
+          "prompt": "Correct: *Leur maison est plus grande que la notre.*",
+          "answer": "Leur maison est plus grande que la nôtre."
+        }
+      ]
+    }
+  },
+  "A2-09-2": {
+    "objectives": [
+      "use *ce, cet, cette, ces* before nouns",
+      "contrast with *-ci* and *-là*",
+      "use *celui, celle, ceux, celles* to avoid repeating a noun"
+    ],
+    "big_picture": "Demonstratives point: this jacket, those shoes, the one on the left. In shops and comparisons, they're essential. French has determiners (before a noun) and pronouns (replacing it).",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Determiners.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "Form",
+          "Example"
+        ],
+        "rows": [
+          [
+            "masc.",
+            "ce",
+            "ce manteau"
+          ],
+          [
+            "masc. before a vowel",
+            "cet",
+            "cet appartement, cet hôtel"
+          ],
+          [
+            "fem.",
+            "cette",
+            "cette robe"
+          ],
+          [
+            "plural",
+            "ces",
+            "ces bottes"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**This vs that:** add *-ci* (near) or *-là* (far): *ce manteau-ci* / *ce manteau-là*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Pronouns** (the one, the ones):"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "masc.",
+          "fem.",
+          "masc. pl.",
+          "fem. pl."
+        ],
+        "rows": [
+          [
+            "celui",
+            "celle",
+            "ceux",
+            "celles"
+          ]
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Quel manteau ? — Celui-ci.* (this one)",
+          "*Je préfère celle de gauche.* (the one on the left)",
+          "*Ceux qui habitent ici…* (those who live here)"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "In a store: **I like this jacket, but that one is cheaper. These boots or those ones?**",
+      "steps": [
+        "*this jacket* → *veste* feminine → **cette veste-ci** (or just *cette veste*).",
+        "*that one* → feminine pronoun + *-là* → **celle-là**: *mais celle-là est moins chère*.",
+        "*These boots or those ones* → *bottes* feminine plural → **Ces bottes-ci ou celles-là ?**"
+      ],
+      "result": "**J'aime cette veste, mais celle-là est moins chère. Ces bottes-ci ou celles-là ?**"
+    },
+    "pitfalls": {
+      "headline": "*ce appartement*. Before a vowel or silent h: **cet appartement**.",
+      "points": [
+        "*Ce-là* as a pronoun. Use **celui-là / celle-là**.",
+        "*Cette* before a masculine noun ending in -e: *cette problème*. Check gender: **ce problème**."
+      ]
+    },
+    "tef_link": "Demonstratives are frequent in reading texts (*ce projet, cette mesure, ces citoyens*) and in shopping or choice dialogues in listening.",
+    "canadian_note": "In Québec speech, *-là* is often added as a filler: *Le gars, là, il est parti.* It doesn't mean \"that\"; it just emphasises. *Celui-là* keeps its full meaning.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Vendeuse",
+          "text": "Vous aimez cette veste ? **Cliente :** Oui, mais celle-là est moins chère, non ? **Vendeuse :** C'est vrai. Et pour les bottes, ces bottes-ci sont imperméables. Celles-là, non."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "__ hôtel",
+          "answer": "cet"
+        },
+        {
+          "prompt": "__ chaussures",
+          "answer": "ces"
+        },
+        {
+          "prompt": "__ chanson",
+          "answer": "cette"
+        },
+        {
+          "prompt": "*Quel livre ?* → __-ci.",
+          "answer": "Celui"
+        },
+        {
+          "prompt": "Translate: *the ones (fem.) on the right*.",
+          "answer": "celles de droite"
+        }
+      ]
+    }
+  },
+  "A2-09-3": {
+    "objectives": [
+      "use *moi, toi, lui, elle, nous, vous, eux, elles* after prepositions",
+      "use them for emphasis, alone, and after *c'est* and *que*",
+      "combine them: *moi aussi, toi non plus, eux-mêmes*"
+    ],
+    "big_picture": "Stressed pronouns (*pronoms toniques*) are the \"strong\" forms of the pronouns. They appear wherever a pronoun stands alone or needs emphasis, which in conversation is constantly.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "Stressed"
+        ],
+        "rows": [
+          [
+            "je",
+            "moi"
+          ],
+          [
+            "tu",
+            "toi"
+          ],
+          [
+            "il / elle",
+            "lui / elle"
+          ],
+          [
+            "nous / vous",
+            "nous / vous"
+          ],
+          [
+            "ils / elles",
+            "eux / elles"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Uses.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "After a preposition",
+            "avec moi, chez eux, pour toi, sans lui"
+          ],
+          [
+            "Emphasis",
+            "Moi, je préfère le thé."
+          ],
+          [
+            "Alone, short answers",
+            "Qui veut du café ? — Moi !"
+          ],
+          [
+            "After c'est",
+            "C'est lui. C'est nous."
+          ],
+          [
+            "After que (comparisons)",
+            "Il est plus grand que toi."
+          ],
+          [
+            "With aussi / non plus",
+            "Moi aussi. Lui non plus."
+          ],
+          [
+            "-même (self)",
+            "Je l'ai fait moi-même."
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **My brother? I live with him. Them, they live near us. I prefer to go to their place. They're nicer than me!**",
+      "steps": [
+        "*with him* → after a preposition → **avec lui**: *Mon frère ? J'habite avec lui.*",
+        "*Them, they live* → emphasis → **Eux, ils habitent près de nous.**",
+        "*to their place* → **chez eux**: *Je préfère aller chez eux.*",
+        "*nicer than me* → after *que* → **plus gentils que moi**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*avec il*, *chez ils*. After a preposition, use stressed forms: **avec lui, chez eux**.",
+      "points": [
+        "*C'est je.* Use **C'est moi.**",
+        "*Moi, j'aime* is correct: the subject *je* stays; *moi* adds emphasis."
+      ]
+    },
+    "tef_link": "In speaking Section B, emphasis helps you state your position: *Moi, je pense que…* In listening, stressed pronouns help identify who is speaking about whom.",
+    "canadian_note": "*Nous autres* and *vous autres* are common in Québec speech for \"us\" and \"you (all)\": *Vous autres, vous venez ?* In writing, use *nous* and *vous*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Qui vient au souper samedi ? **B :** Moi ! Et mon frère aussi. Lui, il apporte le dessert. **A :** Et tes parents ? **B :** Eux, ils ne peuvent pas. On va chez eux dimanche."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *for her*.",
+          "answer": "pour elle"
+        },
+        {
+          "prompt": "Translate: *without them (masc.)*.",
+          "answer": "sans eux"
+        },
+        {
+          "prompt": "Translate: *It's us!*",
+          "answer": "C'est nous !"
+        },
+        {
+          "prompt": "Answer: *J'adore le hockey.* (you too)",
+          "answer": "Moi aussi."
+        },
+        {
+          "prompt": "Correct: *Je vais chez ils.*",
+          "answer": "Je vais chez eux."
+        }
+      ]
+    }
+  },
+  "A2-09-4": {
+    "objectives": [
+      "replace a place with *y*: *J'y vais*",
+      "replace *à* + thing or idea: *J'y pense*",
+      "place *y* like other object pronouns"
+    ],
+    "big_picture": "*Y* means \"there\" or \"about it / to it\". It saves you from repeating places and *à* + things. You already know it from *il y a*; now you'll use it on its own.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Y replaces:**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "What",
+          "Example"
+        ],
+        "rows": [
+          [
+            "A place (à, au, en, chez, dans, sur…)",
+            "Tu vas au parc ? — Oui, j'**y** vais."
+          ],
+          [
+            "à + thing or idea",
+            "Tu penses à ton examen ? — Oui, j'**y** pense."
+          ],
+          [
+            "",
+            "Il s'intéresse à la politique ? — Oui, il s'**y** intéresse."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Not for people:** *à* + person takes *lui / leur* (or *à lui* after *penser*): *Je pense à ma mère → Je pense à elle.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Position:** like other pronouns, before the verb: *J'y vais. Je n'y vais pas. Je vais y aller. J'y suis allé.* Command: *Vas-y !* (note the -s), *Allons-y !*"
+      }
+    ],
+    "worked_example": {
+      "task": "Answer with *y*: **Tu vas à Québec ce week-end ? (yes) Tu as répondu à l'offre d'emploi ? (not yet) On va au cinéma ? (yes, let's go)**",
+      "steps": [
+        "*à Québec* → place → **Oui, j'y vais.**",
+        "*à l'offre* → *à* + thing → negative passé composé → **Non, je n'y ai pas encore répondu.**",
+        "*au cinéma* → command, *nous* → **Oui, allons-y !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je vais.* alone for \"I'm going (there)\". French needs the place or *y*: **J'y vais.**",
+      "points": [
+        "*Je vais aller y.* Before the infinitive: **Je vais y aller.**",
+        "*J'y pense* for a person. For people: **Je pense à lui / à elle.**"
+      ]
+    },
+    "tef_link": "*Y* is frequent in conversation and listening (*On y va ? J'y suis allé hier*) and tested in grammar items. Using it correctly makes your speech sound natural.",
+    "canadian_note": "*On y va !* (Let's go!) and *Vas-y !* (Go ahead! / Come on!) are everyday Canadian expressions, including in sports.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu vas au festival ce soir ? **B :** Oui, j'y vais avec Sara. Tu veux venir ? **A :** J'y pense… D'accord, allons-y !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Replace with *y*.",
+      "items": [
+        {
+          "prompt": "Je vais à la banque.",
+          "answer": "J'y vais."
+        },
+        {
+          "prompt": "Nous sommes allés en Gaspésie.",
+          "answer": "Nous y sommes allés."
+        },
+        {
+          "prompt": "Tu réfléchis à la question ?",
+          "answer": "Tu y réfléchis ?"
+        },
+        {
+          "prompt": "Make negative: *J'y travaille.*",
+          "answer": "Je n'y travaille pas."
+        },
+        {
+          "prompt": "*y* or *lui*: Je pense à mon frère.",
+          "answer": "Neither: *Je pense à lui.*"
+        }
+      ]
+    }
+  },
+  "A2-09-5": {
+    "objectives": [
+      "replace a partitive or quantity with *en*: *J'en veux. J'en ai deux.*",
+      "replace *de* + thing or place: *J'en parle. J'en viens.*",
+      "keep the number or quantity word at the end: *J'en ai beaucoup*"
+    ],
+    "big_picture": "*En* means \"some, of it, of them, from there\". It's one of the most frequent words in spoken French, especially in shops and when talking about amounts.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**En replaces:**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "What",
+          "Example"
+        ],
+        "rows": [
+          [
+            "du, de la, des + noun",
+            "Tu veux du café ? — Oui, j'**en** veux."
+          ],
+          [
+            "A number or quantity + noun (keep the number)",
+            "Tu as des enfants ? — J'**en** ai deux. / J'**en** ai beaucoup."
+          ],
+          [
+            "de + thing (parler de, avoir besoin de…)",
+            "Tu as besoin de la voiture ? — Oui, j'**en** ai besoin."
+          ],
+          [
+            "de + place (coming from)",
+            "Tu viens de la banque ? — Oui, j'**en** viens."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Negative:** *Je n'en ai pas.* (I don't have any.)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Position:** before the verb: *J'en prends. Je vais en acheter. J'en ai acheté.* (No participle agreement with *en*.)"
+      }
+    ],
+    "worked_example": {
+      "task": "At the market: **Do you have apples? — Yes, I have some. I'll take two kilos. Strawberries? I don't have any.**",
+      "steps": [
+        "*I have some* (des pommes) → **Oui, j'en ai.**",
+        "*I'll take two kilos* → keep the quantity at the end → **J'en prends deux kilos.**",
+        "*I don't have any* (des fraises) → **Je n'en ai pas.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*J'ai deux.* without *en*. French needs it: **J'en ai deux.**",
+      "points": [
+        "*J'en ai deux enfants.* *En* replaces the noun; don't repeat it: **J'en ai deux.**",
+        "*Je les veux* for \"I want some\". *Les* means \"them\" (specific); \"some\" is **en**."
+      ]
+    },
+    "tef_link": "*En* is everywhere in listening dialogues (shops, quantities, opinions: *Qu'est-ce que vous en pensez ?*). It's a top grammar item at A2–B1.",
+    "canadian_note": "*Qu'est-ce que tu en penses ?* (What do you think about it?) is one of the most common questions in Canadian conversation, at work and with friends. At the market, *J'en prends deux* is all you need.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Vous avez des pommes du Québec ? **Vendeur :** Oui, j'en ai. Des Cortland et des McIntosh. **Client :** J'en prends deux kilos. Et des fraises ? **Vendeur :** Désolé, je n'en ai plus. C'est la fin de la saison."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Replace with *en*.",
+      "items": [
+        {
+          "prompt": "Je bois du lait.",
+          "answer": "J'en bois."
+        },
+        {
+          "prompt": "Elle a trois sœurs.",
+          "answer": "Elle en a trois."
+        },
+        {
+          "prompt": "Nous parlons de ce problème.",
+          "answer": "Nous en parlons."
+        },
+        {
+          "prompt": "Make negative: *J'ai de l'argent.*",
+          "answer": "Je n'en ai pas."
+        },
+        {
+          "prompt": "Correct: *J'en ai acheté trois pommes.*",
+          "answer": "J'en ai acheté trois."
+        }
+      ]
+    }
+  }
+}

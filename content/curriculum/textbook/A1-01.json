@@ -1,0 +1,1310 @@
+{
+  "A1-01-1": {
+    "objectives": [
+      "say the 26 letters of the French alphabet",
+      "spell your first name, last name and email address aloud",
+      "write down a word someone spells to you",
+      "ask someone how a word is spelled"
+    ],
+    "big_picture": "French uses the same 26 letters as English, but most letters have different names. In Canada you will spell your name on the phone, at a front desk and to a government agent. A name spelled wrong on a form can cost you weeks, so this is one of the first skills worth getting exactly right.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Letter names.** The rough guide below uses English spelling to hint at the sound. French vowels are pure: say \"bay\" without the little \"y\" glide at the end."
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Letter",
+          "Name",
+          "Rough guide",
+          "Letter",
+          "Name",
+          "Rough guide"
+        ],
+        "rows": [
+          [
+            "A",
+            "a",
+            "ah",
+            "N",
+            "enne",
+            "en"
+          ],
+          [
+            "B",
+            "bé",
+            "bay",
+            "O",
+            "o",
+            "oh"
+          ],
+          [
+            "C",
+            "cé",
+            "say",
+            "P",
+            "pé",
+            "pay"
+          ],
+          [
+            "D",
+            "dé",
+            "day",
+            "Q",
+            "qu",
+            "kü"
+          ],
+          [
+            "E",
+            "e",
+            "uh",
+            "R",
+            "erre",
+            "air, with a French R"
+          ],
+          [
+            "F",
+            "effe",
+            "ef",
+            "S",
+            "esse",
+            "ess"
+          ],
+          [
+            "G",
+            "gé",
+            "zhay",
+            "T",
+            "té",
+            "tay"
+          ],
+          [
+            "H",
+            "ache",
+            "ash",
+            "U",
+            "u",
+            "ü: lips round, say \"ee\""
+          ],
+          [
+            "I",
+            "i",
+            "ee",
+            "V",
+            "vé",
+            "vay"
+          ],
+          [
+            "J",
+            "ji",
+            "zhee",
+            "W",
+            "double vé",
+            "doo-bluh-vay"
+          ],
+          [
+            "K",
+            "ka",
+            "kah",
+            "X",
+            "iks",
+            "eeks"
+          ],
+          [
+            "L",
+            "elle",
+            "el",
+            "Y",
+            "i grec",
+            "ee-grek"
+          ],
+          [
+            "M",
+            "emme",
+            "em",
+            "Z",
+            "zède",
+            "zed"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Spelling words.** French adds a few words you need when spelling:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "**majuscule** = capital letter, **minuscule** = small letter",
+          "**deux L** or **double L** = two Ls in a row, as in *Gabrielle*",
+          "**e accent aigu** = é (accents are taught in lesson 1.3)",
+          "**trait d'union** = hyphen, as in *Marie-Ève*",
+          "**apostrophe** = ', as in *O'Brien*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Email addresses.** Say **point** for a dot and **arobase** for @. In Québec you will also hear **a commercial** for @, and **courriel** is the usual word for email."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Key questions.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Comment ça s'écrit ?* = How is that spelled?",
+          "*Vous pouvez épeler, s'il vous plaît ?* = Can you spell it, please?",
+          "*Ça s'écrit…* = It's spelled…"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "A clerk asks for your name. You are Chidi Okafor.",
+      "steps": [
+        "Give the last name first, as forms usually do: *Okafor.*",
+        "Spell it letter by letter, with a short pause between: **o, ka, a, effe, o, erre.**",
+        "Give the first name the same way: *Mon prénom, c'est Chidi:* **cé, ache, i, dé, i.**",
+        "Spell the email in chunks, naming every symbol: *chidi.okafor@exemple.ca* = **chidi, point, okafor, arobase, exemple, point, cé, a.**"
+      ],
+      "note": "Why chunks? Saying whole words such as *chidi* and *exemple* is faster. Spell a chunk letter by letter only when the listener hesitates."
+    },
+    "pitfalls": {
+      "headline": "G and J are swapped compared with English. French **G** sounds like \"zhay\" and **J** like \"zhee\". Spelling *Jasmine* with \"zhay\" gives the clerk a G.",
+      "points": [
+        "**E** and **I** catch English speakers too. French **E** is \"uh\"; French **I** sounds like the English letter E.",
+        "**U** is not \"you\". Round your lips as if to whistle and say \"ee\".",
+        "**W** is a long one: *double vé*. It is common in Canadian place names, such as Ottawa and Saskatchewan."
+      ]
+    },
+    "tef_link": "In the listening test you hear phone messages and announcements full of names. In Section A of the speaking test you ask the examiner for information, usually about an ad, so you need spelled names, street names and email addresses under time pressure.",
+    "canadian_note": "Québec speakers say *courriel* for email and often *a commercial* for @. Many people also just say \"at\". Every form of the letter names above is understood across Canada.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Employée",
+          "text": "Centre communautaire, bonjour !"
+        },
+        {
+          "speaker": "Chidi",
+          "text": "Bonjour, je voudrais m'inscrire au cours de natation."
+        },
+        {
+          "speaker": "Employée",
+          "text": "D'accord. Votre nom, s'il vous plaît ?"
+        },
+        {
+          "speaker": "Chidi",
+          "text": "Okafor. O, ka, a, effe, o, erre."
+        },
+        {
+          "speaker": "Employée",
+          "text": "Et votre prénom ?"
+        },
+        {
+          "speaker": "Chidi",
+          "text": "Chidi. Cé, ache, i, dé, i."
+        },
+        {
+          "speaker": "Employée",
+          "text": "Merci. Et votre courriel ?"
+        },
+        {
+          "speaker": "Chidi",
+          "text": "chidi point okafor, arobase, exemple point cé a."
+        },
+        {
+          "speaker": "Employée",
+          "text": "Parfait, merci !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Which letter is called *ji*?",
+          "answer": "J. (G is *gé*.)"
+        },
+        {
+          "prompt": "Spell *Ottawa* aloud, using \"deux\" for the double letter.",
+          "answer": "o, deux té, a, double vé, a."
+        },
+        {
+          "prompt": "Write the word: *pé, a, erre, i, esse.*",
+          "answer": "Paris."
+        },
+        {
+          "prompt": "How do you say @ in an email address? Give two answers.",
+          "answer": "*arobase*; in Québec also *a commercial*."
+        },
+        {
+          "prompt": "Your turn: spell your own last name and email address aloud, then record yourself.",
+          "answer": "Check that every vowel letter sounds French: E = \"uh\", I = \"ee\", U = \"ü\"."
+        }
+      ]
+    }
+  },
+  "A1-01-2": {
+    "objectives": [
+      "tell which final letters are silent",
+      "say the vowel pairs **u / ou** and **é / è** so they sound different",
+      "recognise the three nasal vowels",
+      "read common letter groups such as **ch**, **oi** and **eau**",
+      "link words with a liaison in *vous avez* and *les amis*"
+    ],
+    "big_picture": "French spelling looks unpredictable at first, but it follows patterns. Learn a dozen of them now and you can read almost any new word aloud. Listening gets easier too, because you stop hunting for letters that are never pronounced.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**1. Silent endings.** Most final consonants are silent: *petit*, *vous*, *grand*, *trop*. A final **-e** is silent too: *petite* ends in a T sound, not an \"uh\". The verb ending **-ent** is silent in *ils parlent*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** C, R, F and L are often pronounced at the end of a word. Remember them as **CaReFuL**: *parc*, *bonjour*, *neuf*, *hôtel*. The *-er* ending of verbs is the big exception: *parler* ends in an \"ay\" sound."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**2. Vowel pairs that change meaning.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Spelling",
+          "Sound",
+          "Example",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "u",
+            "lips round, say \"ee\"",
+            "tu",
+            "you"
+          ],
+          [
+            "ou",
+            "\"oo\" as in food",
+            "tout",
+            "all"
+          ],
+          [
+            "é",
+            "closed \"ay\", no glide",
+            "été",
+            "summer"
+          ],
+          [
+            "è, ê, ai",
+            "open \"eh\"",
+            "mère, fête, lait",
+            "mother, party, milk"
+          ],
+          [
+            "eu",
+            "lips round, say \"uh\"",
+            "deux",
+            "two"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**3. Nasal vowels.** Air goes through the nose, and the N or M is not pronounced on its own."
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Spelling",
+          "Example",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "an, en, am, em",
+            "enfant, temps",
+            "child, time"
+          ],
+          [
+            "on, om",
+            "bonjour, nom",
+            "hello, name"
+          ],
+          [
+            "in, ain, ein, un",
+            "vin, pain, lundi",
+            "wine, bread, Monday"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "A vowel stops being nasal when the N is doubled or followed by a vowel: *bon* is nasal, *bonne* is not."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**4. Letter groups.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Letters",
+          "Sound",
+          "Example"
+        ],
+        "rows": [
+          [
+            "ch",
+            "\"sh\"",
+            "chat (cat)"
+          ],
+          [
+            "gn",
+            "\"ny\" as in canyon",
+            "montagne (mountain)"
+          ],
+          [
+            "qu",
+            "\"k\"",
+            "quatre (four)"
+          ],
+          [
+            "oi",
+            "\"wa\"",
+            "moi (me)"
+          ],
+          [
+            "au, eau",
+            "\"oh\"",
+            "eau (water)"
+          ],
+          [
+            "h",
+            "silent",
+            "hôtel, homme"
+          ],
+          [
+            "ill after a vowel",
+            "\"y\"",
+            "travailler (to work)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**5. Liaison.** A silent final consonant is pronounced when the next word starts with a vowel or silent H, and the two words run together. The S and X sound like Z."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*vous‿avez* = \"voo-za-vay\"",
+          "*les‿amis* = \"lay-za-mee\"",
+          "*un‿hôtel* = \"uh-no-tel\""
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Never make a liaison after **et** (and): *et‿un* is wrong; say *et | un*."
+      }
+    ],
+    "worked_example": {
+      "task": "Read aloud: **Les enfants mangent du pain.** (The children are eating bread.)",
+      "steps": [
+        "*Les*: the S is normally silent, but *enfants* starts with a vowel. Liaison: \"lay-z…\".",
+        "*enfants*: **en** and **an** are both the nasal \"ahn\". Final **ts** is silent. Result: \"ahn-fahn\".",
+        "*mangent*: **an** is nasal, **ge** is a soft \"zh\", and the verb ending **-ent** is silent. Result: \"mahnzh\".",
+        "*du*: the **u** sound, lips round. Result: \"dü\".",
+        "*pain*: **ain** is the nasal \"in\". Result: \"pa(n)\", with no N sound."
+      ],
+      "result": "Together: \"lay-zahn-fahn mahnzh dü pa(n)\". Six silent letters, one liaison."
+    },
+    "pitfalls": {
+      "headline": "Pronouncing every letter. *Ils parlent* has the same sound as *il parle*. Reading the -ent aloud is the most common beginner error.",
+      "points": [
+        "Saying **u** like \"oo\". *Tu* (you) becomes *tout* (all). Keep your lips rounded and your tongue forward.",
+        "Adding a glide to **é**. French *café* ends in a short, clean \"ay\", not \"ay-ee\".",
+        "Pronouncing the N in nasal vowels. *Bon* has no N sound; your tongue does not touch the roof of your mouth.",
+        "Stressing the first syllable. French stresses the **last** syllable of a word group: *Cana-DA*, *Montré-AL*."
+      ]
+    },
+    "tef_link": "The listening test is played once per item at normal speed. Knowing which letters disappear is what lets you match what you hear to the words you know. In the speaking test, clear vowels such as *u* and *ou* make you easy to understand.",
+    "canadian_note": "Québec French often sounds a T or D before **i** and **u** with a small hiss: *tu* can sound like \"tsu\" and *dire* like \"dzire\". Some vowels also sound more open or longer than in France. These are normal accents, not mistakes. Learn the standard sounds first, then practise recognising Québec speakers.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "tu / tout · dessus / dessous · rue / roue été / était · les / lait bon / bonne · un / une · vin / vingt vous avez / vous savez"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Which letters are silent in *Il prend le train pour Toronto*?",
+          "answer": "The D of *prend*. The N of *train* is part of the nasal vowel, and the final R of *pour* is pronounced."
+        },
+        {
+          "prompt": "Is there a liaison in *nous avons*? In *et elle*?",
+          "answer": "*Nous avons*: yes, \"noo-za-von\". *Et elle*: no, never after *et*."
+        },
+        {
+          "prompt": "Which word has a nasal vowel: *bonne* or *bon*?",
+          "answer": "*Bon*. In *bonne*, the doubled N plus final E keeps the O plain."
+        },
+        {
+          "prompt": "How do you say *oi* in *trois*?",
+          "answer": "\"wa\": *trois* sounds like \"trwa\"."
+        },
+        {
+          "prompt": "Do *il parle* and *ils parlent* sound different?",
+          "answer": "No. They sound the same; only context or the article shows the plural."
+        }
+      ]
+    }
+  },
+  "A1-01-3": {
+    "objectives": [
+      "name the five French accent marks",
+      "say how é and è change the sound of e",
+      "tell apart word pairs that differ only by an accent: a / à, ou / où, la / là",
+      "know when to write ç"
+    ],
+    "big_picture": "Accents are part of the spelling, not decoration. Some change the sound, some tell two words apart, and leaving one out is a spelling mistake in an exam. The good news: there are only five marks, and each follows a clear job.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Mark",
+          "Name",
+          "Found on",
+          "Its job",
+          "Examples"
+        ],
+        "rows": [
+          [
+            "é",
+            "accent aigu",
+            "e only",
+            "closed \"ay\" sound",
+            "café, été, étudiant"
+          ],
+          [
+            "è",
+            "accent grave",
+            "e, a, u",
+            "on e: open \"eh\"; on a and u: tells two words apart",
+            "mère, très, à, où"
+          ],
+          [
+            "ê",
+            "accent circonflexe",
+            "a, e, i, o, u",
+            "often marks a lost S; on e, an open \"eh\"",
+            "forêt, hôpital, fenêtre"
+          ],
+          [
+            "ë",
+            "tréma",
+            "e, i",
+            "the vowel is said separately from the one before",
+            "Noël, naïf, maïs"
+          ],
+          [
+            "ç",
+            "cédille",
+            "c only",
+            "C sounds like S before a, o, u",
+            "ça, garçon, français"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Word pairs that only an accent separates.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Without",
+          "Meaning",
+          "With",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "a",
+            "has",
+            "à",
+            "to, at, in"
+          ],
+          [
+            "ou",
+            "or",
+            "où",
+            "where"
+          ],
+          [
+            "la",
+            "the",
+            "là",
+            "there"
+          ],
+          [
+            "du",
+            "some, of the",
+            "dû",
+            "owed"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The circumflex clue.** A circumflex often stands where English kept an S: *forêt* = forest, *hôpital* = hospital, *fête* = feast. Use it to guess meanings."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The cedilla rule.** C is hard (\"k\") before a, o, u, and soft (\"s\") before e, i. To get a soft C before a, o or u, add a cedilla: *ça*, *garçon*, *reçu*. You never need ç before e or i."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** Keep accents on capital letters: *École*, *Équipe*, *À bientôt*. Both the Office québécois de la langue française and the Académie française recommend it."
+      }
+    ],
+    "worked_example": {
+      "task": "Add the missing accents: **Ou est la gare ? Elle est la, a cote du cafe.** (Where is the station? It's there, next to the café.)",
+      "steps": [
+        "*Ou* asks where, not \"or\", so it takes a grave accent: **Où**.",
+        "The first *la* is \"the\" before *gare*: no accent.",
+        "The second *la* means \"there\": **là**.",
+        "*a* before *côté* means \"at\", not \"has\": **à**.",
+        "*cote* means side in *à côté de*; the word is **côté**, with a circumflex on o and an acute on the final e.",
+        "*cafe* ends in the \"ay\" sound: **café**."
+      ],
+      "result": "**Où est la gare ? Elle est là, à côté du café.** A useful test for a / à: swap in *avait* (had). If the sentence still works, write *a*. If not, write *à*."
+    },
+    "pitfalls": {
+      "headline": "Treating accents as optional. *Il a Montréal* is nonsense; *Il est à Montréal* means he is in Montréal. In the writing test, each missing accent can count as a spelling error.",
+      "points": [
+        "Putting é on letters other than e. The acute accent only ever sits on e.",
+        "Writing *francais*. Without the cedilla, the c would sound like k.",
+        "Copying English spellings: *cafe*, *resume*, *Quebec*. The French forms are *café*, *résumé*, *Québec*."
+      ]
+    },
+    "tef_link": "The TEF writing test asks for 80 and then 200 words of continuous text. Accent errors are spelling errors, and they add up across a whole text. Practise typing accents now so that they are automatic by then.",
+    "canadian_note": "In Canada, set up the **Canadian French** keyboard on your phone or computer. You will see accents in every Canadian place name: *Québec*, *Montréal*, *Trois-Rivières*, *Lévis*. The cedilla shows up in *français* on every bilingual sign.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "café: Un café, s'il vous plaît."
+        },
+        {
+          "text": "mère: Ma mère habite à Québec."
+        },
+        {
+          "text": "où: Où est le métro ?"
+        },
+        {
+          "text": "ça: Ça va très bien."
+        },
+        {
+          "text": "Noël: Joyeux Noël !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*a* or *à*: Elle __ un chat. / Je vais __ Ottawa.",
+          "answer": "*a* (she has a cat); *à* (I'm going to Ottawa)."
+        },
+        {
+          "prompt": "*ou* or *où*: Tu habites __ ? / Du thé __ du café ?",
+          "answer": "*où* (where do you live?); *ou* (tea or coffee?)."
+        },
+        {
+          "prompt": "Add a cedilla where it is needed: *garcon*, *merci*, *francais*, *ceci*, *ca*.",
+          "answer": "*garçon*, *merci* (no change, c before e), *français*, *ceci* (no change, c before i), *ça*."
+        },
+        {
+          "prompt": "Which accent never appears on any letter except e?",
+          "answer": "The acute accent (accent aigu)."
+        },
+        {
+          "prompt": "Guess the English meaning of *fenêtre* and *hôte*.",
+          "answer": "Window (once spelled *fenestre*) and host."
+        }
+      ]
+    }
+  },
+  "A1-01-4": {
+    "objectives": [
+      "greet someone at any time of day, formally or casually",
+      "ask how someone is and answer",
+      "say goodbye in a way that fits the moment",
+      "use *s'il vous plaît*, *merci* and *de rien* correctly"
+    ],
+    "big_picture": "In French-speaking Canada, a conversation that skips the greeting feels rude. Walking up to a counter and asking a question without *Bonjour* first is the classic newcomer mistake. A handful of phrases covers almost every situation, and getting them right makes every exchange that follows go better.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Saying hello.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Phrase",
+          "When",
+          "Register"
+        ],
+        "rows": [
+          [
+            "Bonjour",
+            "morning and afternoon, anyone",
+            "polite, always safe"
+          ],
+          [
+            "Bonsoir",
+            "evening, roughly from 6 p.m.",
+            "polite"
+          ],
+          [
+            "Salut",
+            "friends, classmates, family",
+            "casual"
+          ],
+          [
+            "Allô",
+            "answering the phone; in Québec also a casual hello",
+            "casual"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Add **madame** or **monsieur** to be extra polite: *Bonjour, madame.* You do not need the person's last name."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Asking how someone is.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Question",
+          "Register",
+          "Typical answer"
+        ],
+        "rows": [
+          [
+            "Comment allez-vous ?",
+            "polite",
+            "Très bien, merci. Et vous ?"
+          ],
+          [
+            "Comment ça va ?",
+            "everyday",
+            "Ça va bien, merci. Et toi ?"
+          ],
+          [
+            "Ça va ?",
+            "casual",
+            "Ça va ! / Pas mal."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Saying goodbye.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Phrase",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Au revoir",
+            "Goodbye (always safe)"
+          ],
+          [
+            "À bientôt",
+            "See you soon"
+          ],
+          [
+            "À demain",
+            "See you tomorrow"
+          ],
+          [
+            "À plus tard / À plus",
+            "See you later (casual)"
+          ],
+          [
+            "Bonne journée",
+            "Have a good day"
+          ],
+          [
+            "Bonne soirée",
+            "Have a good evening"
+          ],
+          [
+            "Bonne fin de semaine",
+            "Have a good weekend (Canada)"
+          ],
+          [
+            "Bonne nuit",
+            "Good night, only at bedtime"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Politeness words.** *S'il vous plaît* (polite) and *s'il te plaît* (familiar) mean please. *Merci* or *merci beaucoup* = thank you. Answer with *de rien* or *je vous en prie* (you're welcome)."
+      }
+    ],
+    "worked_example": {
+      "task": "You walk into a bakery in Montréal at 9 a.m. to buy a croissant.",
+      "steps": [
+        "Greet first, before anything else: **Bonjour !** It is morning and the clerk is a stranger.",
+        "Ask politely: **Un croissant, s'il vous plaît.** *Vous* form, because you do not know them.",
+        "They hand it over and you pay: **Merci beaucoup.**",
+        "They say *Bonne journée !* Answer **Merci, vous aussi !** (You too!)",
+        "Leave with **Au revoir !**"
+      ],
+      "note": "Five short lines, and the exchange is fully polite."
+    },
+    "pitfalls": {
+      "headline": "Saying *Bonne nuit* to greet someone in the evening. It only means \"sleep well\". To greet someone at night, say *Bonsoir*.",
+      "points": [
+        "Starting with your question instead of *Bonjour*. Greet first, every time.",
+        "Answering *Comment allez-vous ?* with a long health update. A short *Très bien, merci, et vous ?* is expected.",
+        "Using *Salut* with a clerk, a manager or an examiner. Keep it for friends."
+      ]
+    },
+    "tef_link": "Section A of the speaking test opens like a real call or visit: greet the examiner, ask your questions, then close politely. A clean *Bonjour, madame* and *Merci, bonne journée* frames your answer well. Greetings also come up constantly in listening items set in shops and offices.",
+    "canadian_note": "In Québec, *Bonjour* is also used to say goodbye when leaving a shop, and *Bonne journée* is very common. *Allô* works as a casual hello in person, not just on the phone. *Bonne fin de semaine* is the Canadian way to say \"have a good weekend\"; in France people say *bon week-end*. You will hear *bienvenue* as an answer to *merci*; it is common in Québec, but *de rien* is understood everywhere.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Vendeur",
+          "text": "Bonjour, madame !"
+        },
+        {
+          "speaker": "Amira",
+          "text": "Bonjour, monsieur. Un croissant et un café, s'il vous plaît."
+        },
+        {
+          "speaker": "Vendeur",
+          "text": "Voilà. Ça fait six dollars."
+        },
+        {
+          "speaker": "Amira",
+          "text": "Merci beaucoup."
+        },
+        {
+          "speaker": "Vendeur",
+          "text": "Bonne journée !"
+        },
+        {
+          "speaker": "Amira",
+          "text": "Merci, vous aussi. Au revoir !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "It is 8 p.m. You arrive at a friend's dinner party. How do you greet the host?",
+          "answer": "*Bonsoir !* (or *Salut !* if you know the host well)."
+        },
+        {
+          "prompt": "Your colleague leaves the office on Friday afternoon. What do you say in Canada?",
+          "answer": "*Bonne fin de semaine !*"
+        },
+        {
+          "prompt": "Which is more polite: *Comment ça va ?* or *Comment allez-vous ?*",
+          "answer": "*Comment allez-vous ?*"
+        },
+        {
+          "prompt": "Someone thanks you. Give two ways to answer.",
+          "answer": "*De rien*, *Je vous en prie*; in Québec also *Bienvenue*."
+        },
+        {
+          "prompt": "Your turn: write the four lines you would say at a café counter, from greeting to goodbye.",
+          "answer": "Example: *Bonjour ! Un thé, s'il vous plaît. Merci beaucoup. Bonne journée, au revoir !*"
+        }
+      ]
+    }
+  },
+  "A1-01-5": {
+    "objectives": [
+      "give your name, nationality, city, job and languages in five sentences",
+      "say your age with *avoir*, not *être*",
+      "ask someone else the same questions, politely and casually",
+      "answer an introduction with *Enchanté* or *Enchantée*"
+    ],
+    "big_picture": "Your self-introduction is the first French you will say at work, at school and at every appointment. It is also a small, reusable script: five sentences you can polish until they are perfect, then say with confidence anywhere.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Five building blocks.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "To say",
+          "Pattern",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Your name",
+            "Je m'appelle + name",
+            "Je m'appelle Priya."
+          ],
+          [
+            "Nationality",
+            "Je suis + nationality",
+            "Je suis indienne."
+          ],
+          [
+            "Where you live",
+            "J'habite à + city",
+            "J'habite à Calgary."
+          ],
+          [
+            "Your job",
+            "Je suis + job, no article",
+            "Je suis comptable."
+          ],
+          [
+            "Languages",
+            "Je parle + languages",
+            "Je parle anglais et hindi."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Your age uses *avoir* (to have).** French says \"I have 32 years\": **J'ai 32 ans.**"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Nationalities change for women.** Most add an **-e** in writing: *canadien / canadienne*, *français / française*, *mexicain / mexicaine*. Some are the same for everyone: *belge*, *suisse*. Nationalities are written in lower case."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Asking the questions.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Polite (vous)",
+          "Casual (tu)",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Comment vous appelez-vous ?",
+            "Tu t'appelles comment ?",
+            "What is your name?"
+          ],
+          [
+            "Vous habitez où ?",
+            "Tu habites où ?",
+            "Where do you live?"
+          ],
+          [
+            "Qu'est-ce que vous faites dans la vie ?",
+            "Tu fais quoi dans la vie ?",
+            "What do you do for a living?"
+          ],
+          [
+            "Vous parlez anglais ?",
+            "Tu parles anglais ?",
+            "Do you speak English?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Meeting someone.** Say **Enchanté** (a man speaking) or **Enchantée** (a woman speaking). Both sound the same."
+      }
+    ],
+    "worked_example": {
+      "task": "Write a five-sentence introduction for Priya Sharma: from India, 32, lives in Calgary, accountant, speaks English, Hindi and a little French.",
+      "steps": [
+        "Open with a greeting and the name: **Bonjour, je m'appelle Priya Sharma.**",
+        "Nationality: Priya is a woman, so *indien* takes an -e and the N doubles: **Je suis indienne.**",
+        "Age with *avoir*: **J'ai 32 ans.**",
+        "City with *à*, because Calgary is a city: **J'habite à Calgary.**",
+        "Job with *je suis* and no article: **Je suis comptable.**",
+        "Languages, joined with *et*: **Je parle anglais, hindi et un peu français.**"
+      ],
+      "note": "That gives six sentences, with the greeting. Language names are lower case, like nationalities."
+    },
+    "pitfalls": {
+      "headline": "*Je suis 32 ans.* Age always takes *avoir*: **J'ai 32 ans.**",
+      "points": [
+        "*Je suis un comptable.* Drop the article after *je suis*: **Je suis comptable.**",
+        "*J'habite en Calgary.* Cities take **à**: *à Calgary*, *à Montréal*. Countries are taught in topic 14.",
+        "*Je m'appelle est Priya.* *Je m'appelle* already contains the verb; just add the name.",
+        "Capital letters on nationalities. *Je suis Canadien* is wrong; write **canadien**."
+      ]
+    },
+    "tef_link": "At A1 to A2, reading and listening items are full of people introducing themselves in messages, ads and voicemails. Your own introduction becomes the opening of longer answers later. A tidy five-sentence script also calms nerves at the start of the speaking test.",
+    "canadian_note": "Canadians ask about work early: *Qu'est-ce que tu fais dans la vie ?* is a normal first question. In Québec you will hear *tu* in introductions between colleagues more often than in France (see lesson 1.6). *Je viens de…* (I come from…) is also common; it is taught with countries in topic 14.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Marc",
+          "text": "Bonjour ! Je m'appelle Marc. Je suis gestionnaire."
+        },
+        {
+          "speaker": "Priya",
+          "text": "Bonjour, Marc. Enchantée. Je m'appelle Priya. Je suis comptable. Je commence aujourd'hui."
+        },
+        {
+          "speaker": "Marc",
+          "text": "Enchanté ! Vous habitez à Ottawa ?"
+        },
+        {
+          "speaker": "Priya",
+          "text": "Non, j'habite à Gatineau."
+        },
+        {
+          "speaker": "Marc",
+          "text": "Et vous parlez français, c'est super !"
+        },
+        {
+          "speaker": "Priya",
+          "text": "Un peu. Je parle anglais, hindi et un peu français."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Correct this sentence: *Je suis 25 ans.*",
+          "answer": "*J'ai 25 ans.*"
+        },
+        {
+          "prompt": "Write the feminine form: *mexicain*, *canadien*, *français*.",
+          "answer": "*mexicaine*, *canadienne*, *française*."
+        },
+        {
+          "prompt": "Fill in: J'habite __ Toronto.",
+          "answer": "*à*"
+        },
+        {
+          "prompt": "Ask a stranger politely what their name is.",
+          "answer": "*Comment vous appelez-vous ?*"
+        },
+        {
+          "prompt": "Your turn: write your own five-sentence introduction.",
+          "answer": "Check: name, nationality (with -e if you are a woman), *j'ai … ans*, *j'habite à …*, job without an article."
+        }
+      ]
+    }
+  },
+  "A1-01-6": {
+    "objectives": [
+      "choose *tu* or *vous* for a given person and situation",
+      "switch the words that go with each: verbs, *please*, *your*",
+      "recognise an invitation to use *tu*",
+      "stay consistent in one conversation or message"
+    ],
+    "big_picture": "English has one *you*. French has two, and the choice tells people how close you are. Pick *vous* with a stranger and you sound polite. Pick *tu* with a manager you just met and you may sound too familiar. The rule of thumb is simple, and Canada adds a twist worth knowing.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Vous** has two uses:"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**More than one person, always.** Talking to two friends? *Vous*.",
+          "**One person, politely.** A stranger, a clerk, an official, an older person, a client, an examiner."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Tu** is for one person you are close to or on equal terms with: friends, family, children, classmates, often colleagues your own age."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**When in doubt, use vous.** The other person can invite you to switch: *On peut se tutoyer ?* or *Tu peux me tutoyer.* The verbs are **tutoyer** (to use tu) and **vouvoyer** (to use vous)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**What changes with the choice.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "Tu",
+          "Vous"
+        ],
+        "rows": [
+          [
+            "to be",
+            "tu es",
+            "vous êtes"
+          ],
+          [
+            "to have",
+            "tu as",
+            "vous avez"
+          ],
+          [
+            "to live",
+            "tu habites",
+            "vous habitez"
+          ],
+          [
+            "please",
+            "s'il te plaît",
+            "s'il vous plaît"
+          ],
+          [
+            "how are you",
+            "Comment vas-tu ?",
+            "Comment allez-vous ?"
+          ],
+          [
+            "your (book)",
+            "ton livre",
+            "votre livre"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** *Vous* to one person takes a plural verb, but adjectives stay singular and match that one person: *Vous êtes prête, madame ?* (one woman) versus *Vous êtes prêtes ?* (a group of women)."
+      }
+    ],
+    "worked_example": {
+      "task": "Turn this text to a friend into an email to a landlord you have never met: **Salut ! Tu as un appartement libre ? Tu peux m'appeler, s'il te plaît ? Merci !**",
+      "steps": [
+        "The landlord is a stranger and this is business: switch to *vous*.",
+        "*Salut* is casual. Use **Bonjour, monsieur,**",
+        "*Tu as* becomes **vous avez**: *Vous avez un appartement libre ?*",
+        "*Tu peux* becomes **vous pouvez**: *Vous pouvez m'appeler ?*",
+        "*S'il te plaît* becomes **s'il vous plaît**.",
+        "Close politely: **Merci et bonne journée.**"
+      ],
+      "result": "**Bonjour, monsieur. Vous avez un appartement libre ? Vous pouvez m'appeler, s'il vous plaît ? Merci et bonne journée.**"
+    },
+    "pitfalls": {
+      "headline": "Mixing *tu* and *vous* in one message, such as *Vous avez un appartement ? Tu peux m'appeler ?* Choose one and keep every verb and every *your* in that form.",
+      "points": [
+        "Using *tu* with someone older or more senior before they offer it.",
+        "Thinking *vous* is cold. It is neutral and polite; nobody is offended by it.",
+        "Forgetting that *vous* is also the plural. *Vous êtes où ?* can be said to a group of friends."
+      ]
+    },
+    "tef_link": "In the speaking test, address the examiner as **vous** unless the task clearly casts them as a friend. If the role-play is a friend, *tu* fits; whichever you choose, keep it consistent for the whole task. In the writing test, a message to a company or a newspaper always takes *vous*.",
+    "canadian_note": "Québécois speakers use *tu* more readily than speakers in France: between colleagues, with younger service staff and sometimes in shops. If someone uses *tu* with you, you can usually answer with *tu*. With officials, older people, clients and anyone in a formal setting, start with *vous*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "**Au bureau, à Québec**"
+        },
+        {
+          "speaker": "Julie",
+          "text": "Salut ! Tu es nouveau ? Moi, c'est Julie."
+        },
+        {
+          "speaker": "Tomás",
+          "text": "Oui, je m'appelle Tomás. Enchanté !"
+        },
+        {
+          "text": "**Au comptoir de Service Canada**"
+        },
+        {
+          "speaker": "Agente",
+          "text": "Bonjour, monsieur. Vous avez votre carte, s'il vous plaît ?"
+        },
+        {
+          "speaker": "Tomás",
+          "text": "Oui, voilà. Merci, madame."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Tu or vous?",
+      "items": [
+        {
+          "prompt": "Your new neighbour, about 70 years old.",
+          "answer": "*Vous*, until they suggest *tu*."
+        },
+        {
+          "prompt": "Your 8-year-old nephew.",
+          "answer": "*Tu*."
+        },
+        {
+          "prompt": "Two friends at a café.",
+          "answer": "*Vous*: more than one person."
+        },
+        {
+          "prompt": "A Service Canada agent.",
+          "answer": "*Vous*."
+        },
+        {
+          "prompt": "Rewrite with *vous*: *Tu es libre demain ? Tu peux venir à 10 h ?*",
+          "answer": "*Vous êtes libre demain ? Vous pouvez venir à 10 h ?*"
+        }
+      ]
+    }
+  },
+  "A1-01-7": {
+    "objectives": [
+      "say that you don't understand, politely",
+      "ask someone to repeat, slow down or spell a word",
+      "ask what a word means and how to say something in French",
+      "buy yourself a moment to think"
+    ],
+    "big_picture": "At A1 you will not understand everything, and that is fine. What matters is keeping the conversation going instead of freezing. Eight short phrases let you ask for help in French, which keeps you in French and earns patience from the person you are speaking to.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Situation",
+          "Phrase",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "You missed it",
+            "Pardon ?",
+            "Sorry?"
+          ],
+          [
+            "You need it again",
+            "Vous pouvez répéter, s'il vous plaît ?",
+            "Can you repeat, please?"
+          ],
+          [
+            "It's too fast",
+            "Plus lentement, s'il vous plaît.",
+            "More slowly, please."
+          ],
+          [
+            "You're lost",
+            "Je ne comprends pas.",
+            "I don't understand."
+          ],
+          [
+            "A word is new",
+            "Qu'est-ce que ça veut dire ?",
+            "What does that mean?"
+          ],
+          [
+            "You need a word",
+            "Comment dit-on « receipt » en français ?",
+            "How do you say \"receipt\" in French?"
+          ],
+          [
+            "You need the spelling",
+            "Comment ça s'écrit ?",
+            "How is that spelled?"
+          ],
+          [
+            "You need a moment",
+            "Un instant, s'il vous plaît.",
+            "One moment, please."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "With a friend, switch to *tu*: *Tu peux répéter ?*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Filler words** give you thinking time and sound natural: *Alors…* (so…), *Euh…* (um…), *Voyons…* (let's see…)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** French quotation marks are « guillemets », with a space inside each mark."
+      }
+    ],
+    "worked_example": {
+      "task": "At a pharmacy counter, the clerk says something quickly and you catch only the word *ordonnance*.",
+      "steps": [
+        "Signal politely that you missed it: **Pardon ?**",
+        "Ask for a repeat and a slower pace in one line: **Vous pouvez répéter plus lentement, s'il vous plaît ?**",
+        "You still don't know *ordonnance*. Ask about that one word: **Qu'est-ce que ça veut dire, « ordonnance » ?**",
+        "The clerk explains: *C'est le papier du médecin.* Now you know: a prescription.",
+        "Close the loop: **Ah, d'accord ! Merci.**"
+      ],
+      "note": "You never switched to English, and you got the answer."
+    },
+    "pitfalls": {
+      "headline": "Saying *Quoi ?* to ask someone to repeat. Among friends it is fine, but to a stranger it sounds blunt. Use **Pardon ?**",
+      "points": [
+        "*Je ne comprends pas* on its own can end the conversation. Follow it with what you need: *Vous pouvez répéter ?*",
+        "*Comment on dit…* is fine in speech; *Comment dit-on…* is a little more formal. Both are correct.",
+        "Translating \"Can you speak slower?\" word for word. The natural form is *Plus lentement, s'il vous plaît.*"
+      ]
+    },
+    "tef_link": "The speaking test is a live conversation with an examiner, not a recorded monologue. If you miss a detail in Section A, asking *Vous pouvez répéter, s'il vous plaît ?* is what a real caller would do, and it is far better than guessing. In the listening test you cannot ask, so these lessons also train you to listen for key words.",
+    "canadian_note": "In Québec you will also hear *Pardon ?* and *Excusez ?* to ask for a repeat, and *C'est quoi, ça ?* for \"what's that?\" Many people will switch to English when they hear an accent. If you want to keep practising, say *Je préfère parler français, merci !*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Pharmacienne",
+          "text": "Bonjour ! Vous avez votre ordonnance ?"
+        },
+        {
+          "speaker": "Amira",
+          "text": "Pardon ? Vous pouvez répéter plus lentement, s'il vous plaît ?"
+        },
+        {
+          "speaker": "Pharmacienne",
+          "text": "Bien sûr. Vous… avez… votre ordonnance ?"
+        },
+        {
+          "speaker": "Amira",
+          "text": "Qu'est-ce que ça veut dire, « ordonnance » ?"
+        },
+        {
+          "speaker": "Pharmacienne",
+          "text": "C'est le papier du médecin."
+        },
+        {
+          "speaker": "Amira",
+          "text": "Ah, d'accord ! Oui, voilà. Merci !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "You didn't hear a phone number. What do you say?",
+          "answer": "*Pardon ? Vous pouvez répéter, s'il vous plaît ?*"
+        },
+        {
+          "prompt": "A stranger talks too fast. Ask them to slow down.",
+          "answer": "*Plus lentement, s'il vous plaît.*"
+        },
+        {
+          "prompt": "How do you ask what *courriel* means?",
+          "answer": "*Qu'est-ce que ça veut dire, « courriel » ?*"
+        },
+        {
+          "prompt": "How do you ask how to say \"appointment\" in French?",
+          "answer": "*Comment dit-on « appointment » en français ?* (Answer: *un rendez-vous*.)"
+        },
+        {
+          "prompt": "Why is *Quoi ?* a poor choice with a clerk?",
+          "answer": "It sounds blunt with strangers; *Pardon ?* is polite."
+        }
+      ]
+    }
+  }
+}

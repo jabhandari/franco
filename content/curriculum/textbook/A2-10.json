@@ -1,0 +1,446 @@
+{
+  "A2-10-1": {
+    "objectives": [
+      "pair movement verbs with the right preposition: *aller à, partir de, entrer dans, monter dans*",
+      "use verbs that take a direct object: *traverser, quitter*",
+      "use *passer par* for routes"
+    ],
+    "big_picture": "English uses \"to, from, into, out of\" freely. French movement verbs each prefer a preposition, and a few take none. Learning verb + preposition as a chunk is the fastest way to stop guessing.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Verb + preposition",
+          "Example"
+        ],
+        "rows": [
+          [
+            "aller à / en / au / chez",
+            "Je vais à Laval, en Ontario, chez Paul."
+          ],
+          [
+            "venir de",
+            "Je viens du travail."
+          ],
+          [
+            "partir de … pour / à",
+            "Je pars de Montréal pour Toronto."
+          ],
+          [
+            "arriver à / de",
+            "Il arrive à la gare. Il arrive de Paris."
+          ],
+          [
+            "rentrer à / de",
+            "Je rentre à la maison."
+          ],
+          [
+            "entrer dans",
+            "Elle entre dans le bureau."
+          ],
+          [
+            "sortir de",
+            "Il sort de l'épicerie."
+          ],
+          [
+            "monter dans / descendre de",
+            "Je monte dans le bus. Je descends du train."
+          ],
+          [
+            "passer par",
+            "On passe par Kingston."
+          ],
+          [
+            "traverser + direct object",
+            "Traversez le pont."
+          ],
+          [
+            "quitter + direct object",
+            "Je quitte le bureau à 17 h."
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I leave the office at 5, I get on the bus, I go through downtown and I get off at Berri station. Then I go into the library.**",
+      "steps": [
+        "*leave the office* → *quitter* + direct object → **Je quitte le bureau à 17 h**.",
+        "*get on the bus* → **je monte dans le bus**.",
+        "*go through downtown* → **je passe par le centre-ville**.",
+        "*get off at Berri station* → **je descends à la station Berri**.",
+        "*go into the library* → **Ensuite, j'entre dans la bibliothèque.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*J'entre la maison.* *Entrer* needs **dans**: *J'entre dans la maison.*",
+      "points": [
+        "*Je quitte de Montréal.* *Quitter* takes a direct object: **Je quitte Montréal.** (or *Je pars de Montréal*)",
+        "*Je traverse à travers le parc.* Just **Je traverse le parc.**"
+      ]
+    },
+    "tef_link": "Travel and commute narratives in listening and reading rely on these pairs. They're also common grammar items.",
+    "canadian_note": "In Québec, people *embarquent dans l'autobus* (get on) and *débarquent* (get off), very common informal verbs. Standard: *monter dans, descendre de*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je quitte le bureau à 17 h. Je monte dans l'autobus 24, je passe par le centre-ville et je descends à la station Berri. Ensuite, j'entre dans la Grande Bibliothèque pour rendre mes livres."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Il entre __ la salle.",
+          "answer": "dans"
+        },
+        {
+          "prompt": "Nous partons __ Ottawa __ Québec.",
+          "answer": "d', pour"
+        },
+        {
+          "prompt": "Je descends __ métro.",
+          "answer": "du"
+        },
+        {
+          "prompt": "Correct: *Elle quitte de la maison.*",
+          "answer": "Elle quitte la maison."
+        },
+        {
+          "prompt": "Translate: *We go through Montréal.*",
+          "answer": "Nous passons par Montréal."
+        }
+      ]
+    }
+  },
+  "A2-10-2": {
+    "objectives": [
+      "use *à, en, au, aux* and *de, du, des* with cities, countries, provinces and continents",
+      "handle islands and US states",
+      "talk about travel routes across several places"
+    ],
+    "big_picture": "You learned the basic rule at A1. At A2, travel stories involve more places: continents, islands, states and regions. The same logic extends to all of them, with a few fixed exceptions.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Place",
+          "In / to",
+          "From",
+          "Examples"
+        ],
+        "rows": [
+          [
+            "City",
+            "à",
+            "de, d'",
+            "à Lima, de Lima"
+          ],
+          [
+            "Feminine country, province, state",
+            "en",
+            "de, d'",
+            "en Inde, en Alberta, en Floride"
+          ],
+          [
+            "Masculine country, province, state",
+            "au",
+            "du",
+            "au Canada, au Manitoba, au Texas"
+          ],
+          [
+            "Plural",
+            "aux",
+            "des",
+            "aux États-Unis, aux Philippines"
+          ],
+          [
+            "Continent",
+            "en",
+            "d'",
+            "en Europe, en Asie, d'Afrique"
+          ],
+          [
+            "Many islands",
+            "à",
+            "de",
+            "à Cuba, à Haïti, à l'Île-du-Prince-Édouard"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Masculine despite -e:** *le Mexique, le Cambodge, le Mozambique* → *au Mexique*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Masculine starting with a vowel:** *en* (*en Iran, en Ontario*)."
+      }
+    ],
+    "worked_example": {
+      "task": "Tell a route: **I left the Philippines, I stopped in Japan, then I arrived in Vancouver, in British Columbia. Now I live in Alberta.**",
+      "steps": [
+        "*left the Philippines* → *partir de* + plural → **Je suis parti des Philippines**.",
+        "*stopped in Japan* → masculine → **j'ai fait escale au Japon**.",
+        "*arrived in Vancouver, in BC* → **je suis arrivé à Vancouver, en Colombie-Britannique**.",
+        "*live in Alberta* → feminine, vowel → **Maintenant, j'habite en Alberta.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*en Japon*, *à Mexique*. Masculine countries take **au**: *au Japon, au Mexique*.",
+      "points": [
+        "*de les États-Unis*. Contract: **des États-Unis**.",
+        "*en Cuba*. Most islands take **à**: *à Cuba*."
+      ]
+    },
+    "tef_link": "Origins and travel routes are common in listening (testimonies, announcements) and reading (articles on immigration and tourism).",
+    "canadian_note": "Canada's territories: *au Yukon, au Nunavut, dans les Territoires du Nord-Ouest*. For Newfoundland and Labrador: *à Terre-Neuve-et-Labrador*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je suis parti des Philippines en 2022. J'ai fait escale au Japon, puis je suis arrivé à Vancouver, en Colombie-Britannique. Après un an, je suis allé en Alberta pour travailler. L'été prochain, je vais visiter des amis à Cuba."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Je vais __ Brésil.",
+          "answer": "au"
+        },
+        {
+          "prompt": "Elle revient __ Afrique.",
+          "answer": "d'"
+        },
+        {
+          "prompt": "Ils habitent __ Californie.",
+          "answer": "en"
+        },
+        {
+          "prompt": "Nous partons __ Haïti.",
+          "answer": "pour Haïti / à Haïti (destination)"
+        },
+        {
+          "prompt": "Il vient __ États-Unis.",
+          "answer": "des"
+        }
+      ]
+    }
+  },
+  "A2-10-3": {
+    "objectives": [
+      "use compass points: *au nord de, dans le sud, à l'est*",
+      "give distances and travel times: *à 200 km de, à dix minutes à pied*",
+      "give driving directions: *prenez la sortie, au rond-point, suivez*"
+    ],
+    "big_picture": "A1 covered walking directions in town. At A2 you describe where places are in a region and give longer routes, including on the highway. These phrases appear in tourism texts, travel plans and listening items with maps.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Compass points.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Expression",
+          "Example"
+        ],
+        "rows": [
+          [
+            "au nord de / au sud de",
+            "Laval est au nord de Montréal."
+          ],
+          [
+            "à l'est de / à l'ouest de",
+            "Gatineau est à l'ouest de Montréal."
+          ],
+          [
+            "dans le nord / le sud (inside)",
+            "Il habite dans le nord du Québec."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Distance and time:** *à 200 km de Toronto, à deux heures de route, à dix minutes à pied.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Driving.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "Prenez l'autoroute 20.",
+            "Take Highway 20."
+          ],
+          [
+            "Prenez la sortie 87.",
+            "Take exit 87."
+          ],
+          [
+            "Au rond-point, prenez la deuxième sortie.",
+            "At the roundabout, take the second exit."
+          ],
+          [
+            "Suivez les panneaux.",
+            "Follow the signs."
+          ],
+          [
+            "Continuez pendant 5 km.",
+            "Continue for 5 km."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**On a map:** *en haut / en bas* (at the top / bottom), *à gauche de la carte*."
+      }
+    ],
+    "worked_example": {
+      "task": "Explain where a lake is and how to get there: **The lake is 80 km north of Ottawa, about an hour by car. Take Highway 5, take exit 21 and follow the signs.**",
+      "steps": [
+        "*80 km north of Ottawa* → **Le lac est à 80 km au nord d'Ottawa**.",
+        "*about an hour by car* → **à environ une heure en voiture**.",
+        "*Take Highway 5* → **Prenez l'autoroute 5**.",
+        "*take exit 21 and follow the signs* → **prenez la sortie 21 et suivez les panneaux**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*80 km du nord d'Ottawa*. The pattern is **à 80 km au nord d'Ottawa**.",
+      "points": [
+        "*dans le nord de* (inside the region) vs *au nord de* (outside, to the north): *Chicoutimi est dans le nord du Québec* but *Laval est au nord de Montréal*.",
+        "*à une heure de voiture* is fine; also *à une heure en voiture*."
+      ]
+    },
+    "tef_link": "Tourism texts and ads in reading often describe locations this way. In speaking Section A about a trip or a chalet, *C'est à combien de kilomètres de… ?* is a great question.",
+    "canadian_note": "Canadian highways: *l'autoroute 20* and *40* in Québec, *la 401* in Ontario, *la Transcanadienne* across the country. Québec road signs are in French only: *Sortie, Toutes directions, Centre-ville*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Le chalet est à 80 km au nord d'Ottawa, à environ une heure de route. Prenez l'autoroute 5 vers le nord, puis la sortie 21. Au rond-point, prenez la deuxième sortie et suivez les panneaux « Lac Bleu »."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *Québec City is east of Montréal.*",
+          "answer": "Québec est à l'est de Montréal."
+        },
+        {
+          "prompt": "Translate: *It's 10 minutes on foot.*",
+          "answer": "C'est à dix minutes à pied."
+        },
+        {
+          "prompt": "Translate: *Take exit 3.*",
+          "answer": "Prenez la sortie 3."
+        },
+        {
+          "prompt": "*dans le* or *au*: Rouyn-Noranda est __ nord-ouest du Québec.",
+          "answer": "dans le"
+        },
+        {
+          "prompt": "Ask how far a town is from Toronto.",
+          "answer": "C'est à combien de kilomètres de Toronto ?"
+        }
+      ]
+    }
+  },
+  "A2-10-4": {
+    "objectives": [
+      "book a ticket and a hotel room",
+      "handle the airport and train station: check-in, boarding, delays",
+      "solve a travel problem politely: a lost bag, a cancelled flight"
+    ],
+    "big_picture": "Travel brings real-life tasks that A2 French can handle: booking, checking in, dealing with delays. They're also classic listening and speaking material, because they involve information, numbers and polite requests.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Situation",
+          "Key phrases"
+        ],
+        "rows": [
+          [
+            "Booking",
+            "Je voudrais réserver un billet aller-retour / un aller simple pour Québec."
+          ],
+          [
+            "Hotel",
+            "Une chambre pour deux personnes, pour deux nuits. Le déjeuner est inclus ?"
+          ],
+          [
+            "Station, airport",
+            "l'enregistrement (check-in), la carte d'embarquement, la porte 12, le quai 3"
+          ],
+          [
+            "Delays",
+            "Le vol est retardé / annulé. J'ai raté ma correspondance."
+          ],
+          [
+            "Problems",
+            "Ma valise n'est pas arrivée. J'ai perdu mon billet."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Polite problem-solving:** *Excusez-moi, j'ai un problème. Mon vol a été annulé. Qu'est-ce que je peux faire ? Est-ce qu'il y a un autre vol aujourd'hui ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "At the airport desk: **My flight was cancelled. I have a connection in Toronto. Is there another flight today? Can you give me a meal voucher?**",
+      "steps": [
+        "Open politely and state the problem → **Bonjour, mon vol a été annulé.**",
+        "Add context → **J'ai une correspondance à Toronto.**",
+        "Ask for a solution → **Est-ce qu'il y a un autre vol aujourd'hui ?**",
+        "Request compensation → **Pourriez-vous me donner un bon de repas ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*un billet retour* for a round trip. It's **un aller-retour**; *un aller simple* is one way.",
+      "points": [
+        "*J'ai manqué mon vol* and *j'ai raté mon vol* both mean \"I missed my flight\"; don't say *j'ai perdu mon vol*.",
+        "*La gate* → in French, **la porte (d'embarquement)**."
+      ]
+    },
+    "tef_link": "Travel announcements (*Le train numéro 63 à destination de Toronto partira du quai 4*) are typical listening items. Speaking Section A ads often involve trips or tours.",
+    "canadian_note": "In Canada, trains between cities are run by *VIA Rail*. Airports post bilingual announcements, and many signs use *Arrivées / Départs*, *Bagages*, *Correspondances*. In Québec, *le déjeuner* at a hotel is breakfast.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Mesdames et messieurs, votre attention, s'il vous plaît. Le train numéro 63 à destination de Toronto partira avec 30 minutes de retard, du quai 4. Les passagers en correspondance pour Windsor sont priés de se présenter au comptoir VIA Rail."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *a one-way ticket*.",
+          "answer": "un aller simple"
+        },
+        {
+          "prompt": "Translate: *My suitcase didn't arrive.*",
+          "answer": "Ma valise n'est pas arrivée."
+        },
+        {
+          "prompt": "Ask if breakfast is included.",
+          "answer": "Le déjeuner est inclus ?"
+        },
+        {
+          "prompt": "What is *la porte d'embarquement*?",
+          "answer": "The boarding gate."
+        },
+        {
+          "prompt": "Correct: *Je voudrais un billet retour pour Halifax.* (round trip)",
+          "answer": "Je voudrais un aller-retour pour Halifax."
+        }
+      ]
+    }
+  }
+}

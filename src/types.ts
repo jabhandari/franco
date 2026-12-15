@@ -235,6 +235,26 @@ export type CurriculumQuestion = {
   feedback: { rule: string; error: string; remediation: string };
   provenance: CurriculumProvenance;
 };
+/** Optional textbook teaching block on a lesson (FRA-294). Inline text may use **bold** and *italic*. */
+export type TextbookConceptBlock =
+  | { kind: 'paragraph'; text: string }
+  | { kind: 'table'; columns: string[]; rows: string[][] }
+  | { kind: 'list'; ordered?: boolean; items: string[] };
+export type TextbookListeningLine = { speaker?: string; text: string };
+export type TextbookSelfCheckItem = { prompt: string; answer: string };
+export type CurriculumTextbook = {
+  objectives: string[];
+  big_picture: string;
+  core_concepts: TextbookConceptBlock[];
+  /** `note`: an optional takeaway after the steps, such as why the method works (FRA-324). */
+  worked_example: { task: string; steps: string[]; result?: string; note?: string };
+  pitfalls: { headline: string; points: string[] };
+  tef_link: string;
+  canadian_note: string;
+  listening_script: { lines: TextbookListeningLine[] };
+  /** Optional self-check (FRA-324): the learner reveals each answer after trying. */
+  self_check?: { instructions?: string; items: TextbookSelfCheckItem[] };
+};
 export type CurriculumLesson = {
   subtopic_id?: string;
   subtopic_lessons?: Record<string, CurriculumLesson>;
@@ -242,6 +262,7 @@ export type CurriculumLesson = {
   level: CefrLevel;
   outcome: string;
   explanation: string;
+  textbook?: CurriculumTextbook;
   example_items: { french: string; english: string; provenance: CurriculumProvenance }[];
   recognition: CurriculumQuestion[];
   guided_production: CurriculumQuestion[];

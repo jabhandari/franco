@@ -1,0 +1,521 @@
+{
+  "A2-12-1": {
+    "objectives": [
+      "ask for a size, colour or price, and try something on",
+      "compare items and decide, using pronouns: *Je le prends*",
+      "return or exchange an item and explain the problem"
+    ],
+    "big_picture": "At A1 you bought food at the market. At A2 you handle a whole shopping exchange, including when something goes wrong. Returns and exchanges are perfect A2 tasks: you explain a past problem (passé composé) and ask for a solution (polite request).",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Need",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "Size",
+            "Vous l'avez en taille M ? Je fais du 40."
+          ],
+          [
+            "Colour",
+            "Vous l'avez en bleu ?"
+          ],
+          [
+            "Trying on",
+            "Est-ce que je peux l'essayer ? Où sont les cabines ?"
+          ],
+          [
+            "Fit",
+            "C'est trop grand / trop serré. Ça me va bien."
+          ],
+          [
+            "Deciding",
+            "Je le prends. Je vais réfléchir."
+          ],
+          [
+            "Paying",
+            "Je peux payer par carte ? Par débit ou crédit ?"
+          ],
+          [
+            "Returns",
+            "Je voudrais retourner / échanger cet article. J'ai le reçu."
+          ],
+          [
+            "Refund",
+            "Est-ce que je peux être remboursé ?"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Return a jacket: **I bought this jacket last week, but it's too small. Can I exchange it for a large? I have the receipt.**",
+      "steps": [
+        "Past purchase → passé composé, demonstrative → **J'ai acheté cette veste la semaine dernière**.",
+        "Problem → **mais elle est trop petite**. (*Veste* is feminine, so *elle*.)",
+        "Request with a pronoun → **Est-ce que je peux l'échanger contre une taille L ?**",
+        "Proof → **J'ai le reçu.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Ça me fit.* \"It fits me\" is **Ça me va** (from *aller*).",
+      "points": [
+        "*Je vais la prendre* and *Je la prends* both work; *Je prends la* is wrong. The pronoun goes before the verb.",
+        "*Je veux un refund.* Say **un remboursement** or **être remboursé**."
+      ]
+    },
+    "tef_link": "Shopping problems are a frequent writing Section A or speaking Section A theme. Store policies (*retour sous 30 jours avec reçu*) are classic short reading texts.",
+    "canadian_note": "In Canada, *payer par débit* (debit card, Interac) is very common. Prices on tags usually don't include tax: *les taxes en sus*. In Québec, *magasiner* means to go shopping, and Boxing Day sales are *les soldes de l'Après-Noël*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "text": "Bonjour, j'ai acheté cette veste la semaine dernière, mais elle est trop petite. Est-ce que je peux l'échanger ?"
+        },
+        {
+          "speaker": "Vendeur",
+          "text": "Bien sûr. Vous avez le reçu ?"
+        },
+        {
+          "speaker": "Cliente",
+          "text": "Oui, le voici. Vous l'avez en taille L ?"
+        },
+        {
+          "speaker": "Vendeur",
+          "text": "En bleu, oui. En noir, non. Vous voulez l'essayer ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Ask if they have it in red.",
+          "answer": "Vous l'avez en rouge ?"
+        },
+        {
+          "prompt": "Translate: *It fits me well.*",
+          "answer": "Ça me va bien."
+        },
+        {
+          "prompt": "Translate: *I'll take it.* (a sweater, *un chandail*)",
+          "answer": "Je le prends."
+        },
+        {
+          "prompt": "Translate: *I'd like to return this item.*",
+          "answer": "Je voudrais retourner cet article."
+        },
+        {
+          "prompt": "What does *taxes en sus* mean?",
+          "answer": "Taxes are extra (not included in the price)."
+        }
+      ]
+    }
+  },
+  "A2-12-2": {
+    "objectives": [
+      "use public transit: tickets, passes, lines and transfers",
+      "take a taxi or a rideshare and give an address",
+      "ask about a delay or a change in service"
+    ],
+    "big_picture": "Topic 10 covered long trips. This lesson covers daily movement in a city: buying a transit pass, asking which line to take, and dealing with a detour. These are the conversations you'll have in your first week in a French-speaking city.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Need",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "Tickets",
+            "Un titre de transport, s'il vous plaît. Une passe mensuelle."
+          ],
+          [
+            "Which line",
+            "Quelle ligne va au centre-ville ? C'est quel arrêt ?"
+          ],
+          [
+            "Transfers",
+            "Est-ce que je dois changer ? Où est la correspondance ?"
+          ],
+          [
+            "Frequency",
+            "Le bus passe toutes les dix minutes."
+          ],
+          [
+            "Taxi",
+            "Au 350, rue Sherbrooke, s'il vous plaît. C'est combien pour aller à l'aéroport ?"
+          ],
+          [
+            "Problems",
+            "La ligne verte est en panne. Il y a un détour."
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Ask at a metro booth: **Which line goes to the university? Do I have to change? How much is a monthly pass?**",
+      "steps": [
+        "*Which line* → *quel* agrees with *ligne* → **Quelle ligne va à l'université ?**",
+        "*Do I have to change* → **Est-ce que je dois changer ?**",
+        "*How much is a monthly pass* → **C'est combien, une passe mensuelle ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je prends le bus à l'école* can sound like you ride the bus inside the school. Say **Je prends le bus pour aller à l'école.**",
+      "points": [
+        "*Quel ligne* → **quelle ligne** (feminine).",
+        "*en bus* and *en métro* are fine; *à pied* and *à vélo* use *à*."
+      ]
+    },
+    "tef_link": "Service announcements (*En raison de travaux, la ligne orange est interrompue entre…*) are classic listening and reading items. Learn *en raison de* (because of), *interrompu* (suspended) and *navette* (shuttle).",
+    "canadian_note": "In Montréal, the transit agency is the STM, and the card is *la carte OPUS*. Québécois say *une passe* for a pass and *un billet* for a single ticket. In Ottawa–Gatineau, the STO runs buses on the Québec side.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Votre attention, s'il vous plaît. En raison de travaux, le service est interrompu sur la ligne orange entre les stations Berri-UQAM et Jean-Talon. Des navettes sont disponibles à l'extérieur de la station. Nous nous excusons des inconvénients."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Ask which stop is closest to the hospital.",
+          "answer": "Quel est l'arrêt le plus proche de l'hôpital ?"
+        },
+        {
+          "prompt": "Translate: *The bus comes every 15 minutes.*",
+          "answer": "Le bus passe toutes les quinze minutes."
+        },
+        {
+          "prompt": "Give an address to a taxi driver: 12 Laurier Avenue.",
+          "answer": "Au 12, avenue Laurier, s'il vous plaît."
+        },
+        {
+          "prompt": "What does *navette* mean?",
+          "answer": "A shuttle."
+        },
+        {
+          "prompt": "Correct: *Quel ligne va à Longueuil ?*",
+          "answer": "Quelle ligne va à Longueuil ?"
+        }
+      ]
+    }
+  },
+  "A2-12-3": {
+    "objectives": [
+      "book, confirm, move and cancel an appointment",
+      "suggest and accept a day and time",
+      "leave a short voicemail"
+    ],
+    "big_picture": "Booking a haircut, a dentist visit or a meeting with a landlord all follow the same script. Once you know the five or six key phrases, you can handle most appointments by phone, which is harder than face to face because there are no gestures to help.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Need",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "Booking",
+            "Je voudrais prendre rendez-vous."
+          ],
+          [
+            "Availability",
+            "Vous avez de la disponibilité jeudi ? Je suis disponible le matin."
+          ],
+          [
+            "Proposing",
+            "Est-ce que 14 h vous convient ?"
+          ],
+          [
+            "Accepting",
+            "Parfait, ça me convient."
+          ],
+          [
+            "Moving",
+            "Je dois déplacer mon rendez-vous."
+          ],
+          [
+            "Cancelling",
+            "Je dois annuler mon rendez-vous de lundi."
+          ],
+          [
+            "Confirming",
+            "Je vous appelle pour confirmer mon rendez-vous."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Voicemail structure:** name → reason → request → number → thanks. *Bonjour, ici Karim Haddad. J'ai rendez-vous jeudi à 10 h, mais je dois le déplacer. Pourriez-vous me rappeler au 514 555-0178 ? Merci.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Move an appointment by phone: **I have an appointment on Monday at 3, but I'm working. Do you have availability on Wednesday morning?**",
+      "steps": [
+        "State the existing appointment → **J'ai rendez-vous lundi à 15 h**.",
+        "Give the reason → **mais je travaille**.",
+        "Ask for a new slot → **Est-ce que vous avez de la disponibilité mercredi matin ?**",
+        "Accept → **Mercredi à 9 h ? Parfait, ça me convient.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je voudrais faire un rendez-vous.* The set phrase is **prendre rendez-vous**.",
+      "points": [
+        "*J'ai un rendez-vous* and *J'ai rendez-vous* are both correct.",
+        "*Ça me convient* (it suits me), not *Ça me convenit*."
+      ]
+    },
+    "tef_link": "Phone messages are standard listening items: you hear a voicemail and must pick the new time or reason. Practise catching numbers and days.",
+    "canadian_note": "Phone numbers in Canada are read in groups: *cinq-un-quatre, cinq-cinq-cinq, zéro-un-sept-huit*, or *cinq cent quatorze…* depending on the speaker. Clinics often say *Vous avez votre carte d'assurance maladie ?* when you book.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour, ici la clinique dentaire Saint-Denis. Nous vous appelons pour confirmer votre rendez-vous de mardi à 14 h 30. Si vous devez le déplacer ou l'annuler, veuillez nous appeler au moins 24 heures à l'avance. Merci et bonne journée."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I'd like to make an appointment.*",
+          "answer": "Je voudrais prendre rendez-vous."
+        },
+        {
+          "prompt": "Ask if 10 a.m. suits them.",
+          "answer": "Est-ce que 10 h vous convient ?"
+        },
+        {
+          "prompt": "Translate: *I have to cancel my appointment.*",
+          "answer": "Je dois annuler mon rendez-vous."
+        },
+        {
+          "prompt": "In the script, when is the appointment?",
+          "answer": "Tuesday at 2:30 p.m."
+        },
+        {
+          "prompt": "In the script, how much notice is needed to cancel?",
+          "answer": "At least 24 hours."
+        }
+      ]
+    }
+  },
+  "A2-12-4": {
+    "objectives": [
+      "reserve a table and order a full meal",
+      "ask about ingredients and allergies",
+      "complain politely and ask for the bill, including splitting it"
+    ],
+    "big_picture": "A1 covered ordering a coffee. A2 is the full restaurant experience: booking, asking questions about the menu, handling a mistake, and paying. Partitive articles (*du, de la, pas de*) and *en* come back here naturally.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Need",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "Booking",
+            "Je voudrais réserver une table pour quatre, samedi à 19 h."
+          ],
+          [
+            "Ordering",
+            "Comme entrée, je vais prendre la soupe. Comme plat principal, le saumon."
+          ],
+          [
+            "Questions",
+            "Qu'est-ce que vous recommandez ? Il y a des noix dedans ?"
+          ],
+          [
+            "Diet",
+            "Je suis végétarien(ne). Je suis allergique aux arachides."
+          ],
+          [
+            "Problems",
+            "Excusez-moi, ce n'est pas ce que j'ai commandé. C'est un peu froid."
+          ],
+          [
+            "Paying",
+            "L'addition, s'il vous plaît. On peut payer séparément ?"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Order for yourself with an allergy: **As a starter, the salad. Is there cheese in it? I'm allergic to nuts. As a main, the chicken, please.**",
+      "steps": [
+        "Starter → **Comme entrée, la salade.**",
+        "Ingredients → **Est-ce qu'il y a du fromage dedans ?**",
+        "Allergy → **Je suis allergique aux noix.**",
+        "Main → **Comme plat principal, le poulet, s'il vous plaît.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je suis allergique de noix.* Use **allergique à**: *allergique aux noix, à la pénicilline*.",
+      "points": [
+        "*Je vais avoir le poulet* is an anglicism. Say **Je vais prendre le poulet.**",
+        "*La facture* is a business invoice. In a restaurant: **l'addition** (Québec: **la facture** is also common)."
+      ]
+    },
+    "tef_link": "Restaurant ads and reviews are common reading texts. In speaking Section A, a restaurant ad lets you ask about hours, reservations, menu and prices.",
+    "canadian_note": "In Québec, the tip (*le pourboire*) is expected: about 15 to 20 % before tax. Servers bring the card machine to the table. You'll see *Apportez votre vin* (bring your own wine) restaurants, especially in Montréal. Breakfast, lunch and dinner are *déjeuner, dîner, souper*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Serveuse",
+          "text": "Vous avez choisi ? **Client :** Oui. Comme entrée, je vais prendre la soupe du jour. Est-ce qu'il y a des noix dedans ? Je suis allergique. **Serveuse :** Non, c'est une soupe aux légumes, sans noix. **Client :** Parfait. Et comme plat principal, le saumon, s'il vous plaît. **Serveuse :** Très bien. Et comme boisson ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Reserve a table for two, Friday at 8 p.m.",
+          "answer": "Je voudrais réserver une table pour deux, vendredi à 20 h."
+        },
+        {
+          "prompt": "Translate: *I'm allergic to peanuts.*",
+          "answer": "Je suis allergique aux arachides."
+        },
+        {
+          "prompt": "Translate: *This isn't what I ordered.*",
+          "answer": "Ce n'est pas ce que j'ai commandé."
+        },
+        {
+          "prompt": "Ask to pay separately.",
+          "answer": "On peut payer séparément ?"
+        },
+        {
+          "prompt": "Correct: *Je vais avoir les frites.*",
+          "answer": "Je vais prendre les frites."
+        }
+      ]
+    }
+  },
+  "A2-12-5": {
+    "objectives": [
+      "ask for help politely, from casual to formal",
+      "explain a problem in a few sentences",
+      "ask someone to repeat, slow down or explain a word"
+    ],
+    "big_picture": "The most useful A2 skill may be this one: when you're stuck, you can still get help in French. Polite request forms (*Pourriez-vous…?*) and repair phrases (*Vous pouvez répéter ?*) keep a conversation going even when you don't understand everything.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**From casual to formal.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Level",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "Casual",
+            "Tu peux m'aider ?"
+          ],
+          [
+            "Neutral",
+            "Est-ce que vous pouvez m'aider ?"
+          ],
+          [
+            "Formal",
+            "Pourriez-vous m'aider, s'il vous plaît ?"
+          ],
+          [
+            "Very formal",
+            "Excusez-moi de vous déranger, mais j'aurais besoin d'aide."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Explaining the problem:** *J'ai un problème avec… Ça ne marche pas. Je ne sais pas comment… Je me suis perdu(e).*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Repair phrases.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Need",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "Repeat",
+            "Pardon ? Vous pouvez répéter, s'il vous plaît ?"
+          ],
+          [
+            "Slow down",
+            "Pourriez-vous parler plus lentement ?"
+          ],
+          [
+            "A word",
+            "Qu'est-ce que ça veut dire, « … » ? Comment on dit « … » en français ?"
+          ],
+          [
+            "Spelling",
+            "Pouvez-vous l'épeler ?"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "At a government office: **Excuse me, could you help me? I have a problem with this form. I don't understand this word. Could you speak more slowly?**",
+      "steps": [
+        "Polite opener → **Excusez-moi, pourriez-vous m'aider ?**",
+        "Name the problem → **J'ai un problème avec ce formulaire.**",
+        "Point to the word → **Je ne comprends pas ce mot. Qu'est-ce que ça veut dire ?**",
+        "Ask to slow down → **Pourriez-vous parler plus lentement, s'il vous plaît ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Pouvez-vous m'aider moi ?* One pronoun is enough: **Pouvez-vous m'aider ?**",
+      "points": [
+        "*Qu'est-ce que ça signifie* and *Qu'est-ce que ça veut dire* both work; *Qu'est-ce que ça mean* doesn't!",
+        "*Je suis perdu* (I'm lost) uses *être*; *Je me suis perdu* is \"I got lost\"."
+      ]
+    },
+    "tef_link": "In the speaking exam, repair phrases are allowed and help you. If you don't understand the examiner, *Pourriez-vous répéter, s'il vous plaît ?* is far better than silence.",
+    "canadian_note": "Service Canada and Services Québec offices serve the public in French; in federal offices you can ask for either official language. In Québec, people may switch to English when they hear an accent. *Je pratique mon français, on peut continuer en français ?* usually works.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Excusez-moi, pourriez-vous m'aider ? J'ai un problème avec ce formulaire. **Agente :** Bien sûr. Qu'est-ce qui ne va pas ? **Client :** Je ne comprends pas ce mot : « domicile ». Qu'est-ce que ça veut dire ? **Agente :** C'est l'adresse où vous habitez. **Client :** Ah, merci. Et pourriez-vous parler un peu plus lentement ? J'apprends le français."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Ask very politely for help.",
+          "answer": "Excusez-moi de vous déranger, pourriez-vous m'aider, s'il vous plaît ?"
+        },
+        {
+          "prompt": "Ask what *domicile* means.",
+          "answer": "Qu'est-ce que ça veut dire, « domicile » ?"
+        },
+        {
+          "prompt": "Ask someone to spell their name.",
+          "answer": "Pouvez-vous épeler votre nom ?"
+        },
+        {
+          "prompt": "Translate: *I got lost.*",
+          "answer": "Je me suis perdu(e)."
+        },
+        {
+          "prompt": "Ask to continue in French.",
+          "answer": "On peut continuer en français ?"
+        }
+      ]
+    }
+  }
+}

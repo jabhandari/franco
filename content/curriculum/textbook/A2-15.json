@@ -1,0 +1,461 @@
+{
+  "A2-15-1": {
+    "objectives": [
+      "add, contrast and conclude with *et, aussi, mais, par contre, donc, alors*",
+      "give a cause with *parce que, car, comme*",
+      "choose connectors that fit speaking or writing"
+    ],
+    "big_picture": "Connectors are the glue of a text. Short A1 sentences become a flowing A2 paragraph once you link them. Markers grade *cohérence et cohésion*, and connectors are the easiest way to show both.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Function",
+          "Connectors"
+        ],
+        "rows": [
+          [
+            "Add",
+            "et, aussi, en plus, de plus"
+          ],
+          [
+            "Contrast",
+            "mais, par contre, pourtant"
+          ],
+          [
+            "Cause",
+            "parce que, car, comme"
+          ],
+          [
+            "Consequence",
+            "donc, alors, c'est pourquoi"
+          ],
+          [
+            "Order",
+            "d'abord, ensuite, puis, enfin"
+          ],
+          [
+            "Conclude",
+            "bref, en résumé, finalement"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Speaking vs writing:** *alors, en plus, bref* are common in speech; *de plus, car, c'est pourquoi* sound more written."
+      }
+    ],
+    "worked_example": {
+      "task": "Link these: **I want to improve my French. I'm taking a course. It's expensive. It's useful. I'm going to continue.**",
+      "steps": [
+        "Cause → **Je veux améliorer mon français, alors je suis un cours.**",
+        "Contrast → **C'est cher, mais c'est très utile.**",
+        "Consequence → **Donc, je vais continuer.**"
+      ],
+      "result": "*Je veux améliorer mon français, alors je suis un cours. C'est cher, mais c'est très utile. Donc, je vais continuer.*"
+    },
+    "pitfalls": {
+      "headline": "Starting every sentence with *et*. Vary: *en plus, de plus, aussi*.",
+      "points": [
+        "*Car* never starts a sentence. Use *comme* at the start.",
+        "*Pourtant* means \"and yet\": *Il est riche, pourtant il n'est pas heureux.* It isn't a simple *mais*."
+      ]
+    },
+    "tef_link": "In writing Section A, a continuation with connectors reads as one text, not a list. In reading, connectors signal where the main idea is (*mais*, *donc*).",
+    "canadian_note": "In Québec speech, *fait que* (often \"faque\") means *donc*: *J'étais fatigué, faque je suis rentré.* *Pis* means *puis/et*. Use *donc* and *et* in the exam.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je veux améliorer mon français, alors je suis un cours le soir. C'est cher, mais c'est très utile. En plus, la prof est excellente. Par contre, je suis souvent fatiguée après le travail. Bref, c'est difficile, mais je vais continuer."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Link with a contrast: *Il fait froid. Je sors.*",
+          "answer": "Il fait froid, mais je sors."
+        },
+        {
+          "prompt": "Link with a consequence: *Il pleut. Je prends mon parapluie.*",
+          "answer": "Il pleut, donc je prends mon parapluie."
+        },
+        {
+          "prompt": "Start with *comme*: *I'm sick, so I'm staying home.*",
+          "answer": "Comme je suis malade, je reste à la maison."
+        },
+        {
+          "prompt": "Correct: *Car il neige, l'école est fermée.*",
+          "answer": "Comme il neige, l'école est fermée."
+        },
+        {
+          "prompt": "Give a spoken and a written way to add an idea.",
+          "answer": "Spoken: *en plus*; written: *de plus*."
+        }
+      ]
+    }
+  },
+  "A2-15-2": {
+    "objectives": [
+      "write informal and formal emails with the right openings and closings",
+      "organise an email: greeting → reason → details → request → closing",
+      "write in the 60 to 80 word range"
+    ],
+    "big_picture": "Emails are the most common real-life writing task and a classic exam format. A simple, reliable structure lets you focus on the content instead of how to start and end.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Part",
+          "Informal",
+          "Formal"
+        ],
+        "rows": [
+          [
+            "Greeting",
+            "Salut Marie ! / Coucou !",
+            "Bonjour Madame Tremblay, / Madame, Monsieur,"
+          ],
+          [
+            "Reason",
+            "Je t'écris pour…",
+            "Je vous écris au sujet de…"
+          ],
+          [
+            "Request",
+            "Tu peux… ?",
+            "Pourriez-vous… ?"
+          ],
+          [
+            "Closing line",
+            "À bientôt !",
+            "Merci d'avance pour votre réponse."
+          ],
+          [
+            "Sign-off",
+            "Bises, / À plus,",
+            "Cordialement, / Salutations distinguées,"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Structure:** greeting → why you're writing → details (who, what, when) → request or question → closing."
+      }
+    ],
+    "worked_example": {
+      "task": "Write to a landlord: your heating doesn't work since Monday; ask for a repair this week.",
+      "steps": [
+        "Greeting → **Bonjour Monsieur Gagnon,**",
+        "Reason → **Je vous écris au sujet du chauffage de mon appartement (no 4).**",
+        "Details → **Il ne fonctionne plus depuis lundi et il fait très froid.**",
+        "Request → **Pourriez-vous envoyer quelqu'un cette semaine ?**",
+        "Closing → **Merci d'avance. Cordialement, Lina Moreau**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Mixing registers: *Salut Madame Tremblay* or *Bises* to a landlord. Choose one register and keep it.",
+      "points": [
+        "*Cher Monsieur* is fine but more personal; *Bonjour Monsieur* is the safe choice in Canada.",
+        "Don't forget the **request**: many emails explain the problem and never ask for anything."
+      ]
+    },
+    "tef_link": "Writing Section A at higher levels asks for a continued text; many practice tasks for A2–B1 use emails and messages. A clear structure helps your *cohérence* score.",
+    "canadian_note": "In Canadian French, *courriel* is the standard word for email (France: *mail, e-mail*). *Bonjour* is the default email greeting, even formally. *Salutations* is a common, neutral sign-off.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "(Voicemail) Bonjour, ici Lina Moreau, de l'appartement 4. Je vous ai envoyé un courriel lundi au sujet du chauffage. Il ne fonctionne toujours pas. Pourriez-vous me rappeler au 438 555-0123 ? Merci."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "A formal way to say why you're writing.",
+          "answer": "Je vous écris au sujet de…"
+        },
+        {
+          "prompt": "A formal request: *Could you call me back?*",
+          "answer": "Pourriez-vous me rappeler ?"
+        },
+        {
+          "prompt": "An informal sign-off.",
+          "answer": "Bises, / À plus,"
+        },
+        {
+          "prompt": "What's wrong: *Salut Madame Leblanc, … Cordialement.*",
+          "answer": "Mixed registers: use *Bonjour Madame Leblanc*."
+        },
+        {
+          "prompt": "What's the standard Canadian word for email?",
+          "answer": "un courriel"
+        }
+      ]
+    }
+  },
+  "A2-15-3": {
+    "objectives": [
+      "write a 80 to 100 word story with a beginning, middle and end",
+      "combine passé composé and imparfait with sequencing words",
+      "continue a story from a given first line"
+    ],
+    "big_picture": "This lesson pulls together Topics 2, 3 and 13. A good short narrative sets the scene (imparfait), moves through events (passé composé + connectors), and ends with a feeling or result. Continuing a given story is exactly the TEF writing Section A format.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Story map.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Part",
+          "Content",
+          "Tools"
+        ],
+        "rows": [
+          [
+            "Setting",
+            "when, where, situation",
+            "imparfait, *Un jour, C'était…*"
+          ],
+          [
+            "Events",
+            "3 or 4 actions",
+            "passé composé, *d'abord, ensuite, puis*"
+          ],
+          [
+            "Turning point",
+            "the surprise",
+            "*tout à coup, soudain*"
+          ],
+          [
+            "End",
+            "result, feeling",
+            "*finalement, enfin*, emotion"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Continuing a story:** reread the first line, keep the same tense and person, and add details rather than starting over."
+      }
+    ],
+    "worked_example": {
+      "task": "Continue: ***Samedi dernier, je faisais l'épicerie quand j'ai entendu quelqu'un crier mon nom.***",
+      "steps": [
+        "Who was it (event) → **Je me suis retournée : c'était Paula, mon amie d'enfance !**",
+        "Background, A2-friendly → **Ça faisait dix ans que je ne la voyais pas.** (This avoids the plus-que-parfait, which comes at B2.)",
+        "Events → **Nous avons laissé nos paniers et nous sommes allées prendre un café.**",
+        "End → **Finalement, nous avons parlé pendant deux heures. Quelle belle surprise !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Switching from *je* to *il* or from past to present halfway through. Keep the same narrator and tense.",
+      "points": [
+        "Too many events, no feelings: add one emotion line.",
+        "Restarting the story: the first line is given; continue from it."
+      ]
+    },
+    "tef_link": "Writing Section A: continue an article or story (80 words minimum). Even an A2 learner can score points with a clear structure and correct past tenses.",
+    "canadian_note": "*Faire l'épicerie* is the Canadian expression for grocery shopping (France: *faire les courses*). Small details like this make a story sound local.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Samedi dernier, je faisais l'épicerie quand j'ai entendu quelqu'un crier mon nom. Je me suis retournée : c'était Paula, mon amie d'enfance ! Ça faisait dix ans que je ne la voyais pas. Nous avons laissé nos paniers et nous sommes allées prendre un café. Finalement, nous avons parlé pendant deux heures. Quelle belle surprise !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Which tense sets the scene?",
+          "answer": "The imparfait."
+        },
+        {
+          "prompt": "Which tense moves events forward?",
+          "answer": "The passé composé."
+        },
+        {
+          "prompt": "Give two turning-point words.",
+          "answer": "tout à coup, soudain"
+        },
+        {
+          "prompt": "Translate: *I hadn't seen her for ten years* (A2 way).",
+          "answer": "Ça faisait dix ans que je ne la voyais pas."
+        },
+        {
+          "prompt": "What's the Canadian expression for grocery shopping?",
+          "answer": "faire l'épicerie"
+        }
+      ]
+    }
+  },
+  "A2-15-4": {
+    "objectives": [
+      "open, keep going and close a conversation",
+      "react naturally: *Ah bon ? C'est vrai ? Super !*",
+      "ask follow-up questions to keep a dialogue going"
+    ],
+    "big_picture": "A dialogue isn't two monologues. It needs reactions, follow-up questions and smooth openings and closings. These small words make you sound fluent even with A2 grammar, and they help you in TEF speaking, which is a real conversation with an examiner.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Function",
+          "Phrases"
+        ],
+        "rows": [
+          [
+            "Open",
+            "Salut, ça va ? Excusez-moi, vous avez une minute ?"
+          ],
+          [
+            "React",
+            "Ah bon ? C'est vrai ? Super ! Dommage ! Ah, je comprends."
+          ],
+          [
+            "Follow up",
+            "Et toi ? Comment ça s'est passé ? Pourquoi ?"
+          ],
+          [
+            "Hesitate",
+            "Euh… Bon… Alors… Voyons…"
+          ],
+          [
+            "Close",
+            "Bon, je dois y aller. À la prochaine ! Bonne journée !"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Build a short exchange about a weekend:",
+      "steps": [
+        "Open → **A : Salut ! Tu as passé une bonne fin de semaine ?**",
+        "Answer + detail → **B : Oui, je suis allée à Québec avec ma sœur.**",
+        "React + follow-up → **A : Ah, super ! Comment c'était ?**",
+        "Answer + return question → **B : Magnifique ! Et toi, qu'est-ce que tu as fait ?**",
+        "Close → **A : Rien de spécial. Bon, je dois y aller. À plus !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Answering with one word and stopping. Add a detail and ask back: *Et toi ?*",
+      "points": [
+        "Silence while thinking. Use fillers: *Euh… Bon… Voyons…*",
+        "*Bonne journée* when leaving; *Bonjour* only when arriving."
+      ]
+    },
+    "tef_link": "In speaking Section A, reacting to the examiner's answers (*Ah, d'accord. Et…?*) makes the exchange natural and shows interaction skills.",
+    "canadian_note": "Québécois closings: *Bonne fin de journée ! Bonne soirée ! À la prochaine !* *Bonne fin de semaine* is used from Thursday or Friday. You'll often hear *Ben oui !* and *Voyons donc !* (No way!) as reactions.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Salut ! Tu as passé une bonne fin de semaine ? **B :** Oui, je suis allée à Québec avec ma sœur. **A :** Ah, super ! Comment c'était ? **B :** Magnifique ! Il y avait le Carnaval. Et toi, qu'est-ce que tu as fait ? **A :** Rien de spécial, j'ai travaillé. Bon, je dois y aller. Bonne fin de journée !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "React to good news.",
+          "answer": "Super ! / C'est génial !"
+        },
+        {
+          "prompt": "React to bad news.",
+          "answer": "Dommage ! / Oh non !"
+        },
+        {
+          "prompt": "Ask how something went.",
+          "answer": "Comment ça s'est passé ?"
+        },
+        {
+          "prompt": "Give two filler words.",
+          "answer": "Euh… / Bon… / Voyons…"
+        },
+        {
+          "prompt": "Close a conversation politely in the afternoon.",
+          "answer": "Bonne fin de journée !"
+        }
+      ]
+    }
+  },
+  "A2-15-5": {
+    "objectives": [
+      "use a three-step listening method: predict → listen for gist → listen for details",
+      "catch numbers, times and key words",
+      "answer TEF-style multiple-choice questions"
+    ],
+    "big_picture": "Listening is often the hardest skill for learners, especially with Canadian accents. A method helps: you don't need every word, only the answers to the questions. Reading the questions first tells you what to listen for.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The three steps.**"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**Predict:** read the questions and options. What kind of text is it? What words might you hear?",
+          "**Gist:** first listening, who is speaking, where, why?",
+          "**Details:** listen for numbers, times, places and key words like *mais, donc, finalement*."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Traps:** an option that repeats words from the audio but changes the meaning; the first information given, then corrected (*Le rendez-vous est à 10 h… non, pardon, à 11 h*)."
+      }
+    ],
+    "worked_example": {
+      "task": "Audio: *Bonjour, ici la bibliothèque Marc-Favreau. Le livre que vous avez réservé est arrivé. Vous pouvez venir le chercher jusqu'à vendredi. Attention, nous sommes fermés mercredi.* Question: *Quand la personne peut-elle aller chercher le livre ?* A) mercredi seulement B) jusqu'à vendredi, sauf mercredi C) après vendredi",
+      "steps": [
+        "Predict → days and times will matter.",
+        "Gist → a library message about a reserved book.",
+        "Details → *jusqu'à vendredi* + *fermés mercredi*.",
+        "Answer → **B**. (A repeats *mercredi* but is wrong; C contradicts *jusqu'à*.)"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Choosing the option with the most words you heard. Check the meaning, not just the words.",
+      "points": [
+        "Missing corrections: *non, pardon* means the next information replaces the first.",
+        "Panicking at an unknown word: keep going; the answer is usually elsewhere."
+      ]
+    },
+    "tef_link": "The listening test (40 minutes, multiple choice) uses messages, announcements, interviews and conversations. Practise with Radio-Canada, Ici Première and short podcasts.",
+    "canadian_note": "Québec accents: *tu* and *du* sound like \"tsu\" and \"dzu\"; *-ait* endings sound like \"è\"; *moi* can sound like \"moé\". Listen to Radio-Canada news (standard Québec) before more casual sources like TV series.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour, ici la clinique Rosemont. Nous vous appelons au sujet de votre rendez-vous de jeudi à 10 h. Le médecin est malheureusement absent ce jour-là. Nous vous proposons vendredi à 14 h, ou lundi à 9 h. Merci de nous rappeler au 514 555-0199 avant mercredi."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Use the worked example above.",
+      "items": [
+        {
+          "prompt": "Why is the library calling?",
+          "answer": "The reserved book has arrived."
+        },
+        {
+          "prompt": "Until when can the person collect the book?",
+          "answer": "Until Friday, except Wednesday when the library is closed."
+        },
+        {
+          "prompt": "Which day is the library closed?",
+          "answer": "Wednesday."
+        },
+        {
+          "prompt": "Which option in the worked example is the trap, and why?",
+          "answer": "A; it repeats “Wednesday,” but the library is closed that day."
+        },
+        {
+          "prompt": "Name the three listening steps.",
+          "answer": "Predict, gist, details."
+        }
+      ]
+    }
+  }
+}

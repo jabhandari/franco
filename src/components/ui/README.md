@@ -157,6 +157,14 @@ Reusable helper logic lives in `src/presenters/` as pure functions (no JSX):
 | `OptionList` | `options` (`{key,label}[]`), `selectedKey`, `answered`, `correct`, `disabled`, `onSelect` | `div.mcq-options` |
 | `AnswerForm` | `rows`, `value`, `onChange`, `placeholder`, `disabled`, `submitDisabled`, `hideSubmit`, `submitLabel`, `submitting`, `submittingLabel`, `onSubmit` | `form` + `Textarea` + submit `Button` |
 | `ReportButton` | `itemId`, `token` | Report-a-problem toggle + form |
+| `RichText` | `text`, `as` (`p`\|`span`\|`strong`) | Authored lesson text with `**bold**` and `*italic*` only; unbalanced markers render as plain text |
+| `LessonObjectives` | `items` | `section.v2-objectives`: "By the end of this lesson…" on a tint, a tick per objective |
+| `ConceptBlocks` | `blocks` (`TextbookConceptBlock[]`) | `div.v2-concepts`: paragraphs, lists and scrollable `table.v2-concepts__table` in order |
+| `WorkedExample` | `task`, `steps`, `result`, `note` | `div.v2-worked-example`: task, numbered steps, result, optional takeaway note |
+| `SelfCheck` | `items` (`{prompt,answer}[]`), `instructions` | `div.v2-self-check`: numbered questions, each answer in a closed `details` the learner opens; not scored |
+| `ListeningScript` | `lines` (`{speaker?,text}[]`), `transcriptOpen` | `div.v2-listening-script`: plays the whole script with browser speech (`ReadAloud`), transcript hidden until asked (open from the start in the review studio), each line replayable (`SpeakButton`) |
+
+A textbook lesson's notes use `Callout` (`info` for the TEF Canada link, `neutral` for the Canadian note) and its pitfalls use `WatchOut` (`why` takes rich text, `points` lists the smaller traps).
 
 `InlineLink` takes `href` and `children`; it renders an underlined navigation link with theme-aware text contrast.
 

@@ -1,0 +1,434 @@
+{
+  "A2-08-1": {
+    "objectives": [
+      "form adverbs from adjectives with *-ment*",
+      "apply the special rules for *-ant / -ent* adjectives",
+      "use common irregular adverbs: *bien, mal, vite, gentiment*"
+    ],
+    "big_picture": "Most English \"-ly\" adverbs have a French \"-ment\" partner: *slowly → lentement*. A few simple rules let you build hundreds of adverbs from adjectives you already know.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Rule",
+          "Adjective",
+          "Adverb"
+        ],
+        "rows": [
+          [
+            "feminine + -ment",
+            "lent → lente",
+            "lentement"
+          ],
+          [
+            "",
+            "heureux → heureuse",
+            "heureusement"
+          ],
+          [
+            "",
+            "doux → douce",
+            "doucement"
+          ],
+          [
+            "masc. ending in a vowel + -ment",
+            "vrai, poli, absolu",
+            "vraiment, poliment, absolument"
+          ],
+          [
+            "-ant → -amment",
+            "courant, constant",
+            "couramment, constamment"
+          ],
+          [
+            "-ent → -emment",
+            "prudent, évident, récent",
+            "prudemment, évidemment, récemment"
+          ],
+          [
+            "irregular",
+            "bon, mauvais, gentil, bref",
+            "bien, mal, gentiment, brièvement"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound:** *-amment* and *-emment* are both pronounced \"-amant\"."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Short adverbs with no -ment:** *vite* (fast), *tard, tôt, souvent, déjà, encore*."
+      }
+    ],
+    "worked_example": {
+      "task": "Form the adverbs and write: **Drive carefully. Speak slowly. Fortunately, I speak French fluently.**",
+      "steps": [
+        "*carefully* → *prudent* (-ent) → **prudemment**: *Conduisez prudemment.*",
+        "*slowly* → *lent* → *lente* + -ment → **lentement**: *Parlez lentement.*",
+        "*Fortunately* → *heureux* → *heureuse* + -ment → **Heureusement**.",
+        "*fluently* → *courant* (-ant) → **couramment**: *je parle couramment français*."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*lentment*, *prudentment*. Start from the feminine (*lente*), and use *-emment* for *-ent* adjectives (*prudemment*).",
+      "points": [
+        "*bonnement* for \"well\". The adverb of *bon* is **bien**.",
+        "*vraiement*. Adjectives ending in a vowel use the masculine: **vraiment**."
+      ]
+    },
+    "tef_link": "*Heureusement, malheureusement, évidemment, récemment, généralement* are high-value words for structuring writing and reacting in speaking.",
+    "canadian_note": "Road signs in Québec say *Ralentir* (slow down) and *Conduisez prudemment*. *Couramment bilingue* (fluently bilingual) appears in many Canadian job ads.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Attention : la route est glissante. Conduisez lentement et prudemment. Heureusement, les déneigeuses sont passées récemment sur l'autoroute 40."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Form the adverb.",
+      "items": [
+        {
+          "prompt": "rapide",
+          "answer": "rapidement"
+        },
+        {
+          "prompt": "sérieux",
+          "answer": "sérieusement"
+        },
+        {
+          "prompt": "patient",
+          "answer": "patiemment"
+        },
+        {
+          "prompt": "absolu",
+          "answer": "absolument"
+        },
+        {
+          "prompt": "gentil",
+          "answer": "gentiment"
+        }
+      ]
+    }
+  },
+  "A2-08-2": {
+    "objectives": [
+      "soften or strengthen adjectives and verbs: *un peu, assez, plutôt, très, tellement, trop*",
+      "use *beaucoup* with verbs and *très* with adjectives",
+      "use *trop de, beaucoup de, assez de* with nouns"
+    ],
+    "big_picture": "Nuance makes French sound natural and polite. \"It's a bit expensive\" is softer than \"It's expensive\"; \"I really like it\" is warmer than \"I like it\". Degree words give you that control.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Scale",
+          "Word",
+          "Example"
+        ],
+        "rows": [
+          [
+            "a little",
+            "un peu",
+            "C'est un peu cher."
+          ],
+          [
+            "rather, quite",
+            "plutôt, assez",
+            "C'est plutôt loin. C'est assez grand."
+          ],
+          [
+            "very",
+            "très, vraiment",
+            "Il est très gentil."
+          ],
+          [
+            "so",
+            "tellement, si",
+            "C'est tellement beau !"
+          ],
+          [
+            "too",
+            "trop",
+            "C'est trop petit."
+          ],
+          [
+            "almost",
+            "presque",
+            "J'ai presque fini."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With verbs, use beaucoup, not très:** *J'aime beaucoup* (not *très aime*)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With nouns, add de:** *beaucoup de temps, trop de monde, assez d'argent, peu de place*."
+      }
+    ],
+    "worked_example": {
+      "task": "Give feedback on an apartment, politely: **It's quite nice and very bright, but it's a bit small and there's too much noise. I like the kitchen a lot.**",
+      "steps": [
+        "*quite nice* → **assez joli** (or *plutôt joli*).",
+        "*very bright* → **très lumineux**.",
+        "*a bit small* → soften → **un peu petit**.",
+        "*too much noise* → noun → **trop de bruit**.",
+        "*I like a lot* → verb → **J'aime beaucoup la cuisine.**"
+      ],
+      "result": "**C'est assez joli et très lumineux, mais c'est un peu petit et il y a trop de bruit. J'aime beaucoup la cuisine.**"
+    },
+    "pitfalls": {
+      "headline": "*J'aime très le café.* With a verb, use **beaucoup**: *J'aime beaucoup le café.*",
+      "points": [
+        "*trop du bruit*. With nouns: **trop de bruit**.",
+        "*Trop* means \"too\" (negative), not \"very\", in standard French: *C'est trop cher* is a complaint."
+      ]
+    },
+    "tef_link": "Nuance words strengthen arguments and make complaints polite: *Le loyer est un peu élevé, mais le quartier est très sécuritaire.* Markers reward this range.",
+    "canadian_note": "In casual Québec speech, *pas mal* means \"quite\": *C'est pas mal cher* (It's pretty expensive). *Full* is also used informally: *C'est full bon* (It's really good). Use *assez* and *très* in tests.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Agent",
+          "text": "Alors, l'appartement ? **Cliente :** Il est assez joli et très lumineux. Mais il est un peu petit pour nous et il y a trop de bruit dans la rue. J'aime beaucoup la cuisine, par contre !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*très* or *beaucoup*: Je travaille __.",
+          "answer": "beaucoup"
+        },
+        {
+          "prompt": "*très* or *beaucoup*: Elle est __ patiente.",
+          "answer": "très"
+        },
+        {
+          "prompt": "Translate: *There are too many people.*",
+          "answer": "Il y a trop de monde."
+        },
+        {
+          "prompt": "Soften: *C'est cher.*",
+          "answer": "C'est un peu cher."
+        },
+        {
+          "prompt": "Correct: *J'ai beaucoup du travail.*",
+          "answer": "J'ai beaucoup de travail."
+        }
+      ]
+    }
+  },
+  "A2-08-3": {
+    "objectives": [
+      "use a full range of frequency adverbs and expressions",
+      "distinguish *parfois, de temps en temps, rarement, généralement*",
+      "combine frequency with the present, imparfait and passé composé"
+    ],
+    "big_picture": "At A1 you learned *toujours, souvent, jamais*. A2 adds more precise expressions so you can describe habits now and in the past, which is essential for comparisons like *Avant, je sortais souvent ; maintenant, je sors rarement.*",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Frequency",
+          "Expressions"
+        ],
+        "rows": [
+          [
+            "always",
+            "toujours, tout le temps"
+          ],
+          [
+            "usually",
+            "d'habitude, généralement, en général"
+          ],
+          [
+            "often",
+            "souvent, fréquemment"
+          ],
+          [
+            "sometimes",
+            "parfois, quelquefois, de temps en temps"
+          ],
+          [
+            "rarely",
+            "rarement, peu souvent"
+          ],
+          [
+            "never",
+            "ne… jamais"
+          ],
+          [
+            "exact",
+            "une fois par semaine, deux fois par jour, tous les deux jours"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With tenses:**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "Present habit: *Je vais **souvent** au parc.*",
+          "Past habit (imparfait): *Avant, j'allais **souvent** au parc.*",
+          "Single past fact (passé composé): *Je suis **déjà** allé au parc.* / *Je ne suis **jamais** allé à Vancouver.*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Compare then and now: **Before, I usually cooked every day. Now I rarely cook; I eat at work twice a week.**",
+      "steps": [
+        "*Before, usually, every day* → past habit → imparfait → **Avant, d'habitude, je cuisinais tous les jours.**",
+        "*Now I rarely cook* → present → **Maintenant, je cuisine rarement**.",
+        "*twice a week* → **je mange au travail deux fois par semaine**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*tous les deux jours* means \"every other day\", not \"both days\".",
+      "points": [
+        "*Je jamais vais.* Wrap the verb: **Je ne vais jamais.**",
+        "*une fois dans la semaine* is understood; standard is **une fois par semaine**."
+      ]
+    },
+    "tef_link": "Frequency is often what a listening question asks: *Combien de fois par semaine… ?* Survey results in reading texts use *en général, rarement, la plupart du temps*.",
+    "canadian_note": "In Québec speech, *des fois* is very common for \"sometimes\": *Des fois, je prends le métro.* In writing, use *parfois*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Avant, d'habitude, je cuisinais tous les jours. Maintenant, avec mon nouveau travail, je cuisine rarement. Je mange au restaurant deux fois par semaine et, de temps en temps, je commande du sushi."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *every other day*.",
+          "answer": "tous les deux jours"
+        },
+        {
+          "prompt": "Translate: *I sometimes walk to work.*",
+          "answer": "Je vais parfois au travail à pied."
+        },
+        {
+          "prompt": "Translate: *I have never been to Halifax.*",
+          "answer": "Je ne suis jamais allé(e) à Halifax."
+        },
+        {
+          "prompt": "Past habit: *(Avant) je / lire souvent*.",
+          "answer": "Avant, je lisais souvent."
+        },
+        {
+          "prompt": "What does *des fois* mean in Québec?",
+          "answer": "Sometimes."
+        }
+      ]
+    }
+  },
+  "A2-08-4": {
+    "objectives": [
+      "put short adverbs after the conjugated verb",
+      "put them between the auxiliary and the participle in compound tenses",
+      "place long *-ment* adverbs and time/place adverbs naturally"
+    ],
+    "big_picture": "Adverb position is where English habits show most. French has a clear rule for short adverbs and some flexibility for long ones. Getting position right makes your sentences sound native.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Adverb type",
+          "Position",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Short (bien, mal, déjà, souvent, toujours, beaucoup, trop, encore)",
+            "after the conjugated verb",
+            "Je parle bien."
+          ],
+          [
+            "— in the passé composé",
+            "between auxiliary and participle",
+            "J'ai bien dormi. J'ai déjà mangé."
+          ],
+          [
+            "— with an infinitive",
+            "usually before the infinitive",
+            "Je vais bien dormir."
+          ],
+          [
+            "Long -ment",
+            "usually after the verb or participle",
+            "Il a parlé lentement."
+          ],
+          [
+            "Sentence comment",
+            "at the start, with a comma",
+            "Heureusement, il est arrivé."
+          ],
+          [
+            "Time and place (hier, demain, ici, là-bas)",
+            "start or end",
+            "Hier, je suis sorti. Je travaille ici."
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Place the adverbs: **J'ai dormi (bien). Nous avons fini (déjà). Il a répondu (poliment). Je suis arrivée (hier) (malheureusement) en retard.**",
+      "steps": [
+        "*bien*, short → between *ai* and *dormi* → **J'ai bien dormi.**",
+        "*déjà*, short → **Nous avons déjà fini.**",
+        "*poliment*, long → after the participle → **Il a répondu poliment.**",
+        "*malheureusement* comments the whole sentence → start; *hier* → start or end → **Malheureusement, hier, je suis arrivée en retard.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*J'ai dormi bien.* Short adverbs go before the participle: **J'ai bien dormi.**",
+      "points": [
+        "*Je souvent vais au parc.* After the verb: **Je vais souvent au parc.**",
+        "*J'ai hier mangé.* Time adverbs go at the start or end: **Hier, j'ai mangé.**"
+      ]
+    },
+    "tef_link": "Correct adverb placement is a sign of control that markers notice in both writing and speaking at A2–B1. Sentence adverbs at the start (*Heureusement, Évidemment*) also help organise your text.",
+    "canadian_note": "In Québec speech, *pas mal* and *ben* (from *bien*) often appear before adjectives: *C'est ben correct* (That's fine). The placement rules for standard adverbs are the same everywhere.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu as bien dormi ? **B :** Pas vraiment. J'ai déjà bu deux cafés ! Malheureusement, hier, je suis rentré très tard."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Place the adverb.",
+      "items": [
+        {
+          "prompt": "J'ai compris. (mal)",
+          "answer": "J'ai mal compris."
+        },
+        {
+          "prompt": "Elle a parlé. (doucement)",
+          "answer": "Elle a parlé doucement."
+        },
+        {
+          "prompt": "Ils sont partis. (déjà)",
+          "answer": "Ils sont déjà partis."
+        },
+        {
+          "prompt": "Je vais travailler. (beaucoup)",
+          "answer": "Je vais beaucoup travailler."
+        },
+        {
+          "prompt": "Il est arrivé. (heureusement)",
+          "answer": "Heureusement, il est arrivé."
+        }
+      ]
+    }
+  }
+}

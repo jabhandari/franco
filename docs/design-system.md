@@ -192,7 +192,7 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `QuestionPrompt` | live | The sentence a lesson question asks about, large on a tint; French gets a listen button, an English meaning shows under it | Live (FRA-253) |
 | `GlossedPassage` | live | A passage whose words are buttons: a tap shows the word's note (a lesson gloss, else a quick translation) in a live panel beside it; lesson glosses are highlighted and open on focus; arrow keys move between words; Listen and Translate | Live (FRA-255) |
 | `WordBank` | live | Build a sentence from `WordToken`s in two `TokenTray`s; focus follows each move; optional Check for banks with extra words; locks and colours once checked | Live (FRA-255) |
-| `WatchOut` | live | Common mistake: wrong → right + why, or the advice alone; a `wrong` alone is the learner's own answer, struck (the mistake review's "Last time") | Live (FRA-255); mistake review (FRA-51); grammar pages reuse it (M4) |
+| `WatchOut` | live | Common mistake: wrong → right + why, or the advice alone; `points` lists smaller traps (a textbook lesson's Common pitfall); a `wrong` alone is the learner's own answer, struck (the mistake review's "Last time") | Live (FRA-255); mistake review (FRA-51); grammar pages reuse it (M4) |
 | `SourceCredit` | live | Credit line for adapted content: source, author, licence, then a Source link | Live (FRA-282, lesson attribution) |
 | `LessonResult` | live | End of a lesson: navy hero (eyebrow, title, outcome), a `StatTile` per step with questions, a schedule slot, the topic's lessons with this one "Just now", then Next lesson, Back to My path and the next lesson's minutes. The level checkpoint's results reuse it with no schedule: its topics take the full width in two columns, `skipped` rows ticked like done ones | Live (FRA-256; checkpoint FRA-257), in `LessonPlayer`'s `result` |
 | `ReviewTimeline` | live | A lesson's 1/3/7/14/30-day reviews as dots on a line (done ticked, the next with its date, later gaps); a column on phones; a status slot while it saves | Live (FRA-256, lesson results); Progress can reuse it |
@@ -239,5 +239,11 @@ Fonts are self-hosted in `src/assets/fonts/` (Latin and Latin Extended subsets, 
 | `SectionScoreCard` | live | Exam section: English and French names, estimate or score `Tag`, format and minutes, last mock, Timed section (disabled with a note when unavailable) and Drill by task | Live (FRA-277, Exam hub) |
 | `MockHistoryTable` | live | Past mock sections: date, section, score, optional Est. NCLC column, review link; scrolls sideways on phones; empty text when none | Live (FRA-277, Exam hub) |
 | `LinkList` | live | Plain links, one 44 px row each with an arrow, divided by lines | Live (FRA-277, Exam hub "Know the exam") |
+| `RichText` | live | Authored lesson text with `**bold**` and `*italic*` only | Live (FRA-293, textbook lessons) |
+| `LessonObjectives` | live | "By the end of this lesson, you will be able to:" on a tint, a tick per objective | Live (FRA-293, textbook Learn step) |
+| `ConceptBlocks` | live | A textbook lesson's rules: paragraphs, lists and form tables (scroll sideways on phones) | Live (FRA-293, textbook Learn step) |
+| `WorkedExample` | live | Task, numbered reasoning steps, the finished answer, an optional takeaway note | Live (FRA-293, textbook Learn step) |
+| `ListeningScript` | live | Listen first: plays the script aloud, transcript hidden until asked, each line replayable; `transcriptOpen` for the review studio | Live (FRA-297, textbook Read step) |
+| `SelfCheck` | live | Check yourself: numbered questions, each answer folded away until the learner opens it; not scored | Live (FRA-324, textbook Learn step) |
 | `TryIt` | planned | One no-account question (static + tiny script) | Landing, grammar pages (M4) |
 | `GrammarTopicPage` | planned | Public grammar topic template | Grammar pages (M4) |

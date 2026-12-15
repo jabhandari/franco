@@ -1,0 +1,484 @@
+{
+  "A2-01-1": {
+    "objectives": [
+      "conjugate the three regular groups without hesitation",
+      "tell *finir*-type verbs from *partir*-type verbs",
+      "spell the silent endings correctly in writing"
+    ],
+    "big_picture": "A2 builds new tenses on top of the present. The *nous* form of the present gives you the stem of the imparfait (topic 3), and the infinitive gives you the futur simple (topic 4). So a solid present is the foundation for everything this level teaches.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "parler",
+          "finir",
+          "attendre",
+          "partir"
+        ],
+        "rows": [
+          [
+            "je",
+            "parle",
+            "finis",
+            "attends",
+            "pars"
+          ],
+          [
+            "tu",
+            "parles",
+            "finis",
+            "attends",
+            "pars"
+          ],
+          [
+            "il, elle, on",
+            "parle",
+            "finit",
+            "attend",
+            "part"
+          ],
+          [
+            "nous",
+            "parlons",
+            "finissons",
+            "attendons",
+            "partons"
+          ],
+          [
+            "vous",
+            "parlez",
+            "finissez",
+            "attendez",
+            "partez"
+          ],
+          [
+            "ils, elles",
+            "parlent",
+            "finissent",
+            "attendent",
+            "partent"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Two -ir families.** *Finir* verbs add *-iss-* in the plural (*choisir, remplir, réussir*). *Partir* verbs drop the last stem consonant in the singular (*sortir → je sors, dormir → je dors, servir → je sers*)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Silent endings.** In speech, *parle / parles / parlent* sound the same. In writing, each needs its own ending."
+      }
+    ],
+    "worked_example": {
+      "task": "Conjugate in one sentence: **We choose a restaurant, the children sleep in the car, and you (vous) wait for us.**",
+      "steps": [
+        "*choose* → *choisir*, *finir* type → **nous choisissons**.",
+        "*sleep* → *dormir*, *partir* type, plural keeps the *m* → **les enfants dorment**.",
+        "*wait for* → *attendre* (no \"for\"), *vous* → **vous nous attendez**."
+      ],
+      "result": "**Nous choisissons un restaurant, les enfants dorment dans la voiture et vous nous attendez.**"
+    },
+    "pitfalls": {
+      "headline": "*Ils dorment* written as *ils dormes* or *ils dormient*. Plural ending: **-ent**.",
+      "points": [
+        "*Je dormis* by analogy with *finir*. *Dormir* is a *partir* verb: **je dors**.",
+        "*Il attendt*. The *il* form of -re verbs has no ending: **il attend**."
+      ]
+    },
+    "tef_link": "Verb accuracy is part of every writing and speaking score. At A2 level, markers expect present-tense forms to be reliable so they can judge your new tenses.",
+    "canadian_note": "Québec -er verbs such as *magasiner*, *pelleter* and *texter* (to text) are fully regular and very common in everyday speech.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Le samedi, nous choisissons un restaurant en famille. Les enfants dorment dans la voiture et mon mari attend la table. Moi, je pars toujours en retard !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "ils + *réussir*",
+          "answer": "ils réussissent"
+        },
+        {
+          "prompt": "je + *servir*",
+          "answer": "je sers"
+        },
+        {
+          "prompt": "vous + *répondre*",
+          "answer": "vous répondez"
+        },
+        {
+          "prompt": "nous + *sortir*",
+          "answer": "nous sortons"
+        },
+        {
+          "prompt": "Correct: *Tu finit à quelle heure ?*",
+          "answer": "Tu finis à quelle heure ?"
+        }
+      ]
+    }
+  },
+  "A2-01-2": {
+    "objectives": [
+      "apply the five spelling-change patterns of -er verbs",
+      "know which forms change (the \"boot\": je, tu, il, ils)",
+      "spell *nous commençons*, *j'achète*, *je préfère*, *j'appelle*, *j'envoie*"
+    ],
+    "big_picture": "A1 introduced a few of these verbs. At A2 you use them constantly (*acheter, préférer, envoyer, payer, essayer*), so it's worth seeing all five patterns side by side. They are spelling rules that keep the sound regular.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Pattern",
+          "Example",
+          "Changes",
+          "Forms"
+        ],
+        "rows": [
+          [
+            "-cer, -ger",
+            "commencer, manger",
+            "c → ç, g → ge before -ons",
+            "nous commençons, nous mangeons"
+          ],
+          [
+            "e → è",
+            "acheter, lever, emmener",
+            "in the boot",
+            "j'achète, nous achetons"
+          ],
+          [
+            "é → è",
+            "préférer, répéter, espérer",
+            "in the boot",
+            "**je préfère**, nous préférons"
+          ],
+          [
+            "double consonant",
+            "appeler, jeter",
+            "in the boot",
+            "j'appelle, je jette, nous appelons"
+          ],
+          [
+            "-yer → -ie",
+            "envoyer, nettoyer, essayer, payer",
+            "in the boot",
+            "j'envoie, nous envoyons"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "*Payer* and *essayer* allow both: *je paie / je paye*, *j'essaie / j'essaye*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I'm sending the parcel, my wife is paying, and we prefer the express delivery.**",
+      "steps": [
+        "*I'm sending* → *envoyer*, *je* in the boot → y → i → **j'envoie le colis**.",
+        "*my wife is paying* → *payer*, *il/elle* in the boot → **ma femme paie** (or *paye*).",
+        "*we prefer* → *préférer*, *nous* outside the boot → no change → **nous préférons la livraison express**."
+      ],
+      "result": "**J'envoie le colis, ma femme paie et nous préférons la livraison express.**"
+    },
+    "pitfalls": {
+      "headline": "Changing the stem in *nous* and *vous*: *nous achètons*. Outside the boot, keep the infinitive spelling: **nous achetons**.",
+      "points": [
+        "*J'envoye*. With *-oyer*, the boot form is **-oie**: *j'envoie*.",
+        "*Ils appelent*. Double the L: **ils appellent**."
+      ]
+    },
+    "tef_link": "These verbs are high-frequency in shopping, travel and opinion texts, and they're a favourite source of spelling errors in written answers.",
+    "canadian_note": "*Pelleter* follows the *jeter* pattern: *je pellette, nous pelletons*. *Envoyer un texto* or *texter* are both used in Canada for sending a text.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "À la poste, j'envoie un colis à ma sœur. Elle espère le recevoir avant Noël. Ma femme paie avec sa carte. Nous préférons toujours la livraison rapide."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "je + *jeter*",
+          "answer": "je jette"
+        },
+        {
+          "prompt": "nous + *voyager*",
+          "answer": "nous voyageons"
+        },
+        {
+          "prompt": "tu + *essayer*",
+          "answer": "tu essaies (or essayes)"
+        },
+        {
+          "prompt": "ils + *répéter*",
+          "answer": "ils répètent"
+        },
+        {
+          "prompt": "vous + *appeler*",
+          "answer": "vous appelez"
+        }
+      ]
+    }
+  },
+  "A2-01-3": {
+    "objectives": [
+      "conjugate 12 high-frequency irregular verbs",
+      "choose between *savoir* and *connaître*",
+      "use *mettre, dire, lire, écrire, boire, voir, croire, recevoir, ouvrir*"
+    ],
+    "big_picture": "The A1 essential verbs covered nine irregulars. Real conversation needs a dozen more. They look random, but most have just two stems: one for *je/tu/il*, one for *nous/vous/ils*.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Verb",
+          "je",
+          "nous",
+          "ils"
+        ],
+        "rows": [
+          [
+            "savoir (know a fact)",
+            "sais",
+            "savons",
+            "savent"
+          ],
+          [
+            "connaître (know a person, place)",
+            "connais",
+            "connaissons",
+            "connaissent"
+          ],
+          [
+            "mettre (put)",
+            "mets",
+            "mettons",
+            "mettent"
+          ],
+          [
+            "dire (say)",
+            "dis",
+            "disons",
+            "disent (vous dites)"
+          ],
+          [
+            "lire (read)",
+            "lis",
+            "lisons",
+            "lisent"
+          ],
+          [
+            "écrire (write)",
+            "écris",
+            "écrivons",
+            "écrivent"
+          ],
+          [
+            "boire (drink)",
+            "bois",
+            "buvons",
+            "boivent"
+          ],
+          [
+            "voir (see)",
+            "vois",
+            "voyons",
+            "voient"
+          ],
+          [
+            "croire (believe)",
+            "crois",
+            "croyons",
+            "croient"
+          ],
+          [
+            "recevoir (receive)",
+            "reçois",
+            "recevons",
+            "reçoivent"
+          ],
+          [
+            "ouvrir (open)",
+            "ouvre",
+            "ouvrons",
+            "ouvrent"
+          ],
+          [
+            "sortir (go out)",
+            "sors",
+            "sortons",
+            "sortent"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Savoir or connaître?**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Savoir* + fact, *que*, question word or infinitive: *Je sais où il habite. Je sais nager.*",
+          "*Connaître* + person, place, thing you're familiar with: *Je connais Marie. Tu connais Québec ?*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Do you know Sam? He knows how to cook, and he reads a lot. He drinks tea and writes recipes.**",
+      "steps": [
+        "*know Sam* (a person) → **Tu connais Sam ?**",
+        "*knows how to cook* (a skill) → *savoir* + infinitive → **Il sait cuisiner**.",
+        "*reads* → **il lit beaucoup**.",
+        "*drinks* → **Il boit du thé**; *writes* → **il écrit des recettes**."
+      ],
+      "result": "**Tu connais Sam ? Il sait cuisiner et il lit beaucoup. Il boit du thé et il écrit des recettes.**"
+    },
+    "pitfalls": {
+      "headline": "*Je connais nager* or *Je sais Marie*. Skills and facts take **savoir**; people and places take **connaître**.",
+      "points": [
+        "*Ils boient*. The plural is **ils boivent**.",
+        "*Vous disez*. It's **vous dites** (like *vous faites*)."
+      ]
+    },
+    "tef_link": "*Savoir* and *connaître* are a classic grammar trap. *Lire, écrire, recevoir* appear in instructions and in messages: *Vous allez recevoir un courriel*.",
+    "canadian_note": "In Québec speech, *je sais pas* often sounds like \"ché pas\". *Recevoir un avis* (receive a notice) is common in housing and tax contexts.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu connais Sam, le nouveau voisin ? **B :** Oui ! Il sait très bien cuisiner. Il lit des livres de cuisine et il écrit un blogue de recettes. **A :** Je ne savais pas !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*savoir* or *connaître*: Je __ la réponse.",
+          "answer": "sais"
+        },
+        {
+          "prompt": "*savoir* or *connaître*: Vous __ ce restaurant ?",
+          "answer": "connaissez"
+        },
+        {
+          "prompt": "nous + *boire*",
+          "answer": "nous buvons"
+        },
+        {
+          "prompt": "ils + *recevoir*",
+          "answer": "ils reçoivent"
+        },
+        {
+          "prompt": "vous + *dire*",
+          "answer": "vous dites"
+        }
+      ]
+    }
+  },
+  "A2-01-4": {
+    "objectives": [
+      "use the present for habits, now, general truths and scheduled future",
+      "express duration with *depuis*, *ça fait… que*, *il y a… que*",
+      "use *être en train de* (in progress) and *venir de* (just did)"
+    ],
+    "big_picture": "The French present covers more ground than the English present. It handles \"I've been living here for two years\" and, with *venir de*, \"I've just arrived\". These two structures let you talk about recent life events before you've mastered past tenses.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Habit",
+            "Je prends le bus tous les jours."
+          ],
+          [
+            "Right now",
+            "Je travaille. / Je suis en train de travailler."
+          ],
+          [
+            "General truth",
+            "L'eau bout à 100 degrés."
+          ],
+          [
+            "Scheduled future",
+            "Le train part à 8 h demain."
+          ],
+          [
+            "Duration up to now",
+            "J'habite ici depuis deux ans."
+          ],
+          [
+            "Duration (variants)",
+            "Ça fait deux ans que j'habite ici. / Il y a deux ans que j'habite ici."
+          ],
+          [
+            "Just happened",
+            "Je viens d'arriver. (venir de + infinitive)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Depuis** + duration (*depuis deux ans*) or starting point (*depuis 2024, depuis lundi*)."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I've been working at the hospital for six months. I've just finished my shift, and I'm cooking right now.**",
+      "steps": [
+        "Ongoing duration → present + *depuis* → **Je travaille à l'hôpital depuis six mois.**",
+        "Just finished → *venir de* + infinitive → **Je viens de finir mon quart de travail.**",
+        "Right now, stressed → **je suis en train de cuisiner**."
+      ],
+      "result": "**Je travaille à l'hôpital depuis six mois. Je viens de finir mon quart de travail et je suis en train de cuisiner.**"
+    },
+    "pitfalls": {
+      "headline": "A past tense with *depuis* for something still true: *J'ai travaillé ici depuis six mois.* Use the present: **Je travaille ici depuis six mois.**",
+      "points": [
+        "*Je viens de arriver.* Elide: **Je viens d'arriver.**",
+        "*Je viens de* + noun means origin (*je viens de Lima*); + infinitive means \"just\"."
+      ]
+    },
+    "tef_link": "*Depuis* and *venir de* let you talk about your life in Canada precisely, which is useful in every personal writing task and in speaking Section B examples.",
+    "canadian_note": "*Un quart de travail* (a work shift) is the usual term in Canada; *de jour, de soir, de nuit*. Job ads say *quarts rotatifs* (rotating shifts).",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu travailles à l'hôpital depuis longtemps ? **B :** Ça fait six mois. Je viens de finir mon quart de nuit. Là, je suis en train de faire mon souper !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I've been learning French for a year.*",
+          "answer": "J'apprends le français depuis un an."
+        },
+        {
+          "prompt": "Same with *ça fait… que*.",
+          "answer": "Ça fait un an que j'apprends le français."
+        },
+        {
+          "prompt": "Translate: *She has just called.*",
+          "answer": "Elle vient d'appeler."
+        },
+        {
+          "prompt": "Translate: *The bus leaves at 6 tomorrow.*",
+          "answer": "Le bus part à 6 h demain."
+        },
+        {
+          "prompt": "Correct: *J'ai habité à Halifax depuis 2023* (still true).",
+          "answer": "J'habite à Halifax depuis 2023."
+        }
+      ]
+    }
+  }
+}

@@ -16,21 +16,22 @@ export type PlayerStep = {
 };
 export type PlayerStepState = 'done' | 'current' | 'todo';
 
-type LessonQuestions = Pick<CurriculumLesson, 'recognition' | 'guided_production' | 'mastery'>;
+type LessonQuestions = Pick<CurriculumLesson, 'recognition' | 'guided_production' | 'mastery'> & Partial<Pick<CurriculumLesson, 'textbook'>>;
 
 function questionsLabel(count: number): string {
   return `${count} question${count === 1 ? '' : 's'}`;
 }
 
 // Learn, Quick check, Your turn, Read, Master it. A step with no questions
-// in this lesson is left out (Learn and Read always stay).
+// in this lesson is left out (Learn and Read always stay). A textbook
+// lesson (FRA-293) teaches more in Learn and adds a listening script to Read.
 export function playerSteps(lesson: LessonQuestions): PlayerStep[] {
   const ids = (questions: { id: string }[]) => questions.map(question => question.id);
   const steps: PlayerStep[] = [
-    { id: 'learn', label: 'Learn', detail: 'The idea and examples', scoreKeys: ['learn'], questionIds: [] },
+    { id: 'learn', label: 'Learn', detail: lesson.textbook ? 'Rules, a worked example and pitfalls' : 'The idea and examples', scoreKeys: ['learn'], questionIds: [] },
     { id: 'quick_check', label: 'Quick check', detail: questionsLabel(lesson.recognition.length), scoreKeys: ['quick_check'], questionIds: ids(lesson.recognition) },
     { id: 'your_turn', label: 'Your turn', detail: `Write ${lesson.guided_production.length} answer${lesson.guided_production.length === 1 ? '' : 's'}`, scoreKeys: ['your_turn'], questionIds: ids(lesson.guided_production) },
-    { id: 'read', label: 'Read', detail: 'A short passage', scoreKeys: ['read'], questionIds: [] },
+    { id: 'read', label: 'Read', detail: lesson.textbook ? 'A short passage, then listen' : 'A short passage', scoreKeys: ['read'], questionIds: [] },
     { id: 'master_it', label: 'Master it', detail: `Watch out, then ${questionsLabel(lesson.mastery.length)}`, scoreKeys: ['watch_out', 'master_it'], questionIds: ids(lesson.mastery) },
   ];
   return steps.filter(step => step.id === 'learn' || step.id === 'read' || step.questionIds.length > 0);

@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { textbookErrors } from '../shared/textbook-contract.js';
 import { commonMistakeErrors, readingErrors, wordBankErrors } from './curriculum-contract.js';
 export const EDITORIAL_STATES = ['draft','generated','factual_review','language_review','license_check','approved','published','revision_needed'];
 const nonempty = value => typeof value === 'string' && Boolean(value.trim());
@@ -44,6 +45,7 @@ export function lessonErrors(pack, subtopic = false) {
   else errors.push(...commonMistakeErrors(pack.common_mistakes));
   if (!nonempty(pack.realistic_use?.prompt) || !pack.realistic_use?.rubric?.length || !nonempty(pack.realistic_use?.model) || !nonempty(pack.realistic_use?.model_translation)) errors.push('Missing realistic task or model');
   if (!['rule','error','remediation'].every(key=>nonempty(pack.feedback?.[key]))) errors.push('Missing repair feedback');
+  if (pack.textbook !== undefined) errors.push(...textbookErrors(pack.textbook));
   if (!(pack.review_due_policy?.initial_days>0) || !pack.review_due_policy?.subsequent_days?.length || !pack.review_due_policy?.subsequent_days?.every(n=>Number.isFinite(n)&&n>0)) errors.push('Missing review scheduling policy');
   if (pack.subtopic_lessons) {
     for (const [id, lesson] of Object.entries(pack.subtopic_lessons)) {

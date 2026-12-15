@@ -1,0 +1,487 @@
+{
+  "A1-10-1": {
+    "objectives": [
+      "wrap *ne…pas* around the conjugated verb",
+      "shorten *ne* to *n'* before a vowel",
+      "make negative sentences with two verbs",
+      "recognise the spoken form without *ne*"
+    ],
+    "big_picture": "French negation has two parts that sit like bookends around the verb: *ne* before, *pas* after. Once you see the verb as the centre, every negative sentence becomes easy to build.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Ne + verb + pas.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Positive",
+          "Negative"
+        ],
+        "rows": [
+          [
+            "Je parle espagnol.",
+            "Je **ne** parle **pas** espagnol."
+          ],
+          [
+            "Il est là.",
+            "Il **n'**est **pas** là."
+          ],
+          [
+            "C'est loin.",
+            "Ce **n'**est **pas** loin."
+          ],
+          [
+            "Il y a un problème.",
+            "Il **n'**y a **pas** de problème."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**N' before a vowel or silent h:** *Je n'aime pas, elle n'habite pas.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Two verbs:** the bookends go around the first (conjugated) verb only: *Je **ne** veux **pas** partir.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Spoken French** often drops *ne*: *Je sais pas*, *C'est pas grave*. Always write *ne*."
+      }
+    ],
+    "worked_example": {
+      "task": "Make negative: **Je peux venir demain et j'aime le restaurant.**",
+      "steps": [
+        "First clause: the conjugated verb is *peux*. Wrap it: **Je ne peux pas venir demain**.",
+        "Second clause: the verb is *aime*, which starts with a vowel → *n'*: **je n'aime pas le restaurant**.",
+        "Join with *et*."
+      ],
+      "result": "**Je ne peux pas venir demain et je n'aime pas le restaurant.**"
+    },
+    "pitfalls": {
+      "headline": "*Je ne peux venir pas.* *Pas* goes right after the conjugated verb: **Je ne peux pas venir.**",
+      "points": [
+        "*Je ne aime pas.* Elide: **Je n'aime pas.**",
+        "Writing *Je sais pas* in a test. Add *ne*: **Je ne sais pas.**"
+      ]
+    },
+    "tef_link": "Negation is everywhere: rules (*Il ne faut pas…*), opinions (*Je ne suis pas d'accord*), and listening traps where *ne* is barely heard. Listen for *pas*; it's the reliable part.",
+    "canadian_note": "In Québec speech, *ne* is dropped almost always: *J'aime pas ça*, *C'est pas grave*, *Y'a pas de problème*. In speaking tests, a few dropped *ne* are natural; in writing, keep it.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu viens au cinéma ce soir ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Non, je ne peux pas. Je travaille. Et je n'aime pas les films d'horreur !"
+        },
+        {
+          "speaker": "A",
+          "text": "C'est pas grave. Une autre fois !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make negative.",
+      "items": [
+        {
+          "prompt": "Je travaille le samedi.",
+          "answer": "Je ne travaille pas le samedi."
+        },
+        {
+          "prompt": "Elle habite ici.",
+          "answer": "Elle n'habite pas ici."
+        },
+        {
+          "prompt": "Nous voulons partir.",
+          "answer": "Nous ne voulons pas partir."
+        },
+        {
+          "prompt": "C'est cher.",
+          "answer": "Ce n'est pas cher."
+        },
+        {
+          "prompt": "Correct: *Je ne vais aller pas au parc.*",
+          "answer": "Je ne vais pas aller au parc."
+        }
+      ]
+    }
+  },
+  "A1-10-5": {
+    "objectives": [
+      "change *un, une, des, du, de la, de l'* to *de* (or *d'*) after a negative",
+      "keep *le, la, les* unchanged after a negative",
+      "keep *un, une* after *ce n'est pas*"
+    ],
+    "big_picture": "This is one of the most tested rules at A1. When you say you *don't have* something, the article that meant \"a\" or \"some\" turns into plain *de*. *J'ai une voiture* becomes *Je n'ai pas **de** voiture*.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Positive",
+          "Negative"
+        ],
+        "rows": [
+          [
+            "J'ai **une** voiture.",
+            "Je n'ai pas **de** voiture."
+          ],
+          [
+            "Il y a **des** places.",
+            "Il n'y a pas **de** places."
+          ],
+          [
+            "Je bois **du** café.",
+            "Je ne bois pas **de** café."
+          ],
+          [
+            "Elle mange **de la** viande.",
+            "Elle ne mange pas **de** viande."
+          ],
+          [
+            "Il a **de l'**argent.",
+            "Il n'a pas **d'**argent."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Definite articles don't change:** *J'aime **le** café.* → *Je n'aime pas **le** café.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**After être, no change:** *C'est **un** chat.* → *Ce n'est pas **un** chat.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Make negative: **Nous avons des enfants, nous buvons du lait et nous aimons le fromage.**",
+      "steps": [
+        "*avons des enfants*: *des* after a negative → *d'* (vowel): **Nous n'avons pas d'enfants**.",
+        "*buvons du lait*: *du* → *de*: **nous ne buvons pas de lait**.",
+        "*aimons le fromage*: *le* is definite, no change: **nous n'aimons pas le fromage**."
+      ],
+      "result": "**Nous n'avons pas d'enfants, nous ne buvons pas de lait et nous n'aimons pas le fromage.**"
+    },
+    "pitfalls": {
+      "headline": "*Je n'ai pas une voiture* or *Je n'ai pas des enfants*. After a negative, use **de**: *pas de voiture, pas d'enfants*.",
+      "points": [
+        "Changing *le*: *Je n'aime pas de café.* Definite articles stay: **Je n'aime pas le café.**",
+        "Changing after *être*: *Ce n'est pas de chat.* Keep **un**: *Ce n'est pas un chat.*"
+      ]
+    },
+    "tef_link": "This rule is a favourite in reading-test grammar items and a frequent error in writing. *Il n'y a pas de…* is also key for describing what a place lacks.",
+    "canadian_note": "Apartment listings use this pattern: *Pas d'animaux* (no pets), *Non-fumeur* (non-smoking), *Pas de stationnement* (no parking).",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "L'appartement est beau, mais il n'y a pas de balcon et il n'y a pas d'ascenseur. Pas d'animaux, s'il vous plaît. Ce n'est pas un problème pour vous ?"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make negative.",
+      "items": [
+        {
+          "prompt": "J'ai un vélo.",
+          "answer": "Je n'ai pas de vélo."
+        },
+        {
+          "prompt": "Il y a de la neige.",
+          "answer": "Il n'y a pas de neige."
+        },
+        {
+          "prompt": "Elle mange des légumes.",
+          "answer": "Elle ne mange pas de légumes."
+        },
+        {
+          "prompt": "J'aime les chiens.",
+          "answer": "Je n'aime pas les chiens."
+        },
+        {
+          "prompt": "C'est une bonne idée.",
+          "answer": "Ce n'est pas une bonne idée."
+        }
+      ]
+    }
+  },
+  "A1-10-2": {
+    "objectives": [
+      "say \"never\" with *ne…jamais*",
+      "use *jamais de* with nouns",
+      "answer *Jamais !* on its own",
+      "contrast *toujours*, *souvent*, *parfois* and *jamais*"
+    ],
+    "big_picture": "*Ne…jamais* works exactly like *ne…pas*: same bookends, same position. Just swap *pas* for *jamais*. It's essential for talking about habits, which come up in every routine and lifestyle question.",
+    "core_concepts": [
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je **ne** bois **jamais** de café.* (I never drink coffee.)",
+          "*Il **n'**est **jamais** en retard.*",
+          "Articles change as with *pas*: *jamais **de** café*.",
+          "Alone: *Tu fumes ? — **Jamais !***"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**How often?**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "toujours",
+          "souvent",
+          "parfois",
+          "rarement",
+          "ne…jamais"
+        ],
+        "rows": [
+          [
+            "always",
+            "often",
+            "sometimes",
+            "rarely",
+            "never"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I never take the car. I always take the bus, but I sometimes walk.**",
+      "steps": [
+        "*never take the car*: *ne…jamais* around *prends*; *la voiture* is definite, no change: **Je ne prends jamais la voiture.**",
+        "*always take the bus*: *toujours* after the verb: **Je prends toujours le bus**.",
+        "*sometimes walk*: *parfois* after the verb; *walk* = *marcher*: **mais je marche parfois**."
+      ],
+      "result": "**Je ne prends jamais la voiture. Je prends toujours le bus, mais je marche parfois.**"
+    },
+    "pitfalls": {
+      "headline": "*Je jamais mange de viande.* Wrap the verb: **Je ne mange jamais de viande.**",
+      "points": [
+        "*Je ne mange pas jamais.* Use one or the other, not both.",
+        "*jamais du café*. After a negative: **jamais de café**."
+      ]
+    },
+    "tef_link": "Frequency words appear in surveys and opinion texts in the reading test (*Les jeunes ne lisent jamais le journal…*). In speaking, they make your habits precise.",
+    "canadian_note": "In Québec, *jamais* in casual speech also drops *ne*: *Je bois jamais de café.* You'll also hear *pantoute* for \"not at all\" (lesson 10.5).",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Moi, je ne prends jamais la voiture en ville. Je prends toujours le métro, et je marche souvent. Ma sœur, elle, ne prend jamais le métro !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *She never eats meat.*",
+          "answer": "Elle ne mange jamais de viande."
+        },
+        {
+          "prompt": "Make negative with *jamais*: *Il est malade.*",
+          "answer": "Il n'est jamais malade."
+        },
+        {
+          "prompt": "Correct: *Nous ne regardons jamais la télé pas.*",
+          "answer": "Nous ne regardons jamais la télé."
+        },
+        {
+          "prompt": "Translate: *I often cook.*",
+          "answer": "Je cuisine souvent."
+        },
+        {
+          "prompt": "Answer \"never\" to *Tu fumes ?*",
+          "answer": "Jamais !"
+        }
+      ]
+    }
+  },
+  "A1-10-3": {
+    "objectives": [
+      "say \"no longer\" or \"not anymore\" with *ne…plus*",
+      "say \"no more\" or \"none left\" with *plus de*",
+      "contrast *ne…plus* with *encore* (still)"
+    ],
+    "big_picture": "*Ne…plus* says something has stopped. It's how you talk about change: you don't smoke anymore, there's no milk left, the store isn't open anymore. Same bookends as *pas*.",
+    "core_concepts": [
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je **ne** fume **plus**.* (I don't smoke anymore.)",
+          "*Il **n'**habite **plus** ici.* (He doesn't live here anymore.)",
+          "*Il **n'**y a **plus de** lait.* (There's no milk left.)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Pronunciation.** In *ne…plus*, the *s* is silent: \"plu\"."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Opposite: encore** (still). *Tu travailles encore à la banque ? — Non, je n'y travaille plus.* At A1, *Non, je ne travaille plus là* is fine."
+      }
+    ],
+    "worked_example": {
+      "task": "Write a note: **We don't have any bread left and the store isn't open anymore.**",
+      "steps": [
+        "*don't have any bread left*: *ne…plus* + *de*: **Nous n'avons plus de pain**.",
+        "*the store isn't open anymore*: **le magasin n'est plus ouvert**."
+      ],
+      "result": "**Nous n'avons plus de pain et le magasin n'est plus ouvert.**"
+    },
+    "pitfalls": {
+      "headline": "Confusing *ne…plus* (no longer) with *plus* (more). *Je ne mange plus* = I don't eat anymore; *Je mange plus* = I eat more. In writing, *ne* makes the difference clear.",
+      "points": [
+        "*plus du lait*. After the negative: **plus de lait**.",
+        "Pronouncing the *s* of *plus* in *ne…plus*: it's silent."
+      ]
+    },
+    "tef_link": "Announcements and notices often use *ne…plus*: *Ce service n'est plus disponible.* In listening, *ne* may be faint, so context tells you whether *plus* means \"more\" or \"no longer\".",
+    "canadian_note": "In Canadian stores you'll see *Il n'en reste plus* (none left) or *Épuisé* (sold out). Casually, people drop *ne*: *Y'en a plus !*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Vous avez encore des croissants ? **Boulangère :** Désolée, il n'y a plus de croissants. Et le pain aux raisins n'est plus disponible le lundi."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I don't live in Toronto anymore.*",
+          "answer": "Je n'habite plus à Toronto."
+        },
+        {
+          "prompt": "Translate: *There's no coffee left.*",
+          "answer": "Il n'y a plus de café."
+        },
+        {
+          "prompt": "Make negative with *plus*: *Elle travaille ici.*",
+          "answer": "Elle ne travaille plus ici."
+        },
+        {
+          "prompt": "Opposite of *ne…plus*?",
+          "answer": "encore (still)"
+        },
+        {
+          "prompt": "Correct: *Il n'y a plus du sucre.*",
+          "answer": "Il n'y a plus de sucre."
+        }
+      ]
+    }
+  },
+  "A1-10-4": {
+    "objectives": [
+      "use *si* to contradict a negative question",
+      "agree with *moi aussi* and *moi non plus*",
+      "use *pas du tout*, *pas encore*, *pas moi*, *non merci*"
+    ],
+    "big_picture": "In real conversation, most answers are short. French has a few tiny answers English doesn't, especially *si*, and they make you sound natural immediately.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Si** = \"yes\" to a negative question:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Tu n'as pas faim ? — **Si**, j'ai faim !* (Aren't you hungry? — Yes, I am!)",
+          "*Tu as faim ? — **Oui**.* (normal question → *oui*)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Agreeing:**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Statement",
+          "Same for me",
+          "Not me"
+        ],
+        "rows": [
+          [
+            "J'aime le hockey.",
+            "**Moi aussi.**",
+            "**Pas moi.** / Moi, non."
+          ],
+          [
+            "Je n'aime pas le froid.",
+            "**Moi non plus.**",
+            "**Moi, si.**"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**More short negatives:**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Pas du tout.* = Not at all.",
+          "*Pas encore.* = Not yet.",
+          "*Non, merci.* = No, thank you.",
+          "*Pas vraiment.* = Not really."
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Respond in a conversation: — Tu ne parles pas espagnol ? — … (you do) — Moi, je n'aime pas l'hiver. — … (you don't either)",
+      "steps": [
+        "A negative question, but you do speak Spanish → contradict with **Si, je parle espagnol !**",
+        "A negative statement, and you agree → **Moi non plus.** (Not *moi aussi*, because the statement is negative.)"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Moi aussi* after a negative statement. *Je n'aime pas ça. — Moi aussi* sounds contradictory. Say **Moi non plus.**",
+      "points": [
+        "Answering *oui* to a negative question when you mean \"yes, I do\". Use **si**.",
+        "*Pas de tout.* It's **pas du tout**."
+      ]
+    },
+    "tef_link": "In speaking Section B, the examiner may push back with negative questions: *Vous ne pensez pas que c'est trop cher ?* A crisp *Si, mais…* or *Pas du tout, parce que…* shows control.",
+    "canadian_note": "In Québec, *pantoute* means \"not at all\": *Je suis pas fatigué pantoute.* It's informal; use *pas du tout* in tests.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu n'aimes pas la neige ? **B :** Si, j'adore la neige ! Mais je n'aime pas le froid. **A :** Moi non plus ! Tu as déjà tes pneus d'hiver ? **B :** Pas encore."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*Tu ne viens pas ?* (you are coming)",
+          "answer": "Si, je viens !"
+        },
+        {
+          "prompt": "*Je n'ai pas de voiture.* (you don't either)",
+          "answer": "Moi non plus."
+        },
+        {
+          "prompt": "*J'adore le café.* (you too)",
+          "answer": "Moi aussi."
+        },
+        {
+          "prompt": "*Tu es fatigué ?* (not at all)",
+          "answer": "Pas du tout."
+        },
+        {
+          "prompt": "*Tu as fini ?* (not yet)",
+          "answer": "Pas encore."
+        }
+      ]
+    }
+  }
+}

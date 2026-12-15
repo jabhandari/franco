@@ -11,6 +11,7 @@ import {
 } from './ui';
 import type { LessonPlayerAction } from './ui';
 import { featureFlags } from '../feature-flags';
+import { TextbookListening, TextbookTeaching } from './TextbookLesson';
 
 function Attribution({ provenance }: { provenance: CurriculumProvenance }) {
   if (provenance.kind === 'original') return null;
@@ -48,24 +49,31 @@ function QuestionFeedback({ question, answer, onRetry, mastery }: { question: Cu
   return <Feedback tone="incorrect" title="Not quite." revealLabel="Correct answer:" reveal={curriculumCorrectAnswerText(question)} message={question.feedback.rule} onRetry={onRetry} retryLabel="Retry" />;
 }
 
+function Examples({ lesson }: { lesson: Lesson }) {
+  const examplesId = React.useId();
+  if (!lesson.example_items.length) return null;
+  return <Box as="section" direction="column" gap="sm" aria-labelledby={examplesId}>
+    <SectionHeader id={examplesId} title="See it in French" />
+    <Box direction="column" gap="sm">
+      {lesson.example_items.map((example, index) => <Box key={index} direction="column" gap="xs">
+        <PhraseCard french={example.french} english={example.english} />
+        <Attribution provenance={example.provenance} />
+      </Box>)}
+    </Box>
+  </Box>;
+}
+
 function LearnStep({ lesson }: { lesson: Lesson }) {
   const ideaId = React.useId();
-  const examplesId = React.useId();
+  // A textbook lesson (FRA-293) teaches from its block instead.
+  if (lesson.textbook) return <TextbookTeaching textbook={lesson.textbook} examples={<Examples lesson={lesson} />} />;
   return <>
     <Callout tone="info" icon={Target} title="By the end of this lesson">{lesson.outcome}</Callout>
     <Box as="section" direction="column" gap="sm" aria-labelledby={ideaId}>
       <SectionHeader id={ideaId} title="The idea" />
       <Text>{lesson.explanation}</Text>
     </Box>
-    {lesson.example_items.length ? <Box as="section" direction="column" gap="sm" aria-labelledby={examplesId}>
-      <SectionHeader id={examplesId} title="See it in French" />
-      <Box direction="column" gap="sm">
-        {lesson.example_items.map((example, index) => <Box key={index} direction="column" gap="xs">
-          <PhraseCard french={example.french} english={example.english} />
-          <Attribution provenance={example.provenance} />
-        </Box>)}
-      </Box>
-    </Box> : null}
+    <Examples lesson={lesson} />
   </>;
 }
 
@@ -76,6 +84,7 @@ function ReadStep({ lesson, lookup }: { lesson: Lesson; lookup?: (word: string) 
     <Text variant="muted">Try to understand it first. Tap a word for its meaning, or use Translate for the whole passage.</Text>
     <GlossedPassage text={lesson.reading.passage ?? lesson.reading.french} translation={lesson.reading.english} glosses={lesson.reading.glosses} lookup={lookup} />
     <Attribution provenance={lesson.reading.provenance} />
+    {lesson.textbook ? <TextbookListening textbook={lesson.textbook} /> : null}
     {featureFlags.realLifeCoach && <Box direction="column" gap="sm">
       <SectionHeader title="Use it in real life" />
       <RealisticUse lesson={lesson} />

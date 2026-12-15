@@ -27,6 +27,8 @@ const fixture = {
   audit: [{ version: '1:0:9be2', reviewer: 'Samyak', note: 'Checked the answer.', action: 'return', override_note: null, overridden_reviews: [], created_at: '2026-12-01T10:00:00Z' }],
   lesson: null,
 };
+// The item the mocked queue returns (a lesson with a textbook later on).
+let current: object = fixture;
 const json = (value: object, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } });
 Object.defineProperty(globalThis, 'fetch', {
   configurable: true, writable: true,
@@ -35,7 +37,7 @@ Object.defineProperty(globalThis, 'fetch', {
     const body = typeof init.body === 'string' ? init.body : null;
     calls.push({ url, method: init.method ?? 'GET', key: headers.get('x-api-key'), body });
     if (init.method === 'POST') return failPosts ? json({ error: 'Version changed. Reload the review queue.' }, 409) : json({});
-    return json({ total, items: total ? [fixture] : [] });
+    return json({ total, items: total ? [current] : [] });
   },
 });
 
@@ -129,7 +131,24 @@ await click(button('Take offline'));
 assert.match(lastPost()?.url ?? '', /\/api\/content\/v1\/items\/salutation\/reject$/);
 assert.deepEqual(JSON.parse(lastPost()?.body ?? '{}'), { note: 'Samyak' });
 
-// Paging: 85 items is three pages; page 2 asks for offset 40.
+// FRA-293: a lesson's textbook blocks are shown for review as learners will
+// read them, transcript open, one disclosure per lesson that carries one.
+current = { ...fixture, kind: 'lesson', id: 'A2-10', lesson: { outcome: 'I can use prepositions.', textbooks: { 'A2-10-1': {
+  objectives: ['use *entrer dans*', 'use **passer par**'], big_picture: 'Movement verbs prefer a preposition.',
+  core_concepts: [{ kind: 'table', columns: ['Verb', 'Example'], rows: [['entrer dans', 'Elle entre dans le bureau.']] }],
+  worked_example: { task: 'Write: I get on the bus.', steps: ['*get on* → monter dans'] }, pitfalls: { headline: '*J’entre la maison.*', points: [] },
+  tef_link: 'Commute stories.', canadian_note: 'In Québec, *embarquer*.', listening_script: { lines: [{ speaker: 'A', text: 'Je monte dans le bus.' }] },
+} } } };
+await click(button('Refresh'));
+const textbookSummary = Array.from(document.querySelectorAll('summary')).find(summary => summary.textContent?.includes('Textbook teaching · A2-10-1'));
+assert.ok(textbookSummary, 'the textbook is offered for review');
+const textbookPanel = textbookSummary.parentElement;
+assert.ok(textbookPanel);
+assert.equal(textbookPanel.querySelectorAll('.v2-objectives__list li').length, 2);
+assert.ok(textbookPanel.querySelector('.v2-concepts__table'), 'the rules table is shown');
+assert.ok(textbookPanel.querySelector('.v2-listening-script__transcript:not([hidden])'), 'the transcript is open for review');
+current = fixture;
+
 total = 85;
 await click(button('Refresh'));
 assert.ok(document.querySelector('nav[aria-label="Review queue pages"]'));

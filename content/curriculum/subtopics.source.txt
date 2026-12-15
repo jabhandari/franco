@@ -6,25 +6,29 @@ Accents belong to French spelling: é, è and ê mark different vowel histories 
 Use bonjour during the day and bonsoir in the evening; salut is informal.|Bonsoir, madame !|Good evening, madam!
 Give your name with je m'appelle and ask another person's name with comment tu t'appelles.|Je m'appelle Nora, et toi ?|My name is Nora, and you?
 Use tu for one familiar person and vous for a group or one person addressed politely; the verb changes too.|Vous habitez ici, monsieur ?|Do you live here, sir?
+Survival phrases help when you are stuck: ask someone to repeat, to speak slowly or to say a word in French.|Pouvez-vous répéter, s'il vous plaît ?|Can you repeat, please?
 [A1-02]
 In a simple statement, the subject usually comes before the verb and its object.|Lina regarde le film.|Lina is watching the film.
 A French statement normally needs an expressed subject, even when the verb ending suggests who acts.|Nous travaillons ici.|We work here.
 Use c'est before a singular identifying noun phrase and ce sont before a plural one.|Ce sont des amis.|They are friends.
+Use c'est with a noun that has an article (c'est un médecin) and il est or elle est with a job or an adjective alone (il est médecin).|Elle est infirmière.|She is a nurse.
 A short complete sentence still needs a subject and a conjugated verb.|Le train arrive.|The train is arriving.
 [A1-03]
 Je means I and becomes j' before a vowel sound or silent h.|J'écoute la radio.|I am listening to the radio.
-Tu addresses one person informally; regular -er verbs commonly end in -es with tu.|Tu parles français.|You speak French.
+With tu the verb usually ends in a silent -s; with vous it ends in -ez, except vous êtes, vous faites and vous dites.|Vous faites du sport ?|Do you play sports?
 Il and elle refer to masculine and feminine subjects; on often means we in everyday speech but takes a singular verb.|On mange ensemble.|We eat together.
 Nous means we and commonly takes a verb ending in -ons.|Nous habitons à Lyon.|We live in Lyon.
-Vous means plural you or polite singular you and commonly takes a verb ending in -ez.|Vous cherchez la gare.|You are looking for the station.
+Vous means one person addressed politely or any group of two or more; an adjective after vous êtes agrees with the real people.|Vous êtes prêts ?|Are you all ready?
 Ils refers to a masculine or mixed group; elles to an all-feminine group. Both take third-person plural verbs.|Elles regardent les photos.|They are looking at the photos.
 [A1-04]
 Learn each noun with its article: un livre is masculine and une table is feminine; grammatical gender is not physical sex.|Une table et un livre.|A table and a book.
 Nouns ending in -tion are usually feminine, but endings are clues rather than guarantees.|La station est petite.|The station is small.
 Some nouns for people change form with gender, while objects keep their grammatical gender.|Mon frère est étudiant.|My brother is a student.
+Learn every object noun with un or une, because the article shows its gender and changes its adjectives.|J'ai une voiture rouge.|I have a red car.
 [A1-05]
 Le, la, l' and les identify definite nouns; l' precedes a vowel sound or silent h.|J'aime la musique.|I like music.
 Un, une and des introduce an unspecified singular or plural noun.|Elle achète une pomme.|She is buying an apple.
+Use du, de la or de l' for an unknown amount of something you do not count, such as bread, water or time.|Je bois de l'eau.|I am drinking water.
 À plus le becomes au and à plus les becomes aux; de plus le becomes du and de plus les becomes des.|Je vais au marché.|I am going to the market.
 Choose an indefinite article to introduce an item and a definite article when referring to that known item.|J'ai un chat. Le chat dort.|I have a cat. The cat is sleeping.
 [A1-06]
@@ -32,11 +36,14 @@ Most French nouns form the plural by adding a written s, often without changing 
 Plural definite nouns use les; unspecified plural nouns usually use des.|J'achète des oranges.|I am buying oranges.
 Many nouns ending in -eau form their plural with x.|Les bateaux arrivent.|The boats are arriving.
 Some plural forms must be learned individually: un œil becomes des yeux.|Elle a les yeux verts.|She has green eyes.
+Many plural nouns sound like the singular, so listen for the article: le and la become les.|Les livres sont sur la table.|The books are on the table.
 [A1-07]
 Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form.|Je parle et nous parlons.|I speak and we speak.
 For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent.|Nous regardons un film.|We are watching a film.
+Some -er verbs change spelling to keep their sound: manger keeps an e before -ons, and commencer takes ç before -ons.|Nous mangeons à midi.|We eat at noon.
 Regular finir-type -ir verbs use -issons with nous; regular vendre-type -re verbs use -ons.|Nous finissons le travail.|We are finishing the work.
-Choose the verb form from the grammatical subject, even when another noun is nearby.|Les enfants parlent français.|The children speak French.
+Regular -re verbs drop -re and add -s, -s, nothing, -ons, -ez, -ent; the final d is silent in the singular.|J'attends le bus.|I am waiting for the bus.
+French has one present tense for both I speak and I am speaking; context tells you which one is meant.|Je parle avec ma sœur.|I am talking with my sister.
 [A1-08]
 Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont.|Je suis professeur.|I am a teacher.
 Avoir expresses possession and age; French says to have a number of years.|Elle a vingt ans.|She is twenty years old.
@@ -46,6 +53,7 @@ Venir means to come; venir de plus a place gives someone's origin.|Je viens de L
 Prendre means to take and is used for transport and ordering food.|Vous prenez le bus.|You take the bus.
 Pouvoir plus an infinitive expresses ability or permission.|Tu peux entrer.|You can come in.
 Vouloir plus an infinitive expresses a wish or intention.|Je veux apprendre.|I want to learn.
+Devoir followed by an infinitive says what you must or have to do: je dois, nous devons, ils doivent.|Je dois travailler demain.|I have to work tomorrow.
 [A1-09]
 An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural.|Les portes sont ouvertes.|The doors are open.
 Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it.|Elle a une petite voiture rouge.|She has a small red car.
@@ -54,6 +62,7 @@ Nationality adjectives agree with their noun and normally have a lowercase initi
 Use être plus an adjective to describe a person or thing, checking agreement.|Cette maison est grande.|This house is big.
 [A1-10]
 Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound.|Je ne comprends pas.|I do not understand.
+After a negative verb, un, une, du, de la and des usually become de or d'.|Je n'ai pas de voiture.|I don't have a car.
 Ne...jamais means never; jamais replaces pas.|Elle ne fume jamais.|She never smokes.
 Ne...plus means no longer or not any more and describes a change from before.|Nous ne travaillons plus ici.|We no longer work here.
 A short negative reply can begin non, followed by a complete negative sentence.|Non, je ne suis pas prêt.|No, I am not ready.
@@ -62,6 +71,7 @@ In familiar spoken French, a statement can become a yes/no question through risi
 Est-ce que introduces a question without inverting the subject and verb.|Est-ce que vous aimez le thé ?|Do you like tea?
 Où asks where, quand asks when, pourquoi asks why and comment asks how.|Où est la bibliothèque ?|Where is the library?
 In a simple inverted question, a hyphen joins the conjugated verb to its subject pronoun.|Parlez-vous anglais ?|Do you speak English?
+To ask politely for information, start with excusez-moi and use pourriez-vous or je voudrais savoir.|Excusez-moi, à quelle heure ouvre la banque ?|Excuse me, what time does the bank open?
 [A1-12]
 Numbers quantify nouns; French generally places the number before the noun.|Je voudrais trois pommes.|I would like three apples.
 Give a date with le plus a day number and month; use premier for the first day.|Nous sommes le deux mai.|It is the second of May.
@@ -72,6 +82,7 @@ Use du, de la or de l' for an unspecified quantity of food.|Je mange du pain.|I 
 Combien coûte asks the price of one item; combien coûtent asks about several.|Combien coûte cette veste ?|How much does this jacket cost?
 Learn common place nouns with their articles and use à to indicate being at a place.|La pharmacie est près de la gare.|The pharmacy is near the station.
 Many weather expressions use il fait; rain uses il pleut.|Il fait froid aujourd'hui.|It is cold today.
+Describe a home with il y a and room names; in Québec, a 4 ½ is an apartment with four rooms plus a bathroom.|Il y a deux chambres dans mon appartement.|There are two bedrooms in my apartment.
 [A1-13]
 A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se.|Je me lève tôt.|I get up early.
 Describe routines with present-tense verbs and time expressions.|Je prends le petit déjeuner à sept heures.|I have breakfast at seven o'clock.
@@ -82,6 +93,7 @@ Aimer, adorer and préférer can introduce an infinitive to describe a preferred
 À locates someone in a city or introduces a destination; it can contract with a following article.|Nous sommes à Montréal.|We are in Montreal.
 De can express origin or link a possessed noun to its owner.|Le sac de Léa est bleu.|Léa's bag is blue.
 Use en with feminine country names and masculine countries starting with a vowel.|Elle habite en France.|She lives in France.
+Use en for transport you ride inside, such as en bus, en voiture and en métro, and à for à pied and à vélo.|Je vais au travail en métro.|I go to work by subway.
 Chez locates something at a person's home or professional premises.|Je vais chez le dentiste.|I am going to the dentist.
 Location phrases such as devant and derrière describe one thing relative to another.|Le vélo est devant la maison.|The bicycle is in front of the house.
 Tournez à droite and allez tout droit give simple directions.|Tournez à gauche après la banque.|Turn left after the bank.
@@ -89,11 +101,13 @@ Il y a introduces the existence or presence of something.|Il y a un parc ici.|Th
 A possessive agrees with the possessed noun: mon sac, ma voiture, mes clés.|Mes clés sont sur la table.|My keys are on the table.
 Et adds information, mais marks a contrast and parce que gives a reason.|Je reste ici parce qu'il pleut.|I am staying here because it is raining.
 [A1-15]
+The near future uses a present form of aller followed by an infinitive.|Nous allons visiter Paris.|We are going to visit Paris.
 A short introduction can combine name, origin and occupation in separate present-tense sentences.|Je m'appelle Adam. Je suis étudiant.|My name is Adam. I am a student.
 Je voudrais is a polite way to order food or a drink.|Je voudrais un café, s'il vous plaît.|I would like a coffee, please.
 In a shop, asking for an item with vous avez is more useful than naming the item alone.|Vous avez cette chemise en bleu ?|Do you have this shirt in blue?
+On the phone, greet the person, say why you are calling, ask your questions, then repeat key details to check them.|Je vous appelle pour un renseignement.|I am calling for some information.
 A brief message states the essential information and can end with à bientôt.|Salut, je suis à la gare. À bientôt !|Hi, I am at the station. See you soon!
-The near future uses a present form of aller followed by an infinitive.|Nous allons visiter Paris.|We are going to visit Paris.
+Forms use short labels such as nom, prénom, date de naissance and adresse; dates are written day, month, year.|Ma date de naissance est le 4 mars 1990.|My date of birth is March 4, 1990.
 In a spoken exchange, attend to the question word before choosing a relevant answer; où asks for a place.|Où habites-tu ? J'habite à Nice.|Where do you live? I live in Nice.
 [A2-01]
 Regular present-tense endings differ by verb family: finir adds -iss- in plural forms, while vendre does not.|Nous vendons des livres et finissons à dix-huit heures.|We sell books and finish at six in the evening.
@@ -103,6 +117,7 @@ The present can describe a habit or an action happening now; a time expression c
 [A2-02]
 The passé composé combines a present auxiliary with a past participle; most verbs use avoir, while a smaller group uses être.|Elle est arrivée et a téléphoné.|She arrived and phoned.
 Regular past participles end in -é for -er verbs, -i for finir-type verbs and -u for vendre-type verbs.|Nous avons vendu la voiture.|We sold the car.
+Verbs of movement and change of state, such as aller, venir, partir, arriver and naître, take être in the passé composé, and the participle agrees with the subject.|Elle est arrivée hier.|She arrived yesterday.
 With être, the past participle usually agrees with the subject in gender and number.|Mes sœurs sont parties.|My sisters left.
 In a compound tense, ne and pas surround the auxiliary, not the past participle.|Je n'ai pas vu Paul.|I did not see Paul.
 A passé composé question can begin with est-ce que, keeping the auxiliary before the participle.|Est-ce que tu as réservé ?|Have you booked?
@@ -123,9 +138,11 @@ Reflexive participle agreement depends on the pronoun's role: no agreement when 
 [A2-06]
 Le, la and les replace direct objects without a preposition and come before the conjugated verb.|Je vois la gare. Je la vois.|I see the station. I see it.
 Lui and leur replace indirect objects referring to people after verbs such as parler à.|Nous parlons à Léa. Nous lui parlons.|We are talking to Léa. We are talking to her.
+Me, te, nous and vous replace both direct and indirect objects and go before the verb.|Je te téléphone ce soir.|I will call you tonight.
 With a conjugated verb followed by an infinitive, an object pronoun usually goes before the infinitive it belongs to.|Je vais les appeler.|I am going to call them.
 [A2-07]
 Compare an adjective with plus, moins or aussi followed by que.|Ce train est plus rapide que le bus.|This train is faster than the bus.
+Compare amounts with plus de, moins de or autant de before a noun, followed by que.|J'ai autant de travail que toi.|I have as much work as you.
 Use a definite article with le plus or le moins to identify an extreme within a group.|C'est le plus petit village de la région.|It is the smallest village in the region.
 Meilleur compares bon and describes a noun; mieux compares bien and usually describes an action.|Ce pain est meilleur, mais elle cuisine mieux.|This bread is better, but she cooks better.
 [A2-08]
@@ -137,7 +154,8 @@ Short common adverbs often sit between the auxiliary and participle in compound 
 Possessives agree with the possessed noun: leur voiture is singular and leurs voitures is plural.|Leurs enfants sont à l'école.|Their children are at school.
 Demonstratives identify a noun: ce, cet, cette and ces; cet precedes a masculine vowel sound or silent h.|Cet appartement est lumineux.|This apartment is bright.
 Stressed pronouns follow prepositions and can add emphasis: moi, toi, lui, elle, nous, vous, eux, elles.|Tu viens avec moi ?|Are you coming with me?
-Y often replaces à plus a place; en replaces de plus a noun or an indefinite quantity.|Tu vas à la piscine ? Oui, j'y vais.|Are you going to the swimming pool? Yes, I am going there.
+Y replaces à plus a thing or a place already mentioned and goes before the verb.|J'y vais demain.|I am going there tomorrow.
+En replaces de plus a noun or a noun after a quantity; the number stays after the verb.|J'en ai deux.|I have two of them.
 [A2-10]
 Movement prepositions specify a path: vers indicates a direction and jusqu'à an endpoint.|Marchez jusqu'au pont.|Walk as far as the bridge.
 Use à for cities, en for most feminine countries, au for masculine consonant-initial countries and aux for plural countries.|Ils vont au Canada.|They are going to Canada.
@@ -146,6 +164,7 @@ For transport, common expressions include en train, en voiture, à vélo and à 
 [A2-11]
 Quel agrees with the noun it accompanies: quel train, quelle rue, quels billets and quelles dates.|Quelle heure vous convient ?|What time suits you?
 Rien means nothing, personne nobody and plus no longer; do not add pas to these negative patterns.|Je ne connais personne ici.|I do not know anyone here.
+Ne…que means only, and que goes right before the word it limits.|Je n'ai que dix dollars.|I only have ten dollars.
 [A2-12]
 A shopping request can specify an item, a size and a preferred alternative.|Je cherche une veste en taille moyenne.|I am looking for a medium-sized jacket.
 When travelling, ask the departure time or destination with the appropriate question word.|À quelle heure part le prochain train ?|What time does the next train leave?

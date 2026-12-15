@@ -1,0 +1,443 @@
+{
+  "A2-03-1": {
+    "objectives": [
+      "form the imparfait from the *nous* form of the present",
+      "add the six endings: *-ais, -ais, -ait, -ions, -iez, -aient*",
+      "handle the one irregular stem: *être → ét-*"
+    ],
+    "big_picture": "The imparfait is the easiest French tense to form: one rule works for almost every verb, including irregular ones. The hard part is knowing when to use it, which the next three lessons cover.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Stem = nous form of the present, minus -ons.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Infinitive",
+          "nous (present)",
+          "Stem"
+        ],
+        "rows": [
+          [
+            "parler",
+            "parlons",
+            "parl-"
+          ],
+          [
+            "finir",
+            "finissons",
+            "finiss-"
+          ],
+          [
+            "prendre",
+            "prenons",
+            "pren-"
+          ],
+          [
+            "faire",
+            "faisons",
+            "fais-"
+          ],
+          [
+            "avoir",
+            "avons",
+            "av-"
+          ],
+          [
+            "être",
+            "sommes",
+            "**ét-** (exception)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Endings.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "Ending",
+          "parler"
+        ],
+        "rows": [
+          [
+            "je",
+            "-ais",
+            "parlais"
+          ],
+          [
+            "tu",
+            "-ais",
+            "parlais"
+          ],
+          [
+            "il, elle, on",
+            "-ait",
+            "parlait"
+          ],
+          [
+            "nous",
+            "-ions",
+            "parlions"
+          ],
+          [
+            "vous",
+            "-iez",
+            "parliez"
+          ],
+          [
+            "ils, elles",
+            "-aient",
+            "parlaient"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound.** *-ais, -ait, -aient* all sound the same (\"è\")."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Spelling.** Keep the soft sound: *je mangeais, je commençais* (but *nous mangions, nous commencions*)."
+      }
+    ],
+    "worked_example": {
+      "task": "Conjugate in the imparfait: *nous* + *avoir*, *ils* + *faire*, *je* + *être*.",
+      "steps": [
+        "*avoir*: *nous avons* → stem *av-* → **nous avions**.",
+        "*faire*: *nous faisons* → stem *fais-* → **ils faisaient**.",
+        "*être*: the exception, stem *ét-* → **j'étais**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "Using the infinitive as the stem: *je prendais*. Start from *nous prenons*: **je prenais**.",
+      "points": [
+        "*Il étais*. The *il* ending is **-ait**: *il était*.",
+        "*Ils parlaent*. The plural is **-aient**."
+      ]
+    },
+    "tef_link": "The imparfait is everywhere in narrative texts and in writing Section A, where you describe the situation before events happened.",
+    "canadian_note": "In Québec speech, the *-ais* ending is often pronounced a little more open, close to \"â\": *j'étais* can sound like \"j'étâ\". It's a normal accent feature.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Quand j'étais petite, nous habitions à Dakar. Mon père travaillait à la banque et ma mère faisait des gâteaux pour le quartier. Le dimanche, nous allions à la plage."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Put in the imparfait.",
+      "items": [
+        {
+          "prompt": "je + *finir*",
+          "answer": "je finissais"
+        },
+        {
+          "prompt": "nous + *manger*",
+          "answer": "nous mangions"
+        },
+        {
+          "prompt": "vous + *être*",
+          "answer": "vous étiez"
+        },
+        {
+          "prompt": "ils + *boire* (nous buvons)",
+          "answer": "ils buvaient"
+        },
+        {
+          "prompt": "tu + *pouvoir* (nous pouvons)",
+          "answer": "tu pouvais"
+        }
+      ]
+    }
+  },
+  "A2-03-2": {
+    "objectives": [
+      "describe what you used to do with the imparfait",
+      "use habit markers: *avant, autrefois, d'habitude, tous les étés, quand j'étais petit*",
+      "compare past habits with the present"
+    ],
+    "big_picture": "English says \"I used to play\" or \"I would play\". French uses one tense for both: *je jouais*. It's perfect for talking about your childhood, your life before Canada, or how things have changed.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Imparfait = repeated or habitual past action.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Quand j'étais petit, je jouais au soccer tous les jours.*",
+          "*Avant, je prenais le bus ; maintenant, je prends le métro.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Habit markers:** *avant* (before), *autrefois* (in the past), *d'habitude* (usually), *souvent*, *tous les jours / étés*, *le samedi*, *chaque année*, *quand j'étais jeune*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Then vs now:** *Avant, je… Maintenant, je…* is a simple, powerful structure."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Before, I lived in Kyiv. Every summer, we used to go to the sea. Now I live in Edmonton and I go to the lakes.**",
+      "steps": [
+        "*I lived* (a past situation over time) → **Avant, j'habitais à Kyiv.**",
+        "*we used to go* (habit) → *aller*, stem *all-* → **Chaque été, nous allions à la mer.**",
+        "*Now* → present → **Maintenant, j'habite à Edmonton et je vais aux lacs.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Using the passé composé for habits: *Chaque été, nous sommes allés à la mer.* For repeated actions, use **nous allions**.",
+      "points": [
+        "Translating \"would\" as a conditional: *je jouerais*. For past habits, use the imparfait: **je jouais**.",
+        "*Avant* alone is enough; no need for *avant que* here."
+      ]
+    },
+    "tef_link": "\"Then vs now\" comparisons are an easy, effective structure for speaking Section B (*Avant, les gens… Aujourd'hui…*) and for opinion writing.",
+    "canadian_note": "Many newcomers describe life before Canada with this structure: *Dans mon pays, je travaillais comme ingénieure. Ici, je suis étudiante.* It's also a frequent topic in Canadian French classes.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Avant, j'habitais à Kyiv. Chaque été, nous allions à la mer avec mes grands-parents. Ma grand-mère préparait des pierogis. Maintenant, j'habite à Edmonton et, l'été, je vais aux lacs avec mes enfants."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *When I was young, I played the piano.*",
+          "answer": "Quand j'étais jeune, je jouais du piano."
+        },
+        {
+          "prompt": "Translate: *We used to eat at 8 p.m.*",
+          "answer": "Nous mangions à 20 h."
+        },
+        {
+          "prompt": "Complete: *Avant, je travaillais à Lagos. Maintenant, je…*",
+          "answer": "Example: … travaille à Winnipeg."
+        },
+        {
+          "prompt": "Correct: *Chaque samedi, j'ai fait du sport.* (a habit)",
+          "answer": "Chaque samedi, je faisais du sport."
+        },
+        {
+          "prompt": "Give two habit markers.",
+          "answer": "Examples: avant, d'habitude, tous les jours."
+        }
+      ]
+    }
+  },
+  "A2-03-3": {
+    "objectives": [
+      "set a past scene with the imparfait: time, weather, place, people",
+      "describe states and feelings in the past: *j'avais faim, il était fatigué*",
+      "describe an action in progress: *je dormais*"
+    ],
+    "big_picture": "Every story has a background: what time it was, what the weather was like, how people felt, what was going on. French paints that background in the imparfait, like the set of a play before the action starts.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Background element",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Time, date",
+            "Il était 8 h. C'était un lundi."
+          ],
+          [
+            "Weather",
+            "Il faisait froid. Il neigeait."
+          ],
+          [
+            "Age",
+            "J'avais 20 ans."
+          ],
+          [
+            "Place, appearance",
+            "La maison était grande. Il y avait beaucoup de monde."
+          ],
+          [
+            "Feelings, physical state",
+            "J'étais nerveuse. Nous avions faim."
+          ],
+          [
+            "Action in progress",
+            "Les enfants dormaient. Je lisais."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Key verbs in the imparfait:** *c'était, il y avait, il faisait, j'avais, j'étais*."
+      }
+    ],
+    "worked_example": {
+      "task": "Describe the scene of your arrival in Canada: **It was January. It was very cold and it was snowing. I was 28. I was tired but happy. My cousin was waiting for me at the airport.**",
+      "steps": [
+        "Time → **C'était en janvier.**",
+        "Weather → **Il faisait très froid et il neigeait.**",
+        "Age → **J'avais 28 ans.**",
+        "Feelings → **J'étais fatiguée, mais contente.**",
+        "Action in progress → **Mon cousin m'attendait à l'aéroport.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Il a fait froid* for a scene description. For background, use **il faisait froid**.",
+      "points": [
+        "*J'ai été fatigué* to describe how you felt in a scene. Use **j'étais fatigué**.",
+        "*C'est était*. Write **c'était**."
+      ]
+    },
+    "tef_link": "Writing Section A asks you to continue a news story: the imparfait describes the situation (*Il était 7 h, la route était glissante…*) before the passé composé tells the events.",
+    "canadian_note": "Arrival stories are a classic theme in Canadian newcomer programs. The phrase *Il faisait moins trente !* appears in almost every winter-arrival story.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "C'était en janvier 2024. Il faisait moins trente et il neigeait. J'avais 28 ans. J'étais fatiguée, mais très contente. Mon cousin m'attendait à l'aéroport de Montréal avec un gros manteau pour moi."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *It was raining.*",
+          "answer": "Il pleuvait."
+        },
+        {
+          "prompt": "Translate: *There were many people.*",
+          "answer": "Il y avait beaucoup de monde."
+        },
+        {
+          "prompt": "Translate: *I was hungry.*",
+          "answer": "J'avais faim."
+        },
+        {
+          "prompt": "Translate: *It was a Sunday.*",
+          "answer": "C'était un dimanche."
+        },
+        {
+          "prompt": "Describe one past scene in two sentences.",
+          "answer": "Example: Il était minuit. Tout le monde dormait."
+        }
+      ]
+    }
+  },
+  "A2-03-4": {
+    "objectives": [
+      "choose between the two past tenses with three questions",
+      "tell a story with background (imparfait) and events (passé composé)",
+      "use the \"interrupted action\" pattern: *Je dormais quand le téléphone a sonné*"
+    ],
+    "big_picture": "The two past tenses work as a team. The imparfait sets the scene and describes what was going on; the passé composé moves the story forward. Mastering their interplay is a big step toward B1.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Ask three questions:**"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**Is it a completed event, a step in the story?** → passé composé. *Je suis arrivé. J'ai pris un taxi.*",
+          "**Is it background, a description or a state?** → imparfait. *Il pleuvait. J'étais fatigué.*",
+          "**Is it a habit or repeated action?** → imparfait. *Je prenais le bus tous les jours.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Interrupted action:** ongoing (imparfait) + interruption (passé composé)."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je dormais quand le téléphone a sonné.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Defined duration:** a limited period seen as a whole takes the passé composé: *J'ai habité à Paris pendant deux ans* (finished)."
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Imparfait",
+          "Passé composé"
+        ],
+        "rows": [
+          [
+            "was doing, used to do",
+            "did, has done"
+          ],
+          [
+            "background, scenery",
+            "events, actions"
+          ],
+          [
+            "no clear end",
+            "clear beginning or end"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Put the verbs in the right tense: **Il (être) 7 h. Il (neiger). Je (attendre) le bus quand une voiture (glisser) sur la glace. Heureusement, personne n'(être) blessé.**",
+      "steps": [
+        "*Il était 7 h* → time, background → **imparfait**.",
+        "*Il neigeait* → weather → **imparfait**.",
+        "*J'attendais le bus* → action in progress → **imparfait**.",
+        "*une voiture a glissé* → the event that interrupts → **passé composé**.",
+        "*personne n'a été blessé* → a result, part of the event → **passé composé**."
+      ],
+      "result": "**Il était 7 h. Il neigeait. J'attendais le bus quand une voiture a glissé sur la glace. Heureusement, personne n'a été blessé.**"
+    },
+    "pitfalls": {
+      "headline": "Telling the whole story in the imparfait: *Je me levais, je prenais un café, je partais…* For a sequence of single events, use the **passé composé**.",
+      "points": [
+        "Using the passé composé for scene-setting: *Il a fait beau, il y a eu du monde…* Use **il faisait beau, il y avait du monde**.",
+        "*Pendant deux ans, j'habitais à Paris* (finished period). Use **j'ai habité**."
+      ]
+    },
+    "tef_link": "This contrast is central to writing Section A (continuing a news story) and is tested directly in reading grammar items. Use the three questions every time.",
+    "canadian_note": "In Canadian news (Radio-Canada, local papers), you'll see this pattern in every incident report: *Le conducteur roulait vers le nord quand il a perdu le contrôle de son véhicule.*",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Il était 7 h et il neigeait beaucoup. J'attendais le bus devant la pharmacie quand une voiture a glissé sur la glace et a touché un poteau. J'ai appelé le 911. Heureusement, personne n'a été blessé."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Imparfait or passé composé?",
+      "items": [
+        {
+          "prompt": "Quand je (être) petit, je (aller) à l'école à pied.",
+          "answer": "j'étais, j'allais"
+        },
+        {
+          "prompt": "Hier, je (rencontrer) une amie au café.",
+          "answer": "j'ai rencontré"
+        },
+        {
+          "prompt": "Nous (regarder) la télé quand le téléphone (sonner).",
+          "answer": "nous regardions, le téléphone a sonné"
+        },
+        {
+          "prompt": "Il (faire) beau, alors nous (décider) d'aller au parc.",
+          "answer": "il faisait, nous avons décidé"
+        },
+        {
+          "prompt": "Elle (travailler) à Toronto pendant cinq ans. (finished)",
+          "answer": "elle a travaillé"
+        }
+      ]
+    }
+  }
+}

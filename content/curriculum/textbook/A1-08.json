@@ -1,0 +1,844 @@
+{
+  "A1-08-1": {
+    "objectives": [
+      "conjugate *être* in the present",
+      "use it for identity, jobs, nationality, location and description",
+      "use the expressions *être en retard* and *être d'accord*"
+    ],
+    "big_picture": "*Être* is the most common verb in French. It's fully irregular, so it has to be memorised, but you'll practise it in almost every sentence you say.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Uses.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Job, nationality",
+            "Je suis électricien. Elle est vietnamienne."
+          ],
+          [
+            "Location",
+            "Nous sommes à la gare."
+          ],
+          [
+            "Description",
+            "Vous êtes très gentil. Ils sont fatigués."
+          ],
+          [
+            "Origin (with de)",
+            "Je suis de Lagos."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Key expressions.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*être en retard* = to be late · *être à l'heure* = to be on time",
+          "*être d'accord* = to agree: *Je suis d'accord avec toi.*",
+          "*être en train de* + infinitive = to be busy doing (lesson 7.6)"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **We're at the station. The train is late, but we're not tired.**",
+      "steps": [
+        "*We are* = **nous sommes**; *at the station* = **à la gare**.",
+        "*The train is late* = **le train est en retard**.",
+        "*we're not tired*: negation wraps the verb (topic 10) → **nous ne sommes pas fatigués**."
+      ],
+      "result": "**Nous sommes à la gare. Le train est en retard, mais nous ne sommes pas fatigués.**"
+    },
+    "pitfalls": {
+      "headline": "Using *être* for age, hunger or cold: *Je suis 30 ans*, *Je suis faim*. These take **avoir** (lesson 8.2).",
+      "points": [
+        "*Vous êtez*. It's **vous êtes**.",
+        "*Ils sont* (s) vs *ils ont* (z): listen and say carefully."
+      ]
+    },
+    "tef_link": "*Être* carries descriptions of people, places and situations in every section. *Je suis d'accord / Je ne suis pas d'accord* is the simplest way to start an opinion in speaking Section B.",
+    "canadian_note": "In Québec speech, *je suis* often sounds like \"chu\" and *tu es* like \"t'es\": *Chu en retard !* Write the full forms.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Où es-tu ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Je suis à la gare. Le train est en retard."
+        },
+        {
+          "speaker": "A",
+          "text": "Ah non ! Tu es fatigué ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Non, ça va. Et toi, tu es d'accord pour souper à 20 h ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *être*",
+          "answer": "nous sommes"
+        },
+        {
+          "prompt": "vous + *être*",
+          "answer": "vous êtes"
+        },
+        {
+          "prompt": "Translate: *They are late.*",
+          "answer": "Ils sont en retard."
+        },
+        {
+          "prompt": "Correct: *Je suis 25 ans.*",
+          "answer": "J'ai 25 ans."
+        },
+        {
+          "prompt": "Translate: *I agree.*",
+          "answer": "Je suis d'accord."
+        }
+      ]
+    }
+  },
+  "A1-08-2": {
+    "objectives": [
+      "conjugate *avoir* in the present",
+      "talk about possessions and age",
+      "use *avoir* expressions for feelings and needs: *avoir faim, avoir froid, avoir besoin de*",
+      "use *il y a* (there is, there are)"
+    ],
+    "big_picture": "*Avoir* means \"to have\", but French also uses it for many things English says with \"to be\": being hungry, cold, scared, 30 years old. Learn these as fixed phrases and you avoid one of the most common beginner errors.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Avoir expressions** (English uses *be*):"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "French",
+          "English"
+        ],
+        "rows": [
+          [
+            "avoir 30 ans",
+            "to be 30"
+          ],
+          [
+            "avoir faim / soif",
+            "to be hungry / thirsty"
+          ],
+          [
+            "avoir froid / chaud",
+            "to be cold / hot (a person)"
+          ],
+          [
+            "avoir peur (de)",
+            "to be afraid (of)"
+          ],
+          [
+            "avoir raison / tort",
+            "to be right / wrong"
+          ],
+          [
+            "avoir besoin de",
+            "to need"
+          ],
+          [
+            "avoir mal à",
+            "to have a pain in: *J'ai mal à la tête.*"
+          ],
+          [
+            "avoir rendez-vous",
+            "to have an appointment"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Il y a** = there is / there are: *Il y a un parc. Il y a des magasins.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I'm cold and hungry. I need a coat. Is there a store near here?**",
+      "steps": [
+        "*I'm cold* → avoir: **J'ai froid**.",
+        "*and hungry* → **et faim**: *J'ai froid et faim.*",
+        "*I need* = *avoir besoin de*; *a coat* = *un manteau* → **J'ai besoin d'un manteau.**",
+        "*Is there* = *il y a*, as a question → **Il y a un magasin près d'ici ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je suis froid* means \"I am a cold person\". For the weather feeling, say **J'ai froid**.",
+      "points": [
+        "*J'ai besoin un manteau.* Keep the *de*: **besoin d'un manteau**.",
+        "*Ils sont* when you mean *ils ont*: listen for the \"z\"."
+      ]
+    },
+    "tef_link": "*Il y a* is essential for describing places, ads and situations. *Avoir besoin de* is the natural way to express a need in speaking Section A.",
+    "canadian_note": "In Canadian winter, *J'ai froid !* is said daily. For the weather itself, use *Il fait froid* (lesson 8.4). Québec speakers often say *Il y a* as \"y'a\": *Y'a pas de problème.*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Bonjour ! J'ai froid. Vous avez des tuques ? **Vendeur :** Oui, il y a des tuques et des mitaines au fond du magasin. **Client :** Parfait. J'ai aussi besoin d'un manteau."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "ils + *avoir*",
+          "answer": "ils ont"
+        },
+        {
+          "prompt": "Translate: *She is 40.*",
+          "answer": "Elle a 40 ans."
+        },
+        {
+          "prompt": "Translate: *We're thirsty.*",
+          "answer": "Nous avons soif."
+        },
+        {
+          "prompt": "Translate: *There are two parks.*",
+          "answer": "Il y a deux parcs."
+        },
+        {
+          "prompt": "Correct: *Tu es raison.*",
+          "answer": "Tu as raison."
+        }
+      ]
+    }
+  },
+  "A1-08-3": {
+    "objectives": [
+      "conjugate *aller* in the present",
+      "say where you're going with *à*, *au*, *à la*, *aux*",
+      "ask and answer *Ça va ?*",
+      "see how *aller* + infinitive talks about the future"
+    ],
+    "big_picture": "*Aller* looks like an -er verb, but it's one of the most irregular verbs in French. It does three big jobs: movement, how you feel, and the near future. That makes it a top-five verb.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Going somewhere:** *aller* + *à / au / à la / à l' / aux* (lesson 5.4)."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je vais au travail. Tu vas à la pharmacie ? Nous allons à l'école.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**How you are:** *Comment allez-vous ? — Je vais bien, merci.* *Ça va ?* comes from *aller*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Near future:** *aller* + infinitive = going to do: *Je vais travailler demain.* Topic 15 covers it fully."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Where are you going? — I'm going to the hospital, then to the stores.**",
+      "steps": [
+        "*Where are you going?* Casual, *tu*: **Tu vas où ?**",
+        "*I'm going* = **je vais**.",
+        "*to the hospital*: *hôpital* starts with a silent h → **à l'hôpital**.",
+        "*then to the stores*: plural → **puis aux magasins**."
+      ],
+      "result": "**Tu vas où ? — Je vais à l'hôpital, puis aux magasins.**"
+    },
+    "pitfalls": {
+      "headline": "*J'alle*, *nous vons*. *Aller* is irregular: **je vais**, **nous allons**.",
+      "points": [
+        "*Je vais à le parc.* Contract: **au parc**.",
+        "*Je vais à maison.* Say **Je rentre à la maison** or **Je vais chez moi**."
+      ]
+    },
+    "tef_link": "Plans and directions in listening and speaking rely on *aller*. The near future (*je vais* + infinitive) is the easiest way to talk about plans in any task.",
+    "canadian_note": "In Québec, *je vais* is often pronounced \"j'vas\" or \"m'as\" in casual speech: *M'as y aller* (I'm going to go). Write *je vais*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Salut ! Ça va ? **B :** Ça va bien ! Je vais au gym. Et toi, tu vas où ? **A :** Je vais à la bibliothèque, puis nous allons au restaurant avec Sam."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *aller*",
+          "answer": "nous allons"
+        },
+        {
+          "prompt": "ils + *aller*",
+          "answer": "ils vont"
+        },
+        {
+          "prompt": "Je vais __ banque.",
+          "answer": "à la"
+        },
+        {
+          "prompt": "Elle va __ États-Unis.",
+          "answer": "aux"
+        },
+        {
+          "prompt": "Answer: *Comment allez-vous ?*",
+          "answer": "Je vais bien, merci. Et vous ?"
+        }
+      ]
+    }
+  },
+  "A1-08-4": {
+    "objectives": [
+      "conjugate *faire* in the present",
+      "talk about activities: *faire du sport, faire la cuisine, faire les courses*",
+      "describe the weather with *il fait*",
+      "ask *Qu'est-ce que tu fais ?*"
+    ],
+    "big_picture": "*Faire* means both \"do\" and \"make\", and it builds dozens of everyday expressions. Weather, chores, sports and hobbies all run through *faire*.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Activities with faire.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Expression",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "faire du sport, du vélo, du ski",
+            "to do sports, cycle, ski"
+          ],
+          [
+            "faire de la natation, de la course",
+            "to swim, to run"
+          ],
+          [
+            "faire la cuisine",
+            "to cook"
+          ],
+          [
+            "faire les courses",
+            "to do the groceries"
+          ],
+          [
+            "faire le ménage",
+            "to clean the house"
+          ],
+          [
+            "faire la queue / la file (Québec)",
+            "to wait in line"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Weather.** *Il fait beau / mauvais / chaud / froid / doux.* *Il fait moins dix.* (It's minus ten.)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Questions.** *Qu'est-ce que vous faites dans la vie ?* (What's your job?) *Qu'est-ce que tu fais ce soir ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **On Saturday, we go grocery shopping and my son goes skiing. It's cold!**",
+      "steps": [
+        "*we go grocery shopping* → *faire les courses*, *nous* form → **nous faisons les courses**.",
+        "*my son goes skiing* → *faire du ski*, *il* form → **mon fils fait du ski**.",
+        "*It's cold* (weather) → **Il fait froid !**"
+      ],
+      "result": "**Le samedi, nous faisons les courses et mon fils fait du ski. Il fait froid !**"
+    },
+    "pitfalls": {
+      "headline": "*Vous faisez.* It's **vous faites**.",
+      "points": [
+        "*C'est froid* for the weather. Use **Il fait froid**.",
+        "Forgetting the partitive: *faire sport*. Say **faire du sport**."
+      ]
+    },
+    "tef_link": "Hobbies, routines and weather appear in reading and listening at every level. *Qu'est-ce que vous faites dans la vie ?* is a standard opener in conversation.",
+    "canadian_note": "Québec says *faire la file* (wait in line) more than *faire la queue*, and *faire l'épicerie* for grocery shopping. Canadian weather reports use *ressenti* or *facteur éolien* for windchill: *Il fait moins 15, moins 25 avec le facteur éolien.*",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Bonjour à tous ! Aujourd'hui à Québec, il fait beau mais il fait froid : moins 12 degrés. Une belle journée pour faire du ski ou du patin !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *faire*",
+          "answer": "nous faisons"
+        },
+        {
+          "prompt": "ils + *faire*",
+          "answer": "ils font"
+        },
+        {
+          "prompt": "Translate: *It's nice out.*",
+          "answer": "Il fait beau."
+        },
+        {
+          "prompt": "Translate: *She cooks.*",
+          "answer": "Elle fait la cuisine."
+        },
+        {
+          "prompt": "Ask a stranger what they do for a living.",
+          "answer": "Qu'est-ce que vous faites dans la vie ?"
+        }
+      ]
+    }
+  },
+  "A1-08-5": {
+    "objectives": [
+      "conjugate *venir* in the present",
+      "say where you come from: *Je viens de…, du…, des…*",
+      "use *revenir* and *devenir*, which follow the same pattern"
+    ],
+    "big_picture": "*Venir* is how you talk about origins, which you'll do in every introduction in Canada. It also builds two useful verbs, *revenir* (come back) and *devenir* (become), with exactly the same endings.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Origin:** *venir de* + place. *De* contracts with the article:"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Place",
+          "Form",
+          "Example"
+        ],
+        "rows": [
+          [
+            "City",
+            "de, d'",
+            "Je viens de Manille. Je viens d'Alger."
+          ],
+          [
+            "Feminine country",
+            "de, d'",
+            "Je viens de France, d'Inde."
+          ],
+          [
+            "Masculine country",
+            "du",
+            "Je viens du Brésil, du Maroc."
+          ],
+          [
+            "Plural country",
+            "des",
+            "Je viens des Philippines."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Same pattern:** *revenir* (je reviens), *devenir* (je deviens)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** *Venir de* + infinitive means \"to have just done\": *Je viens de manger.* (I've just eaten.) It's an A2 structure, but you'll hear it often."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **My parents come from Morocco, but I come from Montréal.**",
+      "steps": [
+        "*My parents come* → *ils* form: **Mes parents viennent**.",
+        "*from Morocco*: *le Maroc* is masculine → de + le = **du Maroc**.",
+        "*I come from Montréal*: a city → **je viens de Montréal**."
+      ],
+      "result": "**Mes parents viennent du Maroc, mais je viens de Montréal.**"
+    },
+    "pitfalls": {
+      "headline": "*Ils vienent*, *ils venent*. Write **ils viennent**, with a double N.",
+      "points": [
+        "*Je viens de le Maroc.* Contract: **du Maroc**.",
+        "*Je viens de Philippines.* Plural country: **des Philippines**."
+      ]
+    },
+    "tef_link": "Listening items often include people saying where they come from. In your own introduction, *Je viens de…* with the right article shows control of contractions.",
+    "canadian_note": "Canada's newcomers come from everywhere. Practise yours: *Je viens d'Inde, du Nigeria, de Chine, des États-Unis, du Mexique, d'Ukraine, d'Haïti.* Note that *Haïti* takes no article.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Vous venez d'où ? **B :** Je viens d'Haïti. Et vous ? **A :** Moi, je viens des Philippines. Mes enfants, eux, viennent de Winnipeg !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *venir*",
+          "answer": "nous venons"
+        },
+        {
+          "prompt": "ils + *venir*",
+          "answer": "ils viennent"
+        },
+        {
+          "prompt": "Je viens __ Canada.",
+          "answer": "du"
+        },
+        {
+          "prompt": "Elle vient __ Colombie.",
+          "answer": "de"
+        },
+        {
+          "prompt": "Translate: *He's becoming a nurse.*",
+          "answer": "Il devient infirmier."
+        }
+      ]
+    }
+  },
+  "A1-08-6": {
+    "objectives": [
+      "conjugate *prendre* in the present",
+      "use it for transport, food and drink, and time",
+      "conjugate *apprendre* and *comprendre*, which follow the same pattern"
+    ],
+    "big_picture": "*Prendre* means \"to take\", and French uses it where English says \"have\" (a coffee), \"catch\" (the bus) or \"take\" (time). Its two cousins, *apprendre* (learn) and *comprendre* (understand), are among the most useful verbs for a language learner.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Transport",
+            "Je prends le bus, le métro, le train."
+          ],
+          [
+            "Ordering food or drink",
+            "Je prends un café, s'il vous plaît."
+          ],
+          [
+            "Time",
+            "Ça prend 20 minutes. (Québec) / Ça prend du temps."
+          ],
+          [
+            "Same pattern",
+            "J'apprends le français. Vous comprenez ?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound.** Singular: *prends* = \"pran\" (nasal). *Ils prennent* = \"pren\", not nasal, with double N."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I take the metro to work. It takes 30 minutes. I'm learning French on the metro.**",
+      "steps": [
+        "*I take the metro* → **Je prends le métro**.",
+        "*to work* → **pour aller au travail**.",
+        "*It takes 30 minutes* → **Ça prend 30 minutes** (common in Canada; *Il faut 30 minutes* is also correct).",
+        "*I'm learning French* → **j'apprends le français**, *on the metro* = **dans le métro**."
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Nous prendons*, *ils prendent*. Write **nous prenons**, **ils prennent**.",
+      "points": [
+        "*Je comprends pas* in writing. Add *ne*: **Je ne comprends pas.**",
+        "*Je prends une douche* is right (take a shower); *Je fais une douche* is not."
+      ]
+    },
+    "tef_link": "*Prendre* appears in restaurant, transport and schedule situations across listening and speaking. *Je ne comprends pas* and *Vous comprenez ?* keep a conversation alive.",
+    "canadian_note": "*Ça prend* + time or thing is very Canadian: *Ça prend une carte d'identité* (You need ID). *Prendre une marche* (take a walk) is common in Québec; standard French says *faire une promenade*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Tous les matins, je prends le métro à la station Berri-UQAM. Ça prend 30 minutes. Dans le métro, j'apprends le français avec une application. Je comprends de plus en plus !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *prendre*",
+          "answer": "nous prenons"
+        },
+        {
+          "prompt": "ils + *comprendre*",
+          "answer": "ils comprennent"
+        },
+        {
+          "prompt": "tu + *apprendre*",
+          "answer": "tu apprends"
+        },
+        {
+          "prompt": "Order a tea politely.",
+          "answer": "Je prends un thé, s'il vous plaît."
+        },
+        {
+          "prompt": "Correct: *Ils prenent le bus.*",
+          "answer": "Ils prennent le bus."
+        }
+      ]
+    }
+  },
+  "A1-08-7": {
+    "objectives": [
+      "conjugate *pouvoir* in the present",
+      "use *pouvoir* + infinitive for ability and permission",
+      "ask politely: *Vous pouvez… ? Est-ce que je peux… ?*"
+    ],
+    "big_picture": "*Pouvoir* is your key to polite requests. *Vous pouvez répéter ?* and *Est-ce que je peux payer par carte ?* will get you through hundreds of everyday situations.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Pouvoir + infinitive.** Only *pouvoir* is conjugated; the second verb stays in the infinitive."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "Ability: *Je peux nager.* (I can swim.)",
+          "Permission: *Je peux entrer ?* (May I come in?)",
+          "Request: *Vous pouvez m'aider ?* (Can you help me?)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Sound.** *peux, peut* = \"puh\". *Ils peuvent* = \"puhv\", with an audible V."
+      }
+    ],
+    "worked_example": {
+      "task": "Ask a clerk: **Can I pay by card? And can you give me a receipt?**",
+      "steps": [
+        "*Can I*: permission → **Est-ce que je peux** (or just *Je peux*).",
+        "*pay by card* → infinitive **payer par carte**.",
+        "*can you* (polite) → **vous pouvez**.",
+        "*give me a receipt* → **me donner un reçu**."
+      ],
+      "result": "**Est-ce que je peux payer par carte ? Et vous pouvez me donner un reçu, s'il vous plaît ?**"
+    },
+    "pitfalls": {
+      "headline": "Conjugating the second verb: *Je peux paye.* Keep it in the infinitive: **Je peux payer.**",
+      "points": [
+        "*Ils peuvent* is often misspelled *ils peuvents* or *ils peut*. Write **ils peuvent**.",
+        "*Je peux parler français* means \"I'm able to\"; for \"I know how to\" speak a language, French often uses *Je sais parler* or simply *Je parle français*."
+      ]
+    },
+    "tef_link": "Speaking Section A is all about asking for information. *Est-ce que je peux… ?* and *Vous pouvez me dire… ?* are the two most useful question openers you can learn.",
+    "canadian_note": "In Canada, card payments dominate. You'll hear *Carte ou comptant ?* (card or cash?) and *Vous pouvez taper* (you can tap). *Tap* has become a verb in everyday Canadian French.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Bonjour, est-ce que je peux payer par carte ? **Caissière :** Oui, bien sûr. Vous pouvez taper ici. **Client :** Merci. Vous pouvez me donner un reçu, s'il vous plaît ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *pouvoir*",
+          "answer": "nous pouvons"
+        },
+        {
+          "prompt": "ils + *pouvoir*",
+          "answer": "ils peuvent"
+        },
+        {
+          "prompt": "Ask a stranger to help you.",
+          "answer": "Vous pouvez m'aider, s'il vous plaît ?"
+        },
+        {
+          "prompt": "Correct: *Tu peux venis demain ?*",
+          "answer": "Tu peux venir demain ?"
+        },
+        {
+          "prompt": "Translate: *Can I come in?*",
+          "answer": "Je peux entrer ? / Est-ce que je peux entrer ?"
+        }
+      ]
+    }
+  },
+  "A1-08-8": {
+    "objectives": [
+      "conjugate *vouloir* in the present",
+      "use *vouloir* + noun and *vouloir* + infinitive",
+      "use *je voudrais* to ask politely"
+    ],
+    "big_picture": "*Je veux* means \"I want\", and it can sound blunt. *Je voudrais* means \"I would like\", and it's the polite form you'll use in shops, offices and on the phone. One small change in form makes a big change in tone.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Vouloir + noun:** *Je veux un café.* **Vouloir + infinitive:** *Elle veut partir.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Je voudrais** (polite, \"I would like\"): *Je voudrais un rendez-vous, s'il vous plaît.* It's a conditional form of *vouloir*; for now, learn *je voudrais* and *vous voudriez* as fixed phrases."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Offers and invitations:** *Tu veux un café ?* *Vous voulez venir ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Turn these into polite requests to a receptionist: **I want an appointment. I want to see Dr. Lee.**",
+      "steps": [
+        "*I want* is blunt with a stranger → **je voudrais**.",
+        "*an appointment* → **un rendez-vous**: *Je voudrais un rendez-vous.*",
+        "*to see* → infinitive after *voudrais*: **voir la docteure Lee**.",
+        "Add *s'il vous plaît*."
+      ],
+      "result": "**Bonjour, je voudrais un rendez-vous, s'il vous plaît. Je voudrais voir la docteure Lee.**"
+    },
+    "pitfalls": {
+      "headline": "*Je veux* with a clerk or official. It's not wrong, but it sounds demanding. Use **je voudrais**.",
+      "points": [
+        "*Ils veulent* (\"vuhl\"), not *ils voulent*.",
+        "*Je voudrais de partir.* No *de*: **Je voudrais partir.**"
+      ]
+    },
+    "tef_link": "*Je voudrais* is the standard opening for speaking Section A: *Je voudrais des renseignements sur…* (I'd like information about…). Learn that sentence by heart.",
+    "canadian_note": "In Québec, you'll often hear *J'aimerais…* (I would like) as a polite alternative: *J'aimerais un café, s'il vous plaît.* Both are perfect.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Réceptionniste",
+          "text": "Clinique du Parc, bonjour. **Patient :** Bonjour, je voudrais un rendez-vous avec la docteure Lee, s'il vous plaît. **Réceptionniste :** Vous voulez venir mardi ou jeudi ? **Patient :** Jeudi, si possible."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *vouloir*",
+          "answer": "nous voulons"
+        },
+        {
+          "prompt": "ils + *vouloir*",
+          "answer": "ils veulent"
+        },
+        {
+          "prompt": "Politely ask for a glass of water.",
+          "answer": "Je voudrais un verre d'eau, s'il vous plaît."
+        },
+        {
+          "prompt": "Translate: *Do you want to come?* (to a friend)",
+          "answer": "Tu veux venir ?"
+        },
+        {
+          "prompt": "Begin a call asking for information about a course.",
+          "answer": "Bonjour, je voudrais des renseignements sur le cours, s'il vous plaît."
+        }
+      ]
+    }
+  },
+  "A1-08-9": {
+    "objectives": [
+      "conjugate *devoir* in the present",
+      "use *devoir* + infinitive for obligation",
+      "use *devoir* for owing: *Je vous dois combien ?*",
+      "use *il faut* as an impersonal alternative"
+    ],
+    "big_picture": "Rules, steps and obligations are everywhere in Canadian life: documents you must bring, forms you must fill in. *Devoir* and *il faut* let you understand and talk about all of them.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Devoir + infinitive** = must, have to: *Je dois travailler. Vous devez remplir ce formulaire.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Devoir + amount** = to owe: *Je vous dois combien ?* (How much do I owe you?)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Il faut + infinitive** = one must, you have to (general, no specific person): *Il faut réserver.* *Il faut* never changes."
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Personal",
+          "General"
+        ],
+        "rows": [
+          [
+            "Je dois partir.",
+            "Il faut partir."
+          ],
+          [
+            "Vous devez apporter votre passeport.",
+            "Il faut apporter son passeport."
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write instructions: **You must bring two photos. You have to pay $50.**",
+      "steps": [
+        "*You must* (polite, to one person) → **Vous devez**.",
+        "*bring two photos* → infinitive **apporter deux photos**.",
+        "*You have to pay* → again **vous devez payer**, or general **il faut payer**.",
+        "*$50* → **50 $** (in Canadian French the $ goes after the number)."
+      ],
+      "result": "**Vous devez apporter deux photos. Il faut payer 50 $.**"
+    },
+    "pitfalls": {
+      "headline": "*Il faut que je* + infinitive (*Il faut que je partir*). At A1, use **Je dois partir** or **Il faut partir**.",
+      "points": [
+        "*Ils devent*. Write **ils doivent**.",
+        "*Je dois de travailler.* No *de*: **Je dois travailler.**"
+      ]
+    },
+    "tef_link": "Instructions, rules and requirements appear in reading texts and announcements. In speaking, *Qu'est-ce que je dois apporter ?* (What do I need to bring?) is a perfect Section A question.",
+    "canadian_note": "In Canadian French, the dollar sign goes after the number with a space: *50 $*, *12,99 $*. The decimal separator is a comma.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Agente",
+          "text": "Pour votre demande, vous devez apporter deux photos et une pièce d'identité. Il faut aussi payer 50 $. **Client :** D'accord. Je dois prendre rendez-vous ? **Agente :** Non, ce n'est pas nécessaire."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *devoir*",
+          "answer": "nous devons"
+        },
+        {
+          "prompt": "ils + *devoir*",
+          "answer": "ils doivent"
+        },
+        {
+          "prompt": "Translate: *I have to leave.*",
+          "answer": "Je dois partir."
+        },
+        {
+          "prompt": "Ask how much you owe.",
+          "answer": "Je vous dois combien ?"
+        },
+        {
+          "prompt": "Write \"$25.50\" the Canadian French way.",
+          "answer": "25,50 $"
+        }
+      ]
+    }
+  }
+}

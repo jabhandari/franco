@@ -1,0 +1,630 @@
+{
+  "A2-02-1": {
+    "objectives": [
+      "form the passé composé with *avoir* + past participle",
+      "form participles of -er verbs: *parlé, mangé, travaillé*",
+      "use past time markers: *hier, la semaine dernière, il y a deux jours*"
+    ],
+    "big_picture": "The passé composé is the main past tense of spoken and everyday written French. It translates \"I ate\", \"I have eaten\" and \"I did eat\". Most verbs form it with *avoir*, so this lesson unlocks hundreds of past sentences at once.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Avoir (present) + past participle.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "avoir",
+          "participle"
+        ],
+        "rows": [
+          [
+            "j'",
+            "ai",
+            "mangé"
+          ],
+          [
+            "tu",
+            "as",
+            "mangé"
+          ],
+          [
+            "il, elle, on",
+            "a",
+            "mangé"
+          ],
+          [
+            "nous",
+            "avons",
+            "mangé"
+          ],
+          [
+            "vous",
+            "avez",
+            "mangé"
+          ],
+          [
+            "ils, elles",
+            "ont",
+            "mangé"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**-er verbs:** replace -er with **-é**: *parler → parlé, travailler → travaillé*. Same sound as the infinitive."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Time markers:** *hier* (yesterday), *hier soir*, *ce matin*, *samedi dernier*, *la semaine dernière*, *l'année dernière*, *il y a deux jours* (two days ago), *en 2022*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **Yesterday, I worked until 6. Then my sister and I ate at a restaurant and we talked a lot.**",
+      "steps": [
+        "*Yesterday, I worked* → *j'ai* + *travaillé* → **Hier, j'ai travaillé jusqu'à 18 h.**",
+        "*ate* → *nous avons* + *mangé* → **Ensuite, ma sœur et moi, nous avons mangé au restaurant**.",
+        "*talked* → **nous avons beaucoup parlé**. Short adverbs like *beaucoup* go between *avoir* and the participle."
+      ],
+      "result": "**Hier, j'ai travaillé jusqu'à 18 h. Ensuite, ma sœur et moi, nous avons mangé au restaurant et nous avons beaucoup parlé.**"
+    },
+    "pitfalls": {
+      "headline": "Forgetting *avoir*: *Hier, je mangé.* The tense has two parts: **j'ai mangé**.",
+      "points": [
+        "Writing the infinitive: *j'ai manger*. The participle ends in **-é**.",
+        "*Je suis mangé.* Most verbs take **avoir**; only a short list takes *être* (lesson 2.3)."
+      ]
+    },
+    "tef_link": "Writing Section A asks you to continue a news article, which usually means narrating events in the past. The passé composé is the core tense for that task.",
+    "canadian_note": "In everyday Canadian speech, *tu as* usually becomes \"t'as\": *T'as mangé ?* Write *Tu as mangé ?*",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Hier, j'ai travaillé jusqu'à 18 h. Ensuite, j'ai retrouvé ma sœur au centre-ville. Nous avons mangé dans un petit restaurant libanais et nous avons beaucoup parlé."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "nous + *regarder*",
+          "answer": "nous avons regardé"
+        },
+        {
+          "prompt": "elles + *chercher*",
+          "answer": "elles ont cherché"
+        },
+        {
+          "prompt": "Translate: *I called my mother two days ago.*",
+          "answer": "J'ai appelé ma mère il y a deux jours."
+        },
+        {
+          "prompt": "Correct: *Hier, il a parler avec moi.*",
+          "answer": "Hier, il a parlé avec moi."
+        },
+        {
+          "prompt": "Place *bien*: *J'ai dormi.*",
+          "answer": "J'ai bien dormi."
+        }
+      ]
+    }
+  },
+  "A2-02-2": {
+    "objectives": [
+      "form participles of regular -ir and -re verbs",
+      "use the 20 most common irregular participles",
+      "group irregular participles by their ending to remember them"
+    ],
+    "big_picture": "Regular participles follow three simple patterns. The irregular ones are the most common verbs, so you'll use them all the time. Grouping them by ending (-u, -is, -it, other) makes them much easier to learn.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Regular.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Group",
+          "Rule",
+          "Example"
+        ],
+        "rows": [
+          [
+            "-er",
+            "-é",
+            "parler → parlé"
+          ],
+          [
+            "-ir (finir, partir)",
+            "-i",
+            "finir → fini, dormir → dormi"
+          ],
+          [
+            "-re",
+            "-u",
+            "attendre → attendu, vendre → vendu"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Irregular, by ending.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Ending",
+          "Verbs"
+        ],
+        "rows": [
+          [
+            "-u",
+            "avoir → eu, boire → bu, connaître → connu, devoir → dû, lire → lu, pouvoir → pu, recevoir → reçu, savoir → su, voir → vu, vouloir → voulu, venir → venu"
+          ],
+          [
+            "-is",
+            "prendre → pris (appris, compris), mettre → mis"
+          ],
+          [
+            "-it",
+            "dire → dit, écrire → écrit, faire → fait"
+          ],
+          [
+            "-ert",
+            "ouvrir → ouvert, offrir → offert"
+          ],
+          [
+            "other",
+            "être → été, naître → né, mourir → mort"
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **This weekend, I read a book, I wrote to my parents, I saw a film and I took the train to Québec.**",
+      "steps": [
+        "*read* → *lire* → **lu**: *j'ai lu un livre*.",
+        "*wrote* → *écrire* → **écrit**: *j'ai écrit à mes parents*.",
+        "*saw* → *voir* → **vu**: *j'ai vu un film*.",
+        "*took* → *prendre* → **pris**: *j'ai pris le train pour Québec*."
+      ],
+      "result": "**Cette fin de semaine, j'ai lu un livre, j'ai écrit à mes parents, j'ai vu un film et j'ai pris le train pour Québec.**"
+    },
+    "pitfalls": {
+      "headline": "Regularising irregulars: *j'ai prendé*, *j'ai faisé*, *j'ai voiré*. Learn **pris, fait, vu**.",
+      "points": [
+        "*J'ai lit.* The participle is **lu**; *lit* is the present (*il lit*).",
+        "*J'ai été* means \"I was / I have been\", not \"I went\" (*je suis allé*)."
+      ]
+    },
+    "tef_link": "Irregular participles are tested in reading grammar items and appear constantly in listening narratives. *Pris, fait, mis, vu, dit* are among the most frequent forms in news texts.",
+    "canadian_note": "Participles are the same in Canada and France. What changes in casual Québec speech is the rest of the sentence: *J'ai pas vu* for *Je n'ai pas vu*, *T'as pris* for *Tu as pris*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Ma fin de semaine ? Super ! J'ai lu un roman, j'ai écrit à mes parents en Colombie et j'ai vu un film au cinéma. Dimanche, j'ai pris le train pour Québec avec des amis."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Give the participle.",
+      "items": [
+        {
+          "prompt": "faire",
+          "answer": "fait"
+        },
+        {
+          "prompt": "mettre",
+          "answer": "mis"
+        },
+        {
+          "prompt": "recevoir",
+          "answer": "reçu"
+        },
+        {
+          "prompt": "ouvrir",
+          "answer": "ouvert"
+        },
+        {
+          "prompt": "choisir",
+          "answer": "choisi"
+        }
+      ]
+    }
+  },
+  "A2-02-6": {
+    "objectives": [
+      "name the verbs that take *être*",
+      "form the passé composé with *être*",
+      "remember the list with the \"house of être\""
+    ],
+    "big_picture": "About 17 common verbs, mostly about movement or change of state, use *être* instead of *avoir*. They're among the most frequent verbs in stories (*aller, arriver, partir, rester*), so knowing the list is essential.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The être verbs** (pairs help memory):"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Pair",
+          "Participles"
+        ],
+        "rows": [
+          [
+            "aller / venir",
+            "allé / venu"
+          ],
+          [
+            "arriver / partir",
+            "arrivé / parti"
+          ],
+          [
+            "entrer / sortir",
+            "entré / sorti"
+          ],
+          [
+            "monter / descendre",
+            "monté / descendu"
+          ],
+          [
+            "naître / mourir",
+            "né / mort"
+          ],
+          [
+            "rester / tomber",
+            "resté / tombé"
+          ],
+          [
+            "+ re- / de- forms",
+            "revenir, rentrer, retourner, devenir, passer (by)"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Picture a house: you *arrive*, *enter*, *go up* the stairs, *fall*, *stay*, *go down*, *go out*, *leave*. People are *born* and *die* there. That's the house of être."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**All reflexive verbs** also take *être* (topic 5): *je me suis levé*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Être (present) + participle:** *je suis allé, tu es arrivé, il est parti, nous sommes restés, vous êtes venus, ils sont tombés.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write (a man speaking): **I arrived in Canada in 2023. I stayed in Toronto for one year, then I went to Ottawa.**",
+      "steps": [
+        "*arrived* → *arriver*, an être verb → **je suis arrivé au Canada en 2023**.",
+        "*stayed* → *rester*, être → **je suis resté à Toronto pendant un an**.",
+        "*went* → *aller*, être → **je suis allé à Ottawa**."
+      ],
+      "result": "**Je suis arrivé au Canada en 2023. Je suis resté à Toronto pendant un an, puis je suis allé à Ottawa.** (A woman would write *arrivée, restée, allée*: lesson 2.4.)"
+    },
+    "pitfalls": {
+      "headline": "*J'ai allé*, *j'ai arrivé*. Movement verbs from the list take **être**: *je suis allé*.",
+      "points": [
+        "*Je suis mangé.* *Manger* isn't on the list: **j'ai mangé**.",
+        "*J'ai resté.* *Rester* takes être even though it means not moving: **je suis resté**."
+      ]
+    },
+    "tef_link": "Migration stories, travel and daily events are full of *être* verbs. Choosing the right auxiliary is one of the most visible accuracy markers in A2–B1 writing.",
+    "canadian_note": "In Québec speech, you'll sometimes hear *avoir* with these verbs (*j'ai tombé*). It's informal; standard French uses *être*: *je suis tombé*.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Je suis né à Manille. Je suis arrivé au Canada en 2023. Je suis resté à Toronto pendant un an, puis je suis allé à Ottawa pour un nouvel emploi. L'hiver dernier, je suis tombé sur la glace !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "*Avoir* or *être*?",
+      "items": [
+        {
+          "prompt": "Elle __ partie à 8 h.",
+          "answer": "est"
+        },
+        {
+          "prompt": "Nous __ visité le musée.",
+          "answer": "avons"
+        },
+        {
+          "prompt": "Ils __ rentrés tard.",
+          "answer": "sont"
+        },
+        {
+          "prompt": "Tu __ né où ?",
+          "answer": "es"
+        },
+        {
+          "prompt": "J' __ pris le métro.",
+          "answer": "ai"
+        }
+      ]
+    }
+  },
+  "A2-02-3": {
+    "objectives": [
+      "make the participle agree with the subject after *être*",
+      "leave the participle unchanged after *avoir* (in most cases)",
+      "recognise agreement with a direct object placed before *avoir*"
+    ],
+    "big_picture": "With *être*, the participle behaves like an adjective: it agrees with the subject. *Elle est allée*, *ils sont partis*. With *avoir*, it normally doesn't change. You can rarely hear the difference, but it matters in writing.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**With être: agree with the subject.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Subject",
+          "Form"
+        ],
+        "rows": [
+          [
+            "il",
+            "est allé"
+          ],
+          [
+            "elle",
+            "est allé**e**"
+          ],
+          [
+            "ils (or mixed)",
+            "sont allé**s**"
+          ],
+          [
+            "elles",
+            "sont allé**es**"
+          ],
+          [
+            "je (woman)",
+            "suis allé**e**"
+          ],
+          [
+            "vous (one woman, polite)",
+            "êtes allé**e**"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**With avoir: no agreement with the subject.** *Elle a mangé. Elles ont travaillé.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Preview (A2–B1):** with *avoir*, the participle agrees with a direct object placed *before* the verb: *La lettre ? Je l'ai écrit**e**. Les photos que j'ai pris**es**.* You'll practise this with object pronouns in topic 6."
+      }
+    ],
+    "worked_example": {
+      "task": "Rewrite for Nadia and her sister: **Je suis arrivé à Halifax, j'ai visité le port et je suis rentré tard.**",
+      "steps": [
+        "New subject: two women → *elles*.",
+        "*suis arrivé* → être → agree, feminine plural → **elles sont arrivées**.",
+        "*ai visité* → avoir → no change → **elles ont visité**.",
+        "*suis rentré* → être → **elles sont rentrées**."
+      ],
+      "result": "**Elles sont arrivées à Halifax, elles ont visité le port et elles sont rentrées tard.**"
+    },
+    "pitfalls": {
+      "headline": "Agreeing after *avoir* with the subject: *Elle a mangée.* With *avoir*, write **mangé**.",
+      "points": [
+        "Forgetting agreement after *être*: *Ma mère est né en 1960.* Write **née**.",
+        "A mixed group takes masculine plural: *Paul et Lina sont partis*."
+      ]
+    },
+    "tef_link": "Agreement after *être* is a classic written-accuracy marker. Markers notice it immediately in narrative writing.",
+    "canadian_note": "In Canadian forms you'll see *né(e) le* (born on) to cover both genders, a common inclusive spelling in official French.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Nadia et sa sœur sont arrivées à Halifax vendredi. Elles ont visité le port et elles ont mangé du homard. Elles sont rentrées tard à l'hôtel."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Elle est (sorti) __",
+          "answer": "sortie"
+        },
+        {
+          "prompt": "Ils sont (venu) __",
+          "answer": "venus"
+        },
+        {
+          "prompt": "Nous (women) sommes (parti) __",
+          "answer": "parties"
+        },
+        {
+          "prompt": "Elle a (fini) __",
+          "answer": "fini"
+        },
+        {
+          "prompt": "Correct: *Mes parents sont arrivé.*",
+          "answer": "Mes parents sont arrivés."
+        }
+      ]
+    }
+  },
+  "A2-02-4": {
+    "objectives": [
+      "put *ne…pas* around the auxiliary",
+      "use *ne…jamais, ne…plus, ne…rien* in the past",
+      "handle the exception *ne…personne*"
+    ],
+    "big_picture": "In the passé composé, the negative wraps the *helper* verb, not the participle. One rule covers almost every case, with a single exception you'll meet often: *personne*.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Ne + auxiliary + pas + participle.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je **n'**ai **pas** mangé.*",
+          "*Elle **n'**est **pas** venue.*",
+          "*Nous **n'**avons **jamais** visité Vancouver.*",
+          "*Il **n'**a **plus** appelé.*",
+          "*Je **n'**ai **rien** compris.* (nothing)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Exception: personne** goes after the participle: *Je **n'**ai vu **personne**.* (I didn't see anyone.)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Articles:** *pas de* still applies: *Je n'ai pas acheté de pain.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Make negative: **Hier, j'ai pris le bus, je suis allé au travail et j'ai vu mes collègues.** (You stayed home.)",
+      "steps": [
+        "*j'ai pris* → wrap *ai* → **je n'ai pas pris le bus**.",
+        "*je suis allé* → wrap *suis* → **je ne suis pas allé au travail**.",
+        "*j'ai vu mes collègues* → \"anyone\" → *personne* after the participle → **je n'ai vu personne**."
+      ],
+      "result": "**Hier, je n'ai pas pris le bus, je ne suis pas allé au travail et je n'ai vu personne.**"
+    },
+    "pitfalls": {
+      "headline": "*Je n'ai mangé pas.* *Pas* goes right after the auxiliary: **Je n'ai pas mangé.**",
+      "points": [
+        "*Je n'ai personne vu.* *Personne* follows the participle: **Je n'ai vu personne.**",
+        "*Je n'ai pas acheté du pain.* After the negative: **de pain**."
+      ]
+    },
+    "tef_link": "Negatives in the past are frequent in listening (*Le colis n'est pas arrivé*) and reading complaints. They're also tested in grammar items.",
+    "canadian_note": "In Québec speech, *ne* disappears: *J'ai pas compris*, *Y est pas venu*. Write the full negative.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu es allé au travail hier ? **B :** Non, je ne suis pas allé au bureau. J'ai travaillé de la maison. Je n'ai vu personne et je n'ai rien mangé avant 15 h !"
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make negative.",
+      "items": [
+        {
+          "prompt": "Il a fini.",
+          "answer": "Il n'a pas fini."
+        },
+        {
+          "prompt": "Nous sommes sortis.",
+          "answer": "Nous ne sommes pas sortis."
+        },
+        {
+          "prompt": "J'ai compris quelque chose. (→ nothing)",
+          "answer": "Je n'ai rien compris."
+        },
+        {
+          "prompt": "Elle a rencontré quelqu'un. (→ no one)",
+          "answer": "Elle n'a rencontré personne."
+        },
+        {
+          "prompt": "Tu as acheté du lait.",
+          "answer": "Tu n'as pas acheté de lait."
+        }
+      ]
+    }
+  },
+  "A2-02-5": {
+    "objectives": [
+      "ask past questions with intonation and *est-ce que*",
+      "invert the auxiliary and pronoun: *As-tu fini ?*",
+      "ask information questions: *Qu'est-ce que tu as fait ? Où es-tu allé ?*"
+    ],
+    "big_picture": "Asking about someone's weekend, a trip or a problem means asking past-tense questions. The three question styles you learned at A1 all work; with inversion, you flip the auxiliary, not the participle.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Style",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Intonation",
+            "Tu as fini ?"
+          ],
+          [
+            "Est-ce que",
+            "Est-ce que tu as fini ?"
+          ],
+          [
+            "Inversion",
+            "As-tu fini ?"
+          ],
+          [
+            "Question word + est-ce que",
+            "Qu'est-ce que tu as fait ? Où est-ce que vous êtes allés ?"
+          ],
+          [
+            "Question word + inversion",
+            "Qu'as-tu fait ? Où êtes-vous allés ?"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**-t- with il/elle/on:** *A-t-il appelé ? Est-elle arrivée ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Ask a colleague, politely, about their vacation: **Where did you go? What did you do? Did you take many photos?**",
+      "steps": [
+        "*Where did you go* → *aller*, être → **Où est-ce que vous êtes allé ?** (or *Où êtes-vous allé ?*)",
+        "*What did you do* → **Qu'est-ce que vous avez fait ?**",
+        "*Did you take many photos* → **Vous avez pris beaucoup de photos ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "Inverting the participle: *Fini-tu ?* Invert the auxiliary: **As-tu fini ?**",
+      "points": [
+        "*Qu'est-ce que tu as fais ?* The participle is **fait**.",
+        "*A-il appelé ?* Add the bridge: **A-t-il appelé ?**"
+      ]
+    },
+    "tef_link": "In speaking Section A, you may ask about past events in an ad (*Est-ce que le cours a déjà commencé ?*). In listening, past questions often signal what the answer will be about.",
+    "canadian_note": "A classic Monday question in Canadian workplaces: *As-tu passé une belle fin de semaine ?* or casually *T'as fait quoi en fin de semaine ?*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Collègue",
+          "text": "Bonjour ! Vous avez passé de belles vacances ? Où êtes-vous allée ? **Amira :** En Gaspésie, avec ma famille. **Collègue :** Qu'est-ce que vous avez fait ? **Amira :** Nous avons vu le Rocher Percé et nous avons mangé beaucoup de poisson !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Make a question with *est-ce que*: *Tu as vu le film.*",
+          "answer": "Est-ce que tu as vu le film ?"
+        },
+        {
+          "prompt": "Invert: *Vous avez fini.*",
+          "answer": "Avez-vous fini ?"
+        },
+        {
+          "prompt": "Ask casually what someone did yesterday (*tu*).",
+          "answer": "Qu'est-ce que tu as fait hier ? / Tu as fait quoi hier ?"
+        },
+        {
+          "prompt": "Invert: *Il est parti.*",
+          "answer": "Est-il parti ?"
+        },
+        {
+          "prompt": "Correct: *Où tu es allée est-ce que ?*",
+          "answer": "Où est-ce que tu es allée ?"
+        }
+      ]
+    }
+  }
+}

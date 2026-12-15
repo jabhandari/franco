@@ -1,0 +1,383 @@
+{
+  "A2-14-1": {
+    "objectives": [
+      "express likes and dislikes with nuance: *adorer, aimer bien, ne pas trop aimer, détester*",
+      "state a preference with *préférer* and *aimer mieux*",
+      "ask about someone else's preferences"
+    ],
+    "big_picture": "A1 gave you *j'aime* and *je n'aime pas*. Real conversation needs more shades: some things you *adorez*, others you *aimez bien*, and a few you *ne supportez pas*. These shades also make your exam answers sound more natural.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**The scale.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Strength",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "++",
+            "J'adore… Je suis fan de…"
+          ],
+          [
+            "+",
+            "J'aime bien… Ça me plaît."
+          ],
+          [
+            "0",
+            "Ça m'est égal. Ça dépend."
+          ],
+          [
+            "−",
+            "Je n'aime pas trop… Ce n'est pas mon truc."
+          ],
+          [
+            "−−",
+            "Je déteste… Je ne supporte pas…"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Preferring:** *Je préfère le thé (au café). J'aime mieux rester à la maison.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Grammar reminder:** these verbs take the definite article: *J'adore **le** fromage* (not *du fromage*). With a verb: *J'aime bien **cuisiner**.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Asking:** *Qu'est-ce que tu préfères ? Tu aimes mieux le cinéma ou le théâtre ? Ça te plaît ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Answer: **Do you prefer the city or the country?** Say you like the city a lot, but you prefer the country for weekends, and you can't stand traffic.",
+      "steps": [
+        "Like with nuance → **J'aime bien la ville**.",
+        "Contrast and preference → **mais je préfère la campagne pour les fins de semaine.**",
+        "Strong dislike → **Je ne supporte pas la circulation.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*J'aime bien du chocolat.* Preference verbs use **le, la, les**: *J'aime bien le chocolat.*",
+      "points": [
+        "*Je préfère le thé que le café.* The comparison uses **à**: *Je préfère le thé au café.*",
+        "*J'aime bien* is weaker than *j'aime* when talking about people. *Je t'aime bien* means \"I like you\" (as a friend)."
+      ]
+    },
+    "tef_link": "Listening and reading items often ask what someone prefers. Watch for *mais*: the preference usually comes after it.",
+    "canadian_note": "In Québec, *J'aime ça* (\"I like it\") is extremely common: *J'aime ça, le hockey.* *C'est pas mon fort* or *c'est pas mon truc* express mild dislike.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Tu préfères la ville ou la campagne ?"
+        },
+        {
+          "speaker": "B",
+          "text": "J'aime bien la ville, il y a toujours quelque chose à faire. Mais pour les fins de semaine, j'aime mieux la campagne. Et puis, je ne supporte pas la circulation à Montréal !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *I really like cooking.*",
+          "answer": "J'aime bien cuisiner. / J'adore cuisiner."
+        },
+        {
+          "prompt": "Translate: *I prefer tea to coffee.*",
+          "answer": "Je préfère le thé au café."
+        },
+        {
+          "prompt": "Correct: *J'adore de la musique.*",
+          "answer": "J'adore la musique."
+        },
+        {
+          "prompt": "Say it doesn't matter to you.",
+          "answer": "Ça m'est égal."
+        },
+        {
+          "prompt": "In the script, why does B like the city?",
+          "answer": "There's always something to do."
+        }
+      ]
+    }
+  },
+  "A2-14-2": {
+    "objectives": [
+      "compare two options with *plus, moins, aussi, autant*",
+      "weigh advantages and disadvantages",
+      "reach a choice: *Donc, je choisis…*"
+    ],
+    "big_picture": "Topic 7 gave you the grammar of comparison. Here you use it for real decisions: two apartments, two jobs, two courses. Comparing out loud is exactly what TEF speaking Section B and writing Section B ask you to do at a higher level.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Advantages and disadvantages.**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*L'avantage de…, c'est que… / L'inconvénient, c'est que…*",
+          "*D'un côté… de l'autre (côté)…*",
+          "*Par contre…* (on the other hand)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Comparison reminders:** *plus cher que, moins grand que, aussi pratique que, plus d'espace que, meilleur, mieux.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Concluding:** *Donc, je préfère… / Finalement, je choisis… parce que…*"
+      }
+    ],
+    "worked_example": {
+      "task": "Compare two apartments: **The downtown apartment is smaller and more expensive, but it's closer to work. The suburban one has more space, but the commute is longer. I choose downtown.**",
+      "steps": [
+        "First option → **L'appartement du centre-ville est plus petit et plus cher**.",
+        "Its advantage → **mais l'avantage, c'est qu'il est plus près du travail.**",
+        "Second option → **L'appartement en banlieue a plus d'espace. Par contre, le trajet est plus long.**",
+        "Conclusion → **Finalement, je choisis le centre-ville, parce que je n'aime pas passer des heures dans le bus.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*plus bon* → **meilleur**; *plus bien* → **mieux**.",
+      "points": [
+        "*plus près de* (closer to), not *plus près à*.",
+        "*Plus d'espace que* (more space): with nouns, add **de**."
+      ]
+    },
+    "tef_link": "Speaking Section B often presents an offer you must convince a friend to accept. Listing advantages with *L'avantage, c'est que…* and answering objections with *Par contre…* is the core skill.",
+    "canadian_note": "Housing vocabulary in Canada: *un 4 ½* (Québec apartment size: count of rooms, the ½ is the bathroom), *chauffé, éclairé* (heating and electricity included), *la banlieue* (suburbs), *le loyer* (rent).",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "J'hésite entre deux appartements. Le premier, au centre-ville, est un 3 ½. Il est plus petit et plus cher, mais il est à cinq minutes du travail. Le deuxième, à Longueuil, est un 5 ½ chauffé, avec plus d'espace et un loyer moins cher. Par contre, le trajet est d'une heure. Finalement, je pense que je vais choisir le centre-ville."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *The advantage is that it's cheaper.*",
+          "answer": "L'avantage, c'est que c'est moins cher."
+        },
+        {
+          "prompt": "Translate: *On the other hand, it's far.*",
+          "answer": "Par contre, c'est loin."
+        },
+        {
+          "prompt": "Correct: *Ce restaurant est plus bon.*",
+          "answer": "Ce restaurant est meilleur."
+        },
+        {
+          "prompt": "In the script, which apartment is bigger?",
+          "answer": "The one in Longueuil (5 ½)."
+        },
+        {
+          "prompt": "In the script, what is the disadvantage of the second apartment?",
+          "answer": "The one-hour commute."
+        }
+      ]
+    }
+  },
+  "A2-14-3": {
+    "objectives": [
+      "give an opinion with *je pense que, je trouve que, à mon avis*",
+      "justify with *parce que, car* and *comme*",
+      "give an example with *par exemple*"
+    ],
+    "big_picture": "An opinion without a reason is weak. The pattern **opinion + reason + example** turns one sentence into a convincing short paragraph. It's the A2 version of the argument structure you'll need for TEF writing Section B.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Opinion openers:** *Je pense que… / Je trouve que… / À mon avis,… / Pour moi,…*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Reasons.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Word",
+          "Position",
+          "Example"
+        ],
+        "rows": [
+          [
+            "parce que",
+            "after the opinion",
+            "J'aime Québec parce que c'est beau."
+          ],
+          [
+            "car",
+            "after, more written",
+            "Je reste ici, car j'ai un bon travail."
+          ],
+          [
+            "comme",
+            "at the start",
+            "Comme il pleut, on reste à la maison."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Examples:** *Par exemple,… / comme* + noun: *des sports comme le hockey.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**The A2 opinion paragraph:** opinion → reason 1 → example → reason 2 → conclusion."
+      }
+    ],
+    "worked_example": {
+      "task": "Answer: **Is it better to live in Canada with a car or without?** Give an opinion, two reasons and an example.",
+      "steps": [
+        "Opinion → **À mon avis, c'est mieux d'avoir une voiture au Canada.**",
+        "Reason 1 → **D'abord, les distances sont très grandes.**",
+        "Example → **Par exemple, Montréal est à six heures de route de Toronto.**",
+        "Reason 2 → **Ensuite, en hiver, attendre le bus dans le froid, c'est difficile.**",
+        "Conclusion → **Mais en ville, on peut vivre sans voiture, car il y a le métro.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Comme* at the start means \"since/as\". *Parce que* doesn't usually start a sentence in writing.",
+      "points": [
+        "*Je pense que c'est bon* (opinion) vs *Je pense à toi* (thinking about).",
+        "*À mon avis, je pense que…* is redundant. Pick one."
+      ]
+    },
+    "tef_link": "Writing Section B and speaking Section B are graded on the quality of your arguments. Even at A2, using **opinion + reason + example** shows the structure markers want.",
+    "canadian_note": "Common debate topics in Canadian French media: *le télétravail, le coût du logement, le transport en commun, l'hiver*. They're good practice topics because they come up in real conversations.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "À mon avis, le télétravail, c'est une bonne idée. D'abord, on ne perd pas de temps dans le transport. Par exemple, moi, je gagne deux heures par jour. Ensuite, on est plus calme à la maison. Mais comme on est seul, il faut voir ses collègues de temps en temps."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *In my opinion, it's too expensive.*",
+          "answer": "À mon avis, c'est trop cher."
+        },
+        {
+          "prompt": "Start with *comme*: *Since I'm tired, I'm staying home.*",
+          "answer": "Comme je suis fatigué(e), je reste à la maison."
+        },
+        {
+          "prompt": "Translate: *for example*.",
+          "answer": "par exemple"
+        },
+        {
+          "prompt": "Name the three parts of the opinion pattern.",
+          "answer": "Opinion, reason, example."
+        },
+        {
+          "prompt": "In the script, how much time does the speaker save?",
+          "answer": "Two hours a day."
+        }
+      ]
+    }
+  },
+  "A2-14-4": {
+    "objectives": [
+      "suggest an activity with *on pourrait, si on…, pourquoi pas…*",
+      "accept, decline and counter-suggest politely",
+      "agree on a plan"
+    ],
+    "big_picture": "Suggesting plans is daily life: where to eat, what to do this weekend. It also previews the conditional (*on pourrait*) and *si* + imparfait, which you'll study fully at B1. Here you learn them as set phrases.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Function",
+          "Phrase"
+        ],
+        "rows": [
+          [
+            "Suggest",
+            "On pourrait aller au cinéma. Si on allait au parc ? Pourquoi pas un brunch ? Ça te dit de… ?"
+          ],
+          [
+            "Accept",
+            "Bonne idée ! Avec plaisir. Ça me va."
+          ],
+          [
+            "Decline",
+            "Désolé(e), je ne peux pas. Je ne suis pas libre."
+          ],
+          [
+            "Counter",
+            "Plutôt dimanche ? Et si on allait au musée à la place ?"
+          ],
+          [
+            "Agree",
+            "D'accord, c'est décidé !"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Set phrases (B1 grammar later):** *on pourrait* + infinitive; *si on* + imparfait."
+      }
+    ],
+    "worked_example": {
+      "task": "Plan by text: **Want to go skating Saturday? → I can't Saturday. How about Sunday? → OK, Sunday at 2.**",
+      "steps": [
+        "Suggest → **Ça te dit d'aller patiner samedi ?**",
+        "Decline + counter → **Désolée, je ne suis pas libre samedi. Plutôt dimanche ?**",
+        "Accept with time → **D'accord, dimanche à 14 h. C'est décidé !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Si on va au parc ?* The suggestion form uses the imparfait: **Si on allait au parc ?**",
+      "points": [
+        "*Ça te dit* + **de** + infinitive: *Ça te dit d'aller…*",
+        "*Pourquoi pas ?* alone is a great, simple acceptance."
+      ]
+    },
+    "tef_link": "Speaking Section B often has you convince a friend to try something. Suggestion phrases (*On pourrait… Pourquoi pas… ?*) are natural openers.",
+    "canadian_note": "Québécois often say *Ça te tente de… ?* (Do you feel like…?) and answer *Ça me tente !* or *Ça me tente pas.* Winter plans: *aller patiner, aller glisser* (sledding), *faire du ski de fond*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Ça te dit d'aller patiner samedi au parc La Fontaine ? **B :** Désolée, je ne suis pas libre samedi. Plutôt dimanche ? **A :** Dimanche, d'accord. Et après, si on allait boire un chocolat chaud ? **B :** Bonne idée ! Alors, dimanche à 14 h. C'est décidé."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Suggest going to the museum with *si on*.",
+          "answer": "Si on allait au musée ?"
+        },
+        {
+          "prompt": "Suggest a picnic with *on pourrait*.",
+          "answer": "On pourrait faire un pique-nique."
+        },
+        {
+          "prompt": "Decline politely.",
+          "answer": "Désolé(e), je ne peux pas. / Je ne suis pas libre."
+        },
+        {
+          "prompt": "Counter-suggest Friday.",
+          "answer": "Plutôt vendredi ?"
+        },
+        {
+          "prompt": "Correct: *Ça te dit aller au cinéma ?*",
+          "answer": "Ça te dit d'aller au cinéma ?"
+        }
+      ]
+    }
+  }
+}

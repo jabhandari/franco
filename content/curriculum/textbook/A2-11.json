@@ -1,0 +1,353 @@
+{
+  "A2-11-1": {
+    "objectives": [
+      "ask *which one?* with *lequel, laquelle, lesquels, lesquelles*",
+      "put a preposition before a question word: *avec qui, à quoi, de quoi*",
+      "invert with a noun subject: *Votre fils parle-t-il français ?*",
+      "use *qu'est-ce qui* (what, as subject)"
+    ],
+    "big_picture": "A1 gave you the basic question words. A2 questions are more precise: which one, with whom, about what. These forms make your speaking Section A questions sharper and help you understand formal written questions.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Lequel (which one):** agrees with the noun it replaces."
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "masc.",
+          "fem.",
+          "masc. pl.",
+          "fem. pl."
+        ],
+        "rows": [
+          [
+            "lequel",
+            "laquelle",
+            "lesquels",
+            "lesquelles"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "*Il y a deux forfaits. Lequel est le moins cher ?*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Preposition + question word** (the preposition goes first):"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Avec qui tu travailles ? / Avec qui travailles-tu ?*",
+          "*À quoi tu penses ?*",
+          "*De quoi vous avez besoin ?*",
+          "*Pour quand ? Depuis quand ? Jusqu'à quand ?*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Inversion with a noun subject:** keep the noun, add a pronoun after the verb: *Votre fils parle-t-il français ? Le cours commence-t-il en mars ?*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Qu'est-ce qui** (what, as subject): *Qu'est-ce qui se passe ? Qu'est-ce qui est inclus ?*"
+      }
+    ],
+    "worked_example": {
+      "task": "Ask about two gym memberships, formally: **Which one includes the pool? What is included? From when can I start? With whom do I sign up?**",
+      "steps": [
+        "*Which one* → *abonnement* masculine → **Lequel inclut la piscine ?**",
+        "*What is included* → subject → **Qu'est-ce qui est inclus ?**",
+        "*From when* → **À partir de quand est-ce que je peux commencer ?**",
+        "*With whom* → preposition first → **Avec qui est-ce que je m'inscris ?**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Qui avec tu travailles ?* The preposition comes first: **Avec qui tu travailles ?**",
+      "points": [
+        "*Qu'est-ce que se passe ?* When *what* is the subject: **Qu'est-ce qui se passe ?**",
+        "*Lequel* with a feminine noun: *Les deux voitures, lequel ?* Use **laquelle**."
+      ]
+    },
+    "tef_link": "These questions let you vary structures in speaking Section A, which markers reward. *Qu'est-ce qui est inclus ?* and *Lequel est le moins cher ?* fit almost any ad.",
+    "canadian_note": "In Québec speech, *Qu'est-ce qui se passe ?* often sounds like \"Qu'ess qui s'passe ?\" and *c'est qui qui* is common: *C'est qui qui a appelé ?* Write *Qui a appelé ?*",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Vous avez deux abonnements. Lequel inclut la piscine ?"
+        },
+        {
+          "speaker": "Employée",
+          "text": "L'abonnement Or."
+        },
+        {
+          "speaker": "Client",
+          "text": "Et qu'est-ce qui est inclus dans l'abonnement Argent ?"
+        },
+        {
+          "speaker": "Employée",
+          "text": "La salle d'entraînement et les cours de groupe."
+        },
+        {
+          "speaker": "Client",
+          "text": "À partir de quand je peux commencer ?"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "*Deux robes : __ préfères-tu ?*",
+          "answer": "laquelle"
+        },
+        {
+          "prompt": "Translate: *What are you talking about? (tu)*",
+          "answer": "De quoi tu parles ? / De quoi parles-tu ?"
+        },
+        {
+          "prompt": "Translate: *Who are you going with? (vous)*",
+          "answer": "Avec qui est-ce que vous y allez ? / Avec qui allez-vous ?"
+        },
+        {
+          "prompt": "Invert: *Le train part à 8 h ?*",
+          "answer": "Le train part-il à 8 h ?"
+        },
+        {
+          "prompt": "Correct: *Qu'est-ce que est arrivé ?*",
+          "answer": "Qu'est-ce qui est arrivé ?"
+        }
+      ]
+    }
+  },
+  "A2-11-2": {
+    "objectives": [
+      "say \"nothing\" and \"no one\" as objects and as subjects",
+      "place *rien* and *personne* in the passé composé",
+      "contrast with *quelque chose* and *quelqu'un*"
+    ],
+    "big_picture": "*Rien* and *personne* are negatives you'll hear daily: *Il n'y a personne. Je n'ai rien compris. Rien n'est gratuit.* They can be subjects or objects, and each has its own position in compound tenses.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Positive",
+          "Negative",
+          "Example"
+        ],
+        "rows": [
+          [
+            "quelque chose (something)",
+            "ne…rien (nothing)",
+            "Je ne vois rien."
+          ],
+          [
+            "quelqu'un (someone)",
+            "ne…personne (no one)",
+            "Je ne connais personne."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**As subject:** *Rien* or *Personne* comes first, then *ne* + verb: *Rien n'est simple. Personne n'a appelé.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Passé composé position:**"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*rien* before the participle: *Je n'ai **rien** mangé.*",
+          "*personne* after the participle: *Je n'ai vu **personne**.*"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Alone:** *Qu'est-ce que tu veux ? — Rien. Qui est là ? — Personne.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write a short report: **Nobody came to the meeting. I didn't understand anything in the email. Nothing is ready.**",
+      "steps": [
+        "*Nobody came* → subject → **Personne n'est venu à la réunion.**",
+        "*didn't understand anything* → *rien* before the participle → **Je n'ai rien compris dans le courriel.**",
+        "*Nothing is ready* → subject → **Rien n'est prêt.**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Personne n'est pas venu.* No *pas* with *rien / personne*: **Personne n'est venu.**",
+      "points": [
+        "*Je n'ai personne vu.* Personne after the participle: **Je n'ai vu personne.**",
+        "*Je ne vois pas rien* is a double negative. Use **Je ne vois rien.**"
+      ]
+    },
+    "tef_link": "These negatives often carry the key information in listening (*Personne n'a répondu*). Reading items test their meaning: *Rien n'est inclus* = nothing is included.",
+    "canadian_note": "In Québec speech, *rien* is often pronounced \"rin\" and *ne* disappears: *J'ai rien vu.* You may also hear *pas personne* and *pas rien* in very casual speech; avoid them in writing.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Il y avait du monde à la réunion ? **B :** Non, personne n'est venu ! Et moi, je n'ai rien compris dans le courriel de la directrice. **A :** Ah bon ? Rien n'est clair dans ce projet."
+        }
+      ]
+    },
+    "self_check": {
+      "instructions": "Make negative.",
+      "items": [
+        {
+          "prompt": "J'ai entendu quelque chose.",
+          "answer": "Je n'ai rien entendu."
+        },
+        {
+          "prompt": "Quelqu'un est arrivé.",
+          "answer": "Personne n'est arrivé."
+        },
+        {
+          "prompt": "Elle a rencontré quelqu'un.",
+          "answer": "Elle n'a rencontré personne."
+        },
+        {
+          "prompt": "Answer \"nothing\": *Qu'est-ce que tu fais ?*",
+          "answer": "Rien."
+        },
+        {
+          "prompt": "Correct: *Rien n'est pas gratuit.*",
+          "answer": "Rien n'est gratuit."
+        }
+      ]
+    }
+  },
+  "A2-11-3": {
+    "objectives": [
+      "say \"only\" with *ne…que*",
+      "use *ne…pas encore, ne…plus, ne…jamais* in all tenses",
+      "combine negatives: *ne…plus jamais, ne…plus rien*",
+      "recognise *ne…ni…ni*"
+    ],
+    "big_picture": "*Ne…que* looks like a negative but means \"only\": *Je n'ai que 10 dollars* (I only have $10). This lesson also brings all your negatives together, so you can use them in any tense and combine them naturally.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "**Ne…que = only.** *Que* goes right before the word it limits:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je n'ai **que** 10 $.* (only $10)",
+          "*Il ne travaille **que** le soir.* (only in the evening)",
+          "No article change: *Je n'ai que **des** pièces.* (It isn't a real negative.)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Negation review.**"
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Form",
+          "Meaning",
+          "Example"
+        ],
+        "rows": [
+          [
+            "ne…pas",
+            "not",
+            "Je ne fume pas."
+          ],
+          [
+            "ne…pas encore",
+            "not yet",
+            "Je n'ai pas encore fini."
+          ],
+          [
+            "ne…plus",
+            "no longer",
+            "Il n'habite plus ici."
+          ],
+          [
+            "ne…jamais",
+            "never",
+            "Elle n'est jamais en retard."
+          ],
+          [
+            "ne…rien / personne",
+            "nothing / no one",
+            "Je n'ai rien dit."
+          ],
+          [
+            "ne…ni…ni",
+            "neither…nor",
+            "Je ne bois ni café ni thé."
+          ],
+          [
+            "ne…que",
+            "only",
+            "Je n'ai qu'une heure."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Combinations:** *Je ne fume plus jamais. Il n'y a plus rien. Je n'ai jamais rien vu.*"
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **I only have one hour. I haven't eaten yet, and there's nothing left in the fridge. I'll never forget to go shopping again!**",
+      "steps": [
+        "*only one hour* → **Je n'ai qu'une heure.**",
+        "*haven't eaten yet* → **Je n'ai pas encore mangé**.",
+        "*nothing left* → *ne…plus rien* → **il n'y a plus rien dans le frigo**.",
+        "*never … again* → *ne…plus jamais*, futur → **Je n'oublierai plus jamais de faire l'épicerie !**"
+      ]
+    },
+    "pitfalls": {
+      "headline": "*Je n'ai que pas 10 $.* *Ne…que* has no *pas*: **Je n'ai que 10 $.**",
+      "points": [
+        "*Je n'ai qu'un peu de temps* is fine; *seulement* also works: *J'ai seulement une heure.*",
+        "*Je n'ai pas encore pas fini.* One negative: **Je n'ai pas encore fini.**"
+      ]
+    },
+    "tef_link": "*Ne…que* is a classic reading trap: learners read it as negative. In ads: *L'offre n'est valable que jusqu'au 31 mars* = valid only until March 31.",
+    "canadian_note": "In Québec speech, *juste* is common for \"only\": *J'ai juste 10 piastres* (piastre = informal for dollar). Standard: *Je n'ai que 10 dollars* or *J'ai seulement 10 dollars*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "On mange ensemble ? **B :** Je n'ai qu'une heure. Et il n'y a plus rien dans mon frigo ! **A :** Moi non plus. Je n'ai pas encore fait l'épicerie. **B :** Alors, on va au café du coin. Il n'est ouvert que le midi."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Translate: *She only speaks French.*",
+          "answer": "Elle ne parle que français."
+        },
+        {
+          "prompt": "Translate: *I haven't called yet.*",
+          "answer": "Je n'ai pas encore appelé."
+        },
+        {
+          "prompt": "Translate: *There's nothing left.*",
+          "answer": "Il n'y a plus rien."
+        },
+        {
+          "prompt": "Translate: *I drink neither milk nor juice.*",
+          "answer": "Je ne bois ni lait ni jus."
+        },
+        {
+          "prompt": "What does *L'offre n'est valable que jusqu'au 31 mars* mean?",
+          "answer": "The offer is valid only until March 31."
+        }
+      ]
+    }
+  }
+}

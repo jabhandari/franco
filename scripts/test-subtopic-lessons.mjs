@@ -44,7 +44,7 @@ for (const topic of topics) {
   assert.equal(publicResult[0].metadata_json.subtopic_lessons, undefined, 'Avoid duplicating the collection in metadata');
   for (const lesson of Object.values(publicResult[0].metadata_json.lesson.subtopic_lessons)) assert.equal(lesson.review_status, 'published');
 }
-assert.equal(total, 364);
+assert.equal(total, 383);
 const malformed = structuredClone(packs[0]);
 Object.values(malformed.subtopic_lessons)[0].mastery[0].correct_answers = [];
 assert.ok(lessonErrors(malformed).some(error => error.includes('answer keys')));

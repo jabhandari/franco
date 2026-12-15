@@ -1,0 +1,503 @@
+{
+  "A1-05-1": {
+    "objectives": [
+      "use *le, la, l', les* for a specific thing",
+      "use them for things in general, where English uses no article",
+      "use *le* with days to mean \"every\"",
+      "use *le* or *la* with country names"
+    ],
+    "big_picture": "*Le, la, l', les* mean \"the\", but French uses them far more than English. English says \"I like coffee\"; French says *J'aime **le** café*. Once you know the three extra uses, you'll stop dropping articles.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "Use",
+          "Example",
+          "English"
+        ],
+        "rows": [
+          [
+            "A specific thing",
+            "Le bus arrive.",
+            "The bus is coming."
+          ],
+          [
+            "A thing in general",
+            "J'aime le café. Les chats sont mignons.",
+            "I like coffee. Cats are cute."
+          ],
+          [
+            "Every (with a day)",
+            "Le lundi, je travaille.",
+            "On Mondays, I work."
+          ],
+          [
+            "Countries and regions",
+            "Le Canada est grand. La Colombie-Britannique est belle.",
+            "Canada is big. BC is beautiful."
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Le** = masculine singular, **la** = feminine singular, **l'** = either, before a vowel or silent h, **les** = all plurals."
+      }
+    ],
+    "worked_example": {
+      "task": "Translate: **I love winter, but I hate the cold. On Saturdays, I go skating.**",
+      "steps": [
+        "*winter* in general: definite article, *hiver* is masculine and starts with a silent h → **l'hiver**.",
+        "*the cold* in general: **le froid**.",
+        "*On Saturdays* = every Saturday → **le samedi**.",
+        "*go skating* = **je fais du patin**."
+      ],
+      "result": "**J'adore l'hiver, mais je déteste le froid. Le samedi, je fais du patin.**"
+    },
+    "pitfalls": {
+      "headline": "*J'aime café.* French needs the article for things in general: **J'aime le café.**",
+      "points": [
+        "*Samedi, je travaille* vs *Le samedi, je travaille*: the first means this Saturday, the second every Saturday.",
+        "*Canada est grand.* Countries take an article: **Le Canada**."
+      ]
+    },
+    "tef_link": "General statements (*Le télétravail est populaire*, *Les jeunes utilisent…*) are the core of opinion writing in Section B. The general-meaning *le/les* is essential there.",
+    "canadian_note": "Provinces take articles too: *le Québec, l'Ontario, le Manitoba, la Nouvelle-Écosse, la Saskatchewan, l'Alberta*. *Le Québec* is the province; *Québec* with no article is the city.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Moi, j'adore l'hiver au Québec. J'aime la neige et le hockey. Le samedi, je fais du patin avec les enfants. Mais je déteste le froid de janvier !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "J'aime __ musique.",
+          "answer": "la"
+        },
+        {
+          "prompt": "__ dimanche, nous mangeons chez ma mère. (every Sunday)",
+          "answer": "Le"
+        },
+        {
+          "prompt": "__ Ontario est une province.",
+          "answer": "L'"
+        },
+        {
+          "prompt": "Correct: *Je déteste chats.*",
+          "answer": "Je déteste les chats."
+        },
+        {
+          "prompt": "What's the difference: *le Québec* / *Québec*?",
+          "answer": "The province / the city."
+        }
+      ]
+    }
+  },
+  "A1-05-2": {
+    "objectives": [
+      "use *un* and *une* for one thing",
+      "use *des* for an unspecified number of things",
+      "remember that *des* can't be dropped, unlike English \"some\"",
+      "skip the article with a job after *être*"
+    ],
+    "big_picture": "*Un* and *une* are \"a\" or \"an\". The tricky one is *des*: English often says nothing (\"I have friends\"), but French needs **des**. A French noun almost never stands alone.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "Example",
+          "English"
+        ],
+        "rows": [
+          [
+            "un (masc.)",
+            "un appartement",
+            "an apartment"
+          ],
+          [
+            "une (fem.)",
+            "une chambre",
+            "a bedroom"
+          ],
+          [
+            "des (plural)",
+            "des amis, des chambres",
+            "(some) friends, (some) bedrooms"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Des is required.** *J'ai des enfants.* = I have children. You can't write *J'ai enfants.*"
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Un, une also mean \"one\"**: *un café et deux croissants*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**No article for jobs** after *être* (lesson 2.4): *Elle est avocate*, not *une avocate*."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **The apartment has a kitchen, two bedrooms and windows everywhere.**",
+      "steps": [
+        "*The apartment*: a specific one → **L'appartement a**.",
+        "*a kitchen*: one, feminine → **une cuisine**.",
+        "*two bedrooms*: a number replaces the article → **deux chambres**.",
+        "*windows*: an unspecified number, plural → **des fenêtres**; *everywhere* = **partout**."
+      ],
+      "result": "**L'appartement a une cuisine, deux chambres et des fenêtres partout.**"
+    },
+    "pitfalls": {
+      "headline": "Dropping *des*: *J'ai questions.* Write **J'ai des questions.**",
+      "points": [
+        "*Je suis un étudiant.* Drop the article for a role: **Je suis étudiant.**",
+        "Using *des* with a number: *des deux chambres*. A number replaces the article."
+      ]
+    },
+    "tef_link": "Housing and job ads, both common in reading and speaking Section A, list things with *un, une, des*: *un balcon, des électroménagers, une place de stationnement*.",
+    "canadian_note": "Apartment ads in Québec use sizes like *un 4 ½* (\"quatre et demie\"): four rooms plus a bathroom, which counts as the half. It is a uniquely Québec way to describe housing.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "À louer : un beau 4 ½ à Sherbrooke. Il y a une grande cuisine, deux chambres, un balcon et des fenêtres partout. Libre le 1er juillet."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "J'ai __ voiture.",
+          "answer": "une"
+        },
+        {
+          "prompt": "Il y a __ magasins près d'ici.",
+          "answer": "des"
+        },
+        {
+          "prompt": "Correct: *Nous avons enfants.*",
+          "answer": "Nous avons des enfants."
+        },
+        {
+          "prompt": "Correct: *Il est un mécanicien.*",
+          "answer": "Il est mécanicien."
+        },
+        {
+          "prompt": "Translate: *I'd like a coffee and two muffins.* (I'd like = je voudrais)",
+          "answer": "Je voudrais un café et deux muffins."
+        }
+      ]
+    }
+  },
+  "A1-05-5": {
+    "objectives": [
+      "use *du, de la, de l'* for an amount of something you don't count",
+      "tell countable nouns (*une pomme*) from uncountable ones (*du pain*)",
+      "switch to plain *de* after a quantity: *beaucoup de*, *un litre de*"
+    ],
+    "big_picture": "English says \"I'm drinking water\" or \"some water\". French must say how much it means, so it uses the **partitive**: *de l'eau*. You need this every time you talk about food, drinks or shopping, which is a lot of everyday life.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "Example",
+          "English"
+        ],
+        "rows": [
+          [
+            "du (masc.)",
+            "du pain, du lait",
+            "(some) bread, milk"
+          ],
+          [
+            "de la (fem.)",
+            "de la soupe, de la musique",
+            "(some) soup, music"
+          ],
+          [
+            "de l' (vowel)",
+            "de l'eau, de l'argent",
+            "(some) water, money"
+          ],
+          [
+            "des (plural)",
+            "des pâtes, des épinards",
+            "(some) pasta, spinach"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Countable or not?** If you'd say \"a\" or a number in English, use *un/une*: *une pomme*, *trois œufs*. If you'd say \"some\" or nothing, use the partitive: *du fromage*, *de la confiture*."
+      },
+      {
+        "kind": "paragraph",
+        "text": "**After a quantity, just de.** The article disappears:"
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*beaucoup **de** café* (a lot of coffee)",
+          "*un peu **de** sucre* (a little sugar)",
+          "*un litre **de** lait*, *un kilo **d'**oranges*"
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Write your shopping list: **bread, milk, a dozen eggs and a lot of fruit.**",
+      "steps": [
+        "*bread*: an amount, masculine → **du pain**.",
+        "*milk*: an amount, masculine → **du lait**.",
+        "*a dozen eggs*: a quantity word → **une douzaine d'œufs** (*de* + vowel = *d'*).",
+        "*a lot of fruit*: quantity → **beaucoup de fruits**."
+      ],
+      "result": "**À acheter : du pain, du lait, une douzaine d'œufs et beaucoup de fruits.**"
+    },
+    "pitfalls": {
+      "headline": "*Beaucoup du café.* After a quantity, use plain **de**: *beaucoup de café*.",
+      "points": [
+        "*Je bois l'eau* to mean \"I drink water\". That means *the* water. Say **Je bois de l'eau.**",
+        "*Un pain* for bread in general. *Un pain* is one loaf; *du pain* is some bread."
+      ]
+    },
+    "tef_link": "Shopping, restaurant and recipe texts are common in A1 to A2 reading and listening. The partitive is also a frequent grammar trap in multiple-choice questions.",
+    "canadian_note": "In Ontario and Québec, milk is often sold in bags: *un sac de lait*. Grocery prices are often shown per pound: *une livre de bananes*, while weights on packages are in grams. In Québec, a corner store is *un dépanneur*.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Client",
+          "text": "Bonjour ! Je voudrais du pain, du fromage et de la confiture, s'il vous plaît. **Vendeuse :** Et avec ça ? **Client :** Un litre de lait et un peu de beurre. C'est tout, merci."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Je mange __ riz. (rice, masc.)",
+          "answer": "du"
+        },
+        {
+          "prompt": "Elle boit __ eau.",
+          "answer": "de l'"
+        },
+        {
+          "prompt": "Il y a __ soupe. (fem.)",
+          "answer": "de la"
+        },
+        {
+          "prompt": "Correct: *J'achète un kilo des pommes.*",
+          "answer": "J'achète un kilo de pommes."
+        },
+        {
+          "prompt": "*une pomme* or *de la pomme*: \"I'm eating an apple.\"",
+          "answer": "Je mange une pomme."
+        }
+      ]
+    }
+  },
+  "A1-05-3": {
+    "objectives": [
+      "combine *à* and *de* with *le* and *les*",
+      "leave *à la*, *à l'*, *de la*, *de l'* unchanged",
+      "say where you're going and where something comes from"
+    ],
+    "big_picture": "Two tiny prepositions, *à* (to, at) and *de* (of, from), merge with *le* and *les*. The rule is fixed and short, and you'll use it in nearly every sentence about places.",
+    "core_concepts": [
+      {
+        "kind": "table",
+        "columns": [
+          "",
+          "+ le",
+          "+ la",
+          "+ l'",
+          "+ les"
+        ],
+        "rows": [
+          [
+            "à",
+            "**au**",
+            "à la",
+            "à l'",
+            "**aux**"
+          ],
+          [
+            "de",
+            "**du**",
+            "de la",
+            "de l'",
+            "**des**"
+          ]
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Only *le* and *les* merge. *La* and *l'* never do."
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "items": [
+          "*Je vais **au** parc.* (à + le parc)",
+          "*Je vais **à la** banque.*",
+          "*Je vais **à l'**hôpital.*",
+          "*Je parle **aux** enfants.* (à + les enfants)",
+          "*Je rentre **du** bureau.* (de + le bureau)",
+          "*C'est la voiture **des** voisins.* (de + les voisins)"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "**Note:** *du* and *des* now have two jobs: partitive (*du pain*) and *de* + article (*la voiture du voisin*). Context tells them apart."
+      }
+    ],
+    "worked_example": {
+      "task": "Write: **After work, I go to the bank, then to the market, and I come back from the market at 6.**",
+      "steps": [
+        "*After work* = **Après le travail**.",
+        "*to the bank*: *banque* is feminine → no merge, **à la banque**.",
+        "*to the market*: *marché* is masculine → à + le = **au marché**.",
+        "*from the market*: de + le = **du marché**."
+      ],
+      "result": "**Après le travail, je vais à la banque, puis au marché, et je rentre du marché à 18 h.**"
+    },
+    "pitfalls": {
+      "headline": "*à le cinéma*, *de le bureau*. These must merge: **au cinéma**, **du bureau**.",
+      "points": [
+        "*au école*. Before a vowel, use **à l'**: *à l'école*.",
+        "*à les toilettes*. Write **aux toilettes**."
+      ]
+    },
+    "tef_link": "Directions, schedules and plans in listening are full of *au, à la, aux*. In speaking, *Je voudrais aller au…* is a natural way to ask for information.",
+    "canadian_note": "Place names merge too: *Je vais au Québec* (the province), *aux États-Unis*, *au Manitoba*. Cities take plain *à*: *à Québec*, *à Winnipeg*. Topic 14 covers this in full.",
+    "listening_script": {
+      "lines": [
+        {
+          "text": "Ce matin, je vais au bureau. À midi, je vais à la banque. Après le travail, je vais aux magasins et puis à l'école de mes enfants."
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Je vais __ supermarché.",
+          "answer": "au"
+        },
+        {
+          "prompt": "Il est __ piscine.",
+          "answer": "à la"
+        },
+        {
+          "prompt": "Elle parle __ clients.",
+          "answer": "aux"
+        },
+        {
+          "prompt": "Je viens __ aéroport.",
+          "answer": "de l'"
+        },
+        {
+          "prompt": "C'est le chien __ voisin.",
+          "answer": "du"
+        }
+      ]
+    }
+  },
+  "A1-05-4": {
+    "objectives": [
+      "choose between *le*, *un* and *du* using three questions",
+      "use *le* after verbs of liking: *aimer, adorer, préférer, détester*",
+      "use *du* or *un* after verbs of eating, drinking and buying"
+    ],
+    "big_picture": "You now have three families of articles. The hardest moment is choosing. These three questions settle almost every case, and they explain the famous contrast: *J'aime le café* but *Je bois du café*.",
+    "core_concepts": [
+      {
+        "kind": "paragraph",
+        "text": "Ask in order:"
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "items": [
+          "**Is it a specific thing, or a thing in general?** → *le, la, les*. Verbs of liking always take this: *J'aime **le** café. Je déteste **les** épinards.*",
+          "**Can I count it, and is it one (or several) of something?** → *un, une, des*. *Je mange **une** pomme. J'achète **des** bananes.*",
+          "**Is it an amount of something I don't count?** → *du, de la, de l'*. *Je bois **du** café. Je mange **de la** soupe.*"
+        ]
+      },
+      {
+        "kind": "table",
+        "columns": [
+          "Verb type",
+          "Article",
+          "Example"
+        ],
+        "rows": [
+          [
+            "aimer, adorer, préférer, détester",
+            "le, la, les",
+            "Je préfère le thé."
+          ],
+          [
+            "manger, boire, acheter, prendre, vouloir",
+            "du, de la / un, une, des",
+            "Je prends du thé. Je veux un thé."
+          ]
+        ]
+      }
+    ],
+    "worked_example": {
+      "task": "Fill the gaps: **J'adore __ fromage. Ce soir, je mange __ fromage avec __ baguette. __ fromage de Charlevoix est excellent.**",
+      "steps": [
+        "*adore*: a verb of liking, general → **le fromage**.",
+        "*je mange*, an amount → **du fromage**.",
+        "*baguette*, one countable loaf → **une baguette**.",
+        "A specific cheese, from Charlevoix → **Le fromage**."
+      ],
+      "result": "**J'adore le fromage. Ce soir, je mange du fromage avec une baguette. Le fromage de Charlevoix est excellent.**"
+    },
+    "pitfalls": {
+      "headline": "*J'aime du chocolat.* Liking is always general: **J'aime le chocolat.**",
+      "points": [
+        "*Je mange le pain* to mean \"I eat bread\". That means a specific bread. Say **du pain**.",
+        "*Je veux du café* vs *Je veux un café*: both are right. *Du* = some coffee; *un* = a cup of coffee."
+      ]
+    },
+    "tef_link": "Article choice is one of the most tested grammar points at A1 to A2. In speaking, ordering in a café or talking about tastes uses exactly these pairs.",
+    "canadian_note": "In Québec, a meal or a snack often includes *de la poutine*, *du sirop d'érable* or *des fèves au lard*. Notice the articles: all partitive, because you eat an amount.",
+    "listening_script": {
+      "lines": [
+        {
+          "speaker": "Serveur",
+          "text": "Qu'est-ce que vous prenez ? **Nadia :** J'adore la poutine, mais ce soir je prends une salade et de l'eau, s'il vous plaît. **Serveur :** Et pour le dessert ? **Nadia :** Une tarte au sucre !"
+        }
+      ]
+    },
+    "self_check": {
+      "items": [
+        {
+          "prompt": "Je déteste __ café.",
+          "answer": "le"
+        },
+        {
+          "prompt": "Le matin, je bois __ café.",
+          "answer": "du"
+        },
+        {
+          "prompt": "J'achète __ ordinateur.",
+          "answer": "un"
+        },
+        {
+          "prompt": "Il préfère __ musique classique.",
+          "answer": "la"
+        },
+        {
+          "prompt": "Correct: *J'aime de la pizza.*",
+          "answer": "J'aime la pizza."
+        }
+      ]
+    }
+  }
+}

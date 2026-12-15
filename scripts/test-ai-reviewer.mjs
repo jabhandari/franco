@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { authenticateContentKey } from '../server/content-key.js';
-import { claimAiReview, submitAiReview, aiReviewQueue, reviewVersion, questionsForTarget, validateAiVerdict, runOneContentReview, publishBlockers } from '../server/ai-content-review.js';
+import { claimAiReview, submitAiReview, aiReviewQueue, reviewVersion, questionsForTarget, validateAiVerdict, runOneContentReview, auditWithModel, lessonReviewContext, textbookFindingIds, publishBlockers } from '../server/ai-content-review.js';
 
 const muse = {keyId:'muse',name:'muse-ai-review',scopes:['content:ai-review']};
 const codex = {keyId:'codex',name:'codex-ai-review',scopes:['content:ai-review']};
@@ -158,6 +158,43 @@ try {
   if (priorEnabled===undefined) delete process.env.CONTENT_AI_REVIEW_ENABLED; else process.env.CONTENT_AI_REVIEW_ENABLED=priorEnabled;
   if (priorGroq===undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY=priorGroq;
 }
+// FRA-293: textbook teaching text is reviewed with the lesson. Reviewers get
+// every block, the first chunk carries them, and findings may name one.
+{
+  const packs = JSON.parse(await readFile(new URL('../content/curriculum/A2.lessons.json', import.meta.url), 'utf8'));
+  const pack = packs.find(row => row.topic_id === 'A2-10');
+  const lessonTarget = { kind: 'lesson', id: 'A2-10', topic_id: 'A2-10', version: pack.version, status: 'generated', review_status: 'generated', pack_json: pack };
+  const context = lessonReviewContext(pack);
+  const taught = Object.keys(pack.subtopic_lessons).filter(id => pack.subtopic_lessons[id].textbook);
+  assert.ok(taught.length > 0, 'the pilot topic carries textbook blocks');
+  assert.deepEqual(Object.keys(context.textbooks).sort(), taught.sort(), 'every textbook block reaches the reviewer');
+  assert.equal(lessonReviewContext({ ...pack, subtopic_lessons: {} }).textbooks, undefined, 'no textbooks key without blocks');
+  const ids = textbookFindingIds(lessonTarget);
+  const finding = { question_id: ids[0], issue: 'Wrong preposition', reason: 'The table says *entrer à*.' };
+  assert.throws(() => validateAiVerdict({ verdict: 'reject', findings: [finding] }, questionsForTarget(lessonTarget)), 'textbook findings need the lesson\'s textbook IDs');
+  assert.equal(validateAiVerdict({ verdict: 'reject', findings: [finding] }, questionsForTarget(lessonTarget), ids).findings[0].question_id, ids[0]);
+  assert.throws(() => validateAiVerdict({ verdict: 'reject', findings: [{ ...finding, question_id: 'textbook:B1-1-1' }] }, questionsForTarget(lessonTarget), ids), 'unknown textbook IDs are refused');
+  const priorKey = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = 'fixture-key';
+  try {
+    const payloads = [];
+    const rejectTextbook = async (_url, options) => {
+      const payload = JSON.parse(JSON.parse(options.body).messages[1].content);
+      payloads.push(payload);
+      const verdict = payload.lesson.textbooks ? { verdict: 'reject', findings: [finding] } : { verdict: 'approve', findings: [] };
+      return { ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify(verdict) } }] }) };
+    };
+    const audit = await auditWithModel(lessonTarget, 1, [], rejectTextbook);
+    assert.ok(payloads.length > 1, 'the pilot lesson spans several chunks');
+    assert.deepEqual(Object.keys(payloads[0].lesson.textbooks).sort(), taught.sort(), 'the first chunk carries the textbooks');
+    assert.ok(payloads.slice(1).every(payload => !payload.lesson.textbooks), 'later chunks do not repeat them');
+    assert.equal(audit.verdict, 'reject', 'a textbook finding rejects the lesson');
+    assert.equal(audit.findings[0].question_id, ids[0]);
+  } finally {
+    if (priorKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = priorKey;
+  }
+}
+console.log('AI reviewer tests passed: scopes, revocation, claims, expiry, worker exclusion, blindness, creator, validation, versions, idempotency.');
 // FRA-321: an item a learner can't answer never reaches AI review. The worker
 // skips it, agents are not offered it, and a claim or verdict is refused.
 Object.assign(target,{item_type:'reading',status:'pending_review',response_json:{answer:'Une phrase.'},evaluation_json:{mode:'exact'}});
