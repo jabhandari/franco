@@ -639,7 +639,7 @@
       }
     ],
     "worked_example": {
-      "task": "You hear: \"eel-zon dua-zan-fan\". Is it *ils ont deux enfants* or *ils sont deux enfants*?",
+      "task": "You hear: \"eel-zon deu-zan-fan\". Is it *ils ont deux enfants* or *ils sont deux enfants*?",
       "steps": [
         "Listen for the sound after *ils*: **z** or **s**?",
         "A \"z\" means a liaison into a vowel: *ils‿ont*.",

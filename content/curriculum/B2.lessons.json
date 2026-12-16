@@ -323,39 +323,6 @@
             }
           },
           {
-            "id": "B2-01-1-pattern",
-            "prompt": "Which statement explains plus-que-parfait in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "The plus-que-parfait uses an imparfait auxiliary plus a past participle to locate an event before another past reference point."
-              },
-              {
-                "id": "1",
-                "text": "Anteriority describes one event as earlier than another; choose tense from that relationship rather than from sentence order."
-              },
-              {
-                "id": "2",
-                "text": "A nuanced past narrative can move between background, completed events and earlier causes without changing its reference point accidentally."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "The plus-que-parfait uses an imparfait auxiliary plus a past participle to locate an event before another past reference point.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-01-1-order",
             "prompt": "Which French wording matches: When I arrived, she had already finished.",
             "choices": [
@@ -392,28 +359,9 @@
         "guided_production": [
           {
             "id": "B2-01-1-complete",
-            "prompt": "Complete the missing word or expression: Quand je suis arrivé elle avait déjà ___. Meaning: When I arrived, she had already finished.",
+            "prompt": "Complete the missing word (7 letters, starts with “t”): Quand je suis arrivé elle avait déjà ___. Meaning: When I arrived, she had already finished.",
             "correct_answers": [
               "terminé"
-            ],
-            "feedback": {
-              "rule": "The plus-que-parfait uses an imparfait auxiliary plus a past participle to locate an event before another past reference point.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-01-1-write",
-            "prompt": "Write this in French using the lesson's expressions: When I arrived, she had already finished.",
-            "correct_answers": [
-              "Quand je suis arrivé, elle avait déjà terminé."
             ],
             "feedback": {
               "rule": "The plus-que-parfait uses an imparfait auxiliary plus a past participle to locate an event before another past reference point.",
@@ -542,39 +490,6 @@
             }
           },
           {
-            "id": "B2-01-2-pattern",
-            "prompt": "Which statement explains anteriority in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Anteriority describes one event as earlier than another; choose tense from that relationship rather than from sentence order."
-              },
-              {
-                "id": "1",
-                "text": "The plus-que-parfait uses an imparfait auxiliary plus a past participle to locate an event before another past reference point."
-              },
-              {
-                "id": "2",
-                "text": "A nuanced past narrative can move between background, completed events and earlier causes without changing its reference point accidentally."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Anteriority describes one event as earlier than another; choose tense from that relationship rather than from sentence order.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-01-2-order",
             "prompt": "Which French wording matches: He found the keys he had lost.",
             "choices": [
@@ -611,28 +526,9 @@
         "guided_production": [
           {
             "id": "B2-01-2-complete",
-            "prompt": "Complete the missing word or expression: Il a retrouvé les clés qu'il avait ___. Meaning: He found the keys he had lost.",
+            "prompt": "Complete the missing word (7 letters, starts with “p”): Il a retrouvé les clés qu'il avait ___. Meaning: He found the keys he had lost.",
             "correct_answers": [
               "perdues"
-            ],
-            "feedback": {
-              "rule": "Anteriority describes one event as earlier than another; choose tense from that relationship rather than from sentence order.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-01-2-write",
-            "prompt": "Write this in French using the lesson's expressions: He found the keys he had lost.",
-            "correct_answers": [
-              "Il a retrouvé les clés qu'il avait perdues."
             ],
             "feedback": {
               "rule": "Anteriority describes one event as earlier than another; choose tense from that relationship rather than from sentence order.",
@@ -761,39 +657,6 @@
             }
           },
           {
-            "id": "B2-01-3-pattern",
-            "prompt": "Which statement explains nuanced past narratives in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A nuanced past narrative can move between background, completed events and earlier causes without changing its reference point accidentally."
-              },
-              {
-                "id": "1",
-                "text": "The plus-que-parfait uses an imparfait auxiliary plus a past participle to locate an event before another past reference point."
-              },
-              {
-                "id": "2",
-                "text": "Anteriority describes one event as earlier than another; choose tense from that relationship rather than from sentence order."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A nuanced past narrative can move between background, completed events and earlier causes without changing its reference point accidentally.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-01-3-order",
             "prompt": "Which French wording matches: He was worried because he had forgotten the appointment.",
             "choices": [
@@ -830,28 +693,9 @@
         "guided_production": [
           {
             "id": "B2-01-3-complete",
-            "prompt": "Complete the missing word or expression: Il était inquiet parce qu'il avait oublié le ___. Meaning: He was worried because he had forgotten the appointment.",
+            "prompt": "Complete the missing word (10 letters, starts with “r”): Il était inquiet parce qu'il avait oublié le ___. Meaning: He was worried because he had forgotten the appointment.",
             "correct_answers": [
               "rendez-vous"
-            ],
-            "feedback": {
-              "rule": "A nuanced past narrative can move between background, completed events and earlier causes without changing its reference point accidentally.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-01-3-write",
-            "prompt": "Write this in French using the lesson's expressions: He was worried because he had forgotten the appointment.",
-            "correct_answers": [
-              "Il était inquiet parce qu'il avait oublié le rendez-vous."
             ],
             "feedback": {
               "rule": "A nuanced past narrative can move between background, completed events and earlier causes without changing its reference point accidentally.",
@@ -1252,39 +1096,6 @@
             }
           },
           {
-            "id": "B2-02-1-pattern",
-            "prompt": "Which statement explains lequel in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Lequel agrees with its antecedent and often follows a preposition referring to a thing."
-              },
-              {
-                "id": "1",
-                "text": "À plus lequel contracts to auquel, auxquels or auxquelles, while à laquelle remains separate."
-              },
-              {
-                "id": "2",
-                "text": "De plus lequel contracts to duquel, desquels or desquelles, often after compound prepositions."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Lequel agrees with its antecedent and often follows a preposition referring to a thing.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-02-1-order",
             "prompt": "Which French wording matches: Here is the chair on which I put the file.",
             "choices": [
@@ -1321,28 +1132,9 @@
         "guided_production": [
           {
             "id": "B2-02-1-complete",
-            "prompt": "Complete the missing word or expression: Voici la chaise sur laquelle j'ai posé le ___. Meaning: Here is the chair on which I put the file.",
+            "prompt": "Complete the missing word (7 letters, starts with “d”): Voici la chaise sur laquelle j'ai posé le ___. Meaning: Here is the chair on which I put the file.",
             "correct_answers": [
               "dossier"
-            ],
-            "feedback": {
-              "rule": "Lequel agrees with its antecedent and often follows a preposition referring to a thing.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-02-1-write",
-            "prompt": "Write this in French using the lesson's expressions: Here is the chair on which I put the file.",
-            "correct_answers": [
-              "Voici la chaise sur laquelle j'ai posé le dossier."
             ],
             "feedback": {
               "rule": "Lequel agrees with its antecedent and often follows a preposition referring to a thing.",
@@ -1471,39 +1263,6 @@
             }
           },
           {
-            "id": "B2-02-2-pattern",
-            "prompt": "Which statement explains auquel in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "À plus lequel contracts to auquel, auxquels or auxquelles, while à laquelle remains separate."
-              },
-              {
-                "id": "1",
-                "text": "Lequel agrees with its antecedent and often follows a preposition referring to a thing."
-              },
-              {
-                "id": "2",
-                "text": "De plus lequel contracts to duquel, desquels or desquelles, often after compound prepositions."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "À plus lequel contracts to auquel, auxquels or auxquelles, while à laquelle remains separate.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-02-2-order",
             "prompt": "Which French wording matches: It is a question I am thinking about.",
             "choices": [
@@ -1540,28 +1299,9 @@
         "guided_production": [
           {
             "id": "B2-02-2-complete",
-            "prompt": "Complete the missing word or expression: C'est une question à laquelle je ___. Meaning: It is a question I am thinking about.",
+            "prompt": "Complete the missing word (9 letters, starts with “r”): C'est une question à laquelle je ___. Meaning: It is a question I am thinking about.",
             "correct_answers": [
               "réfléchis"
-            ],
-            "feedback": {
-              "rule": "À plus lequel contracts to auquel, auxquels or auxquelles, while à laquelle remains separate.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-02-2-write",
-            "prompt": "Write this in French using the lesson's expressions: It is a question I am thinking about.",
-            "correct_answers": [
-              "C'est une question à laquelle je réfléchis."
             ],
             "feedback": {
               "rule": "À plus lequel contracts to auquel, auxquels or auxquelles, while à laquelle remains separate.",
@@ -1690,39 +1430,6 @@
             }
           },
           {
-            "id": "B2-02-3-pattern",
-            "prompt": "Which statement explains duquel in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "De plus lequel contracts to duquel, desquels or desquelles, often after compound prepositions."
-              },
-              {
-                "id": "1",
-                "text": "Lequel agrees with its antecedent and often follows a preposition referring to a thing."
-              },
-              {
-                "id": "2",
-                "text": "À plus lequel contracts to auquel, auxquels or auxquelles, while à laquelle remains separate."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "De plus lequel contracts to duquel, desquels or desquelles, often after compound prepositions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-02-3-order",
             "prompt": "Which French wording matches: The building near which we are waiting is closed.",
             "choices": [
@@ -1759,28 +1466,9 @@
         "guided_production": [
           {
             "id": "B2-02-3-complete",
-            "prompt": "Complete the missing word or expression: Le bâtiment près duquel nous attendons est ___. Meaning: The building near which we are waiting is closed.",
+            "prompt": "Complete the missing word (5 letters, starts with “f”): Le bâtiment près duquel nous attendons est ___. Meaning: The building near which we are waiting is closed.",
             "correct_answers": [
               "fermé"
-            ],
-            "feedback": {
-              "rule": "De plus lequel contracts to duquel, desquels or desquelles, often after compound prepositions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-02-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The building near which we are waiting is closed.",
-            "correct_answers": [
-              "Le bâtiment près duquel nous attendons est fermé."
             ],
             "feedback": {
               "rule": "De plus lequel contracts to duquel, desquels or desquelles, often after compound prepositions.",
@@ -1909,39 +1597,6 @@
             }
           },
           {
-            "id": "B2-02-4-pattern",
-            "prompt": "Which statement explains prepositional relatives in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Select the preposition required by the relative clause; avec lequel and pour lequel express different relationships."
-              },
-              {
-                "id": "1",
-                "text": "Lequel agrees with its antecedent and often follows a preposition referring to a thing."
-              },
-              {
-                "id": "2",
-                "text": "À plus lequel contracts to auquel, auxquels or auxquelles, while à laquelle remains separate."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Select the preposition required by the relative clause; avec lequel and pour lequel express different relationships.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-02-4-order",
             "prompt": "Which French wording matches: The software I work with is recent.",
             "choices": [
@@ -1978,28 +1633,9 @@
         "guided_production": [
           {
             "id": "B2-02-4-complete",
-            "prompt": "Complete the missing word or expression: Le logiciel avec lequel je travaille est ___. Meaning: The software I work with is recent.",
+            "prompt": "Complete the missing word (6 letters, starts with “r”): Le logiciel avec lequel je travaille est ___. Meaning: The software I work with is recent.",
             "correct_answers": [
               "récent"
-            ],
-            "feedback": {
-              "rule": "Select the preposition required by the relative clause; avec lequel and pour lequel express different relationships.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-02-4-write",
-            "prompt": "Write this in French using the lesson's expressions: The software I work with is recent.",
-            "correct_answers": [
-              "Le logiciel avec lequel je travaille est récent."
             ],
             "feedback": {
               "rule": "Select the preposition required by the relative clause; avec lequel and pour lequel express different relationships.",
@@ -2400,39 +2036,6 @@
             }
           },
           {
-            "id": "B2-03-1-pattern",
-            "prompt": "Which statement explains present/past forms in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "The past subjunctive uses a subjunctive auxiliary plus a participle to express an action earlier than the main clause."
-              },
-              {
-                "id": "1",
-                "text": "Douter que normally takes the subjunctive because the event is presented as uncertain."
-              },
-              {
-                "id": "2",
-                "text": "A subjunctive after an emotional evaluation does not by itself mean the event is unreal."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "The past subjunctive uses a subjunctive auxiliary plus a participle to express an action earlier than the main clause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-03-1-order",
             "prompt": "Which French wording matches: I am happy that you accepted.",
             "choices": [
@@ -2469,28 +2072,9 @@
         "guided_production": [
           {
             "id": "B2-03-1-complete",
-            "prompt": "Complete the missing word or expression: Je suis heureux que vous ayez ___. Meaning: I am happy that you accepted.",
+            "prompt": "Complete the missing word (7 letters, starts with “a”): Je suis heureux que vous ayez ___. Meaning: I am happy that you accepted.",
             "correct_answers": [
               "accepté"
-            ],
-            "feedback": {
-              "rule": "The past subjunctive uses a subjunctive auxiliary plus a participle to express an action earlier than the main clause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-03-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I am happy that you accepted.",
-            "correct_answers": [
-              "Je suis heureux que vous ayez accepté."
             ],
             "feedback": {
               "rule": "The past subjunctive uses a subjunctive auxiliary plus a participle to express an action earlier than the main clause.",
@@ -2619,39 +2203,6 @@
             }
           },
           {
-            "id": "B2-03-2-pattern",
-            "prompt": "Which statement explains doubt in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Douter que normally takes the subjunctive because the event is presented as uncertain."
-              },
-              {
-                "id": "1",
-                "text": "The past subjunctive uses a subjunctive auxiliary plus a participle to express an action earlier than the main clause."
-              },
-              {
-                "id": "2",
-                "text": "A subjunctive after an emotional evaluation does not by itself mean the event is unreal."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Douter que normally takes the subjunctive because the event is presented as uncertain.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-03-2-order",
             "prompt": "Which French wording matches: I doubt that he can come.",
             "choices": [
@@ -2688,28 +2239,9 @@
         "guided_production": [
           {
             "id": "B2-03-2-complete",
-            "prompt": "Complete the missing word or expression: Je doute qu'il puisse ___. Meaning: I doubt that he can come.",
+            "prompt": "Complete the missing word (5 letters, starts with “v”): Je doute qu'il puisse ___. Meaning: I doubt that he can come.",
             "correct_answers": [
               "venir"
-            ],
-            "feedback": {
-              "rule": "Douter que normally takes the subjunctive because the event is presented as uncertain.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-03-2-write",
-            "prompt": "Write this in French using the lesson's expressions: I doubt that he can come.",
-            "correct_answers": [
-              "Je doute qu'il puisse venir."
             ],
             "feedback": {
               "rule": "Douter que normally takes the subjunctive because the event is presented as uncertain.",
@@ -2838,39 +2370,6 @@
             }
           },
           {
-            "id": "B2-03-3-pattern",
-            "prompt": "Which statement explains emotions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A subjunctive after an emotional evaluation does not by itself mean the event is unreal."
-              },
-              {
-                "id": "1",
-                "text": "The past subjunctive uses a subjunctive auxiliary plus a participle to express an action earlier than the main clause."
-              },
-              {
-                "id": "2",
-                "text": "Douter que normally takes the subjunctive because the event is presented as uncertain."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A subjunctive after an emotional evaluation does not by itself mean the event is unreal.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-03-3-order",
             "prompt": "Which French wording matches: She regrets that we left.",
             "choices": [
@@ -2907,28 +2406,9 @@
         "guided_production": [
           {
             "id": "B2-03-3-complete",
-            "prompt": "Complete the missing word or expression: Elle regrette que nous soyons ___. Meaning: She regrets that we left.",
+            "prompt": "Complete the missing word (6 letters, starts with “p”): Elle regrette que nous soyons ___. Meaning: She regrets that we left.",
             "correct_answers": [
               "partis"
-            ],
-            "feedback": {
-              "rule": "A subjunctive after an emotional evaluation does not by itself mean the event is unreal.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-03-3-write",
-            "prompt": "Write this in French using the lesson's expressions: She regrets that we left.",
-            "correct_answers": [
-              "Elle regrette que nous soyons partis."
             ],
             "feedback": {
               "rule": "A subjunctive after an emotional evaluation does not by itself mean the event is unreal.",
@@ -3057,39 +2537,6 @@
             }
           },
           {
-            "id": "B2-03-4-pattern",
-            "prompt": "Which statement explains indicative contrasts in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Compare asserted knowledge with doubt: savoir que normally takes the indicative, while douter que takes the subjunctive."
-              },
-              {
-                "id": "1",
-                "text": "The past subjunctive uses a subjunctive auxiliary plus a participle to express an action earlier than the main clause."
-              },
-              {
-                "id": "2",
-                "text": "Douter que normally takes the subjunctive because the event is presented as uncertain."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Compare asserted knowledge with doubt: savoir que normally takes the indicative, while douter que takes the subjunctive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-03-4-order",
             "prompt": "Which French wording matches: I know he is here, but I doubt he will stay.",
             "choices": [
@@ -3126,28 +2573,9 @@
         "guided_production": [
           {
             "id": "B2-03-4-complete",
-            "prompt": "Complete the missing word or expression: Je sais qu'il est là mais je doute qu'il ___. Meaning: I know he is here, but I doubt he will stay.",
+            "prompt": "Complete the missing word (5 letters, starts with “r”): Je sais qu'il est là mais je doute qu'il ___. Meaning: I know he is here, but I doubt he will stay.",
             "correct_answers": [
               "reste"
-            ],
-            "feedback": {
-              "rule": "Compare asserted knowledge with doubt: savoir que normally takes the indicative, while douter que takes the subjunctive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-03-4-write",
-            "prompt": "Write this in French using the lesson's expressions: I know he is here, but I doubt he will stay.",
-            "correct_answers": [
-              "Je sais qu'il est là, mais je doute qu'il reste."
             ],
             "feedback": {
               "rule": "Compare asserted knowledge with doubt: savoir que normally takes the indicative, while douter que takes the subjunctive.",
@@ -3548,39 +2976,6 @@
             }
           },
           {
-            "id": "B2-04-1-pattern",
-            "prompt": "Which statement explains conditional past in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "The past conditional combines aurais or serais with a past participle and expresses a hypothetical completed action."
-              },
-              {
-                "id": "1",
-                "text": "J'aurais dû plus an infinitive expresses regret about an action not taken in the past."
-              },
-              {
-                "id": "2",
-                "text": "A past counterfactual uses si plus plus-que-parfait and a past conditional result."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "The past conditional combines aurais or serais with a past participle and expresses a hypothetical completed action.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-04-1-order",
             "prompt": "Which French wording matches: We would have accepted that proposal.",
             "choices": [
@@ -3617,28 +3012,9 @@
         "guided_production": [
           {
             "id": "B2-04-1-complete",
-            "prompt": "Complete the missing word or expression: Nous aurions accepté cette ___. Meaning: We would have accepted that proposal.",
+            "prompt": "Complete the missing word (11 letters, starts with “p”): Nous aurions accepté cette ___. Meaning: We would have accepted that proposal.",
             "correct_answers": [
               "proposition"
-            ],
-            "feedback": {
-              "rule": "The past conditional combines aurais or serais with a past participle and expresses a hypothetical completed action.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-04-1-write",
-            "prompt": "Write this in French using the lesson's expressions: We would have accepted that proposal.",
-            "correct_answers": [
-              "Nous aurions accepté cette proposition."
             ],
             "feedback": {
               "rule": "The past conditional combines aurais or serais with a past participle and expresses a hypothetical completed action.",
@@ -3767,39 +3143,6 @@
             }
           },
           {
-            "id": "B2-04-2-pattern",
-            "prompt": "Which statement explains regrets in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "J'aurais dû plus an infinitive expresses regret about an action not taken in the past."
-              },
-              {
-                "id": "1",
-                "text": "The past conditional combines aurais or serais with a past participle and expresses a hypothetical completed action."
-              },
-              {
-                "id": "2",
-                "text": "A past counterfactual uses si plus plus-que-parfait and a past conditional result."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "J'aurais dû plus an infinitive expresses regret about an action not taken in the past.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-04-2-order",
             "prompt": "Which French wording matches: I should have checked the address.",
             "choices": [
@@ -3836,28 +3179,9 @@
         "guided_production": [
           {
             "id": "B2-04-2-complete",
-            "prompt": "Complete the missing word or expression: J'aurais dû vérifier ___. Meaning: I should have checked the address.",
+            "prompt": "Complete the missing word (8 letters, starts with “l”): J'aurais dû vérifier ___. Meaning: I should have checked the address.",
             "correct_answers": [
               "l'adresse"
-            ],
-            "feedback": {
-              "rule": "J'aurais dû plus an infinitive expresses regret about an action not taken in the past.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-04-2-write",
-            "prompt": "Write this in French using the lesson's expressions: I should have checked the address.",
-            "correct_answers": [
-              "J'aurais dû vérifier l'adresse."
             ],
             "feedback": {
               "rule": "J'aurais dû plus an infinitive expresses regret about an action not taken in the past.",
@@ -3986,39 +3310,6 @@
             }
           },
           {
-            "id": "B2-04-3-pattern",
-            "prompt": "Which statement explains counterfactual situations in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A past counterfactual uses si plus plus-que-parfait and a past conditional result."
-              },
-              {
-                "id": "1",
-                "text": "The past conditional combines aurais or serais with a past participle and expresses a hypothetical completed action."
-              },
-              {
-                "id": "2",
-                "text": "J'aurais dû plus an infinitive expresses regret about an action not taken in the past."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A past counterfactual uses si plus plus-que-parfait and a past conditional result.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-04-3-order",
             "prompt": "Which French wording matches: If you had warned me, I would have come.",
             "choices": [
@@ -4055,28 +3346,9 @@
         "guided_production": [
           {
             "id": "B2-04-3-complete",
-            "prompt": "Complete the missing word or expression: Si tu m'avais prévenu je serais ___. Meaning: If you had warned me, I would have come.",
+            "prompt": "Complete the missing word (4 letters, starts with “v”): Si tu m'avais prévenu je serais ___. Meaning: If you had warned me, I would have come.",
             "correct_answers": [
               "venu"
-            ],
-            "feedback": {
-              "rule": "A past counterfactual uses si plus plus-que-parfait and a past conditional result.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-04-3-write",
-            "prompt": "Write this in French using the lesson's expressions: If you had warned me, I would have come.",
-            "correct_answers": [
-              "Si tu m'avais prévenu, je serais venu."
             ],
             "feedback": {
               "rule": "A past counterfactual uses si plus plus-que-parfait and a past conditional result.",
@@ -4477,39 +3749,6 @@
             }
           },
           {
-            "id": "B2-05-1-pattern",
-            "prompt": "Which statement explains complex si clauses in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Mixed conditional sentences can connect a past condition to a present consequence when the timeline supports it."
-              },
-              {
-                "id": "1",
-                "text": "Distinguish probable, possible and improbable events through modal expressions rather than treating them as equivalent."
-              },
-              {
-                "id": "2",
-                "text": "A conditional can mark an unconfirmed report rather than a personal hypothetical situation."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Mixed conditional sentences can connect a past condition to a present consequence when the timeline supports it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-05-1-order",
             "prompt": "Which French wording matches: If I had accepted that job, I would be living in Lyon today.",
             "choices": [
@@ -4546,28 +3785,9 @@
         "guided_production": [
           {
             "id": "B2-05-1-complete",
-            "prompt": "Complete the missing word or expression: Si j'avais accepté ce poste j'habiterais à Lyon ___. Meaning: If I had accepted that job, I would be living in Lyon today.",
+            "prompt": "Complete the missing word (10 letters, starts with “a”): Si j'avais accepté ce poste j'habiterais à Lyon ___. Meaning: If I had accepted that job, I would be living in Lyon today.",
             "correct_answers": [
               "aujourd'hui"
-            ],
-            "feedback": {
-              "rule": "Mixed conditional sentences can connect a past condition to a present consequence when the timeline supports it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-05-1-write",
-            "prompt": "Write this in French using the lesson's expressions: If I had accepted that job, I would be living in Lyon today.",
-            "correct_answers": [
-              "Si j'avais accepté ce poste, j'habiterais à Lyon aujourd'hui."
             ],
             "feedback": {
               "rule": "Mixed conditional sentences can connect a past condition to a present consequence when the timeline supports it.",
@@ -4696,39 +3916,6 @@
             }
           },
           {
-            "id": "B2-05-2-pattern",
-            "prompt": "Which statement explains likelihood in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Distinguish probable, possible and improbable events through modal expressions rather than treating them as equivalent."
-              },
-              {
-                "id": "1",
-                "text": "Mixed conditional sentences can connect a past condition to a present consequence when the timeline supports it."
-              },
-              {
-                "id": "2",
-                "text": "A conditional can mark an unconfirmed report rather than a personal hypothetical situation."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Distinguish probable, possible and improbable events through modal expressions rather than treating them as equivalent.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-05-2-order",
             "prompt": "Which French wording matches: She will probably come, but nothing is certain.",
             "choices": [
@@ -4765,28 +3952,9 @@
         "guided_production": [
           {
             "id": "B2-05-2-complete",
-            "prompt": "Complete the missing word or expression: Il est probable qu'elle viendra mais rien n'est ___. Meaning: She will probably come, but nothing is certain.",
+            "prompt": "Complete the missing word (7 letters, starts with “c”): Il est probable qu'elle viendra mais rien n'est ___. Meaning: She will probably come, but nothing is certain.",
             "correct_answers": [
               "certain"
-            ],
-            "feedback": {
-              "rule": "Distinguish probable, possible and improbable events through modal expressions rather than treating them as equivalent.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-05-2-write",
-            "prompt": "Write this in French using the lesson's expressions: She will probably come, but nothing is certain.",
-            "correct_answers": [
-              "Il est probable qu'elle viendra, mais rien n'est certain."
             ],
             "feedback": {
               "rule": "Distinguish probable, possible and improbable events through modal expressions rather than treating them as equivalent.",
@@ -4915,39 +4083,6 @@
             }
           },
           {
-            "id": "B2-05-3-pattern",
-            "prompt": "Which statement explains speculation in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A conditional can mark an unconfirmed report rather than a personal hypothetical situation."
-              },
-              {
-                "id": "1",
-                "text": "Mixed conditional sentences can connect a past condition to a present consequence when the timeline supports it."
-              },
-              {
-                "id": "2",
-                "text": "Distinguish probable, possible and improbable events through modal expressions rather than treating them as equivalent."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A conditional can mark an unconfirmed report rather than a personal hypothetical situation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-05-3-order",
             "prompt": "Which French wording matches: According to the press, the minister is reported to have resigned.",
             "choices": [
@@ -4984,28 +4119,9 @@
         "guided_production": [
           {
             "id": "B2-05-3-complete",
-            "prompt": "Complete the missing word or expression: Selon la presse le ministre aurait ___. Meaning: According to the press, the minister is reported to have resigned.",
+            "prompt": "Complete the missing word (11 letters, starts with “d”): Selon la presse le ministre aurait ___. Meaning: According to the press, the minister is reported to have resigned.",
             "correct_answers": [
               "démissionné"
-            ],
-            "feedback": {
-              "rule": "A conditional can mark an unconfirmed report rather than a personal hypothetical situation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-05-3-write",
-            "prompt": "Write this in French using the lesson's expressions: According to the press, the minister is reported to have resigned.",
-            "correct_answers": [
-              "Selon la presse, le ministre aurait démissionné."
             ],
             "feedback": {
               "rule": "A conditional can mark an unconfirmed report rather than a personal hypothetical situation.",
@@ -5406,39 +4522,6 @@
             }
           },
           {
-            "id": "B2-06-1-pattern",
-            "prompt": "Which statement explains claims in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "An arguable claim identifies a precise position that can be supported or challenged."
-              },
-              {
-                "id": "1",
-                "text": "Evidence supports a claim only when its scope and relevance match the conclusion drawn."
-              },
-              {
-                "id": "2",
-                "text": "A counterargument represents a credible opposing reason before explaining its limits."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "An arguable claim identifies a precise position that can be supported or challenged.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-06-1-order",
             "prompt": "Which French wording matches: Free public transport would reduce some barriers to mobility.",
             "choices": [
@@ -5475,28 +4558,9 @@
         "guided_production": [
           {
             "id": "B2-06-1-complete",
-            "prompt": "Complete the missing word or expression: La gratuité des transports réduirait certains obstacles à la ___. Meaning: Free public transport would reduce some barriers to mobility.",
+            "prompt": "Complete the missing word (8 letters, starts with “m”): La gratuité des transports réduirait certains obstacles à la ___. Meaning: Free public transport would reduce some barriers to mobility.",
             "correct_answers": [
               "mobilité"
-            ],
-            "feedback": {
-              "rule": "An arguable claim identifies a precise position that can be supported or challenged.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-06-1-write",
-            "prompt": "Write this in French using the lesson's expressions: Free public transport would reduce some barriers to mobility.",
-            "correct_answers": [
-              "La gratuité des transports réduirait certains obstacles à la mobilité."
             ],
             "feedback": {
               "rule": "An arguable claim identifies a precise position that can be supported or challenged.",
@@ -5625,39 +4689,6 @@
             }
           },
           {
-            "id": "B2-06-2-pattern",
-            "prompt": "Which statement explains evidence in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Evidence supports a claim only when its scope and relevance match the conclusion drawn."
-              },
-              {
-                "id": "1",
-                "text": "An arguable claim identifies a precise position that can be supported or challenged."
-              },
-              {
-                "id": "2",
-                "text": "A counterargument represents a credible opposing reason before explaining its limits."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Evidence supports a claim only when its scope and relevance match the conclusion drawn.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-06-2-order",
             "prompt": "Which French wording matches: The survey covers three cities, not the whole country.",
             "choices": [
@@ -5694,28 +4725,9 @@
         "guided_production": [
           {
             "id": "B2-06-2-complete",
-            "prompt": "Complete the missing word or expression: L'enquête porte sur trois villes non sur tout le ___. Meaning: The survey covers three cities, not the whole country.",
+            "prompt": "Complete the missing word (4 letters, starts with “p”): L'enquête porte sur trois villes non sur tout le ___. Meaning: The survey covers three cities, not the whole country.",
             "correct_answers": [
               "pays"
-            ],
-            "feedback": {
-              "rule": "Evidence supports a claim only when its scope and relevance match the conclusion drawn.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-06-2-write",
-            "prompt": "Write this in French using the lesson's expressions: The survey covers three cities, not the whole country.",
-            "correct_answers": [
-              "L'enquête porte sur trois villes, non sur tout le pays."
             ],
             "feedback": {
               "rule": "Evidence supports a claim only when its scope and relevance match the conclusion drawn.",
@@ -5844,39 +4856,6 @@
             }
           },
           {
-            "id": "B2-06-3-pattern",
-            "prompt": "Which statement explains counterarguments in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A counterargument represents a credible opposing reason before explaining its limits."
-              },
-              {
-                "id": "1",
-                "text": "An arguable claim identifies a precise position that can be supported or challenged."
-              },
-              {
-                "id": "2",
-                "text": "Evidence supports a claim only when its scope and relevance match the conclusion drawn."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A counterargument represents a credible opposing reason before explaining its limits.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-06-3-order",
             "prompt": "Which French wording matches: Admittedly, the initial cost is high, but the savings will last.",
             "choices": [
@@ -5913,28 +4892,9 @@
         "guided_production": [
           {
             "id": "B2-06-3-complete",
-            "prompt": "Complete the missing word or expression: Certes le coût initial est élevé mais les économies seront ___. Meaning: Admittedly, the initial cost is high, but the savings will last.",
+            "prompt": "Complete the missing word (8 letters, starts with “d”): Certes le coût initial est élevé mais les économies seront ___. Meaning: Admittedly, the initial cost is high, but the savings will last.",
             "correct_answers": [
               "durables"
-            ],
-            "feedback": {
-              "rule": "A counterargument represents a credible opposing reason before explaining its limits.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-06-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Admittedly, the initial cost is high, but the savings will last.",
-            "correct_answers": [
-              "Certes, le coût initial est élevé, mais les économies seront durables."
             ],
             "feedback": {
               "rule": "A counterargument represents a credible opposing reason before explaining its limits.",
@@ -6063,39 +5023,6 @@
             }
           },
           {
-            "id": "B2-06-4-pattern",
-            "prompt": "Which statement explains persuasion in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Persuasion links benefits to the audience's concerns instead of relying on unsupported certainty."
-              },
-              {
-                "id": "1",
-                "text": "An arguable claim identifies a precise position that can be supported or challenged."
-              },
-              {
-                "id": "2",
-                "text": "Evidence supports a claim only when its scope and relevance match the conclusion drawn."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Persuasion links benefits to the audience's concerns instead of relying on unsupported certainty.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-06-4-order",
             "prompt": "Which French wording matches: By simplifying the procedure, we will reduce your waiting time.",
             "choices": [
@@ -6132,28 +5059,9 @@
         "guided_production": [
           {
             "id": "B2-06-4-complete",
-            "prompt": "Complete the missing word or expression: En simplifiant la procédure nous réduirons votre temps ___. Meaning: By simplifying the procedure, we will reduce your waiting time.",
+            "prompt": "Complete the missing word (8 letters, starts with “d”): En simplifiant la procédure nous réduirons votre temps ___. Meaning: By simplifying the procedure, we will reduce your waiting time.",
             "correct_answers": [
               "d'attente"
-            ],
-            "feedback": {
-              "rule": "Persuasion links benefits to the audience's concerns instead of relying on unsupported certainty.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-06-4-write",
-            "prompt": "Write this in French using the lesson's expressions: By simplifying the procedure, we will reduce your waiting time.",
-            "correct_answers": [
-              "En simplifiant la procédure, nous réduirons votre temps d'attente."
             ],
             "feedback": {
               "rule": "Persuasion links benefits to the audience's concerns instead of relying on unsupported certainty.",
@@ -6282,39 +5190,6 @@
             }
           },
           {
-            "id": "B2-06-5-pattern",
-            "prompt": "Which statement explains conclusions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A conclusion follows from the argument and avoids introducing new unsupported evidence."
-              },
-              {
-                "id": "1",
-                "text": "An arguable claim identifies a precise position that can be supported or challenged."
-              },
-              {
-                "id": "2",
-                "text": "Evidence supports a claim only when its scope and relevance match the conclusion drawn."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A conclusion follows from the argument and avoids introducing new unsupported evidence.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-06-5-order",
             "prompt": "Which French wording matches: These results therefore justify a larger-scale trial.",
             "choices": [
@@ -6351,28 +5226,9 @@
         "guided_production": [
           {
             "id": "B2-06-5-complete",
-            "prompt": "Complete the missing word or expression: Ces résultats justifient donc un essai à plus grande ___. Meaning: These results therefore justify a larger-scale trial.",
+            "prompt": "Complete the missing word (7 letters, starts with “é”): Ces résultats justifient donc un essai à plus grande ___. Meaning: These results therefore justify a larger-scale trial.",
             "correct_answers": [
               "échelle"
-            ],
-            "feedback": {
-              "rule": "A conclusion follows from the argument and avoids introducing new unsupported evidence.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-06-5-write",
-            "prompt": "Write this in French using the lesson's expressions: These results therefore justify a larger-scale trial.",
-            "correct_answers": [
-              "Ces résultats justifient donc un essai à plus grande échelle."
             ],
             "feedback": {
               "rule": "A conclusion follows from the argument and avoids introducing new unsupported evidence.",
@@ -6773,39 +5629,6 @@
             }
           },
           {
-            "id": "B2-07-1-pattern",
-            "prompt": "Which statement explains toutefois in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument."
-              },
-              {
-                "id": "1",
-                "text": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle."
-              },
-              {
-                "id": "2",
-                "text": "En revanche contrasts two aspects, often balancing a disadvantage with an advantage."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-07-1-order",
             "prompt": "Which French wording matches: The project is promising. However, its funding remains uncertain.",
             "choices": [
@@ -6842,28 +5665,9 @@
         "guided_production": [
           {
             "id": "B2-07-1-complete",
-            "prompt": "Complete the missing word or expression: Le projet est prometteur Toutefois son financement reste ___. Meaning: The project is promising. However, its funding remains uncertain.",
+            "prompt": "Complete the missing word (9 letters, starts with “i”): Le projet est prometteur Toutefois son financement reste ___. Meaning: The project is promising. However, its funding remains uncertain.",
             "correct_answers": [
               "incertain"
-            ],
-            "feedback": {
-              "rule": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-07-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The project is promising. However, its funding remains uncertain.",
-            "correct_answers": [
-              "Le projet est prometteur. Toutefois, son financement reste incertain."
             ],
             "feedback": {
               "rule": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument.",
@@ -6992,39 +5796,6 @@
             }
           },
           {
-            "id": "B2-07-2-pattern",
-            "prompt": "Which statement explains néanmoins in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle."
-              },
-              {
-                "id": "1",
-                "text": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument."
-              },
-              {
-                "id": "2",
-                "text": "En revanche contrasts two aspects, often balancing a disadvantage with an advantage."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-07-2-order",
             "prompt": "Which French wording matches: The data are limited. Nevertheless, they remain useful.",
             "choices": [
@@ -7061,28 +5832,9 @@
         "guided_production": [
           {
             "id": "B2-07-2-complete",
-            "prompt": "Complete the missing word or expression: Les données sont limitées Elles restent néanmoins ___. Meaning: The data are limited. Nevertheless, they remain useful.",
+            "prompt": "Complete the missing word (6 letters, starts with “u”): Les données sont limitées Elles restent néanmoins ___. Meaning: The data are limited. Nevertheless, they remain useful.",
             "correct_answers": [
               "utiles"
-            ],
-            "feedback": {
-              "rule": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-07-2-write",
-            "prompt": "Write this in French using the lesson's expressions: The data are limited. Nevertheless, they remain useful.",
-            "correct_answers": [
-              "Les données sont limitées. Elles restent néanmoins utiles."
             ],
             "feedback": {
               "rule": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle.",
@@ -7211,39 +5963,6 @@
             }
           },
           {
-            "id": "B2-07-3-pattern",
-            "prompt": "Which statement explains en revanche in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "En revanche contrasts two aspects, often balancing a disadvantage with an advantage."
-              },
-              {
-                "id": "1",
-                "text": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument."
-              },
-              {
-                "id": "2",
-                "text": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "En revanche contrasts two aspects, often balancing a disadvantage with an advantage.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-07-3-order",
             "prompt": "Which French wording matches: The accommodation is small. On the other hand, it is well located.",
             "choices": [
@@ -7280,28 +5999,9 @@
         "guided_production": [
           {
             "id": "B2-07-3-complete",
-            "prompt": "Complete the missing word or expression: Le logement est petit En revanche il est bien ___. Meaning: The accommodation is small. On the other hand, it is well located.",
+            "prompt": "Complete the missing word (5 letters, starts with “s”): Le logement est petit En revanche il est bien ___. Meaning: The accommodation is small. On the other hand, it is well located.",
             "correct_answers": [
               "situé"
-            ],
-            "feedback": {
-              "rule": "En revanche contrasts two aspects, often balancing a disadvantage with an advantage.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-07-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The accommodation is small. On the other hand, it is well located.",
-            "correct_answers": [
-              "Le logement est petit. En revanche, il est bien situé."
             ],
             "feedback": {
               "rule": "En revanche contrasts two aspects, often balancing a disadvantage with an advantage.",
@@ -7430,39 +6130,6 @@
             }
           },
           {
-            "id": "B2-07-4-pattern",
-            "prompt": "Which statement explains par conséquent in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Par conséquent explicitly marks a logical result, not simply the next event in time."
-              },
-              {
-                "id": "1",
-                "text": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument."
-              },
-              {
-                "id": "2",
-                "text": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Par conséquent explicitly marks a logical result, not simply the next event in time.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-07-4-order",
             "prompt": "Which French wording matches: The threshold has been exceeded. Consequently, a review is necessary.",
             "choices": [
@@ -7499,28 +6166,9 @@
         "guided_production": [
           {
             "id": "B2-07-4-complete",
-            "prompt": "Complete the missing word or expression: Le seuil a été dépassé Par conséquent une révision est ___. Meaning: The threshold has been exceeded. Consequently, a review is necessary.",
+            "prompt": "Complete the missing word (10 letters, starts with “n”): Le seuil a été dépassé Par conséquent une révision est ___. Meaning: The threshold has been exceeded. Consequently, a review is necessary.",
             "correct_answers": [
               "nécessaire"
-            ],
-            "feedback": {
-              "rule": "Par conséquent explicitly marks a logical result, not simply the next event in time.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-07-4-write",
-            "prompt": "Write this in French using the lesson's expressions: The threshold has been exceeded. Consequently, a review is necessary.",
-            "correct_answers": [
-              "Le seuil a été dépassé. Par conséquent, une révision est nécessaire."
             ],
             "feedback": {
               "rule": "Par conséquent explicitly marks a logical result, not simply the next event in time.",
@@ -7649,39 +6297,6 @@
             }
           },
           {
-            "id": "B2-07-5-pattern",
-            "prompt": "Which statement explains en outre in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "En outre adds an additional argument or fact pointing in the same direction."
-              },
-              {
-                "id": "1",
-                "text": "Toutefois introduces a qualification or contrast to the preceding statement, often in written argument."
-              },
-              {
-                "id": "2",
-                "text": "Néanmoins maintains the main proposition despite a previously acknowledged obstacle."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "En outre adds an additional argument or fact pointing in the same direction.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-07-5-order",
             "prompt": "Which French wording matches: The service is reliable. Furthermore, it is accessible to everyone.",
             "choices": [
@@ -7718,28 +6333,9 @@
         "guided_production": [
           {
             "id": "B2-07-5-complete",
-            "prompt": "Complete the missing word or expression: Le service est fiable En outre il est accessible à ___. Meaning: The service is reliable. Furthermore, it is accessible to everyone.",
+            "prompt": "Complete the missing word (4 letters, starts with “t”): Le service est fiable En outre il est accessible à ___. Meaning: The service is reliable. Furthermore, it is accessible to everyone.",
             "correct_answers": [
               "tous"
-            ],
-            "feedback": {
-              "rule": "En outre adds an additional argument or fact pointing in the same direction.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-07-5-write",
-            "prompt": "Write this in French using the lesson's expressions: The service is reliable. Furthermore, it is accessible to everyone.",
-            "correct_answers": [
-              "Le service est fiable. En outre, il est accessible à tous."
             ],
             "feedback": {
               "rule": "En outre adds an additional argument or fact pointing in the same direction.",
@@ -8140,39 +6736,6 @@
             }
           },
           {
-            "id": "B2-08-1-pattern",
-            "prompt": "Which statement explains tense shifts in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "With past reporting, a future viewed from that past point commonly becomes a conditional."
-              },
-              {
-                "id": "1",
-                "text": "Indirect questions use normal subject-verb order and omit est-ce que."
-              },
-              {
-                "id": "2",
-                "text": "Report opinions with an attribution verb that preserves the source's strength and stance."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "With past reporting, a future viewed from that past point commonly becomes a conditional.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-08-1-order",
             "prompt": "Which French wording matches: She announced that she would return the next day.",
             "choices": [
@@ -8209,28 +6772,9 @@
         "guided_production": [
           {
             "id": "B2-08-1-complete",
-            "prompt": "Complete the missing word or expression: Elle a annoncé qu'elle reviendrait le ___. Meaning: She announced that she would return the next day.",
+            "prompt": "Complete the missing word (9 letters, starts with “l”): Elle a annoncé qu'elle reviendrait le ___. Meaning: She announced that she would return the next day.",
             "correct_answers": [
               "lendemain"
-            ],
-            "feedback": {
-              "rule": "With past reporting, a future viewed from that past point commonly becomes a conditional.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-08-1-write",
-            "prompt": "Write this in French using the lesson's expressions: She announced that she would return the next day.",
-            "correct_answers": [
-              "Elle a annoncé qu'elle reviendrait le lendemain."
             ],
             "feedback": {
               "rule": "With past reporting, a future viewed from that past point commonly becomes a conditional.",
@@ -8359,39 +6903,6 @@
             }
           },
           {
-            "id": "B2-08-2-pattern",
-            "prompt": "Which statement explains indirect questions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Indirect questions use normal subject-verb order and omit est-ce que."
-              },
-              {
-                "id": "1",
-                "text": "With past reporting, a future viewed from that past point commonly becomes a conditional."
-              },
-              {
-                "id": "2",
-                "text": "Report opinions with an attribution verb that preserves the source's strength and stance."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Indirect questions use normal subject-verb order and omit est-ce que.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-08-2-order",
             "prompt": "Which French wording matches: I wonder why he changed his mind.",
             "choices": [
@@ -8428,28 +6939,9 @@
         "guided_production": [
           {
             "id": "B2-08-2-complete",
-            "prompt": "Complete the missing word or expression: Je me demande pourquoi il a changé ___. Meaning: I wonder why he changed his mind.",
+            "prompt": "Complete the missing word (5 letters, starts with “d”): Je me demande pourquoi il a changé ___. Meaning: I wonder why he changed his mind.",
             "correct_answers": [
               "d'avis"
-            ],
-            "feedback": {
-              "rule": "Indirect questions use normal subject-verb order and omit est-ce que.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-08-2-write",
-            "prompt": "Write this in French using the lesson's expressions: I wonder why he changed his mind.",
-            "correct_answers": [
-              "Je me demande pourquoi il a changé d'avis."
             ],
             "feedback": {
               "rule": "Indirect questions use normal subject-verb order and omit est-ce que.",
@@ -8578,39 +7070,6 @@
             }
           },
           {
-            "id": "B2-08-3-pattern",
-            "prompt": "Which statement explains reported opinions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Report opinions with an attribution verb that preserves the source's strength and stance."
-              },
-              {
-                "id": "1",
-                "text": "With past reporting, a future viewed from that past point commonly becomes a conditional."
-              },
-              {
-                "id": "2",
-                "text": "Indirect questions use normal subject-verb order and omit est-ce que."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Report opinions with an attribution verb that preserves the source's strength and stance.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-08-3-order",
             "prompt": "Which French wording matches: The researcher considers that these results remain provisional.",
             "choices": [
@@ -8647,28 +7106,9 @@
         "guided_production": [
           {
             "id": "B2-08-3-complete",
-            "prompt": "Complete the missing word or expression: La chercheuse estime que ces résultats restent ___. Meaning: The researcher considers that these results remain provisional.",
+            "prompt": "Complete the missing word (11 letters, starts with “p”): La chercheuse estime que ces résultats restent ___. Meaning: The researcher considers that these results remain provisional.",
             "correct_answers": [
               "provisoires"
-            ],
-            "feedback": {
-              "rule": "Report opinions with an attribution verb that preserves the source's strength and stance.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-08-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The researcher considers that these results remain provisional.",
-            "correct_answers": [
-              "La chercheuse estime que ces résultats restent provisoires."
             ],
             "feedback": {
               "rule": "Report opinions with an attribution verb that preserves the source's strength and stance.",
@@ -9069,39 +7509,6 @@
             }
           },
           {
-            "id": "B2-09-1-pattern",
-            "prompt": "Which statement explains professional emails in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A professional email states its purpose early and uses a closing suited to the relationship."
-              },
-              {
-                "id": "1",
-                "text": "Tone depends on wording and degree of directness; a question can be less abrupt than a command."
-              },
-              {
-                "id": "2",
-                "text": "Politeness can combine a conditional request with recognition of the other person's constraints."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A professional email states its purpose early and uses a closing suited to the relationship.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-09-1-order",
             "prompt": "Which French wording matches: I am writing regarding our interview on Monday.",
             "choices": [
@@ -9138,28 +7545,9 @@
         "guided_production": [
           {
             "id": "B2-09-1-complete",
-            "prompt": "Complete the missing word or expression: Je vous écris au sujet de notre entretien de ___. Meaning: I am writing regarding our interview on Monday.",
+            "prompt": "Complete the missing word (5 letters, starts with “l”): Je vous écris au sujet de notre entretien de ___. Meaning: I am writing regarding our interview on Monday.",
             "correct_answers": [
               "lundi"
-            ],
-            "feedback": {
-              "rule": "A professional email states its purpose early and uses a closing suited to the relationship.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-09-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I am writing regarding our interview on Monday.",
-            "correct_answers": [
-              "Je vous écris au sujet de notre entretien de lundi."
             ],
             "feedback": {
               "rule": "A professional email states its purpose early and uses a closing suited to the relationship.",
@@ -9288,39 +7676,6 @@
             }
           },
           {
-            "id": "B2-09-2-pattern",
-            "prompt": "Which statement explains tone in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Tone depends on wording and degree of directness; a question can be less abrupt than a command."
-              },
-              {
-                "id": "1",
-                "text": "A professional email states its purpose early and uses a closing suited to the relationship."
-              },
-              {
-                "id": "2",
-                "text": "Politeness can combine a conditional request with recognition of the other person's constraints."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Tone depends on wording and degree of directness; a question can be less abrupt than a command.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-09-2-order",
             "prompt": "Which French wording matches: Would it be possible to reconsider this deadline?",
             "choices": [
@@ -9357,28 +7712,9 @@
         "guided_production": [
           {
             "id": "B2-09-2-complete",
-            "prompt": "Complete the missing word or expression: Serait-il possible de revoir ce ___. Meaning: Would it be possible to reconsider this deadline?",
+            "prompt": "Complete the missing word (5 letters, starts with “d”): Serait-il possible de revoir ce ___. Meaning: Would it be possible to reconsider this deadline?",
             "correct_answers": [
               "délai"
-            ],
-            "feedback": {
-              "rule": "Tone depends on wording and degree of directness; a question can be less abrupt than a command.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-09-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Would it be possible to reconsider this deadline?",
-            "correct_answers": [
-              "Serait-il possible de revoir ce délai ?"
             ],
             "feedback": {
               "rule": "Tone depends on wording and degree of directness; a question can be less abrupt than a command.",
@@ -9507,39 +7843,6 @@
             }
           },
           {
-            "id": "B2-09-3-pattern",
-            "prompt": "Which statement explains politeness in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Politeness can combine a conditional request with recognition of the other person's constraints."
-              },
-              {
-                "id": "1",
-                "text": "A professional email states its purpose early and uses a closing suited to the relationship."
-              },
-              {
-                "id": "2",
-                "text": "Tone depends on wording and degree of directness; a question can be less abrupt than a command."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Politeness can combine a conditional request with recognition of the other person's constraints.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-09-3-order",
             "prompt": "Which French wording matches: I would be grateful if you could reply as soon as possible.",
             "choices": [
@@ -9576,28 +7879,9 @@
         "guided_production": [
           {
             "id": "B2-09-3-complete",
-            "prompt": "Complete the missing word or expression: Je vous serais reconnaissant de me répondre dès que ___. Meaning: I would be grateful if you could reply as soon as possible.",
+            "prompt": "Complete the missing word (8 letters, starts with “p”): Je vous serais reconnaissant de me répondre dès que ___. Meaning: I would be grateful if you could reply as soon as possible.",
             "correct_answers": [
               "possible"
-            ],
-            "feedback": {
-              "rule": "Politeness can combine a conditional request with recognition of the other person's constraints.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-09-3-write",
-            "prompt": "Write this in French using the lesson's expressions: I would be grateful if you could reply as soon as possible.",
-            "correct_answers": [
-              "Je vous serais reconnaissant de me répondre dès que possible."
             ],
             "feedback": {
               "rule": "Politeness can combine a conditional request with recognition of the other person's constraints.",
@@ -9726,39 +8010,6 @@
             }
           },
           {
-            "id": "B2-09-4-pattern",
-            "prompt": "Which statement explains audience in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Adapt terminology and detail to the reader's knowledge rather than using the same message for every audience."
-              },
-              {
-                "id": "1",
-                "text": "A professional email states its purpose early and uses a closing suited to the relationship."
-              },
-              {
-                "id": "2",
-                "text": "Tone depends on wording and degree of directness; a question can be less abrupt than a command."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Adapt terminology and detail to the reader's knowledge rather than using the same message for every audience.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-09-4-order",
             "prompt": "Which French wording matches: Below you will find an explanation intended for new users.",
             "choices": [
@@ -9795,28 +8046,9 @@
         "guided_production": [
           {
             "id": "B2-09-4-complete",
-            "prompt": "Complete the missing word or expression: Vous trouverez ci-dessous une explication destinée aux nouveaux ___. Meaning: Below you will find an explanation intended for new users.",
+            "prompt": "Complete the missing word (12 letters, starts with “u”): Vous trouverez ci-dessous une explication destinée aux nouveaux ___. Meaning: Below you will find an explanation intended for new users.",
             "correct_answers": [
               "utilisateurs"
-            ],
-            "feedback": {
-              "rule": "Adapt terminology and detail to the reader's knowledge rather than using the same message for every audience.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-09-4-write",
-            "prompt": "Write this in French using the lesson's expressions: Below you will find an explanation intended for new users.",
-            "correct_answers": [
-              "Vous trouverez ci-dessous une explication destinée aux nouveaux utilisateurs."
             ],
             "feedback": {
               "rule": "Adapt terminology and detail to the reader's knowledge rather than using the same message for every audience.",
@@ -10217,39 +8449,6 @@
             }
           },
           {
-            "id": "B2-10-1-pattern",
-            "prompt": "Which statement explains passive voice in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A passive clause uses être plus a past participle agreeing with its subject; it foregrounds the affected entity."
-              },
-              {
-                "id": "1",
-                "text": "A passive agent is often introduced by par, but it may be omitted if unknown or irrelevant."
-              },
-              {
-                "id": "2",
-                "text": "C'est...qui foregrounds a subject and c'est...que foregrounds an object or another complement."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A passive clause uses être plus a past participle agreeing with its subject; it foregrounds the affected entity.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-10-1-order",
             "prompt": "Which French wording matches: The results will be published tomorrow.",
             "choices": [
@@ -10286,28 +8485,9 @@
         "guided_production": [
           {
             "id": "B2-10-1-complete",
-            "prompt": "Complete the missing word or expression: Les résultats seront publiés ___. Meaning: The results will be published tomorrow.",
+            "prompt": "Complete the missing word (6 letters, starts with “d”): Les résultats seront publiés ___. Meaning: The results will be published tomorrow.",
             "correct_answers": [
               "demain"
-            ],
-            "feedback": {
-              "rule": "A passive clause uses être plus a past participle agreeing with its subject; it foregrounds the affected entity.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-10-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The results will be published tomorrow.",
-            "correct_answers": [
-              "Les résultats seront publiés demain."
             ],
             "feedback": {
               "rule": "A passive clause uses être plus a past participle agreeing with its subject; it foregrounds the affected entity.",
@@ -10436,39 +8616,6 @@
             }
           },
           {
-            "id": "B2-10-2-pattern",
-            "prompt": "Which statement explains agency in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A passive agent is often introduced by par, but it may be omitted if unknown or irrelevant."
-              },
-              {
-                "id": "1",
-                "text": "A passive clause uses être plus a past participle agreeing with its subject; it foregrounds the affected entity."
-              },
-              {
-                "id": "2",
-                "text": "C'est...qui foregrounds a subject and c'est...que foregrounds an object or another complement."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A passive agent is often introduced by par, but it may be omitted if unknown or irrelevant.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-10-2-order",
             "prompt": "Which French wording matches: The report was written by an independent team.",
             "choices": [
@@ -10505,28 +8652,9 @@
         "guided_production": [
           {
             "id": "B2-10-2-complete",
-            "prompt": "Complete the missing word or expression: Le rapport a été rédigé par une équipe ___. Meaning: The report was written by an independent team.",
+            "prompt": "Complete the missing word (12 letters, starts with “i”): Le rapport a été rédigé par une équipe ___. Meaning: The report was written by an independent team.",
             "correct_answers": [
               "indépendante"
-            ],
-            "feedback": {
-              "rule": "A passive agent is often introduced by par, but it may be omitted if unknown or irrelevant.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-10-2-write",
-            "prompt": "Write this in French using the lesson's expressions: The report was written by an independent team.",
-            "correct_answers": [
-              "Le rapport a été rédigé par une équipe indépendante."
             ],
             "feedback": {
               "rule": "A passive agent is often introduced by par, but it may be omitted if unknown or irrelevant.",
@@ -10655,39 +8783,6 @@
             }
           },
           {
-            "id": "B2-10-3-pattern",
-            "prompt": "Which statement explains c'est...qui/que in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "C'est...qui foregrounds a subject and c'est...que foregrounds an object or another complement."
-              },
-              {
-                "id": "1",
-                "text": "A passive clause uses être plus a past participle agreeing with its subject; it foregrounds the affected entity."
-              },
-              {
-                "id": "2",
-                "text": "A passive agent is often introduced by par, but it may be omitted if unknown or irrelevant."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "C'est...qui foregrounds a subject and c'est...que foregrounds an object or another complement.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-10-3-order",
             "prompt": "Which French wording matches: It was Léa who proposed this solution.",
             "choices": [
@@ -10724,28 +8819,9 @@
         "guided_production": [
           {
             "id": "B2-10-3-complete",
-            "prompt": "Complete the missing word or expression: C'est Léa qui a proposé cette ___. Meaning: It was Léa who proposed this solution.",
+            "prompt": "Complete the missing word (8 letters, starts with “s”): C'est Léa qui a proposé cette ___. Meaning: It was Léa who proposed this solution.",
             "correct_answers": [
               "solution"
-            ],
-            "feedback": {
-              "rule": "C'est...qui foregrounds a subject and c'est...que foregrounds an object or another complement.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-10-3-write",
-            "prompt": "Write this in French using the lesson's expressions: It was Léa who proposed this solution.",
-            "correct_answers": [
-              "C'est Léa qui a proposé cette solution."
             ],
             "feedback": {
               "rule": "C'est...qui foregrounds a subject and c'est...que foregrounds an object or another complement.",
@@ -10874,39 +8950,6 @@
             }
           },
           {
-            "id": "B2-10-4-pattern",
-            "prompt": "Which statement explains transformations in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "When changing active to passive, preserve tense and meaning while making the direct object the new subject."
-              },
-              {
-                "id": "1",
-                "text": "A passive clause uses être plus a past participle agreeing with its subject; it foregrounds the affected entity."
-              },
-              {
-                "id": "2",
-                "text": "A passive agent is often introduced by par, but it may be omitted if unknown or irrelevant."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "When changing active to passive, preserve tense and meaning while making the direct object the new subject.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-10-4-order",
             "prompt": "Which French wording matches: The decision was announced by the director.",
             "choices": [
@@ -10943,28 +8986,9 @@
         "guided_production": [
           {
             "id": "B2-10-4-complete",
-            "prompt": "Complete the missing word or expression: La décision a été annoncée par la ___. Meaning: The decision was announced by the director.",
+            "prompt": "Complete the missing word (10 letters, starts with “d”): La décision a été annoncée par la ___. Meaning: The decision was announced by the director.",
             "correct_answers": [
               "directrice"
-            ],
-            "feedback": {
-              "rule": "When changing active to passive, preserve tense and meaning while making the direct object the new subject.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-10-4-write",
-            "prompt": "Write this in French using the lesson's expressions: The decision was announced by the director.",
-            "correct_answers": [
-              "La décision a été annoncée par la directrice."
             ],
             "feedback": {
               "rule": "When changing active to passive, preserve tense and meaning while making the direct object the new subject.",
@@ -11365,39 +9389,6 @@
             }
           },
           {
-            "id": "B2-11-1-pattern",
-            "prompt": "Which statement explains double objects in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Before a declarative verb, le/la/les precede lui/leur; do not copy the order of the full noun phrases."
-              },
-              {
-                "id": "1",
-                "text": "In the usual pre-verbal pronoun sequence, y precedes en and both follow the other object-pronoun groups."
-              },
-              {
-                "id": "2",
-                "text": "An affirmative imperative places object pronouns after the verb with hyphens; a negative imperative restores the pre-verbal order."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Before a declarative verb, le/la/les precede lui/leur; do not copy the order of the full noun phrases.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-11-1-order",
             "prompt": "Which French wording matches: We sent them to them.",
             "choices": [
@@ -11434,28 +9425,9 @@
         "guided_production": [
           {
             "id": "B2-11-1-complete",
-            "prompt": "Complete the missing word or expression: Nous les leur avons ___. Meaning: We sent them to them.",
+            "prompt": "Complete the missing word (7 letters, starts with “e”): Nous les leur avons ___. Meaning: We sent them to them.",
             "correct_answers": [
               "envoyés"
-            ],
-            "feedback": {
-              "rule": "Before a declarative verb, le/la/les precede lui/leur; do not copy the order of the full noun phrases.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-11-1-write",
-            "prompt": "Write this in French using the lesson's expressions: We sent them to them.",
-            "correct_answers": [
-              "Nous les leur avons envoyés."
             ],
             "feedback": {
               "rule": "Before a declarative verb, le/la/les precede lui/leur; do not copy the order of the full noun phrases.",
@@ -11584,39 +9556,6 @@
             }
           },
           {
-            "id": "B2-11-2-pattern",
-            "prompt": "Which statement explains y/en order in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "In the usual pre-verbal pronoun sequence, y precedes en and both follow the other object-pronoun groups."
-              },
-              {
-                "id": "1",
-                "text": "Before a declarative verb, le/la/les precede lui/leur; do not copy the order of the full noun phrases."
-              },
-              {
-                "id": "2",
-                "text": "An affirmative imperative places object pronouns after the verb with hyphens; a negative imperative restores the pre-verbal order."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "In the usual pre-verbal pronoun sequence, y precedes en and both follow the other object-pronoun groups.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-11-2-order",
             "prompt": "Which French wording matches: There are still three of them there.",
             "choices": [
@@ -11653,28 +9592,9 @@
         "guided_production": [
           {
             "id": "B2-11-2-complete",
-            "prompt": "Complete the missing word or expression: Il y en a encore ___. Meaning: There are still three of them there.",
+            "prompt": "Complete the missing word (5 letters, starts with “t”): Il y en a encore ___. Meaning: There are still three of them there.",
             "correct_answers": [
               "trois"
-            ],
-            "feedback": {
-              "rule": "In the usual pre-verbal pronoun sequence, y precedes en and both follow the other object-pronoun groups.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-11-2-write",
-            "prompt": "Write this in French using the lesson's expressions: There are still three of them there.",
-            "correct_answers": [
-              "Il y en a encore trois."
             ],
             "feedback": {
               "rule": "In the usual pre-verbal pronoun sequence, y precedes en and both follow the other object-pronoun groups.",
@@ -11803,39 +9723,6 @@
             }
           },
           {
-            "id": "B2-11-3-pattern",
-            "prompt": "Which statement explains complex placement in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "An affirmative imperative places object pronouns after the verb with hyphens; a negative imperative restores the pre-verbal order."
-              },
-              {
-                "id": "1",
-                "text": "Before a declarative verb, le/la/les precede lui/leur; do not copy the order of the full noun phrases."
-              },
-              {
-                "id": "2",
-                "text": "In the usual pre-verbal pronoun sequence, y precedes en and both follow the other object-pronoun groups."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "An affirmative imperative places object pronouns after the verb with hyphens; a negative imperative restores the pre-verbal order.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-11-3-order",
             "prompt": "Which French wording matches: Give it to me, but do not give it to him.",
             "choices": [
@@ -11872,28 +9759,9 @@
         "guided_production": [
           {
             "id": "B2-11-3-complete",
-            "prompt": "Complete the missing word or expression: Donnez-le-moi mais ne le lui donnez ___. Meaning: Give it to me, but do not give it to him.",
+            "prompt": "Complete the missing word (3 letters, starts with “p”): Donnez-le-moi mais ne le lui donnez ___. Meaning: Give it to me, but do not give it to him.",
             "correct_answers": [
               "pas"
-            ],
-            "feedback": {
-              "rule": "An affirmative imperative places object pronouns after the verb with hyphens; a negative imperative restores the pre-verbal order.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-11-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Give it to me, but do not give it to him.",
-            "correct_answers": [
-              "Donnez-le-moi, mais ne le lui donnez pas."
             ],
             "feedback": {
               "rule": "An affirmative imperative places object pronouns after the verb with hyphens; a negative imperative restores the pre-verbal order.",
@@ -12294,39 +10162,6 @@
             }
           },
           {
-            "id": "B2-12-1-pattern",
-            "prompt": "Which statement explains doubt in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain."
-              },
-              {
-                "id": "1",
-                "text": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact."
-              },
-              {
-                "id": "2",
-                "text": "Bien que concedes a fact while maintaining the main point and normally takes the subjunctive."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-12-1-order",
             "prompt": "Which French wording matches: It is not certain that this measure will be enough.",
             "choices": [
@@ -12363,28 +10198,9 @@
         "guided_production": [
           {
             "id": "B2-12-1-complete",
-            "prompt": "Complete the missing word or expression: Il n'est pas certain que cette mesure ___. Meaning: It is not certain that this measure will be enough.",
+            "prompt": "Complete the missing word (7 letters, starts with “s”): Il n'est pas certain que cette mesure ___. Meaning: It is not certain that this measure will be enough.",
             "correct_answers": [
               "suffise"
-            ],
-            "feedback": {
-              "rule": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-12-1-write",
-            "prompt": "Write this in French using the lesson's expressions: It is not certain that this measure will be enough.",
-            "correct_answers": [
-              "Il n'est pas certain que cette mesure suffise."
             ],
             "feedback": {
               "rule": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain.",
@@ -12513,39 +10329,6 @@
             }
           },
           {
-            "id": "B2-12-2-pattern",
-            "prompt": "Which statement explains certainty in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact."
-              },
-              {
-                "id": "1",
-                "text": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain."
-              },
-              {
-                "id": "2",
-                "text": "Bien que concedes a fact while maintaining the main point and normally takes the subjunctive."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-12-2-order",
             "prompt": "Which French wording matches: It is clear that needs have increased.",
             "choices": [
@@ -12582,28 +10365,9 @@
         "guided_production": [
           {
             "id": "B2-12-2-complete",
-            "prompt": "Complete the missing word or expression: Il est évident que les besoins ont ___. Meaning: It is clear that needs have increased.",
+            "prompt": "Complete the missing word (8 letters, starts with “a”): Il est évident que les besoins ont ___. Meaning: It is clear that needs have increased.",
             "correct_answers": [
               "augmenté"
-            ],
-            "feedback": {
-              "rule": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-12-2-write",
-            "prompt": "Write this in French using the lesson's expressions: It is clear that needs have increased.",
-            "correct_answers": [
-              "Il est évident que les besoins ont augmenté."
             ],
             "feedback": {
               "rule": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact.",
@@ -12732,39 +10496,6 @@
             }
           },
           {
-            "id": "B2-12-3-pattern",
-            "prompt": "Which statement explains concession in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Bien que concedes a fact while maintaining the main point and normally takes the subjunctive."
-              },
-              {
-                "id": "1",
-                "text": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain."
-              },
-              {
-                "id": "2",
-                "text": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Bien que concedes a fact while maintaining the main point and normally takes the subjunctive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-12-3-order",
             "prompt": "Which French wording matches: Although the deadline is short, the work remains feasible.",
             "choices": [
@@ -12801,28 +10532,9 @@
         "guided_production": [
           {
             "id": "B2-12-3-complete",
-            "prompt": "Complete the missing word or expression: Bien que le délai soit court le travail reste ___. Meaning: Although the deadline is short, the work remains feasible.",
+            "prompt": "Complete the missing word (8 letters, starts with “f”): Bien que le délai soit court le travail reste ___. Meaning: Although the deadline is short, the work remains feasible.",
             "correct_answers": [
               "faisable"
-            ],
-            "feedback": {
-              "rule": "Bien que concedes a fact while maintaining the main point and normally takes the subjunctive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-12-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Although the deadline is short, the work remains feasible.",
-            "correct_answers": [
-              "Bien que le délai soit court, le travail reste faisable."
             ],
             "feedback": {
               "rule": "Bien que concedes a fact while maintaining the main point and normally takes the subjunctive.",
@@ -12951,39 +10663,6 @@
             }
           },
           {
-            "id": "B2-12-4-pattern",
-            "prompt": "Which statement explains restriction in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Ne...que expresses only and restricts a particular constituent rather than negating the whole proposition."
-              },
-              {
-                "id": "1",
-                "text": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain."
-              },
-              {
-                "id": "2",
-                "text": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Ne...que expresses only and restricts a particular constituent rather than negating the whole proposition.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-12-4-order",
             "prompt": "Which French wording matches: This offer concerns only new subscribers.",
             "choices": [
@@ -13020,28 +10699,9 @@
         "guided_production": [
           {
             "id": "B2-12-4-complete",
-            "prompt": "Complete the missing word or expression: Cette offre ne concerne que les nouveaux ___. Meaning: This offer concerns only new subscribers.",
+            "prompt": "Complete the missing word (7 letters, starts with “a”): Cette offre ne concerne que les nouveaux ___. Meaning: This offer concerns only new subscribers.",
             "correct_answers": [
               "abonnés"
-            ],
-            "feedback": {
-              "rule": "Ne...que expresses only and restricts a particular constituent rather than negating the whole proposition.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-12-4-write",
-            "prompt": "Write this in French using the lesson's expressions: This offer concerns only new subscribers.",
-            "correct_answers": [
-              "Cette offre ne concerne que les nouveaux abonnés."
             ],
             "feedback": {
               "rule": "Ne...que expresses only and restricts a particular constituent rather than negating the whole proposition.",
@@ -13170,39 +10830,6 @@
             }
           },
           {
-            "id": "B2-12-5-pattern",
-            "prompt": "Which statement explains hedging in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Hedging limits the strength or scope of a claim without erasing its content."
-              },
-              {
-                "id": "1",
-                "text": "Doubt can concern the truth of a statement or the probability of a future event; state what is uncertain."
-              },
-              {
-                "id": "2",
-                "text": "Certainty expressions such as il est évident que normally introduce the indicative when affirming a fact."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Hedging limits the strength or scope of a claim without erasing its content.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-12-5-order",
             "prompt": "Which French wording matches: These results appear to indicate an improvement.",
             "choices": [
@@ -13239,28 +10866,9 @@
         "guided_production": [
           {
             "id": "B2-12-5-complete",
-            "prompt": "Complete the missing word or expression: Ces résultats semblent indiquer une ___. Meaning: These results appear to indicate an improvement.",
+            "prompt": "Complete the missing word (12 letters, starts with “a”): Ces résultats semblent indiquer une ___. Meaning: These results appear to indicate an improvement.",
             "correct_answers": [
               "amélioration"
-            ],
-            "feedback": {
-              "rule": "Hedging limits the strength or scope of a claim without erasing its content.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-12-5-write",
-            "prompt": "Write this in French using the lesson's expressions: These results appear to indicate an improvement.",
-            "correct_answers": [
-              "Ces résultats semblent indiquer une amélioration."
             ],
             "feedback": {
               "rule": "Hedging limits the strength or scope of a claim without erasing its content.",
@@ -13691,39 +11299,6 @@
             }
           },
           {
-            "id": "B2-13-1-pattern",
-            "prompt": "Which statement explains subordinate clauses in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two."
-              },
-              {
-                "id": "1",
-                "text": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information."
-              },
-              {
-                "id": "2",
-                "text": "Use pour que plus subjunctive when a purpose clause has a different subject from the main clause."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-13-1-order",
             "prompt": "Which French wording matches: We will check the file before the meeting begins.",
             "choices": [
@@ -13760,28 +11335,9 @@
         "guided_production": [
           {
             "id": "B2-13-1-complete",
-            "prompt": "Complete the missing word or expression: Nous vérifierons le dossier avant que la réunion ___. Meaning: We will check the file before the meeting begins.",
+            "prompt": "Complete the missing word (8 letters, starts with “c”): Nous vérifierons le dossier avant que la réunion ___. Meaning: We will check the file before the meeting begins.",
             "correct_answers": [
               "commence"
-            ],
-            "feedback": {
-              "rule": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-13-1-write",
-            "prompt": "Write this in French using the lesson's expressions: We will check the file before the meeting begins.",
-            "correct_answers": [
-              "Nous vérifierons le dossier avant que la réunion commence."
             ],
             "feedback": {
               "rule": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two.",
@@ -13910,39 +11466,6 @@
             }
           },
           {
-            "id": "B2-13-2-pattern",
-            "prompt": "Which statement explains cause in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information."
-              },
-              {
-                "id": "1",
-                "text": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two."
-              },
-              {
-                "id": "2",
-                "text": "Use pour que plus subjunctive when a purpose clause has a different subject from the main clause."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-13-2-order",
             "prompt": "Which French wording matches: Since the data are incomplete, let us postpone the decision.",
             "choices": [
@@ -13979,28 +11502,9 @@
         "guided_production": [
           {
             "id": "B2-13-2-complete",
-            "prompt": "Complete the missing word or expression: Puisque les données sont incomplètes reportons la ___. Meaning: Since the data are incomplete, let us postpone the decision.",
+            "prompt": "Complete the missing word (8 letters, starts with “d”): Puisque les données sont incomplètes reportons la ___. Meaning: Since the data are incomplete, let us postpone the decision.",
             "correct_answers": [
               "décision"
-            ],
-            "feedback": {
-              "rule": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-13-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Since the data are incomplete, let us postpone the decision.",
-            "correct_answers": [
-              "Puisque les données sont incomplètes, reportons la décision."
             ],
             "feedback": {
               "rule": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information.",
@@ -14129,39 +11633,6 @@
             }
           },
           {
-            "id": "B2-13-3-pattern",
-            "prompt": "Which statement explains purpose in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Use pour que plus subjunctive when a purpose clause has a different subject from the main clause."
-              },
-              {
-                "id": "1",
-                "text": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two."
-              },
-              {
-                "id": "2",
-                "text": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Use pour que plus subjunctive when a purpose clause has a different subject from the main clause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-13-3-order",
             "prompt": "Which French wording matches: I am leaving you the file so that you can consult it.",
             "choices": [
@@ -14198,28 +11669,9 @@
         "guided_production": [
           {
             "id": "B2-13-3-complete",
-            "prompt": "Complete the missing word or expression: Je te laisse le dossier pour que tu puisses le ___. Meaning: I am leaving you the file so that you can consult it.",
+            "prompt": "Complete the missing word (9 letters, starts with “c”): Je te laisse le dossier pour que tu puisses le ___. Meaning: I am leaving you the file so that you can consult it.",
             "correct_answers": [
               "consulter"
-            ],
-            "feedback": {
-              "rule": "Use pour que plus subjunctive when a purpose clause has a different subject from the main clause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-13-3-write",
-            "prompt": "Write this in French using the lesson's expressions: I am leaving you the file so that you can consult it.",
-            "correct_answers": [
-              "Je te laisse le dossier pour que tu puisses le consulter."
             ],
             "feedback": {
               "rule": "Use pour que plus subjunctive when a purpose clause has a different subject from the main clause.",
@@ -14348,39 +11800,6 @@
             }
           },
           {
-            "id": "B2-13-4-pattern",
-            "prompt": "Which statement explains opposition in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Alors que can contrast two simultaneous or comparable situations rather than express a cause."
-              },
-              {
-                "id": "1",
-                "text": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two."
-              },
-              {
-                "id": "2",
-                "text": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Alors que can contrast two simultaneous or comparable situations rather than express a cause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-13-4-order",
             "prompt": "Which French wording matches: She prefers to negotiate, whereas he wants to vote.",
             "choices": [
@@ -14417,28 +11836,9 @@
         "guided_production": [
           {
             "id": "B2-13-4-complete",
-            "prompt": "Complete the missing word or expression: Elle préfère négocier alors que lui souhaite ___. Meaning: She prefers to negotiate, whereas he wants to vote.",
+            "prompt": "Complete the missing word (5 letters, starts with “v”): Elle préfère négocier alors que lui souhaite ___. Meaning: She prefers to negotiate, whereas he wants to vote.",
             "correct_answers": [
               "voter"
-            ],
-            "feedback": {
-              "rule": "Alors que can contrast two simultaneous or comparable situations rather than express a cause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-13-4-write",
-            "prompt": "Write this in French using the lesson's expressions: She prefers to negotiate, whereas he wants to vote.",
-            "correct_answers": [
-              "Elle préfère négocier, alors que lui souhaite voter."
             ],
             "feedback": {
               "rule": "Alors que can contrast two simultaneous or comparable situations rather than express a cause.",
@@ -14567,39 +11967,6 @@
             }
           },
           {
-            "id": "B2-13-5-pattern",
-            "prompt": "Which statement explains time in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Après que normally takes the indicative; avant que takes the subjunctive."
-              },
-              {
-                "id": "1",
-                "text": "A subordinate clause depends on a main clause; its connector identifies the relationship between the two."
-              },
-              {
-                "id": "2",
-                "text": "Puisque presents an accepted cause, whereas parce que may introduce new explanatory information."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Après que normally takes the indicative; avant que takes the subjunctive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-13-5-order",
             "prompt": "Which French wording matches: After the committee voted, the meeting was adjourned.",
             "choices": [
@@ -14636,28 +12003,9 @@
         "guided_production": [
           {
             "id": "B2-13-5-complete",
-            "prompt": "Complete the missing word or expression: Après que le comité a voté la séance a été ___. Meaning: After the committee voted, the meeting was adjourned.",
+            "prompt": "Complete the missing word (5 letters, starts with “l”): Après que le comité a voté la séance a été ___. Meaning: After the committee voted, the meeting was adjourned.",
             "correct_answers": [
               "levée"
-            ],
-            "feedback": {
-              "rule": "Après que normally takes the indicative; avant que takes the subjunctive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-13-5-write",
-            "prompt": "Write this in French using the lesson's expressions: After the committee voted, the meeting was adjourned.",
-            "correct_answers": [
-              "Après que le comité a voté, la séance a été levée."
             ],
             "feedback": {
               "rule": "Après que normally takes the indicative; avant que takes the subjunctive.",
@@ -15058,39 +12406,6 @@
             }
           },
           {
-            "id": "B2-14-1-pattern",
-            "prompt": "Which statement explains defending viewpoints in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Defend a viewpoint by addressing the contested claim and giving a reason that bears on it."
-              },
-              {
-                "id": "1",
-                "text": "Respond to an objection by acknowledging its valid part and clarifying the scope of your answer."
-              },
-              {
-                "id": "2",
-                "text": "Discuss social questions with precise quantifiers and distinguish affected groups instead of making blanket claims."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Defend a viewpoint by addressing the contested claim and giving a reason that bears on it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-14-1-order",
             "prompt": "Which French wording matches: I stand by this proposal because it addresses the main problem.",
             "choices": [
@@ -15127,28 +12442,9 @@
         "guided_production": [
           {
             "id": "B2-14-1-complete",
-            "prompt": "Complete the missing word or expression: Je maintiens cette proposition car elle répond au problème ___. Meaning: I stand by this proposal because it addresses the main problem.",
+            "prompt": "Complete the missing word (9 letters, starts with “p”): Je maintiens cette proposition car elle répond au problème ___. Meaning: I stand by this proposal because it addresses the main problem.",
             "correct_answers": [
               "principal"
-            ],
-            "feedback": {
-              "rule": "Defend a viewpoint by addressing the contested claim and giving a reason that bears on it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-14-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I stand by this proposal because it addresses the main problem.",
-            "correct_answers": [
-              "Je maintiens cette proposition, car elle répond au problème principal."
             ],
             "feedback": {
               "rule": "Defend a viewpoint by addressing the contested claim and giving a reason that bears on it.",
@@ -15277,39 +12573,6 @@
             }
           },
           {
-            "id": "B2-14-2-pattern",
-            "prompt": "Which statement explains objections in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Respond to an objection by acknowledging its valid part and clarifying the scope of your answer."
-              },
-              {
-                "id": "1",
-                "text": "Defend a viewpoint by addressing the contested claim and giving a reason that bears on it."
-              },
-              {
-                "id": "2",
-                "text": "Discuss social questions with precise quantifiers and distinguish affected groups instead of making blanket claims."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Respond to an objection by acknowledging its valid part and clarifying the scope of your answer.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-14-2-order",
             "prompt": "Which French wording matches: Your objection is valid, but it concerns only the first stage.",
             "choices": [
@@ -15346,28 +12609,9 @@
         "guided_production": [
           {
             "id": "B2-14-2-complete",
-            "prompt": "Complete the missing word or expression: Votre objection est fondée mais elle ne concerne que la première ___. Meaning: Your objection is valid, but it concerns only the first stage.",
+            "prompt": "Complete the missing word (5 letters, starts with “é”): Votre objection est fondée mais elle ne concerne que la première ___. Meaning: Your objection is valid, but it concerns only the first stage.",
             "correct_answers": [
               "étape"
-            ],
-            "feedback": {
-              "rule": "Respond to an objection by acknowledging its valid part and clarifying the scope of your answer.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-14-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Your objection is valid, but it concerns only the first stage.",
-            "correct_answers": [
-              "Votre objection est fondée, mais elle ne concerne que la première étape."
             ],
             "feedback": {
               "rule": "Respond to an objection by acknowledging its valid part and clarifying the scope of your answer.",
@@ -15496,39 +12740,6 @@
             }
           },
           {
-            "id": "B2-14-3-pattern",
-            "prompt": "Which statement explains social topics in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Discuss social questions with precise quantifiers and distinguish affected groups instead of making blanket claims."
-              },
-              {
-                "id": "1",
-                "text": "Defend a viewpoint by addressing the contested claim and giving a reason that bears on it."
-              },
-              {
-                "id": "2",
-                "text": "Respond to an objection by acknowledging its valid part and clarifying the scope of your answer."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Discuss social questions with precise quantifiers and distinguish affected groups instead of making blanket claims.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-14-3-order",
             "prompt": "Which French wording matches: This reform could help the lowest-income households.",
             "choices": [
@@ -15565,28 +12776,9 @@
         "guided_production": [
           {
             "id": "B2-14-3-complete",
-            "prompt": "Complete the missing word or expression: Cette réforme pourrait aider les ménages aux revenus les plus ___. Meaning: This reform could help the lowest-income households.",
+            "prompt": "Complete the missing word (7 letters, starts with “f”): Cette réforme pourrait aider les ménages aux revenus les plus ___. Meaning: This reform could help the lowest-income households.",
             "correct_answers": [
               "faibles"
-            ],
-            "feedback": {
-              "rule": "Discuss social questions with precise quantifiers and distinguish affected groups instead of making blanket claims.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-14-3-write",
-            "prompt": "Write this in French using the lesson's expressions: This reform could help the lowest-income households.",
-            "correct_answers": [
-              "Cette réforme pourrait aider les ménages aux revenus les plus faibles."
             ],
             "feedback": {
               "rule": "Discuss social questions with precise quantifiers and distinguish affected groups instead of making blanket claims.",
@@ -15987,39 +13179,6 @@
             }
           },
           {
-            "id": "B2-15-1-pattern",
-            "prompt": "Which statement explains argument essays in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "An argumentative essay builds a coherent line from a question through reasons and counterarguments to a conclusion."
-              },
-              {
-                "id": "1",
-                "text": "A report separates observations from recommendations and states the basis for each conclusion."
-              },
-              {
-                "id": "2",
-                "text": "When interpreting an interview, distinguish the interviewer's framing from the interviewee's actual claim."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "An argumentative essay builds a coherent line from a question through reasons and counterarguments to a conclusion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-15-1-order",
             "prompt": "Which French wording matches: It is appropriate to examine this measure's advantages as well as its limits.",
             "choices": [
@@ -16056,28 +13215,9 @@
         "guided_production": [
           {
             "id": "B2-15-1-complete",
-            "prompt": "Complete the missing word or expression: Il convient d'examiner les avantages de cette mesure ainsi que ses ___. Meaning: It is appropriate to examine this measure's advantages as well as its limits.",
+            "prompt": "Complete the missing word (7 letters, starts with “l”): Il convient d'examiner les avantages de cette mesure ainsi que ses ___. Meaning: It is appropriate to examine this measure's advantages as well as its limits.",
             "correct_answers": [
               "limites"
-            ],
-            "feedback": {
-              "rule": "An argumentative essay builds a coherent line from a question through reasons and counterarguments to a conclusion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-15-1-write",
-            "prompt": "Write this in French using the lesson's expressions: It is appropriate to examine this measure's advantages as well as its limits.",
-            "correct_answers": [
-              "Il convient d'examiner les avantages de cette mesure ainsi que ses limites."
             ],
             "feedback": {
               "rule": "An argumentative essay builds a coherent line from a question through reasons and counterarguments to a conclusion.",
@@ -16206,39 +13346,6 @@
             }
           },
           {
-            "id": "B2-15-2-pattern",
-            "prompt": "Which statement explains reports in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A report separates observations from recommendations and states the basis for each conclusion."
-              },
-              {
-                "id": "1",
-                "text": "An argumentative essay builds a coherent line from a question through reasons and counterarguments to a conclusion."
-              },
-              {
-                "id": "2",
-                "text": "When interpreting an interview, distinguish the interviewer's framing from the interviewee's actual claim."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A report separates observations from recommendations and states the basis for each conclusion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-15-2-order",
             "prompt": "Which French wording matches: The interviews reveal three difficulties requiring separate responses.",
             "choices": [
@@ -16275,28 +13382,9 @@
         "guided_production": [
           {
             "id": "B2-15-2-complete",
-            "prompt": "Complete the missing word or expression: Les entretiens révèlent trois difficultés qui appellent des réponses ___. Meaning: The interviews reveal three difficulties requiring separate responses.",
+            "prompt": "Complete the missing word (10 letters, starts with “d”): Les entretiens révèlent trois difficultés qui appellent des réponses ___. Meaning: The interviews reveal three difficulties requiring separate responses.",
             "correct_answers": [
               "distinctes"
-            ],
-            "feedback": {
-              "rule": "A report separates observations from recommendations and states the basis for each conclusion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-15-2-write",
-            "prompt": "Write this in French using the lesson's expressions: The interviews reveal three difficulties requiring separate responses.",
-            "correct_answers": [
-              "Les entretiens révèlent trois difficultés qui appellent des réponses distinctes."
             ],
             "feedback": {
               "rule": "A report separates observations from recommendations and states the basis for each conclusion.",
@@ -16425,39 +13513,6 @@
             }
           },
           {
-            "id": "B2-15-3-pattern",
-            "prompt": "Which statement explains interviews in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "When interpreting an interview, distinguish the interviewer's framing from the interviewee's actual claim."
-              },
-              {
-                "id": "1",
-                "text": "An argumentative essay builds a coherent line from a question through reasons and counterarguments to a conclusion."
-              },
-              {
-                "id": "2",
-                "text": "A report separates observations from recommendations and states the basis for each conclusion."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "When interpreting an interview, distinguish the interviewer's framing from the interviewee's actual claim.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-15-3-order",
             "prompt": "Which French wording matches: The guest qualifies the question by distinguishing urgency from importance.",
             "choices": [
@@ -16494,28 +13549,9 @@
         "guided_production": [
           {
             "id": "B2-15-3-complete",
-            "prompt": "Complete the missing word or expression: L'invitée nuance la question en distinguant urgence et ___. Meaning: The guest qualifies the question by distinguishing urgency from importance.",
+            "prompt": "Complete the missing word (10 letters, starts with “i”): L'invitée nuance la question en distinguant urgence et ___. Meaning: The guest qualifies the question by distinguishing urgency from importance.",
             "correct_answers": [
               "importance"
-            ],
-            "feedback": {
-              "rule": "When interpreting an interview, distinguish the interviewer's framing from the interviewee's actual claim.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-15-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The guest qualifies the question by distinguishing urgency from importance.",
-            "correct_answers": [
-              "L'invitée nuance la question en distinguant urgence et importance."
             ],
             "feedback": {
               "rule": "When interpreting an interview, distinguish the interviewer's framing from the interviewee's actual claim.",
@@ -16644,39 +13680,6 @@
             }
           },
           {
-            "id": "B2-15-4-pattern",
-            "prompt": "Which statement explains authentic texts in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Reading an authentic text requires attention to its purpose, genre and audience as well as vocabulary."
-              },
-              {
-                "id": "1",
-                "text": "An argumentative essay builds a coherent line from a question through reasons and counterarguments to a conclusion."
-              },
-              {
-                "id": "2",
-                "text": "A report separates observations from recommendations and states the basis for each conclusion."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Reading an authentic text requires attention to its purpose, genre and audience as well as vocabulary.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "B2-15-4-order",
             "prompt": "Which French wording matches: This editorial seeks to persuade rather than present a neutral assessment.",
             "choices": [
@@ -16713,28 +13716,9 @@
         "guided_production": [
           {
             "id": "B2-15-4-complete",
-            "prompt": "Complete the missing word or expression: Cet éditorial cherche à convaincre plutôt qu'à présenter un bilan ___. Meaning: This editorial seeks to persuade rather than present a neutral assessment.",
+            "prompt": "Complete the missing word (6 letters, starts with “n”): Cet éditorial cherche à convaincre plutôt qu'à présenter un bilan ___. Meaning: This editorial seeks to persuade rather than present a neutral assessment.",
             "correct_answers": [
               "neutre"
-            ],
-            "feedback": {
-              "rule": "Reading an authentic text requires attention to its purpose, genre and audience as well as vocabulary.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "B2-15-4-write",
-            "prompt": "Write this in French using the lesson's expressions: This editorial seeks to persuade rather than present a neutral assessment.",
-            "correct_answers": [
-              "Cet éditorial cherche à convaincre plutôt qu'à présenter un bilan neutre."
             ],
             "feedback": {
               "rule": "Reading an authentic text requires attention to its purpose, genre and audience as well as vocabulary.",

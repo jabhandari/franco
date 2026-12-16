@@ -73,9 +73,11 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
     if (enrichment && !topicEnrichment) throw new Error(`No enrichment for ${pack.topic_id}`);
     const rows = authored.get(pack.topic_id);
     if (!topic || rows?.length !== topic.subtopics.length) throw new Error(`Incomplete subtopic source: ${pack.topic_id}`);
-    // Textbook-bearing packs advance one additional version so a rewritten
-    // pack can replace an already-seeded pilot at the same version.
-    const version = (topicEnrichment ? enrichment.version : 3) + (topic.subtopics.some(subtopic => textbooks.has(subtopic.subtopic_id)) ? 2 : 0) + (practice.has(pack.topic_id) ? 1 : 0);
+    // Textbook-bearing packs advance additional versions so a rewritten pack
+    // can replace an already-seeded pilot at the same version: +2 for the
+    // textbook, +1 more for the FRA-344 review-finding fixes (generated
+    // questions and lesson text), so the seed re-queues the fixed packs.
+    const version = (topicEnrichment ? enrichment.version : 3) + (topic.subtopics.some(subtopic => textbooks.has(subtopic.subtopic_id)) ? 3 : 0) + (practice.has(pack.topic_id) ? 1 : 0);
     // FRA-326: authored practice adds one more, so a topic that gains it after
     // its textbook was seeded re-enters review.
     pack.version = version;
@@ -97,12 +99,16 @@ for (const filename of (await readdir(directory)).filter(name => name.endsWith('
         example_items: [{ french, english, provenance }],
         recognition: [
           question('meaning', `What does this mean? ${french}`, ['0'], choices(english, otherRows.map(row => row[2]))),
-          question('pattern', `Which statement explains ${subtopic.title.toLowerCase()} in this lesson?`, ['0'], choices(rule, otherRows.map(row => row[0]))),
           question('order', `Which French wording matches: ${english}`, ['0'], choices(french, [tokens.toReversed().join(' '), [...tokens.slice(1), tokens[0]].join(' ')])),
         ],
+        // FRA-344: one keyed answer only. A free translation ("write") had
+        // several correct answers (he/she, tu/vous, synonyms) and repeated the
+        // mastery build, so it is gone; the blank names its first letter and
+        // length, which rules out synonyms and gender variants. The generated
+        // "which statement explains" question is gone too: its distractors
+        // were true rules from sibling lessons.
         guided_production: [
-          question('complete', `Complete the missing word or expression: ${tokens.slice(0, -1).join(' ')} ___. Meaning: ${english}`, [last]),
-          question('write', `Write this in French using the lesson's expressions: ${english}`, [french]),
+          question('complete', `Complete the missing word (${[...last].filter(char => /\p{L}/u.test(char)).length} letters, starts with “${last[0]}”): ${tokens.slice(0, -1).join(' ')} ___. Meaning: ${english}`, [last]),
         ],
         reading: { french, english, prompt: 'Try to understand the passage. Translate if you need a hand.', provenance },
         realistic_use: {

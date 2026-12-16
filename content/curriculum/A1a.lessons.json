@@ -352,7 +352,7 @@
       },
       {
         "id": "A1-01-quiz-mi2",
-        "prompt": "Build the French sentence: Excuse me, can you speak more slowly?",
+        "prompt": "Build the French sentence: Sorry, can you speak more slowly? (start with Pardon, use vous)",
         "correct_answers": [
           "Pardon, vous pouvez parler plus lentement ?"
         ],
@@ -381,7 +381,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 6,
+    "version": 7,
     "skills": [
       "reading",
       "writing",
@@ -793,11 +793,11 @@
           },
           {
             "id": "A1-01-1-qc4",
-            "prompt": "How do you say @ in an email address?",
+            "prompt": "What is the standard French word for @ in an email address?",
             "choices": [
               {
                 "id": "0",
-                "text": "at"
+                "text": "point"
               },
               {
                 "id": "1",
@@ -805,7 +805,7 @@
               },
               {
                 "id": "2",
-                "text": "à"
+                "text": "tiret"
               }
             ],
             "correct_answers": [
@@ -814,7 +814,7 @@
             "feedback": {
               "rule": "French has 26 letters. Spell names letter by letter; accents are written marks, not extra alphabet letters.",
               "error": "Not quite.",
-              "remediation": "@ is arobase; in Québec you may also hear a commercial."
+              "remediation": "@ is arobase. Point is the dot (.) and tiret is the dash (-). In Québec you may also hear a commercial."
             },
             "provenance": {
               "kind": "original",
@@ -964,7 +964,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -1455,7 +1455,7 @@
         "mastery": [
           {
             "id": "A1-01-2-mi1",
-            "prompt": "Build the French sentence: You have three friends in Toronto.",
+            "prompt": "Build the French sentence: You have three friends in Toronto. (vous)",
             "correct_answers": [
               "Vous avez trois amis à Toronto."
             ],
@@ -1484,7 +1484,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -1943,7 +1943,7 @@
         "mastery": [
           {
             "id": "A1-01-3-mi1",
-            "prompt": "Build the French sentence: Where do you live, in Québec City or in Montréal?",
+            "prompt": "Build the French sentence: Where do you live, in Québec City or in Montréal? (tu, informal)",
             "correct_answers": [
               "Tu habites où, à Québec ou à Montréal ?"
             ],
@@ -1974,7 +1974,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -2501,7 +2501,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -2631,7 +2631,7 @@
               "*Je suis un comptable.* Drop the article after *je suis*: **Je suis comptable.**",
               "*J'habite en Calgary.* Cities take **à**: *à Calgary*, *à Montréal*. Countries are taught in topic 14.",
               "*Je m'appelle est Priya.* *Je m'appelle* already contains the verb; just add the name.",
-              "Capital letters on nationalities. *Je suis Canadien* is wrong; write **canadien**."
+              "Capital letters on nationalities. After *je suis*, the usual spelling is lower case: **je suis canadien**. The capital is for the noun: *un Canadien*, *les Canadiens*."
             ]
           },
           "tef_link": "At A1 to A2, reading and listening items are full of people introducing themselves in messages, ads and voicemails. Your own introduction becomes the opening of longer answers later. A tidy five-sentence script also calms nerves at the start of the speaking test.",
@@ -2830,24 +2830,24 @@
             "choices": [
               {
                 "id": "0",
-                "text": "Canadienne."
-              },
-              {
-                "id": "1",
                 "text": "canadien."
               },
               {
-                "id": "2",
+                "id": "1",
                 "text": "canadienne."
+              },
+              {
+                "id": "2",
+                "text": "canadiens."
               }
             ],
             "correct_answers": [
-              "2"
+              "1"
             ],
             "feedback": {
               "rule": "Give your name with je m'appelle and ask another person's name with comment tu t'appelles.",
               "error": "Not quite.",
-              "remediation": "Nationalities take a small letter, and a woman adds the feminine ending: canadienne."
+              "remediation": "A woman uses the feminine ending: canadienne. After je suis, write it with a small letter."
             },
             "provenance": {
               "kind": "original",
@@ -2970,7 +2970,7 @@
         "mastery": [
           {
             "id": "A1-01-5-mi1",
-            "prompt": "Build the French sentence: I'm 25, I'm Mexican and I live in Toronto.",
+            "prompt": "Build the French sentence: I'm 25, I'm Mexican and I live in Toronto. (a man speaking)",
             "correct_answers": [
               "J'ai 25 ans, je suis mexicain et j'habite à Toronto."
             ],
@@ -3004,7 +3004,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -3453,7 +3453,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -3879,7 +3879,7 @@
         "mastery": [
           {
             "id": "A1-01-7-mi1",
-            "prompt": "Build the French sentence: Sorry, can you repeat more slowly, please?",
+            "prompt": "Build the French sentence: Sorry, can you repeat more slowly, please? (start with Pardon, use vous)",
             "correct_answers": [
               "Pardon, vous pouvez répéter plus lentement, s'il vous plaît ?"
             ],
@@ -3911,7 +3911,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -4055,7 +4055,7 @@
       },
       {
         "id": "A1-02-quiz-qc3",
-        "prompt": "Showing a photo: __ mes collègues.",
+        "prompt": "Caption under a photo (written): __ mes collègues.",
         "choices": [
           {
             "id": "0",
@@ -4076,7 +4076,7 @@
         "feedback": {
           "rule": "A basic French statement usually names who or what acts, then the action, then what receives it: Lina lit un livre means Lina reads a book. This is called subject–verb–object order. C'est introduces one person or thing; ce sont introduces several. French normally keeps a subject word even when English might leave it out in a short note. An apostrophe joins ce and est into c'est.",
           "error": "Not quite.",
-          "remediation": "Ce sont points out a plural noun with a determiner: mes collègues."
+          "remediation": "In writing, ce sont points out a plural noun with a determiner: mes collègues. C'est is heard in speech."
         },
         "provenance": {
           "kind": "original",
@@ -4323,7 +4323,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 6,
+    "version": 7,
     "skills": [
       "reading",
       "writing",
@@ -4780,7 +4780,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -5215,7 +5215,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -5398,7 +5398,7 @@
         "recognition": [
           {
             "id": "A1-02-3-qc1",
-            "prompt": "__ mes parents.",
+            "prompt": "Written French: __ mes parents.",
             "choices": [
               {
                 "id": "0",
@@ -5419,7 +5419,7 @@
             "feedback": {
               "rule": "Use c'est before a singular identifying noun phrase and ce sont before a plural one.",
               "error": "Not quite.",
-              "remediation": "Ce sont goes with a plural noun."
+              "remediation": "In writing, ce sont goes with a plural noun. C'est mes parents is heard in speech."
             },
             "provenance": {
               "kind": "original",
@@ -5572,16 +5572,15 @@
           },
           {
             "id": "A1-02-3-yt3",
-            "prompt": "Write in French: Those are my kids.",
+            "prompt": "Write in French (written style): Those are my kids.",
             "correct_answers": [
               "Ce sont mes enfants.",
-              "Ce sont mes enfants !",
-              "C'est mes enfants."
+              "Ce sont mes enfants !"
             ],
             "feedback": {
               "rule": "Use c'est before a singular identifying noun phrase and ce sont before a plural one.",
               "error": "Not quite.",
-              "remediation": "Ce sont for a plural; in speech you also hear c'est mes enfants."
+              "remediation": "In writing, ce sont goes with a plural noun. In speech you also hear c'est mes enfants."
             },
             "provenance": {
               "kind": "original",
@@ -5671,7 +5670,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -6113,7 +6112,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -6522,7 +6521,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -6927,7 +6926,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 6,
+    "version": 7,
     "skills": [
       "reading",
       "writing",
@@ -7331,7 +7330,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -7765,7 +7764,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -8037,11 +8036,11 @@
           },
           {
             "id": "A1-03-3-qc4",
-            "prompt": "Ici, __ parle français.",
+            "prompt": "People in general: Ici, __ parle français.",
             "choices": [
               {
                 "id": "0",
-                "text": "il"
+                "text": "nous"
               },
               {
                 "id": "1",
@@ -8058,7 +8057,7 @@
             "feedback": {
               "rule": "Il and elle refer to masculine and feminine subjects; on often means we in everyday speech but takes a singular verb.",
               "error": "Not quite.",
-              "remediation": "On also means people in general: here, people speak French."
+              "remediation": "On means people in general and takes the il form of the verb: on parle. Nous and ils need parlons and parlent."
             },
             "provenance": {
               "kind": "original",
@@ -8209,7 +8208,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -8622,7 +8621,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -9092,7 +9091,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -9166,7 +9165,7 @@
             }
           ],
           "worked_example": {
-            "task": "You hear: \"eel-zon dua-zan-fan\". Is it *ils ont deux enfants* or *ils sont deux enfants*?",
+            "task": "You hear: \"eel-zon deu-zan-fan\". Is it *ils ont deux enfants* or *ils sont deux enfants*?",
             "steps": [
               "Listen for the sound after *ils*: **z** or **s**?",
               "A \"z\" means a liaison into a vowel: *ils‿ont*.",
@@ -9486,7 +9485,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -9845,7 +9844,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 6,
+    "version": 7,
     "skills": [
       "reading",
       "writing",
@@ -10257,7 +10256,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -10720,7 +10719,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -11141,7 +11140,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -11565,7 +11564,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -11977,7 +11976,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 6,
+    "version": 7,
     "skills": [
       "reading",
       "writing",
@@ -12355,24 +12354,24 @@
         "mastery": [
           {
             "id": "A1-05-1-mi1",
-            "prompt": "Build the French sentence: On Saturdays, I go skating.",
+            "prompt": "Build the French sentence: On Saturdays, I do sport.",
             "correct_answers": [
-              "Le samedi, je fais du patin."
+              "Le samedi, je fais du sport."
             ],
             "word_bank": [
               "Un",
-              "patin.",
               "samedi,",
               "je",
               "du",
               "de",
               "fais",
-              "Le"
+              "Le",
+              "sport."
             ],
             "feedback": {
               "rule": "Le, la, l' and les identify definite nouns; l' precedes a vowel sound or silent h.",
               "error": "Not quite.",
-              "remediation": "The answer is: Le samedi, je fais du patin."
+              "remediation": "The answer is: Le samedi, je fais du sport."
             },
             "provenance": {
               "kind": "original",
@@ -12384,7 +12383,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -12786,7 +12785,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -13196,7 +13195,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -13491,7 +13490,7 @@
         "guided_production": [
           {
             "id": "A1-05-3-yt1",
-            "prompt": "Complete: Elle parle __ clients.",
+            "prompt": "Complete (she speaks TO the clients): Elle parle __ clients.",
             "correct_answers": [
               "Elle parle aux clients.",
               "aux"
@@ -13499,7 +13498,7 @@
             "feedback": {
               "rule": "À plus le becomes au and à plus les becomes aux; de plus le becomes du and de plus les becomes des.",
               "error": "Not quite.",
-              "remediation": "À + les = aux."
+              "remediation": "Parler à: à + les = aux. Elle parle des clients would mean she talks ABOUT them."
             },
             "provenance": {
               "kind": "original",
@@ -13609,7 +13608,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -14008,7 +14007,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 6,
+        "version": 7,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -14292,7 +14291,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -14465,39 +14464,6 @@
             }
           },
           {
-            "id": "A1-06-1-pattern",
-            "prompt": "Which statement explains regular plurals with -s in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Most French nouns form the plural by adding a written s, often without changing pronunciation."
-              },
-              {
-                "id": "1",
-                "text": "Plural definite nouns use les; unspecified plural nouns usually use des."
-              },
-              {
-                "id": "2",
-                "text": "Many nouns ending in -eau form their plural with x."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Most French nouns form the plural by adding a written s, often without changing pronunciation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-06-1-order",
             "prompt": "Which French wording matches: The books are here.",
             "choices": [
@@ -14534,28 +14500,9 @@
         "guided_production": [
           {
             "id": "A1-06-1-complete",
-            "prompt": "Complete the missing word or expression: Les livres sont ___. Meaning: The books are here.",
+            "prompt": "Complete the missing word (3 letters, starts with “i”): Les livres sont ___. Meaning: The books are here.",
             "correct_answers": [
               "ici"
-            ],
-            "feedback": {
-              "rule": "Most French nouns form the plural by adding a written s, often without changing pronunciation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-06-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The books are here.",
-            "correct_answers": [
-              "Les livres sont ici."
             ],
             "feedback": {
               "rule": "Most French nouns form the plural by adding a written s, often without changing pronunciation.",
@@ -14619,7 +14566,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -14788,39 +14735,6 @@
             }
           },
           {
-            "id": "A1-06-2-pattern",
-            "prompt": "Which statement explains plural articles and liaison in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Plural definite nouns use les; unspecified plural nouns usually use des."
-              },
-              {
-                "id": "1",
-                "text": "Most French nouns form the plural by adding a written s, often without changing pronunciation."
-              },
-              {
-                "id": "2",
-                "text": "Many nouns ending in -eau form their plural with x."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Plural definite nouns use les; unspecified plural nouns usually use des.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-06-2-order",
             "prompt": "Which French wording matches: I am buying oranges.",
             "choices": [
@@ -14857,28 +14771,9 @@
         "guided_production": [
           {
             "id": "A1-06-2-complete",
-            "prompt": "Complete the missing word or expression: J'achète des ___. Meaning: I am buying oranges.",
+            "prompt": "Complete the missing word (7 letters, starts with “o”): J'achète des ___. Meaning: I am buying oranges.",
             "correct_answers": [
               "oranges"
-            ],
-            "feedback": {
-              "rule": "Plural definite nouns use les; unspecified plural nouns usually use des.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-06-2-write",
-            "prompt": "Write this in French using the lesson's expressions: I am buying oranges.",
-            "correct_answers": [
-              "J'achète des oranges."
             ],
             "feedback": {
               "rule": "Plural definite nouns use les; unspecified plural nouns usually use des.",
@@ -14942,7 +14837,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -15111,39 +15006,6 @@
             }
           },
           {
-            "id": "A1-06-3-pattern",
-            "prompt": "Which statement explains spelling patterns: -eau, -eu, -al in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Many nouns ending in -eau form their plural with x."
-              },
-              {
-                "id": "1",
-                "text": "Most French nouns form the plural by adding a written s, often without changing pronunciation."
-              },
-              {
-                "id": "2",
-                "text": "Plural definite nouns use les; unspecified plural nouns usually use des."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Many nouns ending in -eau form their plural with x.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-06-3-order",
             "prompt": "Which French wording matches: The boats are arriving.",
             "choices": [
@@ -15180,28 +15042,9 @@
         "guided_production": [
           {
             "id": "A1-06-3-complete",
-            "prompt": "Complete the missing word or expression: Les bateaux ___. Meaning: The boats are arriving.",
+            "prompt": "Complete the missing word (8 letters, starts with “a”): Les bateaux ___. Meaning: The boats are arriving.",
             "correct_answers": [
               "arrivent"
-            ],
-            "feedback": {
-              "rule": "Many nouns ending in -eau form their plural with x.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-06-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The boats are arriving.",
-            "correct_answers": [
-              "Les bateaux arrivent."
             ],
             "feedback": {
               "rule": "Many nouns ending in -eau form their plural with x.",
@@ -15265,7 +15108,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -15457,39 +15300,6 @@
             }
           },
           {
-            "id": "A1-06-4-pattern",
-            "prompt": "Which statement explains exceptions and words that never change in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Some plural forms must be learned individually: un œil becomes des yeux."
-              },
-              {
-                "id": "1",
-                "text": "Most French nouns form the plural by adding a written s, often without changing pronunciation."
-              },
-              {
-                "id": "2",
-                "text": "Plural definite nouns use les; unspecified plural nouns usually use des."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Some plural forms must be learned individually: un œil becomes des yeux.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-06-4-order",
             "prompt": "Which French wording matches: She has green eyes.",
             "choices": [
@@ -15526,28 +15336,9 @@
         "guided_production": [
           {
             "id": "A1-06-4-complete",
-            "prompt": "Complete the missing word or expression: Elle a les yeux ___. Meaning: She has green eyes.",
+            "prompt": "Complete the missing word (5 letters, starts with “v”): Elle a les yeux ___. Meaning: She has green eyes.",
             "correct_answers": [
               "verts"
-            ],
-            "feedback": {
-              "rule": "Some plural forms must be learned individually: un œil becomes des yeux.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-06-4-write",
-            "prompt": "Write this in French using the lesson's expressions: She has green eyes.",
-            "correct_answers": [
-              "Elle a les yeux verts."
             ],
             "feedback": {
               "rule": "Some plural forms must be learned individually: un œil becomes des yeux.",
@@ -15611,7 +15402,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -15780,39 +15571,6 @@
             }
           },
           {
-            "id": "A1-06-5-pattern",
-            "prompt": "Which statement explains hearing the plural in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Many plural nouns sound like the singular, so listen for the article: le and la become les."
-              },
-              {
-                "id": "1",
-                "text": "Most French nouns form the plural by adding a written s, often without changing pronunciation."
-              },
-              {
-                "id": "2",
-                "text": "Plural definite nouns use les; unspecified plural nouns usually use des."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Many plural nouns sound like the singular, so listen for the article: le and la become les.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-06-5-order",
             "prompt": "Which French wording matches: The books are on the table.",
             "choices": [
@@ -15849,28 +15607,9 @@
         "guided_production": [
           {
             "id": "A1-06-5-complete",
-            "prompt": "Complete the missing word or expression: Les livres sont sur la ___. Meaning: The books are on the table.",
+            "prompt": "Complete the missing word (5 letters, starts with “t”): Les livres sont sur la ___. Meaning: The books are on the table.",
             "correct_answers": [
               "table"
-            ],
-            "feedback": {
-              "rule": "Many plural nouns sound like the singular, so listen for the article: le and la become les.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-06-5-write",
-            "prompt": "Write this in French using the lesson's expressions: The books are on the table.",
-            "correct_answers": [
-              "Les livres sont sur la table."
             ],
             "feedback": {
               "rule": "Many plural nouns sound like the singular, so listen for the article: le and la become les.",
@@ -15934,7 +15673,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -16196,7 +15935,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -16384,39 +16123,6 @@
             }
           },
           {
-            "id": "A1-07-1-pattern",
-            "prompt": "Which statement explains what conjugation is in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form."
-              },
-              {
-                "id": "1",
-                "text": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent."
-              },
-              {
-                "id": "2",
-                "text": "Some -er verbs change spelling to keep their sound: manger keeps an e before -ons, and commencer takes ç before -ons."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-07-1-order",
             "prompt": "Which French wording matches: I speak and we speak.",
             "choices": [
@@ -16453,28 +16159,9 @@
         "guided_production": [
           {
             "id": "A1-07-1-complete",
-            "prompt": "Complete the missing word or expression: Je parle et nous ___. Meaning: I speak and we speak.",
+            "prompt": "Complete the missing word (7 letters, starts with “p”): Je parle et nous ___. Meaning: I speak and we speak.",
             "correct_answers": [
               "parlons"
-            ],
-            "feedback": {
-              "rule": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-07-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I speak and we speak.",
-            "correct_answers": [
-              "Je parle et nous parlons."
             ],
             "feedback": {
               "rule": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form.",
@@ -16538,7 +16225,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -16711,39 +16398,6 @@
             }
           },
           {
-            "id": "A1-07-2-pattern",
-            "prompt": "Which statement explains regular -er verbs in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent."
-              },
-              {
-                "id": "1",
-                "text": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form."
-              },
-              {
-                "id": "2",
-                "text": "Some -er verbs change spelling to keep their sound: manger keeps an e before -ons, and commencer takes ç before -ons."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-07-2-order",
             "prompt": "Which French wording matches: We are watching a film.",
             "choices": [
@@ -16780,28 +16434,9 @@
         "guided_production": [
           {
             "id": "A1-07-2-complete",
-            "prompt": "Complete the missing word or expression: Nous regardons un ___. Meaning: We are watching a film.",
+            "prompt": "Complete the missing word (4 letters, starts with “f”): Nous regardons un ___. Meaning: We are watching a film.",
             "correct_answers": [
               "film"
-            ],
-            "feedback": {
-              "rule": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-07-2-write",
-            "prompt": "Write this in French using the lesson's expressions: We are watching a film.",
-            "correct_answers": [
-              "Nous regardons un film."
             ],
             "feedback": {
               "rule": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent.",
@@ -16865,7 +16500,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -17064,39 +16699,6 @@
             }
           },
           {
-            "id": "A1-07-5-pattern",
-            "prompt": "Which statement explains -er verbs with spelling changes in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Some -er verbs change spelling to keep their sound: manger keeps an e before -ons, and commencer takes ç before -ons."
-              },
-              {
-                "id": "1",
-                "text": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form."
-              },
-              {
-                "id": "2",
-                "text": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Some -er verbs change spelling to keep their sound: manger keeps an e before -ons, and commencer takes ç before -ons.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-07-5-order",
             "prompt": "Which French wording matches: We eat at noon.",
             "choices": [
@@ -17133,28 +16735,9 @@
         "guided_production": [
           {
             "id": "A1-07-5-complete",
-            "prompt": "Complete the missing word or expression: Nous mangeons à ___. Meaning: We eat at noon.",
+            "prompt": "Complete the missing word (4 letters, starts with “m”): Nous mangeons à ___. Meaning: We eat at noon.",
             "correct_answers": [
               "midi"
-            ],
-            "feedback": {
-              "rule": "Some -er verbs change spelling to keep their sound: manger keeps an e before -ons, and commencer takes ç before -ons.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-07-5-write",
-            "prompt": "Write this in French using the lesson's expressions: We eat at noon.",
-            "correct_answers": [
-              "Nous mangeons à midi."
             ],
             "feedback": {
               "rule": "Some -er verbs change spelling to keep their sound: manger keeps an e before -ons, and commencer takes ç before -ons.",
@@ -17218,7 +16801,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -17389,39 +16972,6 @@
             }
           },
           {
-            "id": "A1-07-3-pattern",
-            "prompt": "Which statement explains regular -ir verbs (finir) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Regular finir-type -ir verbs use -issons with nous; regular vendre-type -re verbs use -ons."
-              },
-              {
-                "id": "1",
-                "text": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form."
-              },
-              {
-                "id": "2",
-                "text": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Regular finir-type -ir verbs use -issons with nous; regular vendre-type -re verbs use -ons.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-07-3-order",
             "prompt": "Which French wording matches: We are finishing the work.",
             "choices": [
@@ -17458,28 +17008,9 @@
         "guided_production": [
           {
             "id": "A1-07-3-complete",
-            "prompt": "Complete the missing word or expression: Nous finissons le ___. Meaning: We are finishing the work.",
+            "prompt": "Complete the missing word (7 letters, starts with “t”): Nous finissons le ___. Meaning: We are finishing the work.",
             "correct_answers": [
               "travail"
-            ],
-            "feedback": {
-              "rule": "Regular finir-type -ir verbs use -issons with nous; regular vendre-type -re verbs use -ons.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-07-3-write",
-            "prompt": "Write this in French using the lesson's expressions: We are finishing the work.",
-            "correct_answers": [
-              "Nous finissons le travail."
             ],
             "feedback": {
               "rule": "Regular finir-type -ir verbs use -issons with nous; regular vendre-type -re verbs use -ons.",
@@ -17543,7 +17074,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -17717,39 +17248,6 @@
             }
           },
           {
-            "id": "A1-07-6-pattern",
-            "prompt": "Which statement explains regular -re verbs (attendre) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Regular -re verbs drop -re and add -s, -s, nothing, -ons, -ez, -ent; the final d is silent in the singular."
-              },
-              {
-                "id": "1",
-                "text": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form."
-              },
-              {
-                "id": "2",
-                "text": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Regular -re verbs drop -re and add -s, -s, nothing, -ons, -ez, -ent; the final d is silent in the singular.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-07-6-order",
             "prompt": "Which French wording matches: I am waiting for the bus.",
             "choices": [
@@ -17786,28 +17284,9 @@
         "guided_production": [
           {
             "id": "A1-07-6-complete",
-            "prompt": "Complete the missing word or expression: J'attends le ___. Meaning: I am waiting for the bus.",
+            "prompt": "Complete the missing word (3 letters, starts with “b”): J'attends le ___. Meaning: I am waiting for the bus.",
             "correct_answers": [
               "bus"
-            ],
-            "feedback": {
-              "rule": "Regular -re verbs drop -re and add -s, -s, nothing, -ons, -ez, -ent; the final d is silent in the singular.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-07-6-write",
-            "prompt": "Write this in French using the lesson's expressions: I am waiting for the bus.",
-            "correct_answers": [
-              "J'attends le bus."
             ],
             "feedback": {
               "rule": "Regular -re verbs drop -re and add -s, -s, nothing, -ons, -ez, -ent; the final d is silent in the singular.",
@@ -17871,7 +17350,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -18034,39 +17513,6 @@
             }
           },
           {
-            "id": "A1-07-4-pattern",
-            "prompt": "Which statement explains one present for \"i speak\" and \"i am speaking\" in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "French has one present tense for both I speak and I am speaking; context tells you which one is meant."
-              },
-              {
-                "id": "1",
-                "text": "Conjugating changes a verb to match its subject and tense; the infinitive is its dictionary form."
-              },
-              {
-                "id": "2",
-                "text": "For regular -er verbs, remove -er and add -e, -es, -e, -ons, -ez or -ent."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "French has one present tense for both I speak and I am speaking; context tells you which one is meant.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-07-4-order",
             "prompt": "Which French wording matches: I am talking with my sister.",
             "choices": [
@@ -18103,28 +17549,9 @@
         "guided_production": [
           {
             "id": "A1-07-4-complete",
-            "prompt": "Complete the missing word or expression: Je parle avec ma ___. Meaning: I am talking with my sister.",
+            "prompt": "Complete the missing word (4 letters, starts with “s”): Je parle avec ma ___. Meaning: I am talking with my sister.",
             "correct_answers": [
               "sœur"
-            ],
-            "feedback": {
-              "rule": "French has one present tense for both I speak and I am speaking; context tells you which one is meant.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-07-4-write",
-            "prompt": "Write this in French using the lesson's expressions: I am talking with my sister.",
-            "correct_answers": [
-              "Je parle avec ma sœur."
             ],
             "feedback": {
               "rule": "French has one present tense for both I speak and I am speaking; context tells you which one is meant.",
@@ -18188,7 +17615,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -18450,7 +17877,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -18639,39 +18066,6 @@
             }
           },
           {
-            "id": "A1-08-1-pattern",
-            "prompt": "Which statement explains être (to be) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "1",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              },
-              {
-                "id": "2",
-                "text": "Aller describes going: je vais, tu vas, il va, nous allons, vous allez, ils vont."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-1-order",
             "prompt": "Which French wording matches: I am a teacher.",
             "choices": [
@@ -18708,28 +18102,9 @@
         "guided_production": [
           {
             "id": "A1-08-1-complete",
-            "prompt": "Complete the missing word or expression: Je suis ___. Meaning: I am a teacher.",
+            "prompt": "Complete the missing word (10 letters, starts with “p”): Je suis ___. Meaning: I am a teacher.",
             "correct_answers": [
               "professeur"
-            ],
-            "feedback": {
-              "rule": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I am a teacher.",
-            "correct_answers": [
-              "Je suis professeur."
             ],
             "feedback": {
               "rule": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont.",
@@ -18793,7 +18168,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -18968,39 +18343,6 @@
             }
           },
           {
-            "id": "A1-08-2-pattern",
-            "prompt": "Which statement explains avoir (to have) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Aller describes going: je vais, tu vas, il va, nous allons, vous allez, ils vont."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Avoir expresses possession and age; French says to have a number of years.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-2-order",
             "prompt": "Which French wording matches: She is twenty years old.",
             "choices": [
@@ -19037,28 +18379,9 @@
         "guided_production": [
           {
             "id": "A1-08-2-complete",
-            "prompt": "Complete the missing word or expression: Elle a vingt ___. Meaning: She is twenty years old.",
+            "prompt": "Complete the missing word (3 letters, starts with “a”): Elle a vingt ___. Meaning: She is twenty years old.",
             "correct_answers": [
               "ans"
-            ],
-            "feedback": {
-              "rule": "Avoir expresses possession and age; French says to have a number of years.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-2-write",
-            "prompt": "Write this in French using the lesson's expressions: She is twenty years old.",
-            "correct_answers": [
-              "Elle a vingt ans."
             ],
             "feedback": {
               "rule": "Avoir expresses possession and age; French says to have a number of years.",
@@ -19122,7 +18445,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -19268,39 +18591,6 @@
             }
           },
           {
-            "id": "A1-08-3-pattern",
-            "prompt": "Which statement explains aller (to go) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Aller describes going: je vais, tu vas, il va, nous allons, vous allez, ils vont."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Aller describes going: je vais, tu vas, il va, nous allons, vous allez, ils vont.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-3-order",
             "prompt": "Which French wording matches: We are going to the station.",
             "choices": [
@@ -19337,28 +18627,9 @@
         "guided_production": [
           {
             "id": "A1-08-3-complete",
-            "prompt": "Complete the missing word or expression: Nous allons à la ___. Meaning: We are going to the station.",
+            "prompt": "Complete the missing word (4 letters, starts with “g”): Nous allons à la ___. Meaning: We are going to the station.",
             "correct_answers": [
               "gare"
-            ],
-            "feedback": {
-              "rule": "Aller describes going: je vais, tu vas, il va, nous allons, vous allez, ils vont.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-3-write",
-            "prompt": "Write this in French using the lesson's expressions: We are going to the station.",
-            "correct_answers": [
-              "Nous allons à la gare."
             ],
             "feedback": {
               "rule": "Aller describes going: je vais, tu vas, il va, nous allons, vous allez, ils vont.",
@@ -19422,7 +18693,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -19592,39 +18863,6 @@
             }
           },
           {
-            "id": "A1-08-4-pattern",
-            "prompt": "Which statement explains faire (to do, to make) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Faire means to do or make and occurs in many activity expressions."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Faire means to do or make and occurs in many activity expressions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-4-order",
             "prompt": "Which French wording matches: He does sport.",
             "choices": [
@@ -19661,28 +18899,9 @@
         "guided_production": [
           {
             "id": "A1-08-4-complete",
-            "prompt": "Complete the missing word or expression: Il fait du ___. Meaning: He does sport.",
+            "prompt": "Complete the missing word (5 letters, starts with “s”): Il fait du ___. Meaning: He does sport.",
             "correct_answers": [
               "sport"
-            ],
-            "feedback": {
-              "rule": "Faire means to do or make and occurs in many activity expressions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-4-write",
-            "prompt": "Write this in French using the lesson's expressions: He does sport.",
-            "correct_answers": [
-              "Il fait du sport."
             ],
             "feedback": {
               "rule": "Faire means to do or make and occurs in many activity expressions.",
@@ -19746,7 +18965,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -19913,39 +19132,6 @@
             }
           },
           {
-            "id": "A1-08-5-pattern",
-            "prompt": "Which statement explains venir (to come) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Venir means to come; venir de plus a place gives someone's origin."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Venir means to come; venir de plus a place gives someone's origin.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-5-order",
             "prompt": "Which French wording matches: I come from Lille.",
             "choices": [
@@ -19982,28 +19168,9 @@
         "guided_production": [
           {
             "id": "A1-08-5-complete",
-            "prompt": "Complete the missing word or expression: Je viens de ___. Meaning: I come from Lille.",
+            "prompt": "Complete the missing word (5 letters, starts with “L”): Je viens de ___. Meaning: I come from Lille.",
             "correct_answers": [
               "Lille"
-            ],
-            "feedback": {
-              "rule": "Venir means to come; venir de plus a place gives someone's origin.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-5-write",
-            "prompt": "Write this in French using the lesson's expressions: I come from Lille.",
-            "correct_answers": [
-              "Je viens de Lille."
             ],
             "feedback": {
               "rule": "Venir means to come; venir de plus a place gives someone's origin.",
@@ -20067,7 +19234,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -20220,39 +19387,6 @@
             }
           },
           {
-            "id": "A1-08-6-pattern",
-            "prompt": "Which statement explains prendre (to take) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Prendre means to take and is used for transport and ordering food."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Prendre means to take and is used for transport and ordering food.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-6-order",
             "prompt": "Which French wording matches: You take the bus.",
             "choices": [
@@ -20289,28 +19423,9 @@
         "guided_production": [
           {
             "id": "A1-08-6-complete",
-            "prompt": "Complete the missing word or expression: Vous prenez le ___. Meaning: You take the bus.",
+            "prompt": "Complete the missing word (3 letters, starts with “b”): Vous prenez le ___. Meaning: You take the bus.",
             "correct_answers": [
               "bus"
-            ],
-            "feedback": {
-              "rule": "Prendre means to take and is used for transport and ordering food.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-6-write",
-            "prompt": "Write this in French using the lesson's expressions: You take the bus.",
-            "correct_answers": [
-              "Vous prenez le bus."
             ],
             "feedback": {
               "rule": "Prendre means to take and is used for transport and ordering food.",
@@ -20374,7 +19489,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -20517,39 +19632,6 @@
             }
           },
           {
-            "id": "A1-08-7-pattern",
-            "prompt": "Which statement explains pouvoir (can, to be able to) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Pouvoir plus an infinitive expresses ability or permission."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Pouvoir plus an infinitive expresses ability or permission.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-7-order",
             "prompt": "Which French wording matches: You can come in.",
             "choices": [
@@ -20586,28 +19668,9 @@
         "guided_production": [
           {
             "id": "A1-08-7-complete",
-            "prompt": "Complete the missing word or expression: Tu peux ___. Meaning: You can come in.",
+            "prompt": "Complete the missing word (6 letters, starts with “e”): Tu peux ___. Meaning: You can come in.",
             "correct_answers": [
               "entrer"
-            ],
-            "feedback": {
-              "rule": "Pouvoir plus an infinitive expresses ability or permission.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-7-write",
-            "prompt": "Write this in French using the lesson's expressions: You can come in.",
-            "correct_answers": [
-              "Tu peux entrer."
             ],
             "feedback": {
               "rule": "Pouvoir plus an infinitive expresses ability or permission.",
@@ -20671,7 +19734,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -20809,39 +19872,6 @@
             }
           },
           {
-            "id": "A1-08-8-pattern",
-            "prompt": "Which statement explains vouloir and je voudrais in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Vouloir plus an infinitive expresses a wish or intention."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Vouloir plus an infinitive expresses a wish or intention.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-8-order",
             "prompt": "Which French wording matches: I want to learn.",
             "choices": [
@@ -20878,28 +19908,9 @@
         "guided_production": [
           {
             "id": "A1-08-8-complete",
-            "prompt": "Complete the missing word or expression: Je veux ___. Meaning: I want to learn.",
+            "prompt": "Complete the missing word (9 letters, starts with “a”): Je veux ___. Meaning: I want to learn.",
             "correct_answers": [
               "apprendre"
-            ],
-            "feedback": {
-              "rule": "Vouloir plus an infinitive expresses a wish or intention.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-8-write",
-            "prompt": "Write this in French using the lesson's expressions: I want to learn.",
-            "correct_answers": [
-              "Je veux apprendre."
             ],
             "feedback": {
               "rule": "Vouloir plus an infinitive expresses a wish or intention.",
@@ -20963,7 +19974,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -21119,39 +20130,6 @@
             }
           },
           {
-            "id": "A1-08-9-pattern",
-            "prompt": "Which statement explains devoir (must, to have to) in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Devoir followed by an infinitive says what you must or have to do: je dois, nous devons, ils doivent."
-              },
-              {
-                "id": "1",
-                "text": "Être describes identity or state: je suis, tu es, il est, nous sommes, vous êtes, ils sont."
-              },
-              {
-                "id": "2",
-                "text": "Avoir expresses possession and age; French says to have a number of years."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Devoir followed by an infinitive says what you must or have to do: je dois, nous devons, ils doivent.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-08-9-order",
             "prompt": "Which French wording matches: I have to work tomorrow.",
             "choices": [
@@ -21188,28 +20166,9 @@
         "guided_production": [
           {
             "id": "A1-08-9-complete",
-            "prompt": "Complete the missing word or expression: Je dois travailler ___. Meaning: I have to work tomorrow.",
+            "prompt": "Complete the missing word (6 letters, starts with “d”): Je dois travailler ___. Meaning: I have to work tomorrow.",
             "correct_answers": [
               "demain"
-            ],
-            "feedback": {
-              "rule": "Devoir followed by an infinitive says what you must or have to do: je dois, nous devons, ils doivent.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-08-9-write",
-            "prompt": "Write this in French using the lesson's expressions: I have to work tomorrow.",
-            "correct_answers": [
-              "Je dois travailler demain."
             ],
             "feedback": {
               "rule": "Devoir followed by an infinitive says what you must or have to do: je dois, nous devons, ils doivent.",
@@ -21273,7 +20232,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [

@@ -99,7 +99,7 @@ for (const name of (await readdir(directory)).filter(file => file.endsWith('.les
     const hasTextbook = Object.values(topic.subtopic_lessons ?? {}).some(subtopic => subtopic.textbook !== undefined);
     // FRA-326: authored practice adds one more version.
     const hasPractice = practiceTopics.has(topic.topic_id);
-    assert.equal(topic.version, (baseVersions.get(topic.level) ?? 3) + (hasTextbook ? 2 : 0) + (hasPractice ? 1 : 0), `${topic.topic_id} version`);
+    assert.equal(topic.version, (baseVersions.get(topic.level) ?? 3) + (hasTextbook ? 3 : 0) + (hasPractice ? 1 : 0), `${topic.topic_id} version`);
     for (const subtopic of Object.values(topic.subtopic_lessons ?? {})) assert.equal(subtopic.version, topic.version, `${topic.topic_id} subtopic version`);
   }
 }

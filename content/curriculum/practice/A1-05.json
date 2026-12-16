@@ -202,8 +202,8 @@
       ],
       "master_it": [
         {
-          "prompt": "On Saturdays, I go skating.",
-          "answer": "Le samedi, je fais du patin.",
+          "prompt": "On Saturdays, I do sport.",
+          "answer": "Le samedi, je fais du sport.",
           "distractors": [
             "Un",
             "de"
@@ -530,12 +530,12 @@
       ],
       "your_turn": [
         {
-          "prompt": "Complete: Elle parle __ clients.",
+          "prompt": "Complete (she speaks TO the clients): Elle parle __ clients.",
           "answers": [
             "Elle parle aux clients.",
             "aux"
           ],
-          "why": "À + les = aux."
+          "why": "Parler à: à + les = aux. Elle parle des clients would mean she talks ABOUT them."
         },
         {
           "prompt": "Complete: C'est le chien __ voisin.",

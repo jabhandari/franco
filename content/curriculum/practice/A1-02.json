@@ -44,14 +44,14 @@
         "why": "The second verb stays in the infinitive, and the sentence needs its subject."
       },
       {
-        "prompt": "Showing a photo: __ mes collègues.",
+        "prompt": "Caption under a photo (written): __ mes collègues.",
         "choices": [
           "C'est",
           "Ce sont",
           "Ils sont"
         ],
         "answer": 1,
-        "why": "Ce sont points out a plural noun with a determiner: mes collègues."
+        "why": "In writing, ce sont points out a plural noun with a determiner: mes collègues. C'est is heard in speech."
       },
       {
         "prompt": "Your aunt is a dentist. Which is correct?",
@@ -396,14 +396,14 @@
       ],
       "quick_check": [
         {
-          "prompt": "__ mes parents.",
+          "prompt": "Written French: __ mes parents.",
           "choices": [
             "C'est",
             "Ce sont",
             "C'est sont"
           ],
           "answer": 1,
-          "why": "Ce sont goes with a plural noun."
+          "why": "In writing, ce sont goes with a plural noun. C'est mes parents is heard in speech."
         },
         {
           "prompt": "About a pie you're eating: __ !",
@@ -454,13 +454,12 @@
           "why": "Qu'est-ce que c'est ? is the standard question."
         },
         {
-          "prompt": "Write in French: Those are my kids.",
+          "prompt": "Write in French (written style): Those are my kids.",
           "answers": [
             "Ce sont mes enfants.",
-            "Ce sont mes enfants !",
-            "C'est mes enfants."
+            "Ce sont mes enfants !"
           ],
-          "why": "Ce sont for a plural; in speech you also hear c'est mes enfants."
+          "why": "In writing, ce sont goes with a plural noun. In speech you also hear c'est mes enfants."
         }
       ],
       "master_it": [

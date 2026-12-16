@@ -88,7 +88,7 @@
       "headline": "Hearing *quatre-vingt-dix* as \"4, 20, 10\". It's one number: **90**. Train on 70–99 until it's automatic.",
       "points": [
         "*Vingt-et-un* vs *quatre-vingt-un*: *et* in 21–61 and 71, never in 81 or 91.",
-        "*Quatre-vingts* takes -s only when nothing follows: *quatre-vingts*, but *quatre-vingt-cinq*."
+        "*Quatre-vingts* keeps its -s unless another number follows: *quatre-vingts*, *quatre-vingts euros*, but *quatre-vingt-cinq*."
       ]
     },
     "tef_link": "Numbers are among the most common listening targets: prices, times, room numbers, phone numbers. A single misheard *soixante-dix* can cost a question.",
@@ -161,14 +161,14 @@
       }
     ],
     "worked_example": {
-      "task": "Write: **My appointment is on Tuesday, March 1st, 2027.**",
+      "task": "Write: **My appointment is on Monday, March 1st, 2027.**",
       "steps": [
         "*My appointment* = **Mon rendez-vous**.",
         "*is on* = **est le**: the date starts with *le*.",
-        "*Tuesday* = **mardi**, lower case, placed before the number.",
+        "*Monday* = **lundi**, lower case, placed before the number.",
         "*March 1st* = **1er mars**; *2027* = **2027** (*deux mille vingt-sept*)."
       ],
-      "result": "**Mon rendez-vous est le mardi 1er mars 2027.**"
+      "result": "**Mon rendez-vous est le lundi 1er mars 2027.**"
     },
     "pitfalls": {
       "headline": "*Mars 3* in English order. French is **le 3 mars**.",
@@ -183,7 +183,7 @@
       "lines": [
         {
           "speaker": "Réceptionniste",
-          "text": "Votre rendez-vous est le mardi 1er mars, à 10 h. **Patient :** Le premier mars ? Parfait. Et le suivant ? **Réceptionniste :** Le jeudi 17 mars."
+          "text": "Votre rendez-vous est le lundi 1er mars, à 10 h. **Patient :** Le premier mars ? Parfait. Et le suivant ? **Réceptionniste :** Le mercredi 17 mars."
         }
       ]
     },

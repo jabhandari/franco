@@ -20,7 +20,8 @@ export function learnQuestions(rows) {
           questions.push({ kind: 'learn', id: `${row.topic_id}:${partId}:${section}:${question.id ?? index}`,
             ownerId: row.topic_id, level: pack.level, prompt: question.prompt,
             context: question.context ?? '', answer: answerText(question),
-            choices: question.choices ?? [], status: row.review_status ?? row.status });
+            choices: question.choices ?? [], ...(question.word_bank?.length ? { word_bank: question.word_bank } : {}),
+            status: row.review_status ?? row.status });
         }
       }
     }

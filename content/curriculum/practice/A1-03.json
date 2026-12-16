@@ -411,14 +411,14 @@
           "why": "In formal writing, prefer nous."
         },
         {
-          "prompt": "Ici, __ parle français.",
+          "prompt": "People in general: Ici, __ parle français.",
           "choices": [
-            "il",
+            "nous",
             "on",
             "ils"
           ],
           "answer": 1,
-          "why": "On also means people in general: here, people speak French."
+          "why": "On means people in general and takes the il form of the verb: on parle. Nous and ils need parlons and parlent."
         }
       ],
       "your_turn": [

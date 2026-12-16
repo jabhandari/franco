@@ -248,7 +248,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -282,7 +282,7 @@
             "use the main irregular patterns: -eux → -euse, -if → -ive, doubled consonants",
             "use *beau, nouveau, vieux* in the feminine"
           ],
-          "big_picture": "In French, an adjective changes to match its noun, like the article does. *Un petit chien*, *une petite maison*, *des petits chiens*. Most of the time you just add letters, and often you can hear the difference, so this is a skill for both writing and speaking.",
+          "big_picture": "In French, an adjective changes to match its noun, like the article does. *Un petit chien*, *une petite maison*, *de petits chiens*. Most of the time you just add letters, and often you can hear the difference, so this is a skill for both writing and speaking.",
           "core_concepts": [
             {
               "kind": "paragraph",
@@ -459,39 +459,6 @@
             }
           },
           {
-            "id": "A1-09-1-pattern",
-            "prompt": "Which statement explains agreement in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural."
-              },
-              {
-                "id": "1",
-                "text": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it."
-              },
-              {
-                "id": "2",
-                "text": "Most simple colour adjectives agree, but colours derived from nouns such as orange are usually invariable."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-09-1-order",
             "prompt": "Which French wording matches: The doors are open.",
             "choices": [
@@ -528,28 +495,9 @@
         "guided_production": [
           {
             "id": "A1-09-1-complete",
-            "prompt": "Complete the missing word or expression: Les portes sont ___. Meaning: The doors are open.",
+            "prompt": "Complete the missing word (8 letters, starts with “o”): Les portes sont ___. Meaning: The doors are open.",
             "correct_answers": [
               "ouvertes"
-            ],
-            "feedback": {
-              "rule": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-09-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The doors are open.",
-            "correct_answers": [
-              "Les portes sont ouvertes."
             ],
             "feedback": {
               "rule": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural.",
@@ -613,7 +561,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -785,39 +733,6 @@
             }
           },
           {
-            "id": "A1-09-2-pattern",
-            "prompt": "Which statement explains placement in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it."
-              },
-              {
-                "id": "1",
-                "text": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural."
-              },
-              {
-                "id": "2",
-                "text": "Most simple colour adjectives agree, but colours derived from nouns such as orange are usually invariable."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-09-2-order",
             "prompt": "Which French wording matches: She has a small red car.",
             "choices": [
@@ -854,28 +769,9 @@
         "guided_production": [
           {
             "id": "A1-09-2-complete",
-            "prompt": "Complete the missing word or expression: Elle a une petite voiture ___. Meaning: She has a small red car.",
+            "prompt": "Complete the missing word (5 letters, starts with “r”): Elle a une petite voiture ___. Meaning: She has a small red car.",
             "correct_answers": [
               "rouge"
-            ],
-            "feedback": {
-              "rule": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-09-2-write",
-            "prompt": "Write this in French using the lesson's expressions: She has a small red car.",
-            "correct_answers": [
-              "Elle a une petite voiture rouge."
             ],
             "feedback": {
               "rule": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it.",
@@ -939,7 +835,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -1147,39 +1043,6 @@
             }
           },
           {
-            "id": "A1-09-3-pattern",
-            "prompt": "Which statement explains colours in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Most simple colour adjectives agree, but colours derived from nouns such as orange are usually invariable."
-              },
-              {
-                "id": "1",
-                "text": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural."
-              },
-              {
-                "id": "2",
-                "text": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Most simple colour adjectives agree, but colours derived from nouns such as orange are usually invariable.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-09-3-order",
             "prompt": "Which French wording matches: The shoes are blue.",
             "choices": [
@@ -1216,28 +1079,9 @@
         "guided_production": [
           {
             "id": "A1-09-3-complete",
-            "prompt": "Complete the missing word or expression: Les chaussures sont ___. Meaning: The shoes are blue.",
+            "prompt": "Complete the missing word (6 letters, starts with “b”): Les chaussures sont ___. Meaning: The shoes are blue.",
             "correct_answers": [
               "bleues"
-            ],
-            "feedback": {
-              "rule": "Most simple colour adjectives agree, but colours derived from nouns such as orange are usually invariable.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-09-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The shoes are blue.",
-            "correct_answers": [
-              "Les chaussures sont bleues."
             ],
             "feedback": {
               "rule": "Most simple colour adjectives agree, but colours derived from nouns such as orange are usually invariable.",
@@ -1301,7 +1145,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -1477,39 +1321,6 @@
             }
           },
           {
-            "id": "A1-09-4-pattern",
-            "prompt": "Which statement explains nationalities in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Nationality adjectives agree with their noun and normally have a lowercase initial in French."
-              },
-              {
-                "id": "1",
-                "text": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural."
-              },
-              {
-                "id": "2",
-                "text": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Nationality adjectives agree with their noun and normally have a lowercase initial in French.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-09-4-order",
             "prompt": "Which French wording matches: They are Canadian.",
             "choices": [
@@ -1546,28 +1357,9 @@
         "guided_production": [
           {
             "id": "A1-09-4-complete",
-            "prompt": "Complete the missing word or expression: Elles sont ___. Meaning: They are Canadian.",
+            "prompt": "Complete the missing word (11 letters, starts with “c”): Elles sont ___. Meaning: They are Canadian.",
             "correct_answers": [
               "canadiennes"
-            ],
-            "feedback": {
-              "rule": "Nationality adjectives agree with their noun and normally have a lowercase initial in French.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-09-4-write",
-            "prompt": "Write this in French using the lesson's expressions: They are Canadian.",
-            "correct_answers": [
-              "Elles sont canadiennes."
             ],
             "feedback": {
               "rule": "Nationality adjectives agree with their noun and normally have a lowercase initial in French.",
@@ -1631,7 +1423,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -1788,39 +1580,6 @@
             }
           },
           {
-            "id": "A1-09-5-pattern",
-            "prompt": "Which statement explains describing people and places in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Use être plus an adjective to describe a person or thing, checking agreement."
-              },
-              {
-                "id": "1",
-                "text": "An adjective agrees with the noun it describes; a written e often marks the feminine and s the plural."
-              },
-              {
-                "id": "2",
-                "text": "Most descriptive adjectives follow the noun, but common ones such as petit and grand often precede it."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Use être plus an adjective to describe a person or thing, checking agreement.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-09-5-order",
             "prompt": "Which French wording matches: This house is big.",
             "choices": [
@@ -1857,28 +1616,9 @@
         "guided_production": [
           {
             "id": "A1-09-5-complete",
-            "prompt": "Complete the missing word or expression: Cette maison est ___. Meaning: This house is big.",
+            "prompt": "Complete the missing word (6 letters, starts with “g”): Cette maison est ___. Meaning: This house is big.",
             "correct_answers": [
               "grande"
-            ],
-            "feedback": {
-              "rule": "Use être plus an adjective to describe a person or thing, checking agreement.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-09-5-write",
-            "prompt": "Write this in French using the lesson's expressions: This house is big.",
-            "correct_answers": [
-              "Cette maison est grande."
             ],
             "feedback": {
               "rule": "Use être plus an adjective to describe a person or thing, checking agreement.",
@@ -1942,7 +1682,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -2204,7 +1944,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -2390,39 +2130,6 @@
             }
           },
           {
-            "id": "A1-10-1-pattern",
-            "prompt": "Which statement explains ne…pas in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound."
-              },
-              {
-                "id": "1",
-                "text": "After a negative verb, un, une, du, de la and des usually become de or d'."
-              },
-              {
-                "id": "2",
-                "text": "Ne...jamais means never; jamais replaces pas."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-10-1-order",
             "prompt": "Which French wording matches: I do not understand.",
             "choices": [
@@ -2459,28 +2166,9 @@
         "guided_production": [
           {
             "id": "A1-10-1-complete",
-            "prompt": "Complete the missing word or expression: Je ne comprends ___. Meaning: I do not understand.",
+            "prompt": "Complete the missing word (3 letters, starts with “p”): Je ne comprends ___. Meaning: I do not understand.",
             "correct_answers": [
               "pas"
-            ],
-            "feedback": {
-              "rule": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-10-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I do not understand.",
-            "correct_answers": [
-              "Je ne comprends pas."
             ],
             "feedback": {
               "rule": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound.",
@@ -2544,7 +2232,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -2706,39 +2394,6 @@
             }
           },
           {
-            "id": "A1-10-5-pattern",
-            "prompt": "Which statement explains ne…pas de in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "After a negative verb, un, une, du, de la and des usually become de or d'."
-              },
-              {
-                "id": "1",
-                "text": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound."
-              },
-              {
-                "id": "2",
-                "text": "Ne...jamais means never; jamais replaces pas."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "After a negative verb, un, une, du, de la and des usually become de or d'.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-10-5-order",
             "prompt": "Which French wording matches: I don't have a car.",
             "choices": [
@@ -2775,28 +2430,9 @@
         "guided_production": [
           {
             "id": "A1-10-5-complete",
-            "prompt": "Complete the missing word or expression: Je n'ai pas de ___. Meaning: I don't have a car.",
+            "prompt": "Complete the missing word (7 letters, starts with “v”): Je n'ai pas de ___. Meaning: I don't have a car.",
             "correct_answers": [
               "voiture"
-            ],
-            "feedback": {
-              "rule": "After a negative verb, un, une, du, de la and des usually become de or d'.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-10-5-write",
-            "prompt": "Write this in French using the lesson's expressions: I don't have a car.",
-            "correct_answers": [
-              "Je n'ai pas de voiture."
             ],
             "feedback": {
               "rule": "After a negative verb, un, une, du, de la and des usually become de or d'.",
@@ -2860,7 +2496,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -3018,39 +2654,6 @@
             }
           },
           {
-            "id": "A1-10-2-pattern",
-            "prompt": "Which statement explains ne…jamais in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Ne...jamais means never; jamais replaces pas."
-              },
-              {
-                "id": "1",
-                "text": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound."
-              },
-              {
-                "id": "2",
-                "text": "After a negative verb, un, une, du, de la and des usually become de or d'."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Ne...jamais means never; jamais replaces pas.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-10-2-order",
             "prompt": "Which French wording matches: She never smokes.",
             "choices": [
@@ -3087,28 +2690,9 @@
         "guided_production": [
           {
             "id": "A1-10-2-complete",
-            "prompt": "Complete the missing word or expression: Elle ne fume ___. Meaning: She never smokes.",
+            "prompt": "Complete the missing word (6 letters, starts with “j”): Elle ne fume ___. Meaning: She never smokes.",
             "correct_answers": [
               "jamais"
-            ],
-            "feedback": {
-              "rule": "Ne...jamais means never; jamais replaces pas.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-10-2-write",
-            "prompt": "Write this in French using the lesson's expressions: She never smokes.",
-            "correct_answers": [
-              "Elle ne fume jamais."
             ],
             "feedback": {
               "rule": "Ne...jamais means never; jamais replaces pas.",
@@ -3172,7 +2756,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -3313,39 +2897,6 @@
             }
           },
           {
-            "id": "A1-10-3-pattern",
-            "prompt": "Which statement explains ne…plus in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Ne...plus means no longer or not any more and describes a change from before."
-              },
-              {
-                "id": "1",
-                "text": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound."
-              },
-              {
-                "id": "2",
-                "text": "After a negative verb, un, une, du, de la and des usually become de or d'."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Ne...plus means no longer or not any more and describes a change from before.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-10-3-order",
             "prompt": "Which French wording matches: We no longer work here.",
             "choices": [
@@ -3382,28 +2933,9 @@
         "guided_production": [
           {
             "id": "A1-10-3-complete",
-            "prompt": "Complete the missing word or expression: Nous ne travaillons plus ___. Meaning: We no longer work here.",
+            "prompt": "Complete the missing word (3 letters, starts with “i”): Nous ne travaillons plus ___. Meaning: We no longer work here.",
             "correct_answers": [
               "ici"
-            ],
-            "feedback": {
-              "rule": "Ne...plus means no longer or not any more and describes a change from before.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-10-3-write",
-            "prompt": "Write this in French using the lesson's expressions: We no longer work here.",
-            "correct_answers": [
-              "Nous ne travaillons plus ici."
             ],
             "feedback": {
               "rule": "Ne...plus means no longer or not any more and describes a change from before.",
@@ -3467,7 +2999,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -3640,39 +3172,6 @@
             }
           },
           {
-            "id": "A1-10-4-pattern",
-            "prompt": "Which statement explains short answers: non, si, moi non plus, pas du tout in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A short negative reply can begin non, followed by a complete negative sentence."
-              },
-              {
-                "id": "1",
-                "text": "Ne comes before a conjugated verb and pas after it; ne becomes n' before a vowel sound."
-              },
-              {
-                "id": "2",
-                "text": "After a negative verb, un, une, du, de la and des usually become de or d'."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A short negative reply can begin non, followed by a complete negative sentence.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-10-4-order",
             "prompt": "Which French wording matches: No, I am not ready.",
             "choices": [
@@ -3709,28 +3208,9 @@
         "guided_production": [
           {
             "id": "A1-10-4-complete",
-            "prompt": "Complete the missing word or expression: Non je ne suis pas ___. Meaning: No, I am not ready.",
+            "prompt": "Complete the missing word (4 letters, starts with “p”): Non je ne suis pas ___. Meaning: No, I am not ready.",
             "correct_answers": [
               "prêt"
-            ],
-            "feedback": {
-              "rule": "A short negative reply can begin non, followed by a complete negative sentence.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-10-4-write",
-            "prompt": "Write this in French using the lesson's expressions: No, I am not ready.",
-            "correct_answers": [
-              "Non, je ne suis pas prêt."
             ],
             "feedback": {
               "rule": "A short negative reply can begin non, followed by a complete negative sentence.",
@@ -3794,7 +3274,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -4056,7 +3536,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -4215,39 +3695,6 @@
             }
           },
           {
-            "id": "A1-11-1-pattern",
-            "prompt": "Which statement explains intonation in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "In familiar spoken French, a statement can become a yes/no question through rising intonation."
-              },
-              {
-                "id": "1",
-                "text": "Est-ce que introduces a question without inverting the subject and verb."
-              },
-              {
-                "id": "2",
-                "text": "Où asks where, quand asks when, pourquoi asks why and comment asks how."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "In familiar spoken French, a statement can become a yes/no question through rising intonation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-11-1-order",
             "prompt": "Which French wording matches: Are you coming tomorrow?",
             "choices": [
@@ -4284,28 +3731,9 @@
         "guided_production": [
           {
             "id": "A1-11-1-complete",
-            "prompt": "Complete the missing word or expression: Tu viens ___. Meaning: Are you coming tomorrow?",
+            "prompt": "Complete the missing word (6 letters, starts with “d”): Tu viens ___. Meaning: Are you coming tomorrow?",
             "correct_answers": [
               "demain"
-            ],
-            "feedback": {
-              "rule": "In familiar spoken French, a statement can become a yes/no question through rising intonation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-11-1-write",
-            "prompt": "Write this in French using the lesson's expressions: Are you coming tomorrow?",
-            "correct_answers": [
-              "Tu viens demain ?"
             ],
             "feedback": {
               "rule": "In familiar spoken French, a statement can become a yes/no question through rising intonation.",
@@ -4369,7 +3797,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -4522,39 +3950,6 @@
             }
           },
           {
-            "id": "A1-11-2-pattern",
-            "prompt": "Which statement explains est-ce que in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Est-ce que introduces a question without inverting the subject and verb."
-              },
-              {
-                "id": "1",
-                "text": "In familiar spoken French, a statement can become a yes/no question through rising intonation."
-              },
-              {
-                "id": "2",
-                "text": "Où asks where, quand asks when, pourquoi asks why and comment asks how."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Est-ce que introduces a question without inverting the subject and verb.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-11-2-order",
             "prompt": "Which French wording matches: Do you like tea?",
             "choices": [
@@ -4591,28 +3986,9 @@
         "guided_production": [
           {
             "id": "A1-11-2-complete",
-            "prompt": "Complete the missing word or expression: Est-ce que vous aimez le ___. Meaning: Do you like tea?",
+            "prompt": "Complete the missing word (3 letters, starts with “t”): Est-ce que vous aimez le ___. Meaning: Do you like tea?",
             "correct_answers": [
               "thé"
-            ],
-            "feedback": {
-              "rule": "Est-ce que introduces a question without inverting the subject and verb.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-11-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Do you like tea?",
-            "correct_answers": [
-              "Est-ce que vous aimez le thé ?"
             ],
             "feedback": {
               "rule": "Est-ce que introduces a question without inverting the subject and verb.",
@@ -4676,7 +4052,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -4863,39 +4239,6 @@
             }
           },
           {
-            "id": "A1-11-3-pattern",
-            "prompt": "Which statement explains question words in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Où asks where, quand asks when, pourquoi asks why and comment asks how."
-              },
-              {
-                "id": "1",
-                "text": "In familiar spoken French, a statement can become a yes/no question through rising intonation."
-              },
-              {
-                "id": "2",
-                "text": "Est-ce que introduces a question without inverting the subject and verb."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Où asks where, quand asks when, pourquoi asks why and comment asks how.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-11-3-order",
             "prompt": "Which French wording matches: Where is the library?",
             "choices": [
@@ -4932,28 +4275,9 @@
         "guided_production": [
           {
             "id": "A1-11-3-complete",
-            "prompt": "Complete the missing word or expression: Où est la ___. Meaning: Where is the library?",
+            "prompt": "Complete the missing word (12 letters, starts with “b”): Où est la ___. Meaning: Where is the library?",
             "correct_answers": [
               "bibliothèque"
-            ],
-            "feedback": {
-              "rule": "Où asks where, quand asks when, pourquoi asks why and comment asks how.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-11-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Where is the library?",
-            "correct_answers": [
-              "Où est la bibliothèque ?"
             ],
             "feedback": {
               "rule": "Où asks where, quand asks when, pourquoi asks why and comment asks how.",
@@ -5017,7 +4341,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -5174,39 +4498,6 @@
             }
           },
           {
-            "id": "A1-11-4-pattern",
-            "prompt": "Which statement explains inversion, introduced in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "In a simple inverted question, a hyphen joins the conjugated verb to its subject pronoun."
-              },
-              {
-                "id": "1",
-                "text": "In familiar spoken French, a statement can become a yes/no question through rising intonation."
-              },
-              {
-                "id": "2",
-                "text": "Est-ce que introduces a question without inverting the subject and verb."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "In a simple inverted question, a hyphen joins the conjugated verb to its subject pronoun.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-11-4-order",
             "prompt": "Which French wording matches: Do you speak English?",
             "choices": [
@@ -5239,28 +4530,9 @@
         "guided_production": [
           {
             "id": "A1-11-4-complete",
-            "prompt": "Complete the missing word or expression: Parlez-vous ___. Meaning: Do you speak English?",
+            "prompt": "Complete the missing word (7 letters, starts with “a”): Parlez-vous ___. Meaning: Do you speak English?",
             "correct_answers": [
               "anglais"
-            ],
-            "feedback": {
-              "rule": "In a simple inverted question, a hyphen joins the conjugated verb to its subject pronoun.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-11-4-write",
-            "prompt": "Write this in French using the lesson's expressions: Do you speak English?",
-            "correct_answers": [
-              "Parlez-vous anglais ?"
             ],
             "feedback": {
               "rule": "In a simple inverted question, a hyphen joins the conjugated verb to its subject pronoun.",
@@ -5324,7 +4596,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -5506,39 +4778,6 @@
             }
           },
           {
-            "id": "A1-11-5-pattern",
-            "prompt": "Which statement explains asking for information politely in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "To ask politely for information, start with excusez-moi and use pourriez-vous or je voudrais savoir."
-              },
-              {
-                "id": "1",
-                "text": "In familiar spoken French, a statement can become a yes/no question through rising intonation."
-              },
-              {
-                "id": "2",
-                "text": "Est-ce que introduces a question without inverting the subject and verb."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "To ask politely for information, start with excusez-moi and use pourriez-vous or je voudrais savoir.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-11-5-order",
             "prompt": "Which French wording matches: Excuse me, what time does the bank open?",
             "choices": [
@@ -5575,28 +4814,9 @@
         "guided_production": [
           {
             "id": "A1-11-5-complete",
-            "prompt": "Complete the missing word or expression: Excusez-moi à quelle heure ouvre la ___. Meaning: Excuse me, what time does the bank open?",
+            "prompt": "Complete the missing word (6 letters, starts with “b”): Excusez-moi à quelle heure ouvre la ___. Meaning: Excuse me, what time does the bank open?",
             "correct_answers": [
               "banque"
-            ],
-            "feedback": {
-              "rule": "To ask politely for information, start with excusez-moi and use pourriez-vous or je voudrais savoir.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-11-5-write",
-            "prompt": "Write this in French using the lesson's expressions: Excuse me, what time does the bank open?",
-            "correct_answers": [
-              "Excusez-moi, à quelle heure ouvre la banque ?"
             ],
             "feedback": {
               "rule": "To ask politely for information, start with excusez-moi and use pourriez-vous or je voudrais savoir.",
@@ -5660,7 +4880,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -5922,7 +5142,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -6038,7 +5258,7 @@
             "headline": "Hearing *quatre-vingt-dix* as \"4, 20, 10\". It's one number: **90**. Train on 70–99 until it's automatic.",
             "points": [
               "*Vingt-et-un* vs *quatre-vingt-un*: *et* in 21–61 and 71, never in 81 or 91.",
-              "*Quatre-vingts* takes -s only when nothing follows: *quatre-vingts*, but *quatre-vingt-cinq*."
+              "*Quatre-vingts* keeps its -s unless another number follows: *quatre-vingts*, *quatre-vingts euros*, but *quatre-vingt-cinq*."
             ]
           },
           "tef_link": "Numbers are among the most common listening targets: prices, times, room numbers, phone numbers. A single misheard *soixante-dix* can cost a question.",
@@ -6124,39 +5344,6 @@
             }
           },
           {
-            "id": "A1-12-1-pattern",
-            "prompt": "Which statement explains numbers 0 to 100 and prices in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "1",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              },
-              {
-                "id": "2",
-                "text": "Use il est with clock time; heure agrees with the number except at une heure."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Numbers quantify nouns; French generally places the number before the noun.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-1-order",
             "prompt": "Which French wording matches: I would like three apples.",
             "choices": [
@@ -6193,28 +5380,9 @@
         "guided_production": [
           {
             "id": "A1-12-1-complete",
-            "prompt": "Complete the missing word or expression: Je voudrais trois ___. Meaning: I would like three apples.",
+            "prompt": "Complete the missing word (6 letters, starts with “p”): Je voudrais trois ___. Meaning: I would like three apples.",
             "correct_answers": [
               "pommes"
-            ],
-            "feedback": {
-              "rule": "Numbers quantify nouns; French generally places the number before the noun.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I would like three apples.",
-            "correct_answers": [
-              "Je voudrais trois pommes."
             ],
             "feedback": {
               "rule": "Numbers quantify nouns; French generally places the number before the noun.",
@@ -6278,7 +5446,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -6330,14 +5498,14 @@
             }
           ],
           "worked_example": {
-            "task": "Write: **My appointment is on Tuesday, March 1st, 2027.**",
+            "task": "Write: **My appointment is on Monday, March 1st, 2027.**",
             "steps": [
               "*My appointment* = **Mon rendez-vous**.",
               "*is on* = **est le**: the date starts with *le*.",
-              "*Tuesday* = **mardi**, lower case, placed before the number.",
+              "*Monday* = **lundi**, lower case, placed before the number.",
               "*March 1st* = **1er mars**; *2027* = **2027** (*deux mille vingt-sept*)."
             ],
-            "result": "**Mon rendez-vous est le mardi 1er mars 2027.**"
+            "result": "**Mon rendez-vous est le lundi 1er mars 2027.**"
           },
           "pitfalls": {
             "headline": "*Mars 3* in English order. French is **le 3 mars**.",
@@ -6352,7 +5520,7 @@
             "lines": [
               {
                 "speaker": "Réceptionniste",
-                "text": "Votre rendez-vous est le mardi 1er mars, à 10 h. **Patient :** Le premier mars ? Parfait. Et le suivant ? **Réceptionniste :** Le jeudi 17 mars."
+                "text": "Votre rendez-vous est le lundi 1er mars, à 10 h. **Patient :** Le premier mars ? Parfait. Et le suivant ? **Réceptionniste :** Le mercredi 17 mars."
               }
             ]
           },
@@ -6429,39 +5597,6 @@
             }
           },
           {
-            "id": "A1-12-2-pattern",
-            "prompt": "Which statement explains days, months and dates in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Use il est with clock time; heure agrees with the number except at une heure."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Give a date with le plus a day number and month; use premier for the first day.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-2-order",
             "prompt": "Which French wording matches: It is the second of May.",
             "choices": [
@@ -6498,28 +5633,9 @@
         "guided_production": [
           {
             "id": "A1-12-2-complete",
-            "prompt": "Complete the missing word or expression: Nous sommes le deux ___. Meaning: It is the second of May.",
+            "prompt": "Complete the missing word (3 letters, starts with “m”): Nous sommes le deux ___. Meaning: It is the second of May.",
             "correct_answers": [
               "mai"
-            ],
-            "feedback": {
-              "rule": "Give a date with le plus a day number and month; use premier for the first day.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-2-write",
-            "prompt": "Write this in French using the lesson's expressions: It is the second of May.",
-            "correct_answers": [
-              "Nous sommes le deux mai."
             ],
             "feedback": {
               "rule": "Give a date with le plus a day number and month; use premier for the first day.",
@@ -6583,7 +5699,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -6764,39 +5880,6 @@
             }
           },
           {
-            "id": "A1-12-3-pattern",
-            "prompt": "Which statement explains telling the time in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Use il est with clock time; heure agrees with the number except at une heure."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Use il est with clock time; heure agrees with the number except at une heure.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-3-order",
             "prompt": "Which French wording matches: It is eight o'clock.",
             "choices": [
@@ -6833,28 +5916,9 @@
         "guided_production": [
           {
             "id": "A1-12-3-complete",
-            "prompt": "Complete the missing word or expression: Il est huit ___. Meaning: It is eight o'clock.",
+            "prompt": "Complete the missing word (6 letters, starts with “h”): Il est huit ___. Meaning: It is eight o'clock.",
             "correct_answers": [
               "heures"
-            ],
-            "feedback": {
-              "rule": "Use il est with clock time; heure agrees with the number except at une heure.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-3-write",
-            "prompt": "Write this in French using the lesson's expressions: It is eight o'clock.",
-            "correct_answers": [
-              "Il est huit heures."
             ],
             "feedback": {
               "rule": "Use il est with clock time; heure agrees with the number except at une heure.",
@@ -6918,7 +5982,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -7111,39 +6175,6 @@
             }
           },
           {
-            "id": "A1-12-4-pattern",
-            "prompt": "Which statement explains family in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Family words often take possessives that agree with the relative's noun, not the speaker."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Family words often take possessives that agree with the relative's noun, not the speaker.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-4-order",
             "prompt": "Which French wording matches: My sister lives here.",
             "choices": [
@@ -7180,28 +6211,9 @@
         "guided_production": [
           {
             "id": "A1-12-4-complete",
-            "prompt": "Complete the missing word or expression: Ma sœur habite ___. Meaning: My sister lives here.",
+            "prompt": "Complete the missing word (3 letters, starts with “i”): Ma sœur habite ___. Meaning: My sister lives here.",
             "correct_answers": [
               "ici"
-            ],
-            "feedback": {
-              "rule": "Family words often take possessives that agree with the relative's noun, not the speaker.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-4-write",
-            "prompt": "Write this in French using the lesson's expressions: My sister lives here.",
-            "correct_answers": [
-              "Ma sœur habite ici."
             ],
             "feedback": {
               "rule": "Family words often take possessives that agree with the relative's noun, not the speaker.",
@@ -7265,7 +6277,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -7438,39 +6450,6 @@
             }
           },
           {
-            "id": "A1-12-5-pattern",
-            "prompt": "Which statement explains work and jobs in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "State many professions after être without an indefinite article."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "State many professions after être without an indefinite article.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-5-order",
             "prompt": "Which French wording matches: My father is a doctor.",
             "choices": [
@@ -7507,28 +6486,9 @@
         "guided_production": [
           {
             "id": "A1-12-5-complete",
-            "prompt": "Complete the missing word or expression: Mon père est ___. Meaning: My father is a doctor.",
+            "prompt": "Complete the missing word (7 letters, starts with “m”): Mon père est ___. Meaning: My father is a doctor.",
             "correct_answers": [
               "médecin"
-            ],
-            "feedback": {
-              "rule": "State many professions after être without an indefinite article.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-5-write",
-            "prompt": "Write this in French using the lesson's expressions: My father is a doctor.",
-            "correct_answers": [
-              "Mon père est médecin."
             ],
             "feedback": {
               "rule": "State many professions after être without an indefinite article.",
@@ -7592,7 +6552,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -7786,39 +6746,6 @@
             }
           },
           {
-            "id": "A1-12-6-pattern",
-            "prompt": "Which statement explains food in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Use du, de la or de l' for an unspecified quantity of food."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Use du, de la or de l' for an unspecified quantity of food.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-6-order",
             "prompt": "Which French wording matches: I eat bread.",
             "choices": [
@@ -7855,28 +6782,9 @@
         "guided_production": [
           {
             "id": "A1-12-6-complete",
-            "prompt": "Complete the missing word or expression: Je mange du ___. Meaning: I eat bread.",
+            "prompt": "Complete the missing word (4 letters, starts with “p”): Je mange du ___. Meaning: I eat bread.",
             "correct_answers": [
               "pain"
-            ],
-            "feedback": {
-              "rule": "Use du, de la or de l' for an unspecified quantity of food.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-6-write",
-            "prompt": "Write this in French using the lesson's expressions: I eat bread.",
-            "correct_answers": [
-              "Je mange du pain."
             ],
             "feedback": {
               "rule": "Use du, de la or de l' for an unspecified quantity of food.",
@@ -7940,7 +6848,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -8141,39 +7049,6 @@
             }
           },
           {
-            "id": "A1-12-7-pattern",
-            "prompt": "Which statement explains shopping and clothes in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Combien coûte asks the price of one item; combien coûtent asks about several."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Combien coûte asks the price of one item; combien coûtent asks about several.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-7-order",
             "prompt": "Which French wording matches: How much does this jacket cost?",
             "choices": [
@@ -8210,28 +7085,9 @@
         "guided_production": [
           {
             "id": "A1-12-7-complete",
-            "prompt": "Complete the missing word or expression: Combien coûte cette ___. Meaning: How much does this jacket cost?",
+            "prompt": "Complete the missing word (5 letters, starts with “v”): Combien coûte cette ___. Meaning: How much does this jacket cost?",
             "correct_answers": [
               "veste"
-            ],
-            "feedback": {
-              "rule": "Combien coûte asks the price of one item; combien coûtent asks about several.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-7-write",
-            "prompt": "Write this in French using the lesson's expressions: How much does this jacket cost?",
-            "correct_answers": [
-              "Combien coûte cette veste ?"
             ],
             "feedback": {
               "rule": "Combien coûte asks the price of one item; combien coûtent asks about several.",
@@ -8295,7 +7151,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -8477,39 +7333,6 @@
             }
           },
           {
-            "id": "A1-12-8-pattern",
-            "prompt": "Which statement explains places in town in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Learn common place nouns with their articles and use à to indicate being at a place."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Learn common place nouns with their articles and use à to indicate being at a place.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-8-order",
             "prompt": "Which French wording matches: The pharmacy is near the station.",
             "choices": [
@@ -8546,28 +7369,9 @@
         "guided_production": [
           {
             "id": "A1-12-8-complete",
-            "prompt": "Complete the missing word or expression: La pharmacie est près de la ___. Meaning: The pharmacy is near the station.",
+            "prompt": "Complete the missing word (4 letters, starts with “g”): La pharmacie est près de la ___. Meaning: The pharmacy is near the station.",
             "correct_answers": [
               "gare"
-            ],
-            "feedback": {
-              "rule": "Learn common place nouns with their articles and use à to indicate being at a place.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-8-write",
-            "prompt": "Write this in French using the lesson's expressions: The pharmacy is near the station.",
-            "correct_answers": [
-              "La pharmacie est près de la gare."
             ],
             "feedback": {
               "rule": "Learn common place nouns with their articles and use à to indicate being at a place.",
@@ -8631,7 +7435,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -8791,39 +7595,6 @@
             }
           },
           {
-            "id": "A1-12-9-pattern",
-            "prompt": "Which statement explains weather and seasons in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Many weather expressions use il fait; rain uses il pleut."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Many weather expressions use il fait; rain uses il pleut.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-9-order",
             "prompt": "Which French wording matches: It is cold today.",
             "choices": [
@@ -8860,28 +7631,9 @@
         "guided_production": [
           {
             "id": "A1-12-9-complete",
-            "prompt": "Complete the missing word or expression: Il fait froid ___. Meaning: It is cold today.",
+            "prompt": "Complete the missing word (10 letters, starts with “a”): Il fait froid ___. Meaning: It is cold today.",
             "correct_answers": [
               "aujourd'hui"
-            ],
-            "feedback": {
-              "rule": "Many weather expressions use il fait; rain uses il pleut.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-9-write",
-            "prompt": "Write this in French using the lesson's expressions: It is cold today.",
-            "correct_answers": [
-              "Il fait froid aujourd'hui."
             ],
             "feedback": {
               "rule": "Many weather expressions use il fait; rain uses il pleut.",
@@ -8945,7 +7697,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -9150,39 +7902,6 @@
             }
           },
           {
-            "id": "A1-12-10-pattern",
-            "prompt": "Which statement explains home and housing in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Describe a home with il y a and room names; in Québec, a 4 ½ is an apartment with four rooms plus a bathroom."
-              },
-              {
-                "id": "1",
-                "text": "Numbers quantify nouns; French generally places the number before the noun."
-              },
-              {
-                "id": "2",
-                "text": "Give a date with le plus a day number and month; use premier for the first day."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Describe a home with il y a and room names; in Québec, a 4 ½ is an apartment with four rooms plus a bathroom.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-12-10-order",
             "prompt": "Which French wording matches: There are two bedrooms in my apartment.",
             "choices": [
@@ -9219,28 +7938,9 @@
         "guided_production": [
           {
             "id": "A1-12-10-complete",
-            "prompt": "Complete the missing word or expression: Il y a deux chambres dans mon ___. Meaning: There are two bedrooms in my apartment.",
+            "prompt": "Complete the missing word (11 letters, starts with “a”): Il y a deux chambres dans mon ___. Meaning: There are two bedrooms in my apartment.",
             "correct_answers": [
               "appartement"
-            ],
-            "feedback": {
-              "rule": "Describe a home with il y a and room names; in Québec, a 4 ½ is an apartment with four rooms plus a bathroom.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-12-10-write",
-            "prompt": "Write this in French using the lesson's expressions: There are two bedrooms in my apartment.",
-            "correct_answers": [
-              "Il y a deux chambres dans mon appartement."
             ],
             "feedback": {
               "rule": "Describe a home with il y a and room names; in Québec, a 4 ½ is an apartment with four rooms plus a bathroom.",
@@ -9304,7 +8004,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -9566,7 +8266,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -9754,39 +8454,6 @@
             }
           },
           {
-            "id": "A1-13-1-pattern",
-            "prompt": "Which statement explains reflexive verbs, introduced in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se."
-              },
-              {
-                "id": "1",
-                "text": "Describe routines with present-tense verbs and time expressions."
-              },
-              {
-                "id": "2",
-                "text": "Frequency words such as souvent and toujours commonly follow a simple conjugated verb."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-13-1-order",
             "prompt": "Which French wording matches: I get up early.",
             "choices": [
@@ -9823,28 +8490,9 @@
         "guided_production": [
           {
             "id": "A1-13-1-complete",
-            "prompt": "Complete the missing word or expression: Je me lève ___. Meaning: I get up early.",
+            "prompt": "Complete the missing word (3 letters, starts with “t”): Je me lève ___. Meaning: I get up early.",
             "correct_answers": [
               "tôt"
-            ],
-            "feedback": {
-              "rule": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-13-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I get up early.",
-            "correct_answers": [
-              "Je me lève tôt."
             ],
             "feedback": {
               "rule": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se.",
@@ -9908,7 +8556,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -10075,39 +8723,6 @@
             }
           },
           {
-            "id": "A1-13-2-pattern",
-            "prompt": "Which statement explains my daily routine in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Describe routines with present-tense verbs and time expressions."
-              },
-              {
-                "id": "1",
-                "text": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se."
-              },
-              {
-                "id": "2",
-                "text": "Frequency words such as souvent and toujours commonly follow a simple conjugated verb."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Describe routines with present-tense verbs and time expressions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-13-2-order",
             "prompt": "Which French wording matches: I have breakfast at seven o'clock.",
             "choices": [
@@ -10144,28 +8759,9 @@
         "guided_production": [
           {
             "id": "A1-13-2-complete",
-            "prompt": "Complete the missing word or expression: Je prends le petit déjeuner à sept ___. Meaning: I have breakfast at seven o'clock.",
+            "prompt": "Complete the missing word (6 letters, starts with “h”): Je prends le petit déjeuner à sept ___. Meaning: I have breakfast at seven o'clock.",
             "correct_answers": [
               "heures"
-            ],
-            "feedback": {
-              "rule": "Describe routines with present-tense verbs and time expressions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-13-2-write",
-            "prompt": "Write this in French using the lesson's expressions: I have breakfast at seven o'clock.",
-            "correct_answers": [
-              "Je prends le petit déjeuner à sept heures."
             ],
             "feedback": {
               "rule": "Describe routines with present-tense verbs and time expressions.",
@@ -10229,7 +8825,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -10402,39 +8998,6 @@
             }
           },
           {
-            "id": "A1-13-3-pattern",
-            "prompt": "Which statement explains how often: frequency words in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Frequency words such as souvent and toujours commonly follow a simple conjugated verb."
-              },
-              {
-                "id": "1",
-                "text": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se."
-              },
-              {
-                "id": "2",
-                "text": "Describe routines with present-tense verbs and time expressions."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Frequency words such as souvent and toujours commonly follow a simple conjugated verb.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-13-3-order",
             "prompt": "Which French wording matches: She often walks.",
             "choices": [
@@ -10471,28 +9034,9 @@
         "guided_production": [
           {
             "id": "A1-13-3-complete",
-            "prompt": "Complete the missing word or expression: Elle marche ___. Meaning: She often walks.",
+            "prompt": "Complete the missing word (7 letters, starts with “s”): Elle marche ___. Meaning: She often walks.",
             "correct_answers": [
               "souvent"
-            ],
-            "feedback": {
-              "rule": "Frequency words such as souvent and toujours commonly follow a simple conjugated verb.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-13-3-write",
-            "prompt": "Write this in French using the lesson's expressions: She often walks.",
-            "correct_answers": [
-              "Elle marche souvent."
             ],
             "feedback": {
               "rule": "Frequency words such as souvent and toujours commonly follow a simple conjugated verb.",
@@ -10556,7 +9100,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -10709,39 +9253,6 @@
             }
           },
           {
-            "id": "A1-13-4-pattern",
-            "prompt": "Which statement explains hobbies and free time in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Jouer à introduces many games; jouer de introduces musical instruments."
-              },
-              {
-                "id": "1",
-                "text": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se."
-              },
-              {
-                "id": "2",
-                "text": "Describe routines with present-tense verbs and time expressions."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Jouer à introduces many games; jouer de introduces musical instruments.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-13-4-order",
             "prompt": "Which French wording matches: He plays tennis.",
             "choices": [
@@ -10778,28 +9289,9 @@
         "guided_production": [
           {
             "id": "A1-13-4-complete",
-            "prompt": "Complete the missing word or expression: Il joue au ___. Meaning: He plays tennis.",
+            "prompt": "Complete the missing word (6 letters, starts with “t”): Il joue au ___. Meaning: He plays tennis.",
             "correct_answers": [
               "tennis"
-            ],
-            "feedback": {
-              "rule": "Jouer à introduces many games; jouer de introduces musical instruments.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-13-4-write",
-            "prompt": "Write this in French using the lesson's expressions: He plays tennis.",
-            "correct_answers": [
-              "Il joue au tennis."
             ],
             "feedback": {
               "rule": "Jouer à introduces many games; jouer de introduces musical instruments.",
@@ -10863,7 +9355,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -11033,39 +9525,6 @@
             }
           },
           {
-            "id": "A1-13-5-pattern",
-            "prompt": "Which statement explains likes and dislikes in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Aimer, adorer and préférer can introduce an infinitive to describe a preferred activity."
-              },
-              {
-                "id": "1",
-                "text": "A reflexive verb uses a pronoun matching its subject: me, te, se, nous, vous or se."
-              },
-              {
-                "id": "2",
-                "text": "Describe routines with present-tense verbs and time expressions."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Aimer, adorer and préférer can introduce an infinitive to describe a preferred activity.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-13-5-order",
             "prompt": "Which French wording matches: I prefer reading.",
             "choices": [
@@ -11102,28 +9561,9 @@
         "guided_production": [
           {
             "id": "A1-13-5-complete",
-            "prompt": "Complete the missing word or expression: Je préfère ___. Meaning: I prefer reading.",
+            "prompt": "Complete the missing word (4 letters, starts with “l”): Je préfère ___. Meaning: I prefer reading.",
             "correct_answers": [
               "lire"
-            ],
-            "feedback": {
-              "rule": "Aimer, adorer and préférer can introduce an infinitive to describe a preferred activity.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-13-5-write",
-            "prompt": "Write this in French using the lesson's expressions: I prefer reading.",
-            "correct_answers": [
-              "Je préfère lire."
             ],
             "feedback": {
               "rule": "Aimer, adorer and préférer can introduce an infinitive to describe a preferred activity.",
@@ -11187,7 +9627,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -11449,7 +9889,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -11528,7 +9968,7 @@
             "steps": [
               "*at home* → **à la maison**.",
               "*At 3 p.m.* → **À 15 h**.",
-              "*on foot* → **à pied**. (*To the dentist's* uses *chez*, lesson 14.5.)",
+              "*on foot* → **à pied**. (*To the dentist's* uses *chez*: see the lesson *Chez*.)",
               "*call my sister* → *téléphoner à* → **je téléphone à ma sœur**."
             ],
             "result": "**Je suis à la maison. À 15 h, je vais chez le dentiste à pied, puis je téléphone à ma sœur.**"
@@ -11635,39 +10075,6 @@
             }
           },
           {
-            "id": "A1-14-1-pattern",
-            "prompt": "Which statement explains à in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "1",
-                "text": "De can express origin or link a possessed noun to its owner."
-              },
-              {
-                "id": "2",
-                "text": "Use en with feminine country names and masculine countries starting with a vowel."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "À locates someone in a city or introduces a destination; it can contract with a following article.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-1-order",
             "prompt": "Which French wording matches: We are in Montreal.",
             "choices": [
@@ -11704,28 +10111,9 @@
         "guided_production": [
           {
             "id": "A1-14-1-complete",
-            "prompt": "Complete the missing word or expression: Nous sommes à ___. Meaning: We are in Montreal.",
+            "prompt": "Complete the missing word (8 letters, starts with “M”): Nous sommes à ___. Meaning: We are in Montreal.",
             "correct_answers": [
               "Montréal"
-            ],
-            "feedback": {
-              "rule": "À locates someone in a city or introduces a destination; it can contract with a following article.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-1-write",
-            "prompt": "Write this in French using the lesson's expressions: We are in Montreal.",
-            "correct_answers": [
-              "Nous sommes à Montréal."
             ],
             "feedback": {
               "rule": "À locates someone in a city or introduces a destination; it can contract with a following article.",
@@ -11789,7 +10177,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -11958,39 +10346,6 @@
             }
           },
           {
-            "id": "A1-14-2-pattern",
-            "prompt": "Which statement explains de in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "De can express origin or link a possessed noun to its owner."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "Use en with feminine country names and masculine countries starting with a vowel."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "De can express origin or link a possessed noun to its owner.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-2-order",
             "prompt": "Which French wording matches: Léa's bag is blue.",
             "choices": [
@@ -12027,28 +10382,9 @@
         "guided_production": [
           {
             "id": "A1-14-2-complete",
-            "prompt": "Complete the missing word or expression: Le sac de Léa est ___. Meaning: Léa's bag is blue.",
+            "prompt": "Complete the missing word (4 letters, starts with “b”): Le sac de Léa est ___. Meaning: Léa's bag is blue.",
             "correct_answers": [
               "bleu"
-            ],
-            "feedback": {
-              "rule": "De can express origin or link a possessed noun to its owner.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Léa's bag is blue.",
-            "correct_answers": [
-              "Le sac de Léa est bleu."
             ],
             "feedback": {
               "rule": "De can express origin or link a possessed noun to its owner.",
@@ -12112,7 +10448,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -12300,39 +10636,6 @@
             }
           },
           {
-            "id": "A1-14-3-pattern",
-            "prompt": "Which statement explains countries and cities: en, au, aux, à in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Use en with feminine country names and masculine countries starting with a vowel."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Use en with feminine country names and masculine countries starting with a vowel.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-3-order",
             "prompt": "Which French wording matches: She lives in France.",
             "choices": [
@@ -12369,28 +10672,9 @@
         "guided_production": [
           {
             "id": "A1-14-3-complete",
-            "prompt": "Complete the missing word or expression: Elle habite en ___. Meaning: She lives in France.",
+            "prompt": "Complete the missing word (6 letters, starts with “F”): Elle habite en ___. Meaning: She lives in France.",
             "correct_answers": [
               "France"
-            ],
-            "feedback": {
-              "rule": "Use en with feminine country names and masculine countries starting with a vowel.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-3-write",
-            "prompt": "Write this in French using the lesson's expressions: She lives in France.",
-            "correct_answers": [
-              "Elle habite en France."
             ],
             "feedback": {
               "rule": "Use en with feminine country names and masculine countries starting with a vowel.",
@@ -12454,7 +10738,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -12621,39 +10905,6 @@
             }
           },
           {
-            "id": "A1-14-10-pattern",
-            "prompt": "Which statement explains transport: en bus, à pied in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Use en for transport you ride inside, such as en bus, en voiture and en métro, and à for à pied and à vélo."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Use en for transport you ride inside, such as en bus, en voiture and en métro, and à for à pied and à vélo.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-10-order",
             "prompt": "Which French wording matches: I go to work by subway.",
             "choices": [
@@ -12690,28 +10941,9 @@
         "guided_production": [
           {
             "id": "A1-14-10-complete",
-            "prompt": "Complete the missing word or expression: Je vais au travail en ___. Meaning: I go to work by subway.",
+            "prompt": "Complete the missing word (5 letters, starts with “m”): Je vais au travail en ___. Meaning: I go to work by subway.",
             "correct_answers": [
               "métro"
-            ],
-            "feedback": {
-              "rule": "Use en for transport you ride inside, such as en bus, en voiture and en métro, and à for à pied and à vélo.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-10-write",
-            "prompt": "Write this in French using the lesson's expressions: I go to work by subway.",
-            "correct_answers": [
-              "Je vais au travail en métro."
             ],
             "feedback": {
               "rule": "Use en for transport you ride inside, such as en bus, en voiture and en métro, and à for à pied and à vélo.",
@@ -12775,7 +11007,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -12941,39 +11173,6 @@
             }
           },
           {
-            "id": "A1-14-4-pattern",
-            "prompt": "Which statement explains chez in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Chez locates something at a person's home or professional premises."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Chez locates something at a person's home or professional premises.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-4-order",
             "prompt": "Which French wording matches: I am going to the dentist.",
             "choices": [
@@ -13010,28 +11209,9 @@
         "guided_production": [
           {
             "id": "A1-14-4-complete",
-            "prompt": "Complete the missing word or expression: Je vais chez le ___. Meaning: I am going to the dentist.",
+            "prompt": "Complete the missing word (8 letters, starts with “d”): Je vais chez le ___. Meaning: I am going to the dentist.",
             "correct_answers": [
               "dentiste"
-            ],
-            "feedback": {
-              "rule": "Chez locates something at a person's home or professional premises.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-4-write",
-            "prompt": "Write this in French using the lesson's expressions: I am going to the dentist.",
-            "correct_answers": [
-              "Je vais chez le dentiste."
             ],
             "feedback": {
               "rule": "Chez locates something at a person's home or professional premises.",
@@ -13095,7 +11275,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -13318,39 +11498,6 @@
             }
           },
           {
-            "id": "A1-14-5-pattern",
-            "prompt": "Which statement explains location words in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Location phrases such as devant and derrière describe one thing relative to another."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Location phrases such as devant and derrière describe one thing relative to another.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-5-order",
             "prompt": "Which French wording matches: The bicycle is in front of the house.",
             "choices": [
@@ -13387,28 +11534,9 @@
         "guided_production": [
           {
             "id": "A1-14-5-complete",
-            "prompt": "Complete the missing word or expression: Le vélo est devant la ___. Meaning: The bicycle is in front of the house.",
+            "prompt": "Complete the missing word (6 letters, starts with “m”): Le vélo est devant la ___. Meaning: The bicycle is in front of the house.",
             "correct_answers": [
               "maison"
-            ],
-            "feedback": {
-              "rule": "Location phrases such as devant and derrière describe one thing relative to another.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-5-write",
-            "prompt": "Write this in French using the lesson's expressions: The bicycle is in front of the house.",
-            "correct_answers": [
-              "Le vélo est devant la maison."
             ],
             "feedback": {
               "rule": "Location phrases such as devant and derrière describe one thing relative to another.",
@@ -13472,7 +11600,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -13654,39 +11782,6 @@
             }
           },
           {
-            "id": "A1-14-6-pattern",
-            "prompt": "Which statement explains directions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Tournez à droite and allez tout droit give simple directions."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Tournez à droite and allez tout droit give simple directions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-6-order",
             "prompt": "Which French wording matches: Turn left after the bank.",
             "choices": [
@@ -13723,28 +11818,9 @@
         "guided_production": [
           {
             "id": "A1-14-6-complete",
-            "prompt": "Complete the missing word or expression: Tournez à gauche après la ___. Meaning: Turn left after the bank.",
+            "prompt": "Complete the missing word (6 letters, starts with “b”): Tournez à gauche après la ___. Meaning: Turn left after the bank.",
             "correct_answers": [
               "banque"
-            ],
-            "feedback": {
-              "rule": "Tournez à droite and allez tout droit give simple directions.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-6-write",
-            "prompt": "Write this in French using the lesson's expressions: Turn left after the bank.",
-            "correct_answers": [
-              "Tournez à gauche après la banque."
             ],
             "feedback": {
               "rule": "Tournez à droite and allez tout droit give simple directions.",
@@ -13808,7 +11884,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -13966,39 +12042,6 @@
             }
           },
           {
-            "id": "A1-14-7-pattern",
-            "prompt": "Which statement explains il y a in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Il y a introduces the existence or presence of something."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Il y a introduces the existence or presence of something.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-7-order",
             "prompt": "Which French wording matches: There is a park here.",
             "choices": [
@@ -14035,28 +12078,9 @@
         "guided_production": [
           {
             "id": "A1-14-7-complete",
-            "prompt": "Complete the missing word or expression: Il y a un parc ___. Meaning: There is a park here.",
+            "prompt": "Complete the missing word (3 letters, starts with “i”): Il y a un parc ___. Meaning: There is a park here.",
             "correct_answers": [
               "ici"
-            ],
-            "feedback": {
-              "rule": "Il y a introduces the existence or presence of something.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-7-write",
-            "prompt": "Write this in French using the lesson's expressions: There is a park here.",
-            "correct_answers": [
-              "Il y a un parc ici."
             ],
             "feedback": {
               "rule": "Il y a introduces the existence or presence of something.",
@@ -14120,7 +12144,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -14318,39 +12342,6 @@
             }
           },
           {
-            "id": "A1-14-8-pattern",
-            "prompt": "Which statement explains possession: mon, ma, mes and de in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A possessive agrees with the possessed noun: mon sac, ma voiture, mes clés."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A possessive agrees with the possessed noun: mon sac, ma voiture, mes clés.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-8-order",
             "prompt": "Which French wording matches: My keys are on the table.",
             "choices": [
@@ -14387,28 +12378,9 @@
         "guided_production": [
           {
             "id": "A1-14-8-complete",
-            "prompt": "Complete the missing word or expression: Mes clés sont sur la ___. Meaning: My keys are on the table.",
+            "prompt": "Complete the missing word (5 letters, starts with “t”): Mes clés sont sur la ___. Meaning: My keys are on the table.",
             "correct_answers": [
               "table"
-            ],
-            "feedback": {
-              "rule": "A possessive agrees with the possessed noun: mon sac, ma voiture, mes clés.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-8-write",
-            "prompt": "Write this in French using the lesson's expressions: My keys are on the table.",
-            "correct_answers": [
-              "Mes clés sont sur la table."
             ],
             "feedback": {
               "rule": "A possessive agrees with the possessed noun: mon sac, ma voiture, mes clés.",
@@ -14472,7 +12444,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -14641,39 +12613,6 @@
             }
           },
           {
-            "id": "A1-14-9-pattern",
-            "prompt": "Which statement explains connectors: parce que, alors, puis in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Et adds information, mais marks a contrast and parce que gives a reason."
-              },
-              {
-                "id": "1",
-                "text": "À locates someone in a city or introduces a destination; it can contract with a following article."
-              },
-              {
-                "id": "2",
-                "text": "De can express origin or link a possessed noun to its owner."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Et adds information, mais marks a contrast and parce que gives a reason.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-14-9-order",
             "prompt": "Which French wording matches: I am staying here because it is raining.",
             "choices": [
@@ -14710,28 +12649,9 @@
         "guided_production": [
           {
             "id": "A1-14-9-complete",
-            "prompt": "Complete the missing word or expression: Je reste ici parce qu'il ___. Meaning: I am staying here because it is raining.",
+            "prompt": "Complete the missing word (5 letters, starts with “p”): Je reste ici parce qu'il ___. Meaning: I am staying here because it is raining.",
             "correct_answers": [
               "pleut"
-            ],
-            "feedback": {
-              "rule": "Et adds information, mais marks a contrast and parce que gives a reason.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-14-9-write",
-            "prompt": "Write this in French using the lesson's expressions: I am staying here because it is raining.",
-            "correct_answers": [
-              "Je reste ici parce qu'il pleut."
             ],
             "feedback": {
               "rule": "Et adds information, mais marks a contrast and parce que gives a reason.",
@@ -14795,7 +12715,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -15057,7 +12977,7 @@
       }
     ],
     "review_status": "generated",
-    "version": 5,
+    "version": 6,
     "skills": [
       "reading",
       "writing",
@@ -15246,39 +13166,6 @@
             }
           },
           {
-            "id": "A1-15-5-pattern",
-            "prompt": "Which statement explains futur proche in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "1",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              },
-              {
-                "id": "2",
-                "text": "Je voudrais is a polite way to order food or a drink."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "The near future uses a present form of aller followed by an infinitive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-5-order",
             "prompt": "Which French wording matches: We are going to visit Paris.",
             "choices": [
@@ -15315,28 +13202,9 @@
         "guided_production": [
           {
             "id": "A1-15-5-complete",
-            "prompt": "Complete the missing word or expression: Nous allons visiter ___. Meaning: We are going to visit Paris.",
+            "prompt": "Complete the missing word (5 letters, starts with “P”): Nous allons visiter ___. Meaning: We are going to visit Paris.",
             "correct_answers": [
               "Paris"
-            ],
-            "feedback": {
-              "rule": "The near future uses a present form of aller followed by an infinitive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-5-write",
-            "prompt": "Write this in French using the lesson's expressions: We are going to visit Paris.",
-            "correct_answers": [
-              "Nous allons visiter Paris."
             ],
             "feedback": {
               "rule": "The near future uses a present form of aller followed by an infinitive.",
@@ -15400,7 +13268,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -15544,39 +13412,6 @@
             }
           },
           {
-            "id": "A1-15-1-pattern",
-            "prompt": "Which statement explains a full self-introduction in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              },
-              {
-                "id": "1",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "2",
-                "text": "Je voudrais is a polite way to order food or a drink."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A short introduction can combine name, origin and occupation in separate present-tense sentences.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-1-order",
             "prompt": "Which French wording matches: My name is Adam. I am a student.",
             "choices": [
@@ -15613,28 +13448,9 @@
         "guided_production": [
           {
             "id": "A1-15-1-complete",
-            "prompt": "Complete the missing word or expression: Je m'appelle Adam Je suis ___. Meaning: My name is Adam. I am a student.",
+            "prompt": "Complete the missing word (8 letters, starts with “é”): Je m'appelle Adam Je suis ___. Meaning: My name is Adam. I am a student.",
             "correct_answers": [
               "étudiant"
-            ],
-            "feedback": {
-              "rule": "A short introduction can combine name, origin and occupation in separate present-tense sentences.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-1-write",
-            "prompt": "Write this in French using the lesson's expressions: My name is Adam. I am a student.",
-            "correct_answers": [
-              "Je m'appelle Adam. Je suis étudiant."
             ],
             "feedback": {
               "rule": "A short introduction can combine name, origin and occupation in separate present-tense sentences.",
@@ -15698,7 +13514,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -15881,39 +13697,6 @@
             }
           },
           {
-            "id": "A1-15-2-pattern",
-            "prompt": "Which statement explains at the café or restaurant in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Je voudrais is a polite way to order food or a drink."
-              },
-              {
-                "id": "1",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "2",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Je voudrais is a polite way to order food or a drink.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-2-order",
             "prompt": "Which French wording matches: I would like a coffee, please.",
             "choices": [
@@ -15950,28 +13733,9 @@
         "guided_production": [
           {
             "id": "A1-15-2-complete",
-            "prompt": "Complete the missing word or expression: Je voudrais un café s'il vous ___. Meaning: I would like a coffee, please.",
+            "prompt": "Complete the missing word (5 letters, starts with “p”): Je voudrais un café s'il vous ___. Meaning: I would like a coffee, please.",
             "correct_answers": [
               "plaît"
-            ],
-            "feedback": {
-              "rule": "Je voudrais is a polite way to order food or a drink.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-2-write",
-            "prompt": "Write this in French using the lesson's expressions: I would like a coffee, please.",
-            "correct_answers": [
-              "Je voudrais un café, s'il vous plaît."
             ],
             "feedback": {
               "rule": "Je voudrais is a polite way to order food or a drink.",
@@ -16035,7 +13799,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -16193,39 +13957,6 @@
             }
           },
           {
-            "id": "A1-15-3-pattern",
-            "prompt": "Which statement explains shops and services in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "In a shop, asking for an item with vous avez is more useful than naming the item alone."
-              },
-              {
-                "id": "1",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "2",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "In a shop, asking for an item with vous avez is more useful than naming the item alone.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-3-order",
             "prompt": "Which French wording matches: Do you have this shirt in blue?",
             "choices": [
@@ -16262,28 +13993,9 @@
         "guided_production": [
           {
             "id": "A1-15-3-complete",
-            "prompt": "Complete the missing word or expression: Vous avez cette chemise en ___. Meaning: Do you have this shirt in blue?",
+            "prompt": "Complete the missing word (4 letters, starts with “b”): Vous avez cette chemise en ___. Meaning: Do you have this shirt in blue?",
             "correct_answers": [
               "bleu"
-            ],
-            "feedback": {
-              "rule": "In a shop, asking for an item with vous avez is more useful than naming the item alone.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Do you have this shirt in blue?",
-            "correct_answers": [
-              "Vous avez cette chemise en bleu ?"
             ],
             "feedback": {
               "rule": "In a shop, asking for an item with vous avez is more useful than naming the item alone.",
@@ -16347,7 +14059,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -16553,39 +14265,6 @@
             }
           },
           {
-            "id": "A1-15-7-pattern",
-            "prompt": "Which statement explains phone calls: getting information in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "On the phone, greet the person, say why you are calling, ask your questions, then repeat key details to check them."
-              },
-              {
-                "id": "1",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "2",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "On the phone, greet the person, say why you are calling, ask your questions, then repeat key details to check them.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-7-order",
             "prompt": "Which French wording matches: I am calling for some information.",
             "choices": [
@@ -16622,28 +14301,9 @@
         "guided_production": [
           {
             "id": "A1-15-7-complete",
-            "prompt": "Complete the missing word or expression: Je vous appelle pour un ___. Meaning: I am calling for some information.",
+            "prompt": "Complete the missing word (13 letters, starts with “r”): Je vous appelle pour un ___. Meaning: I am calling for some information.",
             "correct_answers": [
               "renseignement"
-            ],
-            "feedback": {
-              "rule": "On the phone, greet the person, say why you are calling, ask your questions, then repeat key details to check them.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-7-write",
-            "prompt": "Write this in French using the lesson's expressions: I am calling for some information.",
-            "correct_answers": [
-              "Je vous appelle pour un renseignement."
             ],
             "feedback": {
               "rule": "On the phone, greet the person, say why you are calling, ask your questions, then repeat key details to check them.",
@@ -16707,7 +14367,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -16880,39 +14540,6 @@
             }
           },
           {
-            "id": "A1-15-4-pattern",
-            "prompt": "Which statement explains short messages and emails in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A brief message states the essential information and can end with à bientôt."
-              },
-              {
-                "id": "1",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "2",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A brief message states the essential information and can end with à bientôt.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-4-order",
             "prompt": "Which French wording matches: Hi, I am at the station. See you soon!",
             "choices": [
@@ -16949,28 +14576,9 @@
         "guided_production": [
           {
             "id": "A1-15-4-complete",
-            "prompt": "Complete the missing word or expression: Salut je suis à la gare À ___. Meaning: Hi, I am at the station. See you soon!",
+            "prompt": "Complete the missing word (7 letters, starts with “b”): Salut je suis à la gare À ___. Meaning: Hi, I am at the station. See you soon!",
             "correct_answers": [
               "bientôt"
-            ],
-            "feedback": {
-              "rule": "A brief message states the essential information and can end with à bientôt.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-4-write",
-            "prompt": "Write this in French using the lesson's expressions: Hi, I am at the station. See you soon!",
-            "correct_answers": [
-              "Salut, je suis à la gare. À bientôt !"
             ],
             "feedback": {
               "rule": "A brief message states the essential information and can end with à bientôt.",
@@ -17034,7 +14642,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -17257,39 +14865,6 @@
             }
           },
           {
-            "id": "A1-15-8-pattern",
-            "prompt": "Which statement explains filling in a form in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Forms use short labels such as nom, prénom, date de naissance and adresse; dates are written day, month, year."
-              },
-              {
-                "id": "1",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "2",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Forms use short labels such as nom, prénom, date de naissance and adresse; dates are written day, month, year.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-8-order",
             "prompt": "Which French wording matches: My date of birth is March 4, 1990.",
             "choices": [
@@ -17326,28 +14901,9 @@
         "guided_production": [
           {
             "id": "A1-15-8-complete",
-            "prompt": "Complete the missing word or expression: Ma date de naissance est le 4 mars ___. Meaning: My date of birth is March 4, 1990.",
+            "prompt": "Complete the missing word (0 letters, starts with “1”): Ma date de naissance est le 4 mars ___. Meaning: My date of birth is March 4, 1990.",
             "correct_answers": [
               "1990"
-            ],
-            "feedback": {
-              "rule": "Forms use short labels such as nom, prénom, date de naissance and adresse; dates are written day, month, year.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-8-write",
-            "prompt": "Write this in French using the lesson's expressions: My date of birth is March 4, 1990.",
-            "correct_answers": [
-              "Ma date de naissance est le 4 mars 1990."
             ],
             "feedback": {
               "rule": "Forms use short labels such as nom, prénom, date de naissance and adresse; dates are written day, month, year.",
@@ -17411,7 +14967,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [
@@ -17595,39 +15151,6 @@
             }
           },
           {
-            "id": "A1-15-6-pattern",
-            "prompt": "Which statement explains guided listening and speaking in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "In a spoken exchange, attend to the question word before choosing a relevant answer; où asks for a place."
-              },
-              {
-                "id": "1",
-                "text": "The near future uses a present form of aller followed by an infinitive."
-              },
-              {
-                "id": "2",
-                "text": "A short introduction can combine name, origin and occupation in separate present-tense sentences."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "In a spoken exchange, attend to the question word before choosing a relevant answer; où asks for a place.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "A1-15-6-order",
             "prompt": "Which French wording matches: Where do you live? I live in Nice.",
             "choices": [
@@ -17664,28 +15187,9 @@
         "guided_production": [
           {
             "id": "A1-15-6-complete",
-            "prompt": "Complete the missing word or expression: Où habites-tu J'habite à ___. Meaning: Where do you live? I live in Nice.",
+            "prompt": "Complete the missing word (4 letters, starts with “N”): Où habites-tu J'habite à ___. Meaning: Where do you live? I live in Nice.",
             "correct_answers": [
               "Nice"
-            ],
-            "feedback": {
-              "rule": "In a spoken exchange, attend to the question word before choosing a relevant answer; où asks for a place.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "A1-15-6-write",
-            "prompt": "Write this in French using the lesson's expressions: Where do you live? I live in Nice.",
-            "correct_answers": [
-              "Où habites-tu ? J'habite à Nice."
             ],
             "feedback": {
               "rule": "In a spoken exchange, attend to the question word before choosing a relevant answer; où asks for a place.",
@@ -17749,7 +15253,7 @@
           }
         ],
         "review_status": "generated",
-        "version": 5,
+        "version": 6,
         "review_due_policy": {
           "initial_days": 1,
           "subsequent_days": [

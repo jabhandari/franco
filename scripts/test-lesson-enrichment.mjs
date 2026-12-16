@@ -120,9 +120,9 @@ for (const name of (await readdir(directory)).filter(file => file.endsWith('.les
   for (const topic of await read(name)) {
     // FRA-326: authored practice adds one version and its own common mistakes (scripts/test-curriculum-practice.mjs).
     if (practiced.has(topic.topic_id)) continue;
-    // FRA-293: textbook blocks advance the seed version (scripts/test-textbook-contract.mjs).
+    // FRA-293: textbook blocks advance the seed version, +1 for the FRA-344 fixes (scripts/test-textbook-contract.mjs).
     const textbook = Object.values(topic.subtopic_lessons ?? {}).some(lesson => lesson.textbook !== undefined);
-    assert.equal(topic.version, textbook ? 5 : 3, `${topic.topic_id}: textbook version follows B1 enrichment`);
+    assert.equal(topic.version, textbook ? 6 : 3, `${topic.topic_id}: textbook version follows B1 enrichment`);
     assert.equal(topic.common_mistakes, undefined);
   }
 }

@@ -121,7 +121,7 @@
         ]
       },
       {
-        "prompt": "Excuse me, can you speak more slowly?",
+        "prompt": "Sorry, can you speak more slowly? (start with Pardon, use vous)",
         "answer": "Pardon, vous pouvez parler plus lentement ?",
         "distractors": [
           "tu",
@@ -178,14 +178,14 @@
           "why": "French I sounds like English E ('ee'). French E sounds like 'uh'."
         },
         {
-          "prompt": "How do you say @ in an email address?",
+          "prompt": "What is the standard French word for @ in an email address?",
           "choices": [
-            "at",
+            "point",
             "arobase",
-            "à"
+            "tiret"
           ],
           "answer": 1,
-          "why": "@ is arobase; in Québec you may also hear a commercial."
+          "why": "@ is arobase. Point is the dot (.) and tiret is the dash (-). In Québec you may also hear a commercial."
         }
       ],
       "your_turn": [
@@ -331,7 +331,7 @@
       ],
       "master_it": [
         {
-          "prompt": "You have three friends in Toronto.",
+          "prompt": "You have three friends in Toronto. (vous)",
           "answer": "Vous avez trois amis à Toronto.",
           "distractors": [
             "ami",
@@ -451,7 +451,7 @@
       ],
       "master_it": [
         {
-          "prompt": "Where do you live, in Québec City or in Montréal?",
+          "prompt": "Where do you live, in Québec City or in Montréal? (tu, informal)",
           "answer": "Tu habites où, à Québec ou à Montréal ?",
           "distractors": [
             "a",
@@ -669,12 +669,12 @@
         {
           "prompt": "A woman from Canada says: Je suis …",
           "choices": [
-            "Canadienne.",
             "canadien.",
-            "canadienne."
+            "canadienne.",
+            "canadiens."
           ],
-          "answer": 2,
-          "why": "Nationalities take a small letter, and a woman adds the feminine ending: canadienne."
+          "answer": 1,
+          "why": "A woman uses the feminine ending: canadienne. After je suis, write it with a small letter."
         }
       ],
       "your_turn": [
@@ -706,7 +706,7 @@
       ],
       "master_it": [
         {
-          "prompt": "I'm 25, I'm Mexican and I live in Toronto.",
+          "prompt": "I'm 25, I'm Mexican and I live in Toronto. (a man speaking)",
           "answer": "J'ai 25 ans, je suis mexicain et j'habite à Toronto.",
           "distractors": [
             "en",
@@ -945,7 +945,7 @@
       ],
       "master_it": [
         {
-          "prompt": "Sorry, can you repeat more slowly, please?",
+          "prompt": "Sorry, can you repeat more slowly, please? (start with Pardon, use vous)",
           "answer": "Pardon, vous pouvez répéter plus lentement, s'il vous plaît ?",
           "distractors": [
             "quoi",

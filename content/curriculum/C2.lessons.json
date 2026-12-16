@@ -323,39 +323,6 @@
             }
           },
           {
-            "id": "C2-01-1-pattern",
-            "prompt": "Which statement explains layered reasoning in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Layered reasoning distinguishes what follows necessarily, what remains plausible and which additional premise would bridge the gap."
-              },
-              {
-                "id": "1",
-                "text": "Persuasive discourse can align an audience with a shared value before presenting a contested inference; inspect both steps."
-              },
-              {
-                "id": "2",
-                "text": "A rebuttal can expose a false dilemma without having to prove the opposite extreme."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Layered reasoning distinguishes what follows necessarily, what remains plausible and which additional premise would bridge the gap.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-01-1-order",
             "prompt": "Which French wording matches: Even if this link were established, it would remain to be shown that it explains the whole phenomenon.",
             "choices": [
@@ -392,28 +359,9 @@
         "guided_production": [
           {
             "id": "C2-01-1-complete",
-            "prompt": "Complete the missing word or expression: Même si ce lien était établi il resterait à montrer qu'il explique l'ensemble du ___. Meaning: Even if this link were established, it would remain to be shown that it explains the whole phenomenon.",
+            "prompt": "Complete the missing word (9 letters, starts with “p”): Même si ce lien était établi il resterait à montrer qu'il explique l'ensemble du ___. Meaning: Even if this link were established, it would remain to be shown that it explains the whole phenomenon.",
             "correct_answers": [
               "phénomène"
-            ],
-            "feedback": {
-              "rule": "Layered reasoning distinguishes what follows necessarily, what remains plausible and which additional premise would bridge the gap.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-01-1-write",
-            "prompt": "Write this in French using the lesson's expressions: Even if this link were established, it would remain to be shown that it explains the whole phenomenon.",
-            "correct_answers": [
-              "Même si ce lien était établi, il resterait à montrer qu'il explique l'ensemble du phénomène."
             ],
             "feedback": {
               "rule": "Layered reasoning distinguishes what follows necessarily, what remains plausible and which additional premise would bridge the gap.",
@@ -542,39 +490,6 @@
             }
           },
           {
-            "id": "C2-01-2-pattern",
-            "prompt": "Which statement explains persuasive discourse in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Persuasive discourse can align an audience with a shared value before presenting a contested inference; inspect both steps."
-              },
-              {
-                "id": "1",
-                "text": "Layered reasoning distinguishes what follows necessarily, what remains plausible and which additional premise would bridge the gap."
-              },
-              {
-                "id": "2",
-                "text": "A rebuttal can expose a false dilemma without having to prove the opposite extreme."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Persuasive discourse can align an audience with a shared value before presenting a contested inference; inspect both steps.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-01-2-order",
             "prompt": "Which French wording matches: In the name of an equity no one disputes, we are invited to accept a system whose effects remain contested.",
             "choices": [
@@ -611,28 +526,9 @@
         "guided_production": [
           {
             "id": "C2-01-2-complete",
-            "prompt": "Complete the missing word or expression: Au nom d'une équité que nul ne conteste on nous invite à accepter un dispositif dont les effets restent ___. Meaning: In the name of an equity no one disputes, we are invited to accept a system whose effects remain contested.",
+            "prompt": "Complete the missing word (8 letters, starts with “d”): Au nom d'une équité que nul ne conteste on nous invite à accepter un dispositif dont les effets restent ___. Meaning: In the name of an equity no one disputes, we are invited to accept a system whose effects remain contested.",
             "correct_answers": [
               "discutés"
-            ],
-            "feedback": {
-              "rule": "Persuasive discourse can align an audience with a shared value before presenting a contested inference; inspect both steps.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-01-2-write",
-            "prompt": "Write this in French using the lesson's expressions: In the name of an equity no one disputes, we are invited to accept a system whose effects remain contested.",
-            "correct_answers": [
-              "Au nom d'une équité que nul ne conteste, on nous invite à accepter un dispositif dont les effets restent discutés."
             ],
             "feedback": {
               "rule": "Persuasive discourse can align an audience with a shared value before presenting a contested inference; inspect both steps.",
@@ -761,39 +657,6 @@
             }
           },
           {
-            "id": "C2-01-3-pattern",
-            "prompt": "Which statement explains rebuttals in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A rebuttal can expose a false dilemma without having to prove the opposite extreme."
-              },
-              {
-                "id": "1",
-                "text": "Layered reasoning distinguishes what follows necessarily, what remains plausible and which additional premise would bridge the gap."
-              },
-              {
-                "id": "2",
-                "text": "Persuasive discourse can align an audience with a shared value before presenting a contested inference; inspect both steps."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A rebuttal can expose a false dilemma without having to prove the opposite extreme.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-01-3-order",
             "prompt": "Which French wording matches: Nothing requires a choice between inaction and a reform without safeguards.",
             "choices": [
@@ -830,28 +693,9 @@
         "guided_production": [
           {
             "id": "C2-01-3-complete",
-            "prompt": "Complete the missing word or expression: Rien n'oblige à choisir entre l'immobilisme et une réforme dépourvue de ___. Meaning: Nothing requires a choice between inaction and a reform without safeguards.",
+            "prompt": "Complete the missing word (9 letters, starts with “g”): Rien n'oblige à choisir entre l'immobilisme et une réforme dépourvue de ___. Meaning: Nothing requires a choice between inaction and a reform without safeguards.",
             "correct_answers": [
               "garanties"
-            ],
-            "feedback": {
-              "rule": "A rebuttal can expose a false dilemma without having to prove the opposite extreme.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-01-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Nothing requires a choice between inaction and a reform without safeguards.",
-            "correct_answers": [
-              "Rien n'oblige à choisir entre l'immobilisme et une réforme dépourvue de garanties."
             ],
             "feedback": {
               "rule": "A rebuttal can expose a false dilemma without having to prove the opposite extreme.",
@@ -1252,39 +1096,6 @@
             }
           },
           {
-            "id": "C2-02-1-pattern",
-            "prompt": "Which statement explains advanced idioms in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Advanced idioms carry pragmatic force: prêcher le faux pour savoir le vrai describes probing through a knowingly false suggestion."
-              },
-              {
-                "id": "1",
-                "text": "A figurative expression may extend across an argument; identify the shared image and what it foregrounds or conceals."
-              },
-              {
-                "id": "2",
-                "text": "Regional vocabulary varies without one standard variety being intrinsically more correct; context resolves meanings such as québécois dépanneur."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Advanced idioms carry pragmatic force: prêcher le faux pour savoir le vrai describes probing through a knowingly false suggestion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-02-1-order",
             "prompt": "Which French wording matches: By claiming that everything was settled, she was fishing for the truth with a false assertion.",
             "choices": [
@@ -1321,28 +1132,9 @@
         "guided_production": [
           {
             "id": "C2-02-1-complete",
-            "prompt": "Complete the missing word or expression: En affirmant que tout était réglé elle prêchait le faux pour savoir le ___. Meaning: By claiming that everything was settled, she was fishing for the truth with a false assertion.",
+            "prompt": "Complete the missing word (4 letters, starts with “v”): En affirmant que tout était réglé elle prêchait le faux pour savoir le ___. Meaning: By claiming that everything was settled, she was fishing for the truth with a false assertion.",
             "correct_answers": [
               "vrai"
-            ],
-            "feedback": {
-              "rule": "Advanced idioms carry pragmatic force: prêcher le faux pour savoir le vrai describes probing through a knowingly false suggestion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-02-1-write",
-            "prompt": "Write this in French using the lesson's expressions: By claiming that everything was settled, she was fishing for the truth with a false assertion.",
-            "correct_answers": [
-              "En affirmant que tout était réglé, elle prêchait le faux pour savoir le vrai."
             ],
             "feedback": {
               "rule": "Advanced idioms carry pragmatic force: prêcher le faux pour savoir le vrai describes probing through a knowingly false suggestion.",
@@ -1471,39 +1263,6 @@
             }
           },
           {
-            "id": "C2-02-2-pattern",
-            "prompt": "Which statement explains figurative expressions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A figurative expression may extend across an argument; identify the shared image and what it foregrounds or conceals."
-              },
-              {
-                "id": "1",
-                "text": "Advanced idioms carry pragmatic force: prêcher le faux pour savoir le vrai describes probing through a knowingly false suggestion."
-              },
-              {
-                "id": "2",
-                "text": "Regional vocabulary varies without one standard variety being intrinsically more correct; context resolves meanings such as québécois dépanneur."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A figurative expression may extend across an argument; identify the shared image and what it foregrounds or conceals.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-02-2-order",
             "prompt": "Which French wording matches: The debate became bogged down before the positions could even converge.",
             "choices": [
@@ -1540,28 +1299,9 @@
         "guided_production": [
           {
             "id": "C2-02-2-complete",
-            "prompt": "Complete the missing word or expression: Le débat s'est enlisé avant même que les positions aient pu se ___. Meaning: The debate became bogged down before the positions could even converge.",
+            "prompt": "Complete the missing word (10 letters, starts with “r”): Le débat s'est enlisé avant même que les positions aient pu se ___. Meaning: The debate became bogged down before the positions could even converge.",
             "correct_answers": [
               "rapprocher"
-            ],
-            "feedback": {
-              "rule": "A figurative expression may extend across an argument; identify the shared image and what it foregrounds or conceals.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-02-2-write",
-            "prompt": "Write this in French using the lesson's expressions: The debate became bogged down before the positions could even converge.",
-            "correct_answers": [
-              "Le débat s'est enlisé avant même que les positions aient pu se rapprocher."
             ],
             "feedback": {
               "rule": "A figurative expression may extend across an argument; identify the shared image and what it foregrounds or conceals.",
@@ -1690,39 +1430,6 @@
             }
           },
           {
-            "id": "C2-02-3-pattern",
-            "prompt": "Which statement explains regional variation in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Regional vocabulary varies without one standard variety being intrinsically more correct; context resolves meanings such as québécois dépanneur."
-              },
-              {
-                "id": "1",
-                "text": "Advanced idioms carry pragmatic force: prêcher le faux pour savoir le vrai describes probing through a knowingly false suggestion."
-              },
-              {
-                "id": "2",
-                "text": "A figurative expression may extend across an argument; identify the shared image and what it foregrounds or conceals."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Regional vocabulary varies without one standard variety being intrinsically more correct; context resolves meanings such as québécois dépanneur.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-02-3-order",
             "prompt": "Which French wording matches: In Quebec, the corner convenience store sells milk until late in the evening.",
             "choices": [
@@ -1759,28 +1466,9 @@
         "guided_production": [
           {
             "id": "C2-02-3-complete",
-            "prompt": "Complete the missing word or expression: Au Québec le dépanneur du coin vend du lait jusque tard le ___. Meaning: In Quebec, the corner convenience store sells milk until late in the evening.",
+            "prompt": "Complete the missing word (4 letters, starts with “s”): Au Québec le dépanneur du coin vend du lait jusque tard le ___. Meaning: In Quebec, the corner convenience store sells milk until late in the evening.",
             "correct_answers": [
               "soir"
-            ],
-            "feedback": {
-              "rule": "Regional vocabulary varies without one standard variety being intrinsically more correct; context resolves meanings such as québécois dépanneur.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-02-3-write",
-            "prompt": "Write this in French using the lesson's expressions: In Quebec, the corner convenience store sells milk until late in the evening.",
-            "correct_answers": [
-              "Au Québec, le dépanneur du coin vend du lait jusque tard le soir."
             ],
             "feedback": {
               "rule": "Regional vocabulary varies without one standard variety being intrinsically more correct; context resolves meanings such as québécois dépanneur.",
@@ -2181,39 +1869,6 @@
             }
           },
           {
-            "id": "C2-03-1-pattern",
-            "prompt": "Which statement explains subtext in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Subtext can depend on a strategically omitted commitment; distinguish deferral from an explicit refusal."
-              },
-              {
-                "id": "1",
-                "text": "A hidden assumption may enter through a definite description that treats a disputed claim as already established."
-              },
-              {
-                "id": "2",
-                "text": "An indirect social cue often leaves room for a face-saving response rather than issuing a literal instruction."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Subtext can depend on a strategically omitted commitment; distinguish deferral from an explicit refusal.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-03-1-order",
             "prompt": "Which French wording matches: We will be sure to get back to you if circumstances permit.",
             "choices": [
@@ -2250,28 +1905,9 @@
         "guided_production": [
           {
             "id": "C2-03-1-complete",
-            "prompt": "Complete the missing word or expression: Nous ne manquerons pas de revenir vers vous si les circonstances le ___. Meaning: We will be sure to get back to you if circumstances permit.",
+            "prompt": "Complete the missing word (10 letters, starts with “p”): Nous ne manquerons pas de revenir vers vous si les circonstances le ___. Meaning: We will be sure to get back to you if circumstances permit.",
             "correct_answers": [
               "permettent"
-            ],
-            "feedback": {
-              "rule": "Subtext can depend on a strategically omitted commitment; distinguish deferral from an explicit refusal.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-03-1-write",
-            "prompt": "Write this in French using the lesson's expressions: We will be sure to get back to you if circumstances permit.",
-            "correct_answers": [
-              "Nous ne manquerons pas de revenir vers vous si les circonstances le permettent."
             ],
             "feedback": {
               "rule": "Subtext can depend on a strategically omitted commitment; distinguish deferral from an explicit refusal.",
@@ -2400,39 +2036,6 @@
             }
           },
           {
-            "id": "C2-03-2-pattern",
-            "prompt": "Which statement explains hidden assumptions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A hidden assumption may enter through a definite description that treats a disputed claim as already established."
-              },
-              {
-                "id": "1",
-                "text": "Subtext can depend on a strategically omitted commitment; distinguish deferral from an explicit refusal."
-              },
-              {
-                "id": "2",
-                "text": "An indirect social cue often leaves room for a face-saving response rather than issuing a literal instruction."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A hidden assumption may enter through a definite description that treats a disputed claim as already established.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-03-2-order",
             "prompt": "Which French wording matches: How can this supposed inability be remedied without first checking that it exists?",
             "choices": [
@@ -2469,28 +2072,9 @@
         "guided_production": [
           {
             "id": "C2-03-2-complete",
-            "prompt": "Complete the missing word or expression: Comment remédier à cette prétendue incapacité sans d'abord vérifier qu'elle ___. Meaning: How can this supposed inability be remedied without first checking that it exists?",
+            "prompt": "Complete the missing word (6 letters, starts with “e”): Comment remédier à cette prétendue incapacité sans d'abord vérifier qu'elle ___. Meaning: How can this supposed inability be remedied without first checking that it exists?",
             "correct_answers": [
               "existe"
-            ],
-            "feedback": {
-              "rule": "A hidden assumption may enter through a definite description that treats a disputed claim as already established.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-03-2-write",
-            "prompt": "Write this in French using the lesson's expressions: How can this supposed inability be remedied without first checking that it exists?",
-            "correct_answers": [
-              "Comment remédier à cette prétendue incapacité sans d'abord vérifier qu'elle existe ?"
             ],
             "feedback": {
               "rule": "A hidden assumption may enter through a definite description that treats a disputed claim as already established.",
@@ -2619,39 +2203,6 @@
             }
           },
           {
-            "id": "C2-03-3-pattern",
-            "prompt": "Which statement explains indirect social cues in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "An indirect social cue often leaves room for a face-saving response rather than issuing a literal instruction."
-              },
-              {
-                "id": "1",
-                "text": "Subtext can depend on a strategically omitted commitment; distinguish deferral from an explicit refusal."
-              },
-              {
-                "id": "2",
-                "text": "A hidden assumption may enter through a definite description that treats a disputed claim as already established."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "An indirect social cue often leaves room for a face-saving response rather than issuing a literal instruction.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-03-3-order",
             "prompt": "Which French wording matches: It is getting late, and some people still have a long journey ahead of them.",
             "choices": [
@@ -2688,28 +2239,9 @@
         "guided_production": [
           {
             "id": "C2-03-3-complete",
-            "prompt": "Complete the missing word or expression: Il se fait tard et certains ont encore un long trajet devant ___. Meaning: It is getting late, and some people still have a long journey ahead of them.",
+            "prompt": "Complete the missing word (3 letters, starts with “e”): Il se fait tard et certains ont encore un long trajet devant ___. Meaning: It is getting late, and some people still have a long journey ahead of them.",
             "correct_answers": [
               "eux"
-            ],
-            "feedback": {
-              "rule": "An indirect social cue often leaves room for a face-saving response rather than issuing a literal instruction.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-03-3-write",
-            "prompt": "Write this in French using the lesson's expressions: It is getting late, and some people still have a long journey ahead of them.",
-            "correct_answers": [
-              "Il se fait tard, et certains ont encore un long trajet devant eux."
             ],
             "feedback": {
               "rule": "An indirect social cue often leaves room for a face-saving response rather than issuing a literal instruction.",
@@ -3110,39 +2642,6 @@
             }
           },
           {
-            "id": "C2-04-1-pattern",
-            "prompt": "Which statement explains precision in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Precision requires choosing a formulation whose scope excludes plausible unintended interpretations."
-              },
-              {
-                "id": "1",
-                "text": "Tone can be adjusted through restraint and degree of assertion without weakening the substantive criticism."
-              },
-              {
-                "id": "2",
-                "text": "Rhythm emerges from clause length, parallelism and stress placement; variation should serve the intended emphasis."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Precision requires choosing a formulation whose scope excludes plausible unintended interpretations.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-04-1-order",
             "prompt": "Which French wording matches: The prohibition concerns dissemination of the data, not authorised consultation of them.",
             "choices": [
@@ -3179,28 +2678,9 @@
         "guided_production": [
           {
             "id": "C2-04-1-complete",
-            "prompt": "Complete the missing word or expression: L'interdiction porte sur la diffusion des données non sur leur consultation ___. Meaning: The prohibition concerns dissemination of the data, not authorised consultation of them.",
+            "prompt": "Complete the missing word (9 letters, starts with “a”): L'interdiction porte sur la diffusion des données non sur leur consultation ___. Meaning: The prohibition concerns dissemination of the data, not authorised consultation of them.",
             "correct_answers": [
               "autorisée"
-            ],
-            "feedback": {
-              "rule": "Precision requires choosing a formulation whose scope excludes plausible unintended interpretations.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-04-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The prohibition concerns dissemination of the data, not authorised consultation of them.",
-            "correct_answers": [
-              "L'interdiction porte sur la diffusion des données, non sur leur consultation autorisée."
             ],
             "feedback": {
               "rule": "Precision requires choosing a formulation whose scope excludes plausible unintended interpretations.",
@@ -3329,39 +2809,6 @@
             }
           },
           {
-            "id": "C2-04-2-pattern",
-            "prompt": "Which statement explains tone in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Tone can be adjusted through restraint and degree of assertion without weakening the substantive criticism."
-              },
-              {
-                "id": "1",
-                "text": "Precision requires choosing a formulation whose scope excludes plausible unintended interpretations."
-              },
-              {
-                "id": "2",
-                "text": "Rhythm emerges from clause length, parallelism and stress placement; variation should serve the intended emphasis."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Tone can be adjusted through restraint and degree of assertion without weakening the substantive criticism.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-04-2-order",
             "prompt": "Which French wording matches: This response leaves untouched the difficulty it purports to resolve.",
             "choices": [
@@ -3398,28 +2845,9 @@
         "guided_production": [
           {
             "id": "C2-04-2-complete",
-            "prompt": "Complete the missing word or expression: Cette réponse laisse entière la difficulté qu'elle prétend ___. Meaning: This response leaves untouched the difficulty it purports to resolve.",
+            "prompt": "Complete the missing word (8 letters, starts with “r”): Cette réponse laisse entière la difficulté qu'elle prétend ___. Meaning: This response leaves untouched the difficulty it purports to resolve.",
             "correct_answers": [
               "résoudre"
-            ],
-            "feedback": {
-              "rule": "Tone can be adjusted through restraint and degree of assertion without weakening the substantive criticism.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-04-2-write",
-            "prompt": "Write this in French using the lesson's expressions: This response leaves untouched the difficulty it purports to resolve.",
-            "correct_answers": [
-              "Cette réponse laisse entière la difficulté qu'elle prétend résoudre."
             ],
             "feedback": {
               "rule": "Tone can be adjusted through restraint and degree of assertion without weakening the substantive criticism.",
@@ -3548,39 +2976,6 @@
             }
           },
           {
-            "id": "C2-04-3-pattern",
-            "prompt": "Which statement explains rhythm in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Rhythm emerges from clause length, parallelism and stress placement; variation should serve the intended emphasis."
-              },
-              {
-                "id": "1",
-                "text": "Precision requires choosing a formulation whose scope excludes plausible unintended interpretations."
-              },
-              {
-                "id": "2",
-                "text": "Tone can be adjusted through restraint and degree of assertion without weakening the substantive criticism."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Rhythm emerges from clause length, parallelism and stress placement; variation should serve the intended emphasis.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-04-3-order",
             "prompt": "Which French wording matches: Clarity had been promised; what emerged was figures, acronyms and silences.",
             "choices": [
@@ -3617,28 +3012,9 @@
         "guided_production": [
           {
             "id": "C2-04-3-complete",
-            "prompt": "Complete the missing word or expression: On avait promis la clarté on a obtenu des chiffres des sigles des ___. Meaning: Clarity had been promised; what emerged was figures, acronyms and silences.",
+            "prompt": "Complete the missing word (8 letters, starts with “s”): On avait promis la clarté on a obtenu des chiffres des sigles des ___. Meaning: Clarity had been promised; what emerged was figures, acronyms and silences.",
             "correct_answers": [
               "silences"
-            ],
-            "feedback": {
-              "rule": "Rhythm emerges from clause length, parallelism and stress placement; variation should serve the intended emphasis.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-04-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Clarity had been promised; what emerged was figures, acronyms and silences.",
-            "correct_answers": [
-              "On avait promis la clarté ; on a obtenu des chiffres, des sigles, des silences."
             ],
             "feedback": {
               "rule": "Rhythm emerges from clause length, parallelism and stress placement; variation should serve the intended emphasis.",
@@ -3767,39 +3143,6 @@
             }
           },
           {
-            "id": "C2-04-4-pattern",
-            "prompt": "Which statement explains unambiguous wording in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Resolve ambiguous attachment by explicitly naming the referent instead of relying on an unclear possessive."
-              },
-              {
-                "id": "1",
-                "text": "Precision requires choosing a formulation whose scope excludes plausible unintended interpretations."
-              },
-              {
-                "id": "2",
-                "text": "Tone can be adjusted through restraint and degree of assertion without weakening the substantive criticism."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Resolve ambiguous attachment by explicitly naming the referent instead of relying on an unclear possessive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-04-4-order",
             "prompt": "Which French wording matches: The director asked the adviser to amend the adviser's report.",
             "choices": [
@@ -3836,28 +3179,9 @@
         "guided_production": [
           {
             "id": "C2-04-4-complete",
-            "prompt": "Complete the missing word or expression: La directrice a demandé au conseiller de modifier le rapport de ce ___. Meaning: The director asked the adviser to amend the adviser's report.",
+            "prompt": "Complete the missing word (7 letters, starts with “d”): La directrice a demandé au conseiller de modifier le rapport de ce ___. Meaning: The director asked the adviser to amend the adviser's report.",
             "correct_answers": [
               "dernier"
-            ],
-            "feedback": {
-              "rule": "Resolve ambiguous attachment by explicitly naming the referent instead of relying on an unclear possessive.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-04-4-write",
-            "prompt": "Write this in French using the lesson's expressions: The director asked the adviser to amend the adviser's report.",
-            "correct_answers": [
-              "La directrice a demandé au conseiller de modifier le rapport de ce dernier."
             ],
             "feedback": {
               "rule": "Resolve ambiguous attachment by explicitly naming the referent instead of relying on an unclear possessive.",
@@ -4258,39 +3582,6 @@
             }
           },
           {
-            "id": "C2-05-1-pattern",
-            "prompt": "Which statement explains irony in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Irony invites recognition of a conflict between the literal statement and the situation; it is not equivalent to any negative opinion."
-              },
-              {
-                "id": "1",
-                "text": "Understatement reduces the literal force of an evaluation while allowing context to convey a stronger one."
-              },
-              {
-                "id": "2",
-                "text": "Satire uses exaggeration or an invented situation to expose a target's inconsistency, not merely to report it."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Irony invites recognition of a conflict between the literal statement and the situation; it is not equivalent to any negative opinion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-05-1-order",
             "prompt": "Which French wording matches: An exemplary simplification: we must now fill in three forms instead of one.",
             "choices": [
@@ -4327,28 +3618,9 @@
         "guided_production": [
           {
             "id": "C2-05-1-complete",
-            "prompt": "Complete the missing word or expression: Une simplification exemplaire il faut désormais remplir trois formulaires au lieu ___. Meaning: An exemplary simplification: we must now fill in three forms instead of one.",
+            "prompt": "Complete the missing word (3 letters, starts with “d”): Une simplification exemplaire il faut désormais remplir trois formulaires au lieu ___. Meaning: An exemplary simplification: we must now fill in three forms instead of one.",
             "correct_answers": [
               "d'un"
-            ],
-            "feedback": {
-              "rule": "Irony invites recognition of a conflict between the literal statement and the situation; it is not equivalent to any negative opinion.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-05-1-write",
-            "prompt": "Write this in French using the lesson's expressions: An exemplary simplification: we must now fill in three forms instead of one.",
-            "correct_answers": [
-              "Une simplification exemplaire : il faut désormais remplir trois formulaires au lieu d'un."
             ],
             "feedback": {
               "rule": "Irony invites recognition of a conflict between the literal statement and the situation; it is not equivalent to any negative opinion.",
@@ -4477,39 +3749,6 @@
             }
           },
           {
-            "id": "C2-05-2-pattern",
-            "prompt": "Which statement explains understatement in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Understatement reduces the literal force of an evaluation while allowing context to convey a stronger one."
-              },
-              {
-                "id": "1",
-                "text": "Irony invites recognition of a conflict between the literal statement and the situation; it is not equivalent to any negative opinion."
-              },
-              {
-                "id": "2",
-                "text": "Satire uses exaggeration or an invented situation to expose a target's inconsistency, not merely to report it."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Understatement reduces the literal force of an evaluation while allowing context to convey a stronger one.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-05-2-order",
             "prompt": "Which French wording matches: To say that the negotiation was delicate would be an understatement.",
             "choices": [
@@ -4546,28 +3785,9 @@
         "guided_production": [
           {
             "id": "C2-05-2-complete",
-            "prompt": "Complete the missing word or expression: Dire que la négociation fut délicate serait un ___. Meaning: To say that the negotiation was delicate would be an understatement.",
+            "prompt": "Complete the missing word (10 letters, starts with “e”): Dire que la négociation fut délicate serait un ___. Meaning: To say that the negotiation was delicate would be an understatement.",
             "correct_answers": [
               "euphémisme"
-            ],
-            "feedback": {
-              "rule": "Understatement reduces the literal force of an evaluation while allowing context to convey a stronger one.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-05-2-write",
-            "prompt": "Write this in French using the lesson's expressions: To say that the negotiation was delicate would be an understatement.",
-            "correct_answers": [
-              "Dire que la négociation fut délicate serait un euphémisme."
             ],
             "feedback": {
               "rule": "Understatement reduces the literal force of an evaluation while allowing context to convey a stronger one.",
@@ -4696,39 +3916,6 @@
             }
           },
           {
-            "id": "C2-05-3-pattern",
-            "prompt": "Which statement explains satire in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Satire uses exaggeration or an invented situation to expose a target's inconsistency, not merely to report it."
-              },
-              {
-                "id": "1",
-                "text": "Irony invites recognition of a conflict between the literal statement and the situation; it is not equivalent to any negative opinion."
-              },
-              {
-                "id": "2",
-                "text": "Understatement reduces the literal force of an evaluation while allowing context to convey a stronger one."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Satire uses exaggeration or an invented situation to expose a target's inconsistency, not merely to report it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-05-3-order",
             "prompt": "Which French wording matches: The committee tasked with reducing meetings created three subcommittees.",
             "choices": [
@@ -4765,28 +3952,9 @@
         "guided_production": [
           {
             "id": "C2-05-3-complete",
-            "prompt": "Complete the missing word or expression: Le comité chargé de réduire les réunions a créé trois ___. Meaning: The committee tasked with reducing meetings created three subcommittees.",
+            "prompt": "Complete the missing word (11 letters, starts with “s”): Le comité chargé de réduire les réunions a créé trois ___. Meaning: The committee tasked with reducing meetings created three subcommittees.",
             "correct_answers": [
               "sous-comités"
-            ],
-            "feedback": {
-              "rule": "Satire uses exaggeration or an invented situation to expose a target's inconsistency, not merely to report it.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-05-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The committee tasked with reducing meetings created three subcommittees.",
-            "correct_answers": [
-              "Le comité chargé de réduire les réunions a créé trois sous-comités."
             ],
             "feedback": {
               "rule": "Satire uses exaggeration or an invented situation to expose a target's inconsistency, not merely to report it.",
@@ -4915,39 +4083,6 @@
             }
           },
           {
-            "id": "C2-05-4-pattern",
-            "prompt": "Which statement explains rhetorical techniques in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Anaphora and parallel structures can intensify an argument; assess how repeated form shapes the audience's attention."
-              },
-              {
-                "id": "1",
-                "text": "Irony invites recognition of a conflict between the literal statement and the situation; it is not equivalent to any negative opinion."
-              },
-              {
-                "id": "2",
-                "text": "Understatement reduces the literal force of an evaluation while allowing context to convey a stronger one."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Anaphora and parallel structures can intensify an argument; assess how repeated form shapes the audience's attention.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-05-4-order",
             "prompt": "Which French wording matches: We ask for evidence, we ask for safeguards, we demand accountability.",
             "choices": [
@@ -4984,28 +4119,9 @@
         "guided_production": [
           {
             "id": "C2-05-4-complete",
-            "prompt": "Complete the missing word or expression: Nous demandons des preuves nous demandons des garanties nous demandons des ___. Meaning: We ask for evidence, we ask for safeguards, we demand accountability.",
+            "prompt": "Complete the missing word (7 letters, starts with “c”): Nous demandons des preuves nous demandons des garanties nous demandons des ___. Meaning: We ask for evidence, we ask for safeguards, we demand accountability.",
             "correct_answers": [
               "comptes"
-            ],
-            "feedback": {
-              "rule": "Anaphora and parallel structures can intensify an argument; assess how repeated form shapes the audience's attention.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-05-4-write",
-            "prompt": "Write this in French using the lesson's expressions: We ask for evidence, we ask for safeguards, we demand accountability.",
-            "correct_answers": [
-              "Nous demandons des preuves, nous demandons des garanties, nous demandons des comptes."
             ],
             "feedback": {
               "rule": "Anaphora and parallel structures can intensify an argument; assess how repeated form shapes the audience's attention.",
@@ -5406,39 +4522,6 @@
             }
           },
           {
-            "id": "C2-06-1-pattern",
-            "prompt": "Which statement explains connotation in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Connotation can reframe the same conduct: prudence and frilosité evaluate caution differently."
-              },
-              {
-                "id": "1",
-                "text": "Polysemy gives one word several related senses; surrounding collocations determine which sense is active."
-              },
-              {
-                "id": "2",
-                "text": "Near-synonyms can differ in presupposition: remédier à treats something as a problem, while modifier does not necessarily do so."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Connotation can reframe the same conduct: prudence and frilosité evaluate caution differently.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-06-1-order",
             "prompt": "Which French wording matches: What some praise as prudence, others condemn as timidity.",
             "choices": [
@@ -5475,28 +4558,9 @@
         "guided_production": [
           {
             "id": "C2-06-1-complete",
-            "prompt": "Complete the missing word or expression: Ce que les uns saluent comme de la prudence les autres le dénoncent comme de la ___. Meaning: What some praise as prudence, others condemn as timidity.",
+            "prompt": "Complete the missing word (9 letters, starts with “f”): Ce que les uns saluent comme de la prudence les autres le dénoncent comme de la ___. Meaning: What some praise as prudence, others condemn as timidity.",
             "correct_answers": [
               "frilosité"
-            ],
-            "feedback": {
-              "rule": "Connotation can reframe the same conduct: prudence and frilosité evaluate caution differently.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-06-1-write",
-            "prompt": "Write this in French using the lesson's expressions: What some praise as prudence, others condemn as timidity.",
-            "correct_answers": [
-              "Ce que les uns saluent comme de la prudence, les autres le dénoncent comme de la frilosité."
             ],
             "feedback": {
               "rule": "Connotation can reframe the same conduct: prudence and frilosité evaluate caution differently.",
@@ -5625,39 +4689,6 @@
             }
           },
           {
-            "id": "C2-06-2-pattern",
-            "prompt": "Which statement explains polysemy in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Polysemy gives one word several related senses; surrounding collocations determine which sense is active."
-              },
-              {
-                "id": "1",
-                "text": "Connotation can reframe the same conduct: prudence and frilosité evaluate caution differently."
-              },
-              {
-                "id": "2",
-                "text": "Near-synonyms can differ in presupposition: remédier à treats something as a problem, while modifier does not necessarily do so."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Polysemy gives one word several related senses; surrounding collocations determine which sense is active.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-06-2-order",
             "prompt": "Which French wording matches: The implications of this decision extend well beyond the sector concerned.",
             "choices": [
@@ -5694,28 +4725,9 @@
         "guided_production": [
           {
             "id": "C2-06-2-complete",
-            "prompt": "Complete the missing word or expression: La portée de cette décision dépasse largement le secteur ___. Meaning: The implications of this decision extend well beyond the sector concerned.",
+            "prompt": "Complete the missing word (8 letters, starts with “c”): La portée de cette décision dépasse largement le secteur ___. Meaning: The implications of this decision extend well beyond the sector concerned.",
             "correct_answers": [
               "concerné"
-            ],
-            "feedback": {
-              "rule": "Polysemy gives one word several related senses; surrounding collocations determine which sense is active.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-06-2-write",
-            "prompt": "Write this in French using the lesson's expressions: The implications of this decision extend well beyond the sector concerned.",
-            "correct_answers": [
-              "La portée de cette décision dépasse largement le secteur concerné."
             ],
             "feedback": {
               "rule": "Polysemy gives one word several related senses; surrounding collocations determine which sense is active.",
@@ -5844,39 +4856,6 @@
             }
           },
           {
-            "id": "C2-06-3-pattern",
-            "prompt": "Which statement explains near-synonyms in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Near-synonyms can differ in presupposition: remédier à treats something as a problem, while modifier does not necessarily do so."
-              },
-              {
-                "id": "1",
-                "text": "Connotation can reframe the same conduct: prudence and frilosité evaluate caution differently."
-              },
-              {
-                "id": "2",
-                "text": "Polysemy gives one word several related senses; surrounding collocations determine which sense is active."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Near-synonyms can differ in presupposition: remédier à treats something as a problem, while modifier does not necessarily do so.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-06-3-order",
             "prompt": "Which French wording matches: Changing a practice does not necessarily imply that it needs to be remedied.",
             "choices": [
@@ -5913,28 +4892,9 @@
         "guided_production": [
           {
             "id": "C2-06-3-complete",
-            "prompt": "Complete the missing word or expression: Modifier une pratique n'implique pas nécessairement qu'il faille y ___. Meaning: Changing a practice does not necessarily imply that it needs to be remedied.",
+            "prompt": "Complete the missing word (8 letters, starts with “r”): Modifier une pratique n'implique pas nécessairement qu'il faille y ___. Meaning: Changing a practice does not necessarily imply that it needs to be remedied.",
             "correct_answers": [
               "remédier"
-            ],
-            "feedback": {
-              "rule": "Near-synonyms can differ in presupposition: remédier à treats something as a problem, while modifier does not necessarily do so.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-06-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Changing a practice does not necessarily imply that it needs to be remedied.",
-            "correct_answers": [
-              "Modifier une pratique n'implique pas nécessairement qu'il faille y remédier."
             ],
             "feedback": {
               "rule": "Near-synonyms can differ in presupposition: remédier à treats something as a problem, while modifier does not necessarily do so.",
@@ -6063,39 +5023,6 @@
             }
           },
           {
-            "id": "C2-06-4-pattern",
-            "prompt": "Which statement explains pragmatics in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Pragmatics interprets an utterance as an action in context; a question can function as a request rather than a request for knowledge."
-              },
-              {
-                "id": "1",
-                "text": "Connotation can reframe the same conduct: prudence and frilosité evaluate caution differently."
-              },
-              {
-                "id": "2",
-                "text": "Polysemy gives one word several related senses; surrounding collocations determine which sense is active."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Pragmatics interprets an utterance as an action in context; a question can function as a request rather than a request for knowledge.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-06-4-order",
             "prompt": "Which French wording matches: Could you avoid making this discussion public for now?",
             "choices": [
@@ -6132,28 +5059,9 @@
         "guided_production": [
           {
             "id": "C2-06-4-complete",
-            "prompt": "Complete the missing word or expression: Pourriez-vous éviter de rendre cette discussion publique pour le ___. Meaning: Could you avoid making this discussion public for now?",
+            "prompt": "Complete the missing word (6 letters, starts with “m”): Pourriez-vous éviter de rendre cette discussion publique pour le ___. Meaning: Could you avoid making this discussion public for now?",
             "correct_answers": [
               "moment"
-            ],
-            "feedback": {
-              "rule": "Pragmatics interprets an utterance as an action in context; a question can function as a request rather than a request for knowledge.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-06-4-write",
-            "prompt": "Write this in French using the lesson's expressions: Could you avoid making this discussion public for now?",
-            "correct_answers": [
-              "Pourriez-vous éviter de rendre cette discussion publique pour le moment ?"
             ],
             "feedback": {
               "rule": "Pragmatics interprets an utterance as an action in context; a question can function as a request rather than a request for knowledge.",
@@ -6554,39 +5462,6 @@
             }
           },
           {
-            "id": "C2-07-1-pattern",
-            "prompt": "Which statement explains literary styles in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Literary style can foreground perspective through syntax and imagery; describe the textual effect rather than assigning a genre from one word."
-              },
-              {
-                "id": "1",
-                "text": "Free indirect discourse can blend narration with a character's perspective without an explicit reporting clause."
-              },
-              {
-                "id": "2",
-                "text": "Close reading grounds an interpretation in particular lexical or grammatical choices, while allowing other supported readings."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Literary style can foreground perspective through syntax and imagery; describe the textual effect rather than assigning a genre from one word.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-07-1-order",
             "prompt": "Which French wording matches: The city held its breath, as though dawn itself hesitated to appear.",
             "choices": [
@@ -6623,28 +5498,9 @@
         "guided_production": [
           {
             "id": "C2-07-1-complete",
-            "prompt": "Complete the missing word or expression: La ville retenait son souffle comme si l'aube elle-même hésitait à ___. Meaning: The city held its breath, as though dawn itself hesitated to appear.",
+            "prompt": "Complete the missing word (8 letters, starts with “p”): La ville retenait son souffle comme si l'aube elle-même hésitait à ___. Meaning: The city held its breath, as though dawn itself hesitated to appear.",
             "correct_answers": [
               "paraître"
-            ],
-            "feedback": {
-              "rule": "Literary style can foreground perspective through syntax and imagery; describe the textual effect rather than assigning a genre from one word.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-07-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The city held its breath, as though dawn itself hesitated to appear.",
-            "correct_answers": [
-              "La ville retenait son souffle, comme si l'aube elle-même hésitait à paraître."
             ],
             "feedback": {
               "rule": "Literary style can foreground perspective through syntax and imagery; describe the textual effect rather than assigning a genre from one word.",
@@ -6773,39 +5629,6 @@
             }
           },
           {
-            "id": "C2-07-2-pattern",
-            "prompt": "Which statement explains narrative techniques in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Free indirect discourse can blend narration with a character's perspective without an explicit reporting clause."
-              },
-              {
-                "id": "1",
-                "text": "Literary style can foreground perspective through syntax and imagery; describe the textual effect rather than assigning a genre from one word."
-              },
-              {
-                "id": "2",
-                "text": "Close reading grounds an interpretation in particular lexical or grammatical choices, while allowing other supported readings."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Free indirect discourse can blend narration with a character's perspective without an explicit reporting clause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-07-2-order",
             "prompt": "Which French wording matches: He folded the letter shut. Why did people always have to demand explanations from him?",
             "choices": [
@@ -6842,28 +5665,9 @@
         "guided_production": [
           {
             "id": "C2-07-2-complete",
-            "prompt": "Complete the missing word or expression: Il referma la lettre Pourquoi fallait-il toujours qu'on lui réclame des ___. Meaning: He folded the letter shut. Why did people always have to demand explanations from him?",
+            "prompt": "Complete the missing word (7 letters, starts with “c”): Il referma la lettre Pourquoi fallait-il toujours qu'on lui réclame des ___. Meaning: He folded the letter shut. Why did people always have to demand explanations from him?",
             "correct_answers": [
               "comptes"
-            ],
-            "feedback": {
-              "rule": "Free indirect discourse can blend narration with a character's perspective without an explicit reporting clause.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-07-2-write",
-            "prompt": "Write this in French using the lesson's expressions: He folded the letter shut. Why did people always have to demand explanations from him?",
-            "correct_answers": [
-              "Il referma la lettre. Pourquoi fallait-il toujours qu'on lui réclame des comptes ?"
             ],
             "feedback": {
               "rule": "Free indirect discourse can blend narration with a character's perspective without an explicit reporting clause.",
@@ -6992,39 +5796,6 @@
             }
           },
           {
-            "id": "C2-07-3-pattern",
-            "prompt": "Which statement explains close reading in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Close reading grounds an interpretation in particular lexical or grammatical choices, while allowing other supported readings."
-              },
-              {
-                "id": "1",
-                "text": "Literary style can foreground perspective through syntax and imagery; describe the textual effect rather than assigning a genre from one word."
-              },
-              {
-                "id": "2",
-                "text": "Free indirect discourse can blend narration with a character's perspective without an explicit reporting clause."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Close reading grounds an interpretation in particular lexical or grammatical choices, while allowing other supported readings.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-07-3-order",
             "prompt": "Which French wording matches: The word at last here suggests less relief than long-contained impatience.",
             "choices": [
@@ -7061,28 +5832,9 @@
         "guided_production": [
           {
             "id": "C2-07-3-complete",
-            "prompt": "Complete the missing word or expression: Le mot enfin suggère ici moins un soulagement qu'une impatience longtemps ___. Meaning: The word at last here suggests less relief than long-contained impatience.",
+            "prompt": "Complete the missing word (8 letters, starts with “c”): Le mot enfin suggère ici moins un soulagement qu'une impatience longtemps ___. Meaning: The word at last here suggests less relief than long-contained impatience.",
             "correct_answers": [
               "contenue"
-            ],
-            "feedback": {
-              "rule": "Close reading grounds an interpretation in particular lexical or grammatical choices, while allowing other supported readings.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-07-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The word at last here suggests less relief than long-contained impatience.",
-            "correct_answers": [
-              "Le mot enfin suggère ici moins un soulagement qu'une impatience longtemps contenue."
             ],
             "feedback": {
               "rule": "Close reading grounds an interpretation in particular lexical or grammatical choices, while allowing other supported readings.",
@@ -7483,39 +6235,6 @@
             }
           },
           {
-            "id": "C2-08-1-pattern",
-            "prompt": "Which statement explains framing in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Framing selects what counts as the problem and therefore which solutions seem relevant; a frame is not neutral description."
-              },
-              {
-                "id": "1",
-                "text": "A rhetorical strategy may concede a marginal point to protect a central assumption from scrutiny."
-              },
-              {
-                "id": "2",
-                "text": "An implied causal relationship can arise from juxtaposition alone; temporal succession does not establish causation."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Framing selects what counts as the problem and therefore which solutions seem relevant; a frame is not neutral description.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-08-1-order",
             "prompt": "Which French wording matches: Presenting the crisis as a mere lack of information excludes from the outset the question of the interests involved.",
             "choices": [
@@ -7552,28 +6271,9 @@
         "guided_production": [
           {
             "id": "C2-08-1-complete",
-            "prompt": "Complete the missing word or expression: Présenter la crise comme un simple défaut d'information écarte d'emblée la question des intérêts en ___. Meaning: Presenting the crisis as a mere lack of information excludes from the outset the question of the interests involved.",
+            "prompt": "Complete the missing word (3 letters, starts with “j”): Présenter la crise comme un simple défaut d'information écarte d'emblée la question des intérêts en ___. Meaning: Presenting the crisis as a mere lack of information excludes from the outset the question of the interests involved.",
             "correct_answers": [
               "jeu"
-            ],
-            "feedback": {
-              "rule": "Framing selects what counts as the problem and therefore which solutions seem relevant; a frame is not neutral description.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-08-1-write",
-            "prompt": "Write this in French using the lesson's expressions: Presenting the crisis as a mere lack of information excludes from the outset the question of the interests involved.",
-            "correct_answers": [
-              "Présenter la crise comme un simple défaut d'information écarte d'emblée la question des intérêts en jeu."
             ],
             "feedback": {
               "rule": "Framing selects what counts as the problem and therefore which solutions seem relevant; a frame is not neutral description.",
@@ -7702,39 +6402,6 @@
             }
           },
           {
-            "id": "C2-08-2-pattern",
-            "prompt": "Which statement explains rhetorical strategies in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A rhetorical strategy may concede a marginal point to protect a central assumption from scrutiny."
-              },
-              {
-                "id": "1",
-                "text": "Framing selects what counts as the problem and therefore which solutions seem relevant; a frame is not neutral description."
-              },
-              {
-                "id": "2",
-                "text": "An implied causal relationship can arise from juxtaposition alone; temporal succession does not establish causation."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A rhetorical strategy may concede a marginal point to protect a central assumption from scrutiny.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-08-2-order",
             "prompt": "Which French wording matches: By acknowledging a minor error, the speaker diverts attention from the disputed principle.",
             "choices": [
@@ -7771,28 +6438,9 @@
         "guided_production": [
           {
             "id": "C2-08-2-complete",
-            "prompt": "Complete the missing word or expression: En reconnaissant une erreur mineure l'orateur détourne l'attention du principe ___. Meaning: By acknowledging a minor error, the speaker diverts attention from the disputed principle.",
+            "prompt": "Complete the missing word (8 letters, starts with “c”): En reconnaissant une erreur mineure l'orateur détourne l'attention du principe ___. Meaning: By acknowledging a minor error, the speaker diverts attention from the disputed principle.",
             "correct_answers": [
               "contesté"
-            ],
-            "feedback": {
-              "rule": "A rhetorical strategy may concede a marginal point to protect a central assumption from scrutiny.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-08-2-write",
-            "prompt": "Write this in French using the lesson's expressions: By acknowledging a minor error, the speaker diverts attention from the disputed principle.",
-            "correct_answers": [
-              "En reconnaissant une erreur mineure, l'orateur détourne l'attention du principe contesté."
             ],
             "feedback": {
               "rule": "A rhetorical strategy may concede a marginal point to protect a central assumption from scrutiny.",
@@ -7921,39 +6569,6 @@
             }
           },
           {
-            "id": "C2-08-3-pattern",
-            "prompt": "Which statement explains implied relationships in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "An implied causal relationship can arise from juxtaposition alone; temporal succession does not establish causation."
-              },
-              {
-                "id": "1",
-                "text": "Framing selects what counts as the problem and therefore which solutions seem relevant; a frame is not neutral description."
-              },
-              {
-                "id": "2",
-                "text": "A rhetorical strategy may concede a marginal point to protect a central assumption from scrutiny."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "An implied causal relationship can arise from juxtaposition alone; temporal succession does not establish causation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-08-3-order",
             "prompt": "Which French wording matches: Sales rose after the campaign; it still has to be established that they rose because of it.",
             "choices": [
@@ -7990,28 +6605,9 @@
         "guided_production": [
           {
             "id": "C2-08-3-complete",
-            "prompt": "Complete the missing word or expression: Les ventes ont augmenté après la campagne encore faut-il établir qu'elles ont augmenté grâce à ___. Meaning: Sales rose after the campaign; it still has to be established that they rose because of it.",
+            "prompt": "Complete the missing word (4 letters, starts with “e”): Les ventes ont augmenté après la campagne encore faut-il établir qu'elles ont augmenté grâce à ___. Meaning: Sales rose after the campaign; it still has to be established that they rose because of it.",
             "correct_answers": [
               "elle"
-            ],
-            "feedback": {
-              "rule": "An implied causal relationship can arise from juxtaposition alone; temporal succession does not establish causation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-08-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Sales rose after the campaign; it still has to be established that they rose because of it.",
-            "correct_answers": [
-              "Les ventes ont augmenté après la campagne ; encore faut-il établir qu'elles ont augmenté grâce à elle."
             ],
             "feedback": {
               "rule": "An implied causal relationship can arise from juxtaposition alone; temporal succession does not establish causation.",
@@ -8412,39 +7008,6 @@
             }
           },
           {
-            "id": "C2-09-1-pattern",
-            "prompt": "Which statement explains humour in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Humour may depend on shared knowledge, incongruity or a double meaning; an unexplained literal reading can miss its social function."
-              },
-              {
-                "id": "1",
-                "text": "Communicative conventions are context-dependent expectations rather than universal rules for all French speakers."
-              },
-              {
-                "id": "2",
-                "text": "Politeness can protect another person's autonomy through an indirect proposal while still making the request recognisable."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Humour may depend on shared knowledge, incongruity or a double meaning; an unexplained literal reading can miss its social function.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-09-1-order",
             "prompt": "Which French wording matches: He has a remarkable sense of thrift: he even saves on compliments.",
             "choices": [
@@ -8481,28 +7044,9 @@
         "guided_production": [
           {
             "id": "C2-09-1-complete",
-            "prompt": "Complete the missing word or expression: Il a un sens remarquable de l'économie il économise même ses ___. Meaning: He has a remarkable sense of thrift: he even saves on compliments.",
+            "prompt": "Complete the missing word (11 letters, starts with “c”): Il a un sens remarquable de l'économie il économise même ses ___. Meaning: He has a remarkable sense of thrift: he even saves on compliments.",
             "correct_answers": [
               "compliments"
-            ],
-            "feedback": {
-              "rule": "Humour may depend on shared knowledge, incongruity or a double meaning; an unexplained literal reading can miss its social function.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-09-1-write",
-            "prompt": "Write this in French using the lesson's expressions: He has a remarkable sense of thrift: he even saves on compliments.",
-            "correct_answers": [
-              "Il a un sens remarquable de l'économie : il économise même ses compliments."
             ],
             "feedback": {
               "rule": "Humour may depend on shared knowledge, incongruity or a double meaning; an unexplained literal reading can miss its social function.",
@@ -8631,39 +7175,6 @@
             }
           },
           {
-            "id": "C2-09-2-pattern",
-            "prompt": "Which statement explains conventions in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Communicative conventions are context-dependent expectations rather than universal rules for all French speakers."
-              },
-              {
-                "id": "1",
-                "text": "Humour may depend on shared knowledge, incongruity or a double meaning; an unexplained literal reading can miss its social function."
-              },
-              {
-                "id": "2",
-                "text": "Politeness can protect another person's autonomy through an indirect proposal while still making the request recognisable."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Communicative conventions are context-dependent expectations rather than universal rules for all French speakers.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-09-2-order",
             "prompt": "Which French wording matches: A familiar tone does not remove the need to consider the situation and the interlocutor.",
             "choices": [
@@ -8700,28 +7211,9 @@
         "guided_production": [
           {
             "id": "C2-09-2-complete",
-            "prompt": "Complete the missing word or expression: La familiarité du ton ne dispense pas de tenir compte de la situation et de ___. Meaning: A familiar tone does not remove the need to consider the situation and the interlocutor.",
+            "prompt": "Complete the missing word (14 letters, starts with “l”): La familiarité du ton ne dispense pas de tenir compte de la situation et de ___. Meaning: A familiar tone does not remove the need to consider the situation and the interlocutor.",
             "correct_answers": [
               "l'interlocuteur"
-            ],
-            "feedback": {
-              "rule": "Communicative conventions are context-dependent expectations rather than universal rules for all French speakers.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-09-2-write",
-            "prompt": "Write this in French using the lesson's expressions: A familiar tone does not remove the need to consider the situation and the interlocutor.",
-            "correct_answers": [
-              "La familiarité du ton ne dispense pas de tenir compte de la situation et de l'interlocuteur."
             ],
             "feedback": {
               "rule": "Communicative conventions are context-dependent expectations rather than universal rules for all French speakers.",
@@ -8850,39 +7342,6 @@
             }
           },
           {
-            "id": "C2-09-3-pattern",
-            "prompt": "Which statement explains politeness in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Politeness can protect another person's autonomy through an indirect proposal while still making the request recognisable."
-              },
-              {
-                "id": "1",
-                "text": "Humour may depend on shared knowledge, incongruity or a double meaning; an unexplained literal reading can miss its social function."
-              },
-              {
-                "id": "2",
-                "text": "Communicative conventions are context-dependent expectations rather than universal rules for all French speakers."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Politeness can protect another person's autonomy through an indirect proposal while still making the request recognisable.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-09-3-order",
             "prompt": "Which French wording matches: If it does not disrupt your arrangements, perhaps we could bring the interview forward.",
             "choices": [
@@ -8919,28 +7378,9 @@
         "guided_production": [
           {
             "id": "C2-09-3-complete",
-            "prompt": "Complete the missing word or expression: Si cela ne bouleverse pas votre organisation peut-être pourrions-nous avancer ___. Meaning: If it does not disrupt your arrangements, perhaps we could bring the interview forward.",
+            "prompt": "Complete the missing word (10 letters, starts with “l”): Si cela ne bouleverse pas votre organisation peut-être pourrions-nous avancer ___. Meaning: If it does not disrupt your arrangements, perhaps we could bring the interview forward.",
             "correct_answers": [
               "l'entretien"
-            ],
-            "feedback": {
-              "rule": "Politeness can protect another person's autonomy through an indirect proposal while still making the request recognisable.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-09-3-write",
-            "prompt": "Write this in French using the lesson's expressions: If it does not disrupt your arrangements, perhaps we could bring the interview forward.",
-            "correct_answers": [
-              "Si cela ne bouleverse pas votre organisation, peut-être pourrions-nous avancer l'entretien."
             ],
             "feedback": {
               "rule": "Politeness can protect another person's autonomy through an indirect proposal while still making the request recognisable.",
@@ -9069,39 +7509,6 @@
             }
           },
           {
-            "id": "C2-09-4-pattern",
-            "prompt": "Which statement explains intercultural use in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Intercultural fluency checks the intended meaning of unfamiliar conventions before treating a difference as rudeness or agreement."
-              },
-              {
-                "id": "1",
-                "text": "Humour may depend on shared knowledge, incongruity or a double meaning; an unexplained literal reading can miss its social function."
-              },
-              {
-                "id": "2",
-                "text": "Communicative conventions are context-dependent expectations rather than universal rules for all French speakers."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Intercultural fluency checks the intended meaning of unfamiliar conventions before treating a difference as rudeness or agreement.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-09-4-order",
             "prompt": "Which French wording matches: Rather than interpreting this silence as agreement, let us ask for explicit confirmation.",
             "choices": [
@@ -9138,28 +7545,9 @@
         "guided_production": [
           {
             "id": "C2-09-4-complete",
-            "prompt": "Complete the missing word or expression: Plutôt que d'interpréter ce silence comme un accord demandons une confirmation ___. Meaning: Rather than interpreting this silence as agreement, let us ask for explicit confirmation.",
+            "prompt": "Complete the missing word (9 letters, starts with “e”): Plutôt que d'interpréter ce silence comme un accord demandons une confirmation ___. Meaning: Rather than interpreting this silence as agreement, let us ask for explicit confirmation.",
             "correct_answers": [
               "explicite"
-            ],
-            "feedback": {
-              "rule": "Intercultural fluency checks the intended meaning of unfamiliar conventions before treating a difference as rudeness or agreement.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-09-4-write",
-            "prompt": "Write this in French using the lesson's expressions: Rather than interpreting this silence as agreement, let us ask for explicit confirmation.",
-            "correct_answers": [
-              "Plutôt que d'interpréter ce silence comme un accord, demandons une confirmation explicite."
             ],
             "feedback": {
               "rule": "Intercultural fluency checks the intended meaning of unfamiliar conventions before treating a difference as rudeness or agreement.",
@@ -9560,39 +7948,6 @@
             }
           },
           {
-            "id": "C2-10-1-pattern",
-            "prompt": "Which statement explains academic in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Specialised academic language should distinguish an operational definition from a claim about the phenomenon itself."
-              },
-              {
-                "id": "1",
-                "text": "Professional precision makes responsibilities, exceptions and conditions explicit without hiding them in vague institutional language."
-              },
-              {
-                "id": "2",
-                "text": "A technical register requires terms with stable referents and a clear distinction between requirement and recommendation."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Specialised academic language should distinguish an operational definition from a claim about the phenomenon itself.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-10-1-order",
             "prompt": "Which French wording matches: The term is used here in an operational sense that does not prejudge its theoretical validity.",
             "choices": [
@@ -9629,28 +7984,9 @@
         "guided_production": [
           {
             "id": "C2-10-1-complete",
-            "prompt": "Complete the missing word or expression: Le terme est employé ici dans un sens opérationnel qui ne préjuge pas de sa validité ___. Meaning: The term is used here in an operational sense that does not prejudge its theoretical validity.",
+            "prompt": "Complete the missing word (9 letters, starts with “t”): Le terme est employé ici dans un sens opérationnel qui ne préjuge pas de sa validité ___. Meaning: The term is used here in an operational sense that does not prejudge its theoretical validity.",
             "correct_answers": [
               "théorique"
-            ],
-            "feedback": {
-              "rule": "Specialised academic language should distinguish an operational definition from a claim about the phenomenon itself.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-10-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The term is used here in an operational sense that does not prejudge its theoretical validity.",
-            "correct_answers": [
-              "Le terme est employé ici dans un sens opérationnel qui ne préjuge pas de sa validité théorique."
             ],
             "feedback": {
               "rule": "Specialised academic language should distinguish an operational definition from a claim about the phenomenon itself.",
@@ -9779,39 +8115,6 @@
             }
           },
           {
-            "id": "C2-10-2-pattern",
-            "prompt": "Which statement explains professional in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Professional precision makes responsibilities, exceptions and conditions explicit without hiding them in vague institutional language."
-              },
-              {
-                "id": "1",
-                "text": "Specialised academic language should distinguish an operational definition from a claim about the phenomenon itself."
-              },
-              {
-                "id": "2",
-                "text": "A technical register requires terms with stable referents and a clear distinction between requirement and recommendation."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Professional precision makes responsibilities, exceptions and conditions explicit without hiding them in vague institutional language.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-10-2-order",
             "prompt": "Which French wording matches: Subject to legal approval, management alone will take responsibility for this communication.",
             "choices": [
@@ -9848,28 +8151,9 @@
         "guided_production": [
           {
             "id": "C2-10-2-complete",
-            "prompt": "Complete the missing word or expression: Sous réserve de validation juridique la direction assumera seule la responsabilité de cette ___. Meaning: Subject to legal approval, management alone will take responsibility for this communication.",
+            "prompt": "Complete the missing word (13 letters, starts with “c”): Sous réserve de validation juridique la direction assumera seule la responsabilité de cette ___. Meaning: Subject to legal approval, management alone will take responsibility for this communication.",
             "correct_answers": [
               "communication"
-            ],
-            "feedback": {
-              "rule": "Professional precision makes responsibilities, exceptions and conditions explicit without hiding them in vague institutional language.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-10-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Subject to legal approval, management alone will take responsibility for this communication.",
-            "correct_answers": [
-              "Sous réserve de validation juridique, la direction assumera seule la responsabilité de cette communication."
             ],
             "feedback": {
               "rule": "Professional precision makes responsibilities, exceptions and conditions explicit without hiding them in vague institutional language.",
@@ -9998,39 +8282,6 @@
             }
           },
           {
-            "id": "C2-10-3-pattern",
-            "prompt": "Which statement explains technical registers in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A technical register requires terms with stable referents and a clear distinction between requirement and recommendation."
-              },
-              {
-                "id": "1",
-                "text": "Specialised academic language should distinguish an operational definition from a claim about the phenomenon itself."
-              },
-              {
-                "id": "2",
-                "text": "Professional precision makes responsibilities, exceptions and conditions explicit without hiding them in vague institutional language."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A technical register requires terms with stable referents and a clear distinction between requirement and recommendation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-10-3-order",
             "prompt": "Which French wording matches: The update must preserve data integrity, including if the transfer is interrupted.",
             "choices": [
@@ -10067,28 +8318,9 @@
         "guided_production": [
           {
             "id": "C2-10-3-complete",
-            "prompt": "Complete the missing word or expression: La mise à jour doit préserver l'intégrité des données y compris en cas d'interruption du ___. Meaning: The update must preserve data integrity, including if the transfer is interrupted.",
+            "prompt": "Complete the missing word (9 letters, starts with “t”): La mise à jour doit préserver l'intégrité des données y compris en cas d'interruption du ___. Meaning: The update must preserve data integrity, including if the transfer is interrupted.",
             "correct_answers": [
               "transfert"
-            ],
-            "feedback": {
-              "rule": "A technical register requires terms with stable referents and a clear distinction between requirement and recommendation.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-10-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The update must preserve data integrity, including if the transfer is interrupted.",
-            "correct_answers": [
-              "La mise à jour doit préserver l'intégrité des données, y compris en cas d'interruption du transfert."
             ],
             "feedback": {
               "rule": "A technical register requires terms with stable referents and a clear distinction between requirement and recommendation.",
@@ -10489,39 +8721,6 @@
             }
           },
           {
-            "id": "C2-11-1-pattern",
-            "prompt": "Which statement explains fast conversation in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Fast conversation includes ellipsis and repair; interpret the completed intention rather than every abandoned fragment."
-              },
-              {
-                "id": "1",
-                "text": "Overlapping voices require tracking speaker turns and reactions; a written exchange illustrates discourse roles but cannot replace audio practice."
-              },
-              {
-                "id": "2",
-                "text": "Implicit stance can be conveyed by an apparently neutral qualifier that questions a source's reliability."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Fast conversation includes ellipsis and repair; interpret the completed intention rather than every abandoned fragment.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-11-1-order",
             "prompt": "Which French wording matches: No, not Tuesday; well, Tuesday would be possible, but only after six in the evening.",
             "choices": [
@@ -10558,28 +8757,9 @@
         "guided_production": [
           {
             "id": "C2-11-1-complete",
-            "prompt": "Complete the missing word or expression: Non pas mardi enfin mardi serait possible mais seulement après dix-huit ___. Meaning: No, not Tuesday; well, Tuesday would be possible, but only after six in the evening.",
+            "prompt": "Complete the missing word (6 letters, starts with “h”): Non pas mardi enfin mardi serait possible mais seulement après dix-huit ___. Meaning: No, not Tuesday; well, Tuesday would be possible, but only after six in the evening.",
             "correct_answers": [
               "heures"
-            ],
-            "feedback": {
-              "rule": "Fast conversation includes ellipsis and repair; interpret the completed intention rather than every abandoned fragment.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-11-1-write",
-            "prompt": "Write this in French using the lesson's expressions: No, not Tuesday; well, Tuesday would be possible, but only after six in the evening.",
-            "correct_answers": [
-              "Non, pas mardi ; enfin, mardi serait possible, mais seulement après dix-huit heures."
             ],
             "feedback": {
               "rule": "Fast conversation includes ellipsis and repair; interpret the completed intention rather than every abandoned fragment.",
@@ -10708,39 +8888,6 @@
             }
           },
           {
-            "id": "C2-11-2-pattern",
-            "prompt": "Which statement explains overlapping voices in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Overlapping voices require tracking speaker turns and reactions; a written exchange illustrates discourse roles but cannot replace audio practice."
-              },
-              {
-                "id": "1",
-                "text": "Fast conversation includes ellipsis and repair; interpret the completed intention rather than every abandoned fragment."
-              },
-              {
-                "id": "2",
-                "text": "Implicit stance can be conveyed by an apparently neutral qualifier that questions a source's reliability."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Overlapping voices require tracking speaker turns and reactions; a written exchange illustrates discourse roles but cannot replace audio practice.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-11-2-order",
             "prompt": "Which French wording matches: Wait, let me finish: I did not say it was impossible, only that it was premature.",
             "choices": [
@@ -10777,28 +8924,9 @@
         "guided_production": [
           {
             "id": "C2-11-2-complete",
-            "prompt": "Complete the missing word or expression: Attends je termine je n'ai pas dit que c'était impossible seulement que c'était ___. Meaning: Wait, let me finish: I did not say it was impossible, only that it was premature.",
+            "prompt": "Complete the missing word (9 letters, starts with “p”): Attends je termine je n'ai pas dit que c'était impossible seulement que c'était ___. Meaning: Wait, let me finish: I did not say it was impossible, only that it was premature.",
             "correct_answers": [
               "prématuré"
-            ],
-            "feedback": {
-              "rule": "Overlapping voices require tracking speaker turns and reactions; a written exchange illustrates discourse roles but cannot replace audio practice.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-11-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Wait, let me finish: I did not say it was impossible, only that it was premature.",
-            "correct_answers": [
-              "Attends, je termine : je n'ai pas dit que c'était impossible, seulement que c'était prématuré."
             ],
             "feedback": {
               "rule": "Overlapping voices require tracking speaker turns and reactions; a written exchange illustrates discourse roles but cannot replace audio practice.",
@@ -10927,39 +9055,6 @@
             }
           },
           {
-            "id": "C2-11-3-pattern",
-            "prompt": "Which statement explains implicit stance in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Implicit stance can be conveyed by an apparently neutral qualifier that questions a source's reliability."
-              },
-              {
-                "id": "1",
-                "text": "Fast conversation includes ellipsis and repair; interpret the completed intention rather than every abandoned fragment."
-              },
-              {
-                "id": "2",
-                "text": "Overlapping voices require tracking speaker turns and reactions; a written exchange illustrates discourse roles but cannot replace audio practice."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Implicit stance can be conveyed by an apparently neutral qualifier that questions a source's reliability.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-11-3-order",
             "prompt": "Which French wording matches: That is at least what he claims, and for now we have only his word for it.",
             "choices": [
@@ -10996,28 +9091,9 @@
         "guided_production": [
           {
             "id": "C2-11-3-complete",
-            "prompt": "Complete the missing word or expression: C'est du moins ce qu'il affirme et nous n'avons pour l'instant que sa ___. Meaning: That is at least what he claims, and for now we have only his word for it.",
+            "prompt": "Complete the missing word (6 letters, starts with “p”): C'est du moins ce qu'il affirme et nous n'avons pour l'instant que sa ___. Meaning: That is at least what he claims, and for now we have only his word for it.",
             "correct_answers": [
               "parole"
-            ],
-            "feedback": {
-              "rule": "Implicit stance can be conveyed by an apparently neutral qualifier that questions a source's reliability.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-11-3-write",
-            "prompt": "Write this in French using the lesson's expressions: That is at least what he claims, and for now we have only his word for it.",
-            "correct_answers": [
-              "C'est du moins ce qu'il affirme, et nous n'avons pour l'instant que sa parole."
             ],
             "feedback": {
               "rule": "Implicit stance can be conveyed by an apparently neutral qualifier that questions a source's reliability.",
@@ -11418,39 +9494,6 @@
             }
           },
           {
-            "id": "C2-12-1-pattern",
-            "prompt": "Which statement explains rapid reformulation in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Rapid reformulation keeps the central claim while repairing scope or terminology in real time."
-              },
-              {
-                "id": "1",
-                "text": "In complex debate, separate an opponent's premise from the consequence they draw and address the weaker link."
-              },
-              {
-                "id": "2",
-                "text": "Natural fluency includes purposeful pauses and concise repair; speed alone does not demonstrate precision."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Rapid reformulation keeps the central claim while repairing scope or terminology in real time.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-12-1-order",
             "prompt": "Which French wording matches: I would say rather that the measure shifts the problem instead of solving it.",
             "choices": [
@@ -11487,28 +9530,9 @@
         "guided_production": [
           {
             "id": "C2-12-1-complete",
-            "prompt": "Complete the missing word or expression: Je dirais plutôt que la mesure déplace le problème qu'elle ne le ___. Meaning: I would say rather that the measure shifts the problem instead of solving it.",
+            "prompt": "Complete the missing word (6 letters, starts with “r”): Je dirais plutôt que la mesure déplace le problème qu'elle ne le ___. Meaning: I would say rather that the measure shifts the problem instead of solving it.",
             "correct_answers": [
               "résout"
-            ],
-            "feedback": {
-              "rule": "Rapid reformulation keeps the central claim while repairing scope or terminology in real time.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-12-1-write",
-            "prompt": "Write this in French using the lesson's expressions: I would say rather that the measure shifts the problem instead of solving it.",
-            "correct_answers": [
-              "Je dirais plutôt que la mesure déplace le problème qu'elle ne le résout."
             ],
             "feedback": {
               "rule": "Rapid reformulation keeps the central claim while repairing scope or terminology in real time.",
@@ -11637,39 +9661,6 @@
             }
           },
           {
-            "id": "C2-12-2-pattern",
-            "prompt": "Which statement explains complex debate in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "In complex debate, separate an opponent's premise from the consequence they draw and address the weaker link."
-              },
-              {
-                "id": "1",
-                "text": "Rapid reformulation keeps the central claim while repairing scope or terminology in real time."
-              },
-              {
-                "id": "2",
-                "text": "Natural fluency includes purposeful pauses and concise repair; speed alone does not demonstrate precision."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "In complex debate, separate an opponent's premise from the consequence they draw and address the weaker link.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-12-2-order",
             "prompt": "Which French wording matches: I accept your observation, but I reject the claim that the conclusion you draw from it is necessary.",
             "choices": [
@@ -11706,28 +9697,9 @@
         "guided_production": [
           {
             "id": "C2-12-2-complete",
-            "prompt": "Complete the missing word or expression: J'accepte votre constat mais je récuse la nécessité de la conclusion que vous en ___. Meaning: I accept your observation, but I reject the claim that the conclusion you draw from it is necessary.",
+            "prompt": "Complete the missing word (5 letters, starts with “t”): J'accepte votre constat mais je récuse la nécessité de la conclusion que vous en ___. Meaning: I accept your observation, but I reject the claim that the conclusion you draw from it is necessary.",
             "correct_answers": [
               "tirez"
-            ],
-            "feedback": {
-              "rule": "In complex debate, separate an opponent's premise from the consequence they draw and address the weaker link.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-12-2-write",
-            "prompt": "Write this in French using the lesson's expressions: I accept your observation, but I reject the claim that the conclusion you draw from it is necessary.",
-            "correct_answers": [
-              "J'accepte votre constat, mais je récuse la nécessité de la conclusion que vous en tirez."
             ],
             "feedback": {
               "rule": "In complex debate, separate an opponent's premise from the consequence they draw and address the weaker link.",
@@ -11856,39 +9828,6 @@
             }
           },
           {
-            "id": "C2-12-3-pattern",
-            "prompt": "Which statement explains natural fluency in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Natural fluency includes purposeful pauses and concise repair; speed alone does not demonstrate precision."
-              },
-              {
-                "id": "1",
-                "text": "Rapid reformulation keeps the central claim while repairing scope or terminology in real time."
-              },
-              {
-                "id": "2",
-                "text": "In complex debate, separate an opponent's premise from the consequence they draw and address the weaker link."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Natural fluency includes purposeful pauses and concise repair; speed alone does not demonstrate precision.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-12-3-order",
             "prompt": "Which French wording matches: Let me clarify this point before drawing an overhasty conclusion from it.",
             "choices": [
@@ -11925,28 +9864,9 @@
         "guided_production": [
           {
             "id": "C2-12-3-complete",
-            "prompt": "Complete the missing word or expression: Laissez-moi préciser ce point avant d'en tirer une conclusion trop ___. Meaning: Let me clarify this point before drawing an overhasty conclusion from it.",
+            "prompt": "Complete the missing word (6 letters, starts with “r”): Laissez-moi préciser ce point avant d'en tirer une conclusion trop ___. Meaning: Let me clarify this point before drawing an overhasty conclusion from it.",
             "correct_answers": [
               "rapide"
-            ],
-            "feedback": {
-              "rule": "Natural fluency includes purposeful pauses and concise repair; speed alone does not demonstrate precision.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-12-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Let me clarify this point before drawing an overhasty conclusion from it.",
-            "correct_answers": [
-              "Laissez-moi préciser ce point avant d'en tirer une conclusion trop rapide."
             ],
             "feedback": {
               "rule": "Natural fluency includes purposeful pauses and concise repair; speed alone does not demonstrate precision.",
@@ -12347,39 +10267,6 @@
             }
           },
           {
-            "id": "C2-13-1-pattern",
-            "prompt": "Which statement explains critical analyses in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A critical analysis evaluates how an argument is built without substituting a personal reaction for textual evidence."
-              },
-              {
-                "id": "1",
-                "text": "A synthesis should retain meaningful disagreements and asymmetries between sources rather than inventing a consensus."
-              },
-              {
-                "id": "2",
-                "text": "Editorial refinement removes ambiguity, redundancy and unsupported intensification while preserving voice and stance."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A critical analysis evaluates how an argument is built without substituting a personal reaction for textual evidence.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-13-1-order",
             "prompt": "Which French wording matches: The argument persuades through its coherence, but its central premise remains insufficiently supported.",
             "choices": [
@@ -12416,28 +10303,9 @@
         "guided_production": [
           {
             "id": "C2-13-1-complete",
-            "prompt": "Complete the missing word or expression: La démonstration convainc par sa cohérence mais sa prémisse centrale reste insuffisamment ___. Meaning: The argument persuades through its coherence, but its central premise remains insufficiently supported.",
+            "prompt": "Complete the missing word (6 letters, starts with “é”): La démonstration convainc par sa cohérence mais sa prémisse centrale reste insuffisamment ___. Meaning: The argument persuades through its coherence, but its central premise remains insufficiently supported.",
             "correct_answers": [
               "étayée"
-            ],
-            "feedback": {
-              "rule": "A critical analysis evaluates how an argument is built without substituting a personal reaction for textual evidence.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-13-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The argument persuades through its coherence, but its central premise remains insufficiently supported.",
-            "correct_answers": [
-              "La démonstration convainc par sa cohérence, mais sa prémisse centrale reste insuffisamment étayée."
             ],
             "feedback": {
               "rule": "A critical analysis evaluates how an argument is built without substituting a personal reaction for textual evidence.",
@@ -12566,39 +10434,6 @@
             }
           },
           {
-            "id": "C2-13-2-pattern",
-            "prompt": "Which statement explains syntheses in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A synthesis should retain meaningful disagreements and asymmetries between sources rather than inventing a consensus."
-              },
-              {
-                "id": "1",
-                "text": "A critical analysis evaluates how an argument is built without substituting a personal reaction for textual evidence."
-              },
-              {
-                "id": "2",
-                "text": "Editorial refinement removes ambiguity, redundancy and unsupported intensification while preserving voice and stance."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A synthesis should retain meaningful disagreements and asymmetries between sources rather than inventing a consensus.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-13-2-order",
             "prompt": "Which French wording matches: The sources converge on the diagnosis while assigning opposite implications to the same facts.",
             "choices": [
@@ -12635,28 +10470,9 @@
         "guided_production": [
           {
             "id": "C2-13-2-complete",
-            "prompt": "Complete the missing word or expression: Les sources convergent sur le diagnostic tout en attribuant aux mêmes faits des implications ___. Meaning: The sources converge on the diagnosis while assigning opposite implications to the same facts.",
+            "prompt": "Complete the missing word (8 letters, starts with “o”): Les sources convergent sur le diagnostic tout en attribuant aux mêmes faits des implications ___. Meaning: The sources converge on the diagnosis while assigning opposite implications to the same facts.",
             "correct_answers": [
               "opposées"
-            ],
-            "feedback": {
-              "rule": "A synthesis should retain meaningful disagreements and asymmetries between sources rather than inventing a consensus.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-13-2-write",
-            "prompt": "Write this in French using the lesson's expressions: The sources converge on the diagnosis while assigning opposite implications to the same facts.",
-            "correct_answers": [
-              "Les sources convergent sur le diagnostic tout en attribuant aux mêmes faits des implications opposées."
             ],
             "feedback": {
               "rule": "A synthesis should retain meaningful disagreements and asymmetries between sources rather than inventing a consensus.",
@@ -12785,39 +10601,6 @@
             }
           },
           {
-            "id": "C2-13-3-pattern",
-            "prompt": "Which statement explains editorial refinement in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Editorial refinement removes ambiguity, redundancy and unsupported intensification while preserving voice and stance."
-              },
-              {
-                "id": "1",
-                "text": "A critical analysis evaluates how an argument is built without substituting a personal reaction for textual evidence."
-              },
-              {
-                "id": "2",
-                "text": "A synthesis should retain meaningful disagreements and asymmetries between sources rather than inventing a consensus."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Editorial refinement removes ambiguity, redundancy and unsupported intensification while preserving voice and stance.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-13-3-order",
             "prompt": "Which French wording matches: The rewording gains clarity without turning a methodological reservation into an objection in principle.",
             "choices": [
@@ -12854,28 +10637,9 @@
         "guided_production": [
           {
             "id": "C2-13-3-complete",
-            "prompt": "Complete the missing word or expression: La reformulation gagne en netteté sans transformer une réserve méthodologique en objection de ___. Meaning: The rewording gains clarity without turning a methodological reservation into an objection in principle.",
+            "prompt": "Complete the missing word (8 letters, starts with “p”): La reformulation gagne en netteté sans transformer une réserve méthodologique en objection de ___. Meaning: The rewording gains clarity without turning a methodological reservation into an objection in principle.",
             "correct_answers": [
               "principe"
-            ],
-            "feedback": {
-              "rule": "Editorial refinement removes ambiguity, redundancy and unsupported intensification while preserving voice and stance.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-13-3-write",
-            "prompt": "Write this in French using the lesson's expressions: The rewording gains clarity without turning a methodological reservation into an objection in principle.",
-            "correct_answers": [
-              "La reformulation gagne en netteté sans transformer une réserve méthodologique en objection de principe."
             ],
             "feedback": {
               "rule": "Editorial refinement removes ambiguity, redundancy and unsupported intensification while preserving voice and stance.",
@@ -13272,35 +11036,6 @@
             }
           },
           {
-            "id": "C2-14-1-pattern",
-            "prompt": "Which statement explains reconciling sources in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Reconciling sources may require distinguishing scales, populations or definitions before deciding whether claims truly conflict."
-              },
-              {
-                "id": "1",
-                "text": "A fair account of divergent viewpoints identifies common ground and locates disagreement without flattening either position."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Reconciling sources may require distinguishing scales, populations or definitions before deciding whether claims truly conflict.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-14-1-order",
             "prompt": "Which French wording matches: The two studies contradict each other only apparently, since they measure neither the same duration nor the same population.",
             "choices": [
@@ -13337,28 +11072,9 @@
         "guided_production": [
           {
             "id": "C2-14-1-complete",
-            "prompt": "Complete the missing word or expression: Les deux études ne se contredisent qu'en apparence puisqu'elles ne mesurent ni la même durée ni la même ___. Meaning: The two studies contradict each other only apparently, since they measure neither the same duration nor the same population.",
+            "prompt": "Complete the missing word (10 letters, starts with “p”): Les deux études ne se contredisent qu'en apparence puisqu'elles ne mesurent ni la même durée ni la même ___. Meaning: The two studies contradict each other only apparently, since they measure neither the same duration nor the same population.",
             "correct_answers": [
               "population"
-            ],
-            "feedback": {
-              "rule": "Reconciling sources may require distinguishing scales, populations or definitions before deciding whether claims truly conflict.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-14-1-write",
-            "prompt": "Write this in French using the lesson's expressions: The two studies contradict each other only apparently, since they measure neither the same duration nor the same population.",
-            "correct_answers": [
-              "Les deux études ne se contredisent qu'en apparence, puisqu'elles ne mesurent ni la même durée ni la même population."
             ],
             "feedback": {
               "rule": "Reconciling sources may require distinguishing scales, populations or definitions before deciding whether claims truly conflict.",
@@ -13483,35 +11199,6 @@
             }
           },
           {
-            "id": "C2-14-2-pattern",
-            "prompt": "Which statement explains summarizing divergent viewpoints in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "A fair account of divergent viewpoints identifies common ground and locates disagreement without flattening either position."
-              },
-              {
-                "id": "1",
-                "text": "Reconciling sources may require distinguishing scales, populations or definitions before deciding whether claims truly conflict."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "A fair account of divergent viewpoints identifies common ground and locates disagreement without flattening either position.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-14-2-order",
             "prompt": "Which French wording matches: Everyone acknowledges the budget constraint; the disagreement concerns how to distribute its effects.",
             "choices": [
@@ -13548,28 +11235,9 @@
         "guided_production": [
           {
             "id": "C2-14-2-complete",
-            "prompt": "Complete the missing word or expression: Tous reconnaissent la contrainte budgétaire le désaccord porte sur la manière d'en répartir les ___. Meaning: Everyone acknowledges the budget constraint; the disagreement concerns how to distribute its effects.",
+            "prompt": "Complete the missing word (6 letters, starts with “e”): Tous reconnaissent la contrainte budgétaire le désaccord porte sur la manière d'en répartir les ___. Meaning: Everyone acknowledges the budget constraint; the disagreement concerns how to distribute its effects.",
             "correct_answers": [
               "effets"
-            ],
-            "feedback": {
-              "rule": "A fair account of divergent viewpoints identifies common ground and locates disagreement without flattening either position.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-14-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Everyone acknowledges the budget constraint; the disagreement concerns how to distribute its effects.",
-            "correct_answers": [
-              "Tous reconnaissent la contrainte budgétaire ; le désaccord porte sur la manière d'en répartir les effets."
             ],
             "feedback": {
               "rule": "A fair account of divergent viewpoints identifies common ground and locates disagreement without flattening either position.",
@@ -13970,39 +11638,6 @@
             }
           },
           {
-            "id": "C2-15-1-pattern",
-            "prompt": "Which statement explains subtle error detection in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Subtle error detection distinguishes an actual change of meaning from a stylistic preference; check grammatical scope and reference."
-              },
-              {
-                "id": "1",
-                "text": "Ambiguity resolution makes the intended logical relation explicit, especially when a modifier could attach to several constituents."
-              },
-              {
-                "id": "2",
-                "text": "Self-editing checks whether a claim's wording still matches its evidence after revisions and qualifications."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Subtle error detection distinguishes an actual change of meaning from a stylistic preference; check grammatical scope and reference.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-15-1-order",
             "prompt": "Which French wording matches: It is not so much the lack of data as their interpretation that causes difficulty.",
             "choices": [
@@ -14039,28 +11674,9 @@
         "guided_production": [
           {
             "id": "C2-15-1-complete",
-            "prompt": "Complete the missing word or expression: Ce n'est pas tant le manque de données que leur interprétation qui pose ___. Meaning: It is not so much the lack of data as their interpretation that causes difficulty.",
+            "prompt": "Complete the missing word (8 letters, starts with “p”): Ce n'est pas tant le manque de données que leur interprétation qui pose ___. Meaning: It is not so much the lack of data as their interpretation that causes difficulty.",
             "correct_answers": [
               "problème"
-            ],
-            "feedback": {
-              "rule": "Subtle error detection distinguishes an actual change of meaning from a stylistic preference; check grammatical scope and reference.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-15-1-write",
-            "prompt": "Write this in French using the lesson's expressions: It is not so much the lack of data as their interpretation that causes difficulty.",
-            "correct_answers": [
-              "Ce n'est pas tant le manque de données que leur interprétation qui pose problème."
             ],
             "feedback": {
               "rule": "Subtle error detection distinguishes an actual change of meaning from a stylistic preference; check grammatical scope and reference.",
@@ -14189,39 +11805,6 @@
             }
           },
           {
-            "id": "C2-15-2-pattern",
-            "prompt": "Which statement explains ambiguity resolution in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Ambiguity resolution makes the intended logical relation explicit, especially when a modifier could attach to several constituents."
-              },
-              {
-                "id": "1",
-                "text": "Subtle error detection distinguishes an actual change of meaning from a stylistic preference; check grammatical scope and reference."
-              },
-              {
-                "id": "2",
-                "text": "Self-editing checks whether a claim's wording still matches its evidence after revisions and qualifications."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Ambiguity resolution makes the intended logical relation explicit, especially when a modifier could attach to several constituents.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-15-2-order",
             "prompt": "Which French wording matches: Only the applications received before Monday will be examined on Tuesday.",
             "choices": [
@@ -14258,28 +11841,9 @@
         "guided_production": [
           {
             "id": "C2-15-2-complete",
-            "prompt": "Complete the missing word or expression: Seuls les dossiers reçus avant lundi seront examinés ___. Meaning: Only the applications received before Monday will be examined on Tuesday.",
+            "prompt": "Complete the missing word (5 letters, starts with “m”): Seuls les dossiers reçus avant lundi seront examinés ___. Meaning: Only the applications received before Monday will be examined on Tuesday.",
             "correct_answers": [
               "mardi"
-            ],
-            "feedback": {
-              "rule": "Ambiguity resolution makes the intended logical relation explicit, especially when a modifier could attach to several constituents.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-15-2-write",
-            "prompt": "Write this in French using the lesson's expressions: Only the applications received before Monday will be examined on Tuesday.",
-            "correct_answers": [
-              "Seuls les dossiers reçus avant lundi seront examinés mardi."
             ],
             "feedback": {
               "rule": "Ambiguity resolution makes the intended logical relation explicit, especially when a modifier could attach to several constituents.",
@@ -14408,39 +11972,6 @@
             }
           },
           {
-            "id": "C2-15-3-pattern",
-            "prompt": "Which statement explains self-editing in this lesson?",
-            "choices": [
-              {
-                "id": "0",
-                "text": "Self-editing checks whether a claim's wording still matches its evidence after revisions and qualifications."
-              },
-              {
-                "id": "1",
-                "text": "Subtle error detection distinguishes an actual change of meaning from a stylistic preference; check grammatical scope and reference."
-              },
-              {
-                "id": "2",
-                "text": "Ambiguity resolution makes the intended logical relation explicit, especially when a modifier could attach to several constituents."
-              }
-            ],
-            "correct_answers": [
-              "0"
-            ],
-            "feedback": {
-              "rule": "Self-editing checks whether a claim's wording still matches its evidence after revisions and qualifications.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
             "id": "C2-15-3-order",
             "prompt": "Which French wording matches: Let us reread the conclusion to check that it says no more than the analysis allows us to assert.",
             "choices": [
@@ -14477,28 +12008,9 @@
         "guided_production": [
           {
             "id": "C2-15-3-complete",
-            "prompt": "Complete the missing word or expression: Relisons la conclusion pour vérifier qu'elle ne dit pas davantage que ce que l'analyse permet ___. Meaning: Let us reread the conclusion to check that it says no more than the analysis allows us to assert.",
+            "prompt": "Complete the missing word (9 letters, starts with “d”): Relisons la conclusion pour vérifier qu'elle ne dit pas davantage que ce que l'analyse permet ___. Meaning: Let us reread the conclusion to check that it says no more than the analysis allows us to assert.",
             "correct_answers": [
               "d'affirmer"
-            ],
-            "feedback": {
-              "rule": "Self-editing checks whether a claim's wording still matches its evidence after revisions and qualifications.",
-              "error": "Check the spelling and word order.",
-              "remediation": "Compare your answer with the French example, then try again."
-            },
-            "provenance": {
-              "kind": "original",
-              "source_url": null,
-              "source_author": "Franco",
-              "license_id": "original",
-              "attribution_text": "Original Franco subtopic lesson."
-            }
-          },
-          {
-            "id": "C2-15-3-write",
-            "prompt": "Write this in French using the lesson's expressions: Let us reread the conclusion to check that it says no more than the analysis allows us to assert.",
-            "correct_answers": [
-              "Relisons la conclusion pour vérifier qu'elle ne dit pas davantage que ce que l'analyse permet d'affirmer."
             ],
             "feedback": {
               "rule": "Self-editing checks whether a claim's wording still matches its evidence after revisions and qualifications.",

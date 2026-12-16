@@ -115,7 +115,8 @@ export async function auditWithModel(target, stage, duplicates, fetchImpl = fetc
       level: target.cefr_level ?? target.cefr_section ?? target.pack_json?.level,
       // Textbook blocks go with the first chunk only: one review of them per stage.
       lesson: target.kind === 'lesson' ? (({ textbooks, ...rest }) => chunkIndex === 0 && textbooks ? { ...rest, textbooks } : rest)(lessonReviewContext(target.pack_json)) : null,
-      questions: chunk.map(({ id, prompt, context, answer, choices }) => ({ id, prompt, context, answer, choices })),
+      // A build's word bank fixes its answer (gender, tu/vous): the reviewer must see it.
+      questions: chunk.map(({ id, prompt, context, answer, choices, word_bank }) => ({ id, prompt, context, answer, choices, ...(word_bank ? { word_bank } : {}) })),
       duplicate_candidates: duplicates.filter(match => chunk.some(question => question.id === match.question_id)).slice(0, 10),
     };
     const response = await fetchImpl('https://api.groq.com/openai/v1/chat/completions', {

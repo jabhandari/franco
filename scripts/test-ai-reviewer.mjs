@@ -194,6 +194,30 @@ try {
     if (priorKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = priorKey;
   }
 }
+// FRA-344: a build's word bank fixes its answer (gender, tu/vous), so the
+// reviewer sees the exact tiles, through the corpus and in the request.
+{
+  const packs = JSON.parse(await readFile(new URL('../content/curriculum/A1a.lessons.json', import.meta.url), 'utf8'));
+  const pack = packs.find(row => row.topic_id === 'A1-01');
+  const lessonTarget = { kind: 'lesson', id: 'A1-01', topic_id: 'A1-01', version: pack.version, status: 'generated', review_status: 'generated', pack_json: pack };
+  const build = Object.values(pack.subtopic_lessons).flatMap(lesson => lesson.mastery).find(question => question.word_bank?.length);
+  assert.ok(build, 'the fixture has a build with a word bank');
+  const corpus = questionsForTarget(lessonTarget).find(question => question.id.endsWith(`:mastery:${build.id}`));
+  assert.deepEqual(corpus.word_bank, build.word_bank, 'the corpus keeps the tiles');
+  const priorKey = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = 'fixture-key';
+  try {
+    const sent = [];
+    await auditWithModel(lessonTarget, 1, [], async (_url, options) => {
+      sent.push(...JSON.parse(JSON.parse(options.body).messages[1].content).questions);
+      return { ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify({ verdict: 'approve', findings: [] }) } }] }) };
+    });
+    assert.deepEqual(sent.find(question => question.id === corpus.id).word_bank, build.word_bank, 'the request carries the tiles');
+    assert.ok(sent.filter(question => !question.id.includes(':mastery:')).every(question => !('word_bank' in question)), 'no empty word_bank on other questions');
+  } finally {
+    if (priorKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = priorKey;
+  }
+}
 console.log('AI reviewer tests passed: scopes, revocation, claims, expiry, worker exclusion, blindness, creator, validation, versions, idempotency.');
 // FRA-321: an item a learner can't answer never reaches AI review. The worker
 // skips it, agents are not offered it, and a claim or verdict is refused.
