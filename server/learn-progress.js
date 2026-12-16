@@ -87,7 +87,7 @@ export async function saveLearnProgress(transaction,userId,input,now=new Date())
  if(typeof topic_id!=='string' || typeof subtopic_id!=='string' || !['in_progress','completed'].includes(status)) return {status:400,body:{error:'Choose a valid topic, subtopic and progress status.'}};
  if(step_scores!==undefined) { const error=stepScoresError(step_scores); if(error) return {status:400,body:{error}}; }
  return transaction(async query => {
-  const topics=await query(`SELECT c.metadata_json,l.pack_json->'review_due_policy' AS policy FROM concepts c
+  const topics=await query(`SELECT c.metadata_json,COALESCE(l.published_pack_json,l.pack_json)->'review_due_policy' AS policy FROM concepts c
    LEFT JOIN curriculum_lessons l ON l.topic_id=c.slug WHERE c.slug=? AND c.status='active'`,[topic_id]);
   if(!topics[0]?.metadata_json?.subtopics?.some(s=>s.subtopic_id===subtopic_id)) return {status:400,body:{error:'Subtopic does not belong to this topic.'}};
   const days=reviewDays(topics[0].policy);
@@ -107,21 +107,20 @@ export async function saveLearnProgress(transaction,userId,input,now=new Date())
 
 // GET /api/me/learn/reviews?due=today[&tz=Area/City]: lesson reviews due by
 // the end of the learner's day, soonest first. Only lessons LearnLesson can
-// open: a published pack that still carries the subtopic. A pack back in
-// editorial review (a reseed resets it to 'generated') or a dropped subtopic
-// would otherwise be recommended and land the learner on "In preparation"
-// with no way to clear the review. Same playable check as Today's
-// continue (server/today.js); the pack's per-lesson review_status stays
-// 'generated' in the raw pack_json, so the pack-level status is the gate.
+// open: a published snapshot (published_pack_json) that still carries the
+// subtopic. The snapshot stays live while a newer version is in review; a
+// topic never published, or a dropped subtopic, would otherwise land the
+// learner on "In preparation" with no way to clear the review. Same
+// playable check as Today's continue (server/today.js).
 export async function getDueLessonReviews(query,userId,searchParams) {
  const due=searchParams.get('due') ?? 'today';
  if(due!=='today') return {status:400,body:{error:'due must be today.'}};
  const timeZone=normalizeTimeZone(searchParams.get('tz'));
- const rows=await query(`SELECT p.topic_id,p.subtopic_id,p.next_review_at,p.review_step,c.level_code,c.title,c.metadata_json,l.pack_json->'review_due_policy' AS policy
+ const rows=await query(`SELECT p.topic_id,p.subtopic_id,p.next_review_at,p.review_step,c.level_code,c.title,c.metadata_json,l.published_pack_json->'review_due_policy' AS policy
   FROM learner_subtopic_progress p JOIN concepts c ON c.slug=p.topic_id AND c.status='active'
-  JOIN curriculum_lessons l ON l.topic_id=p.topic_id AND l.review_status='published'
+  JOIN curriculum_lessons l ON l.topic_id=p.topic_id AND l.published_pack_json IS NOT NULL
   WHERE p.user_id=$1 AND p.next_review_at IS NOT NULL
-   AND l.pack_json->'subtopic_lessons'->p.subtopic_id IS NOT NULL
+   AND l.published_pack_json->'subtopic_lessons'->p.subtopic_id IS NOT NULL
    AND p.next_review_at < ((date_trunc('day',NOW() AT TIME ZONE $2)+INTERVAL '1 day') AT TIME ZONE $2)
   ORDER BY p.next_review_at,p.topic_id,p.subtopic_id`,[userId,timeZone]);
  const reviews=rows.map(row=>({

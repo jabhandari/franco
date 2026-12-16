@@ -542,6 +542,10 @@ CREATE TABLE IF NOT EXISTS public.curriculum_lessons (
     ('draft','generated','factual_review','language_review','license_check','approved','published','revision_needed')),
   version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
   pack_json JSONB NOT NULL,
+  -- FRA-343: the last published pack, served to learners while a newer
+  -- version is in review.
+  published_pack_json JSONB,
+  published_version INTEGER CHECK (published_version IS NULL OR published_version > 0),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE TABLE IF NOT EXISTS public.curriculum_questions (

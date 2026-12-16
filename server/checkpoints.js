@@ -192,12 +192,12 @@ function publicCheckpoint(row) {
 // A level's topics in path order, with the published pack's questions.
 async function levelTopics(query, level) {
   const rows = await query(`SELECT c.slug AS topic_id, c.title, c.metadata_json,
-    CASE WHEN l.review_status='published' THEN jsonb_build_object(
-      'recognition', l.pack_json->'recognition',
-      'guided_production', l.pack_json->'guided_production',
-      'subtopic_lessons', CASE WHEN jsonb_typeof(l.pack_json->'subtopic_lessons')='object' THEN (
+    CASE WHEN l.published_pack_json IS NOT NULL THEN jsonb_build_object(
+      'recognition', l.published_pack_json->'recognition',
+      'guided_production', l.published_pack_json->'guided_production',
+      'subtopic_lessons', CASE WHEN jsonb_typeof(l.published_pack_json->'subtopic_lessons')='object' THEN (
         SELECT jsonb_object_agg(e.key, jsonb_build_object('recognition', e.value->'recognition', 'guided_production', e.value->'guided_production'))
-        FROM jsonb_each(l.pack_json->'subtopic_lessons') e) END) END AS pack
+        FROM jsonb_each(l.published_pack_json->'subtopic_lessons') e) END) END AS pack
     FROM concepts c LEFT JOIN curriculum_lessons l ON l.topic_id=c.slug
     WHERE c.status='active' AND c.level_code=$1 ORDER BY c.list_order NULLS LAST, c.title, c.id`, [level]);
   return rows.map(row => ({ topic_id: row.topic_id, title: row.title, subtopics: row.metadata_json?.subtopics ?? [], pack: row.pack }));
@@ -298,8 +298,8 @@ export async function finishCheckpoint(transaction, userId, id, now = new Date()
 // The level's next playable lesson after the checkpoint (as Today picks it).
 async function nextLesson(query, userId, level) {
   const topics = await query(`SELECT c.slug AS topic_id, c.title, c.level_code, c.metadata_json,
-    ARRAY(SELECT jsonb_object_keys(CASE WHEN jsonb_typeof(l.pack_json->'subtopic_lessons')='object' THEN l.pack_json->'subtopic_lessons' END)) AS playable
-    FROM concepts c JOIN curriculum_lessons l ON l.topic_id=c.slug AND l.review_status='published'
+    ARRAY(SELECT jsonb_object_keys(CASE WHEN jsonb_typeof(l.published_pack_json->'subtopic_lessons')='object' THEN l.published_pack_json->'subtopic_lessons' END)) AS playable
+    FROM concepts c JOIN curriculum_lessons l ON l.topic_id=c.slug AND l.published_pack_json IS NOT NULL
     WHERE c.status='active' AND c.level_code=$1 ORDER BY c.list_order NULLS LAST, c.title, c.id`, [level]);
   const completed = await completedIn(query, userId, topics.map(topic => topic.topic_id));
   const pick = nextSubtopic(topics, completed, null);

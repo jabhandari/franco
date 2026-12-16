@@ -116,18 +116,20 @@ export function commonMistakeErrors(mistakes) {
 export async function curriculumConcepts(query, concepts) {
   const curriculum = concepts.filter(c => /^(A1|A2|B1|B2|C1|C2)-\d{2}$/.test(c.slug));
   if (!curriculum.length) return concepts;
-  const lessons = await query('SELECT topic_id,review_status,pack_json FROM curriculum_lessons');
+  const lessons = await query('SELECT topic_id,review_status,published_pack_json FROM curriculum_lessons');
   const byTopic = new Map(lessons.map(l => [l.topic_id, l]));
   const tagRows = await query('SELECT topic_id,published_exam_tags FROM curriculum_exam_tags WHERE published_exam_tags IS NOT NULL');
   const tagsByTopic = new Map(tagRows.filter(row => Array.isArray(row.published_exam_tags)).map(row => [row.topic_id, row.published_exam_tags]));
   return curriculum.map(c => {
     const lesson = byTopic.get(c.slug);
-    const published = lesson?.review_status === 'published';
+    // Learners see the last published snapshot, which stays live while a
+    // newer version of the topic is in review (a reseed resets review_status).
+    const published = Boolean(lesson?.published_pack_json);
     const examTags = tagsByTopic.has(c.slug) ? { exam_tags: tagsByTopic.get(c.slug) } : {};
     if (!published) return { ...c, metadata_json: { ...c.metadata_json, ...examTags, review_status: lesson?.review_status || 'draft', stub: true } };
     // Keep the large subtopic collection only inside `lesson`, not duplicated
     // at the metadata root. Parent publication covers the validated children.
-    const { subtopic_lessons, ...overview } = lesson.pack_json;
+    const { subtopic_lessons, ...overview } = lesson.published_pack_json;
     const questions = [...overview.recognition, ...overview.guided_production, ...overview.mastery];
     const publishedPack = {
       ...overview,

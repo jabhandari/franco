@@ -15,8 +15,12 @@ assert.equal(validateCurriculumTopic({...topics[0],topic_id:'A1-99'}).valid,fals
 const rows=[{slug:'A1-01',metadata_json:{}},{slug:'old',metadata_json:{}}];
 const result=await curriculumConcepts(async()=>[{topic_id:'A1-01',review_status:'generated',pack_json:{explanation:'private'}}],rows);
 assert.equal(result.length,1);assert.equal(result[0].metadata_json.stub,true);assert.equal(result[0].metadata_json.lesson,undefined);
-const published=await curriculumConcepts(async()=>[{topic_id:'A1-01',review_status:'published',pack_json:{review_status:'generated',explanation:'public',recognition:[],guided_production:[],mastery:[]}}],rows);
+const published=await curriculumConcepts(async()=>[{topic_id:'A1-01',review_status:'published',published_pack_json:{review_status:'generated',explanation:'public',recognition:[],guided_production:[],mastery:[]}}],rows);
 assert.equal(published[0].metadata_json.lesson.explanation,'public');
+// FRA-343: a reseed puts a newer version in review; the last published snapshot stays live.
+const inReview=await curriculumConcepts(async()=>[{topic_id:'A1-01',review_status:'generated',published_pack_json:{explanation:'v3 live',recognition:[],guided_production:[],mastery:[]}}],rows);
+assert.equal(inReview[0].metadata_json.stub,false);
+assert.equal(inReview[0].metadata_json.lesson.explanation,'v3 live');
 console.log('Curriculum: 90 topics, ordering, prerequisites, published-only lesson projection passed.');
 
 assert.equal(published[0].metadata_json.review_status,'published');
@@ -47,7 +51,7 @@ assert.deepEqual(validateExamTagFile({}, topics).errors, ['The exam tag file mus
 // Only published tags reach learners, on draft and published lessons alike.
 const tagQuery = async sql => sql.includes('curriculum_exam_tags')
   ? [{ topic_id: 'A1-01', published_exam_tags: ['tcf_speaking_t1'] }]
-  : [{ topic_id: 'A1-01', review_status: 'published', pack_json: { explanation: 'public', exam_tags: ['stale'], recognition: [], guided_production: [], mastery: [] } }];
+  : [{ topic_id: 'A1-01', review_status: 'published', published_pack_json: { explanation: 'public', exam_tags: ['stale'], recognition: [], guided_production: [], mastery: [] } }];
 assert.deepEqual((await curriculumConcepts(tagQuery, rows))[0].metadata_json.exam_tags, ['tcf_speaking_t1']);
 const draftQuery = async sql => sql.includes('curriculum_exam_tags') ? [{ topic_id: 'A1-01', published_exam_tags: [] }] : [];
 assert.deepEqual((await curriculumConcepts(draftQuery, rows))[0].metadata_json.exam_tags, [], 'reviewed as none');

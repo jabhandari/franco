@@ -119,7 +119,7 @@ export async function publishCurriculumBatch(pool,input,keyId) {
       const row=byId.get(topicId);
       const hash=createHash('sha256').update(JSON.stringify(row.pack_json)).digest('hex');
       await client.query('INSERT INTO curriculum_editorial_reviews(id,topic_id,version,pack_hash,state,reviewer,key_id,note) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[randomUUID(),topicId,row.version,hash,'published',reviewer.trim(),keyId,note.trim()]);
-      await client.query("UPDATE curriculum_lessons SET review_status='published',updated_at=NOW() WHERE topic_id=$1",[topicId]);
+      await client.query("UPDATE curriculum_lessons SET review_status='published',published_pack_json=pack_json,published_version=version,updated_at=NOW() WHERE topic_id=$1",[topicId]);
     }
     await client.query('COMMIT');
     return {status:200,body:{published:topicIds}};

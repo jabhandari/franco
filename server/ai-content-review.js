@@ -360,7 +360,9 @@ async function publishContentReview(pool, input, force) {
       const table = { content: 'content_items', lesson: 'curriculum_lessons', drill: 'exercise_items' }[target.kind];
       const column = target.kind === 'lesson' ? 'review_status' : target.kind === 'content' ? 'status' : 'review_status';
       const idColumn = target.kind === 'lesson' ? 'topic_id' : 'id';
-      await client.query(`UPDATE ${table} SET ${column}='published' WHERE ${idColumn}=$1`, [target.id]);
+      // FRA-343: a published lesson also becomes the snapshot learners see.
+      const snapshot = target.kind === 'lesson' ? ',published_pack_json=pack_json,published_version=version' : '';
+      await client.query(`UPDATE ${table} SET ${column}='published'${snapshot} WHERE ${idColumn}=$1`, [target.id]);
       await client.query('UPDATE question_search_index SET status=\'published\',updated_at=NOW() WHERE kind=$1 AND owner_id=$2', [target.kind === 'lesson' ? 'learn' : target.kind, target.id]);
       await client.query(`INSERT INTO content_final_reviews(id,target_kind,target_id,version,reviewer,note,action,overridden_reviews,override_note) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
         [randomUUID(), target.kind, target.id, reviewVersion(target), reviewer, note, force ? 'force_publish' : 'publish', JSON.stringify(force ? target.overriddenReviews : []), force ? overrideNote || null : null]);

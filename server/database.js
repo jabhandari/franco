@@ -267,6 +267,7 @@ ALTER TABLE public.learner_lesson_positions ENABLE ROW LEVEL SECURITY;
   await pool.query(await readFile(new URL('../supabase/migrations/20261210000000_curriculum_exam_tags.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261211000000_password_set.sql', import.meta.url), 'utf8'));
   await pool.query(await readFile(new URL('../supabase/migrations/20261212000000_learner_notebook.sql', import.meta.url), 'utf8'));
+  await pool.query(await readFile(new URL('../supabase/migrations/20261216000000_published_lesson_snapshot.sql', import.meta.url), 'utf8'));
   // FRA-301: last, so every table it touches exists. Runs once.
   await deleteUnanswerable(pool);
 }

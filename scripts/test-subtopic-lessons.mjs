@@ -40,7 +40,7 @@ for (const topic of topics) {
   const concepts = [{ slug: topic.topic_id, metadata_json: {} }];
   const privateResult = await curriculumConcepts(async () => [{ topic_id: topic.topic_id, review_status: 'generated', pack_json: pack }], concepts);
   assert.equal(privateResult[0].metadata_json.lesson, undefined);
-  const publicResult = await curriculumConcepts(async () => [{ topic_id: topic.topic_id, review_status: 'published', pack_json: pack }], concepts);
+  const publicResult = await curriculumConcepts(async () => [{ topic_id: topic.topic_id, review_status: 'published', published_pack_json: pack }], concepts);
   assert.equal(publicResult[0].metadata_json.subtopic_lessons, undefined, 'Avoid duplicating the collection in metadata');
   for (const lesson of Object.values(publicResult[0].metadata_json.lesson.subtopic_lessons)) assert.equal(lesson.review_status, 'published');
 }

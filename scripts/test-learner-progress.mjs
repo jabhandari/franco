@@ -60,8 +60,9 @@ const dueReviews=await getDueLessonReviews(async (sql,params) => {
   return reviewRows;
 },'session-user',new URLSearchParams({due:'today',tz:'UTC'}));
 assert.equal(reviewSql.length,1);
-assert.match(reviewSql[0],/JOIN curriculum_lessons l ON l\.topic_id=p\.topic_id AND l\.review_status='published'/);
-assert.match(reviewSql[0],/l\.pack_json->'subtopic_lessons'->p\.subtopic_id IS NOT NULL/);
+// FRA-343: the published snapshot is the gate, so a topic back in review stays playable.
+assert.match(reviewSql[0],/JOIN curriculum_lessons l ON l\.topic_id=p\.topic_id AND l\.published_pack_json IS NOT NULL/);
+assert.match(reviewSql[0],/l\.published_pack_json->'subtopic_lessons'->p\.subtopic_id IS NOT NULL/);
 assert.equal(dueReviews.status,200);
 assert.deepEqual(dueReviews.body.reviews,[
   {topic_id:'B1-01',subtopic_id:'B1-01-1',level:'B1',topic_title:'B1 topic',title:'B1 lesson',due_at:reviewRows[0].next_review_at,review_number:2,reviews_total:3},

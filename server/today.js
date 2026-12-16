@@ -273,16 +273,16 @@ const loaders = {
   async continue({ query }, { userId, level }) {
     const [current] = await query(`SELECT p.topic_id, p.subtopic_id, p.step_scores, c.title, c.level_code, c.metadata_json
       FROM learner_subtopic_progress p JOIN concepts c ON c.slug=p.topic_id AND c.status='active'
-      JOIN curriculum_lessons l ON l.topic_id=p.topic_id AND l.review_status='published'
-      WHERE p.user_id=$1 AND p.status='in_progress' AND l.pack_json->'subtopic_lessons'->p.subtopic_id IS NOT NULL
+      JOIN curriculum_lessons l ON l.topic_id=p.topic_id AND l.published_pack_json IS NOT NULL
+      WHERE p.user_id=$1 AND p.status='in_progress' AND l.published_pack_json->'subtopic_lessons'->p.subtopic_id IS NOT NULL
       ORDER BY p.updated_at DESC LIMIT 1`, [userId]);
     const currentIndex = (current?.metadata_json?.subtopics ?? []).findIndex(s => s.subtopic_id === current.subtopic_id);
     let pick = currentIndex >= 0 ? { topic: current, index: currentIndex, state: 'in_progress', stepScores: current.step_scores } : null;
     if (!pick) {
       const opened = (await getLessonPosition(query, userId)).lesson?.slug ?? null;
       const topics = await query(`SELECT c.slug AS topic_id, c.title, c.level_code, c.metadata_json,
-        ARRAY(SELECT jsonb_object_keys(CASE WHEN jsonb_typeof(l.pack_json->'subtopic_lessons')='object' THEN l.pack_json->'subtopic_lessons' END)) AS playable
-        FROM concepts c JOIN curriculum_lessons l ON l.topic_id=c.slug AND l.review_status='published'
+        ARRAY(SELECT jsonb_object_keys(CASE WHEN jsonb_typeof(l.published_pack_json->'subtopic_lessons')='object' THEN l.published_pack_json->'subtopic_lessons' END)) AS playable
+        FROM concepts c JOIN curriculum_lessons l ON l.topic_id=c.slug AND l.published_pack_json IS NOT NULL
         WHERE c.status='active' AND (c.level_code=$1 OR c.slug=$2) ORDER BY c.list_order NULLS LAST, c.title, c.id`, [level, opened]);
       const completed = topics.length ? await query(`SELECT topic_id, subtopic_id FROM learner_subtopic_progress
         WHERE user_id=$1 AND status='completed' AND topic_id = ANY($2::text[])`, [userId, topics.map(t => t.topic_id)]) : [];
@@ -293,8 +293,8 @@ const loaders = {
     const { topic, index } = pick;
     const subtopics = topic.metadata_json.subtopics;
     const subtopic = subtopics[index];
-    const [pack] = await query(`SELECT pack_json->'subtopic_lessons'->($2::text)->'example_items'->0 AS example
-      FROM curriculum_lessons WHERE topic_id=$1 AND review_status='published'`, [topic.topic_id, subtopic.subtopic_id]);
+    const [pack] = await query(`SELECT published_pack_json->'subtopic_lessons'->($2::text)->'example_items'->0 AS example
+      FROM curriculum_lessons WHERE topic_id=$1 AND published_pack_json IS NOT NULL`, [topic.topic_id, subtopic.subtopic_id]);
     return {
       state: pick.state,
       topic_id: topic.topic_id,
