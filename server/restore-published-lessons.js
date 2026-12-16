@@ -4,13 +4,23 @@
 // review_status reset to 'generated') before published_pack_json existed, so
 // those 45 topics went blank for learners. Every one of them was live at v3,
 // and git history holds exactly one v3 pack per topic (the seed only writes a
-// higher version), so data/published-v3-lessons.json is the content that was
+// higher version), so snapshots/published-v3-lessons.json is the content that was
 // published. This fills the snapshot for those topics only, only where it is
 // still empty and the row has moved past v3. Later runs change nothing.
 import { readFile } from 'node:fs/promises';
 
+// Never blocks boot: a failure is logged and the API starts anyway.
 export async function restorePublishedLessons(pool, packs = null) {
-  const snapshot = packs ?? JSON.parse(await readFile(new URL('./data/published-v3-lessons.json', import.meta.url), 'utf8'));
+  try {
+    return await restore(pool, packs);
+  } catch (error) {
+    console.error(`FRA-343: published snapshot restore skipped: ${error instanceof Error ? error.message : error}`);
+    return { restored: [], error: true };
+  }
+}
+
+async function restore(pool, packs) {
+  const snapshot = packs ?? JSON.parse(await readFile(new URL('./snapshots/published-v3-lessons.json', import.meta.url), 'utf8'));
   const ids = Object.keys(snapshot);
   if (!ids.length) return { restored: [] };
   const { rows } = await pool.query(`SELECT topic_id FROM curriculum_lessons
