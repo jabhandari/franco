@@ -1,0 +1,588 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "je prendais",
+      "right": "je prenais",
+      "why": "Start from nous prenons: je prenais."
+    },
+    {
+      "wrong": "Chaque été, nous sommes allés au chalet.",
+      "right": "Chaque été, nous allions au chalet.",
+      "why": "Repeated past habits take the imparfait."
+    },
+    {
+      "wrong": "Il a fait froid et il a neigé. (scene description)",
+      "right": "Il faisait froid et il neigeait.",
+      "why": "Background takes the imparfait."
+    },
+    {
+      "wrong": "Je dormais quand le téléphone sonnait.",
+      "right": "Je dormais quand le téléphone a sonné.",
+      "why": "The interrupting event takes the passé composé."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Quand j'étais petit, je ___ au hockey.",
+        "choices": [
+          "ai joué",
+          "jouais",
+          "jouerais"
+        ],
+        "answer": 1,
+        "why": "Past habit: imparfait."
+      },
+      {
+        "prompt": "Choose: Il ___ beau ce jour-là.",
+        "choices": [
+          "a fait",
+          "faisait",
+          "faisais"
+        ],
+        "answer": 1,
+        "why": "Background weather: imparfait."
+      },
+      {
+        "prompt": "Choose: Je lisais quand tu ___.",
+        "choices": [
+          "appelais",
+          "as appelé",
+          "appeler"
+        ],
+        "answer": 1,
+        "why": "The interruption: passé composé."
+      },
+      {
+        "prompt": "Choose: Ils ___ fatigués. (être, imparfait)",
+        "choices": [
+          "sont été",
+          "étaient",
+          "étaitent"
+        ],
+        "answer": 1,
+        "why": "Être → ét- + -aient."
+      },
+      {
+        "prompt": "Choose: Pendant deux ans, j'___ à Paris. (finished period)",
+        "choices": [
+          "habitais",
+          "ai habité",
+          "habiterai"
+        ],
+        "answer": 1,
+        "why": "A closed period takes the passé composé."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Conjugate in the imparfait: nous (finir)",
+        "answers": [
+          "nous finissions"
+        ],
+        "why": "From nous finissons."
+      },
+      {
+        "prompt": "Say you used to live in Lima. (Avant, j'…)",
+        "answers": [
+          "Avant, j'habitais à Lima.",
+          "Avant, j'habitais Lima."
+        ],
+        "why": "Past habit or state: imparfait."
+      },
+      {
+        "prompt": "Say it was raining when you left. (Il pleuvait quand…)",
+        "answers": [
+          "Il pleuvait quand je suis parti.",
+          "Il pleuvait quand je suis partie."
+        ],
+        "why": "Background + event."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "When I was young, I played soccer every Saturday.",
+        "answer": "Quand j'étais jeune, je jouais au soccer tous les samedis.",
+        "distractors": [
+          "ai joué",
+          "étais"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-03-1": {
+      "examples": [
+        {
+          "french": "Nous prenions le bus tous les jours.",
+          "english": "We used to take the bus every day."
+        },
+        {
+          "french": "Elle était très gentille.",
+          "english": "She was very kind."
+        },
+        {
+          "french": "Vous habitiez où avant ?",
+          "english": "Where did you live before?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "The imparfait stem comes from:",
+          "choices": [
+            "the infinitive",
+            "the nous form of the present",
+            "the past participle"
+          ],
+          "answer": 1,
+          "why": "Nous prenons → pren-."
+        },
+        {
+          "prompt": "Choose: Il ___ content. (être)",
+          "choices": [
+            "étais",
+            "était",
+            "été"
+          ],
+          "answer": 1,
+          "why": "Il → -ait."
+        },
+        {
+          "prompt": "Choose: Ils ___ le français. (parler)",
+          "choices": [
+            "parlaent",
+            "parlaient",
+            "parlait"
+          ],
+          "answer": 1,
+          "why": "Plural: -aient."
+        },
+        {
+          "prompt": "Choose: Je ___ beaucoup. (lire)",
+          "choices": [
+            "lirais",
+            "lisais",
+            "lais"
+          ],
+          "answer": 1,
+          "why": "Nous lisons → lis-."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate in the imparfait: je (faire)",
+          "answers": [
+            "je faisais"
+          ],
+          "why": "Nous faisons → fais-."
+        },
+        {
+          "prompt": "Conjugate in the imparfait: ils (avoir)",
+          "answers": [
+            "ils avaient"
+          ],
+          "why": "Nous avons → av-."
+        },
+        {
+          "prompt": "Conjugate in the imparfait: tu (être)",
+          "answers": [
+            "tu étais"
+          ],
+          "why": "Être → ét-."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We used to drink tea every morning. (nous)",
+          "answer": "Nous buvions du thé tous les matins.",
+          "distractors": [
+            "bouvions",
+            "avons"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Avant, mes grands-parents habitaient à la campagne. Ils avaient une ferme et ils travaillaient beaucoup. Ma grand-mère faisait du pain tous les samedis.",
+        "english": "Before, my grandparents lived in the countryside. They had a farm and worked a lot. My grandmother made bread every Saturday.",
+        "glosses": [
+          {
+            "text": "campagne",
+            "lemma": "campagne",
+            "gloss": "countryside"
+          },
+          {
+            "text": "ferme",
+            "lemma": "ferme",
+            "gloss": "farm"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Conjugate three verbs in the imparfait in short sentences about your childhood.",
+        "rubric": [
+          "Builds the stem from the nous form",
+          "Uses the right ending for each person",
+          "Uses être with ét-"
+        ],
+        "model": "Je prenais l'autobus. Nous vivions dans un petit appartement. Mon père était chauffeur.",
+        "model_translation": "I used to take the bus. We lived in a small apartment. My father was a driver."
+      }
+    },
+    "A2-03-2": {
+      "examples": [
+        {
+          "french": "D'habitude, je marchais jusqu'à l'école.",
+          "english": "I usually walked to school."
+        },
+        {
+          "french": "Tous les étés, nous allions au lac.",
+          "english": "Every summer, we went to the lake."
+        },
+        {
+          "french": "Avant, je fumais, mais maintenant je fais du sport.",
+          "english": "I used to smoke, but now I exercise."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which describes a past habit?",
+          "choices": [
+            "L'été dernier, je suis allé au lac une fois.",
+            "Tous les étés, j'allais au lac.",
+            "Je vais aller au lac."
+          ],
+          "answer": 1,
+          "why": "Repeated: imparfait."
+        },
+        {
+          "prompt": "\"When I was little, I would play outside\" is:",
+          "choices": [
+            "je jouerais dehors",
+            "je jouais dehors",
+            "j'ai joué dehors"
+          ],
+          "answer": 1,
+          "why": "Habitual would = imparfait."
+        },
+        {
+          "prompt": "Which word signals a habit?",
+          "choices": [
+            "hier",
+            "d'habitude",
+            "soudain"
+          ],
+          "answer": 1,
+          "why": "D'habitude = usually."
+        },
+        {
+          "prompt": "« Autrefois » means:",
+          "choices": [
+            "suddenly",
+            "in the past, formerly",
+            "tomorrow"
+          ],
+          "answer": 1,
+          "why": "Autrefois = formerly."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you used to go to the park on Sundays. (Le dimanche, j'…)",
+          "answers": [
+            "Le dimanche, j'allais au parc."
+          ],
+          "why": "Habit: imparfait."
+        },
+        {
+          "prompt": "Say she used to work in a bank. (Avant, elle…)",
+          "answers": [
+            "Avant, elle travaillait dans une banque."
+          ],
+          "why": "Habit: imparfait."
+        },
+        {
+          "prompt": "Say every winter they skated (patiner). (Chaque hiver, ils…)",
+          "answers": [
+            "Chaque hiver, ils patinaient."
+          ],
+          "why": "Habit: imparfait."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "When I was little, I watched cartoons every morning. (male speaker; les dessins animés)",
+          "answer": "Quand j'étais petit, je regardais des dessins animés tous les matins.",
+          "distractors": [
+            "ai regardé",
+            "suis"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Quand Diego était petit, il habitait au Mexique. Tous les dimanches, sa famille mangeait chez sa grand-mère. Maintenant, il habite à Calgary et il mange seul le dimanche.",
+        "english": "When Diego was little, he lived in Mexico. Every Sunday, his family ate at his grandmother's. Now he lives in Calgary and eats alone on Sundays.",
+        "glosses": [
+          {
+            "text": "seul",
+            "lemma": "seul",
+            "gloss": "alone"
+          },
+          {
+            "text": "mangeait",
+            "lemma": "manger",
+            "gloss": "eat"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Compare your life before and now in four sentences.",
+        "rubric": [
+          "Uses the imparfait for past habits",
+          "Uses a habit marker (avant, d'habitude, tous les…)",
+          "Contrasts with the present"
+        ],
+        "model": "Avant, j'habitais en Algérie. D'habitude, je prenais le tramway. Maintenant, j'habite à Montréal. Maintenant, je prends le métro.",
+        "model_translation": "Before, I lived in Algeria. I usually took the tram. Now I live in Montréal. Now I take the metro."
+      }
+    },
+    "A2-03-3": {
+      "examples": [
+        {
+          "french": "Il était huit heures et il neigeait.",
+          "english": "It was eight o'clock and it was snowing."
+        },
+        {
+          "french": "J'avais faim et j'étais fatigué.",
+          "english": "I was hungry and tired."
+        },
+        {
+          "french": "Les enfants dormaient dans la voiture.",
+          "english": "The children were sleeping in the car."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose for a scene: Il ___ froid.",
+          "choices": [
+            "a fait",
+            "faisait",
+            "fera"
+          ],
+          "answer": 1,
+          "why": "Background weather: imparfait."
+        },
+        {
+          "prompt": "Choose: J'___ fatigué ce soir-là.",
+          "choices": [
+            "ai été",
+            "étais",
+            "serai"
+          ],
+          "answer": 1,
+          "why": "Feelings in a scene: imparfait."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "C'est était magnifique.",
+            "C'était magnifique.",
+            "Ce était magnifique."
+          ],
+          "answer": 1,
+          "why": "C'était."
+        },
+        {
+          "prompt": "Choose: À minuit, je ___. (action in progress)",
+          "choices": [
+            "ai dormi",
+            "dormais",
+            "dors"
+          ],
+          "answer": 1,
+          "why": "In progress: imparfait."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say it was sunny. (Il…)",
+          "answers": [
+            "Il faisait soleil.",
+            "Il faisait beau.",
+            "Il y avait du soleil."
+          ],
+          "why": "Background: imparfait."
+        },
+        {
+          "prompt": "Say you were cold. (J'…)",
+          "answers": [
+            "J'avais froid."
+          ],
+          "why": "Avoir froid in the imparfait."
+        },
+        {
+          "prompt": "Say there were a lot of people. (Il…)",
+          "answers": [
+            "Il y avait beaucoup de monde.",
+            "Il y avait beaucoup de gens."
+          ],
+          "why": "Il y avait."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "It was late and the street was empty.",
+          "answer": "Il était tard et la rue était vide.",
+          "distractors": [
+            "a été",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "C'était un soir de janvier. Il faisait moins trente et la neige tombait. Dans l'autobus, les gens étaient silencieux et tout le monde avait froid.",
+        "english": "It was a January evening. It was minus thirty and snow was falling. On the bus, people were silent and everyone was cold.",
+        "glosses": [
+          {
+            "text": "silencieux",
+            "lemma": "silencieux",
+            "gloss": "silent"
+          },
+          {
+            "text": "tombait",
+            "lemma": "tomber",
+            "gloss": "fall"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe the scene of your first day in Canada in four sentences.",
+        "rubric": [
+          "Gives the time or weather",
+          "Describes a feeling or state",
+          "Uses only the imparfait for the scene"
+        ],
+        "model": "C'était le 5 mars. Il faisait très froid et il y avait de la neige. J'étais fatigué mais content. Mon frère m'attendait à l'aéroport.",
+        "model_translation": "It was March 5. It was very cold and there was snow. I was tired but happy. My brother was waiting for me at the airport."
+      }
+    },
+    "A2-03-4": {
+      "examples": [
+        {
+          "french": "Je dormais quand le téléphone a sonné.",
+          "english": "I was sleeping when the phone rang."
+        },
+        {
+          "french": "Il faisait beau, alors nous sommes sortis.",
+          "english": "The weather was nice, so we went out."
+        },
+        {
+          "french": "J'ai habité deux ans à Lyon.",
+          "english": "I lived in Lyon for two years."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je prenais ma douche quand l'alarme ___.",
+          "choices": [
+            "sonnait",
+            "a sonné",
+            "sonne"
+          ],
+          "answer": 1,
+          "why": "The interruption: passé composé."
+        },
+        {
+          "prompt": "Choose: Ce matin, je ___ à six heures, puis j'ai pris un café.",
+          "choices": [
+            "me levais",
+            "me suis levé",
+            "me lève"
+          ],
+          "answer": 1,
+          "why": "A sequence of events: passé composé."
+        },
+        {
+          "prompt": "Choose: Quand je suis arrivé, il ___.",
+          "choices": [
+            "a plu",
+            "pleuvait",
+            "pleut"
+          ],
+          "answer": 1,
+          "why": "Background: imparfait."
+        },
+        {
+          "prompt": "Choose: J'___ à Paris de 2015 à 2018.",
+          "choices": [
+            "habitais",
+            "ai habité",
+            "habite"
+          ],
+          "answer": 1,
+          "why": "A closed period: passé composé."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Combine: je lisais / tu es arrivé (quand)",
+          "answers": [
+            "Je lisais quand tu es arrivé.",
+            "Je lisais quand tu es arrivée."
+          ],
+          "why": "Background + interruption."
+        },
+        {
+          "prompt": "Put the verbs in the right tense: Il (faire) beau, alors nous (aller) au parc.",
+          "answers": [
+            "Il faisait beau, alors nous sommes allés au parc.",
+            "Il faisait beau, alors nous sommes allées au parc."
+          ],
+          "why": "Background, then event."
+        },
+        {
+          "prompt": "Say you were walking when you saw Marc. (Je marchais quand…)",
+          "answers": [
+            "Je marchais quand j'ai vu Marc."
+          ],
+          "why": "Event: passé composé."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We were eating when the phone rang. (nous)",
+          "answer": "Nous mangions quand le téléphone a sonné.",
+          "distractors": [
+            "avons mangé",
+            "sonnait"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Samedi, il neigeait beaucoup. Martin conduisait lentement quand une voiture a glissé devant lui. Il a freiné et, heureusement, personne n'a été blessé.",
+        "english": "On Saturday, it was snowing heavily. Martin was driving slowly when a car slid in front of him. He braked and, luckily, no one was hurt.",
+        "glosses": [
+          {
+            "text": "glissé",
+            "lemma": "glisser",
+            "gloss": "slide"
+          },
+          {
+            "text": "freiné",
+            "lemma": "freiner",
+            "gloss": "brake"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Tell a short story about a surprise with background and events.",
+        "rubric": [
+          "Uses the imparfait for the scene",
+          "Uses the passé composé for the events",
+          "Uses the \"quand\" interruption pattern once"
+        ],
+        "model": "Il était dix heures du soir. Je regardais la télé et il pleuvait. Tout à coup, quelqu'un a sonné à la porte. J'ai ouvert : c'était ma sœur !",
+        "model_translation": "It was ten at night. I was watching TV and it was raining. Suddenly, someone rang the doorbell. I opened: it was my sister!"
+      }
+    }
+  }
+}

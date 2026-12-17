@@ -1,0 +1,821 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Hier, je mangé une pizza.",
+      "right": "Hier, j'ai mangé une pizza.",
+      "why": "The passé composé has two parts: auxiliary + participle."
+    },
+    {
+      "wrong": "J'ai allé au cinéma.",
+      "right": "Je suis allé au cinéma.",
+      "why": "Aller takes être."
+    },
+    {
+      "wrong": "Elle a mangée.",
+      "right": "Elle a mangé.",
+      "why": "No agreement with the subject after avoir."
+    },
+    {
+      "wrong": "Je n'ai mangé pas.",
+      "right": "Je n'ai pas mangé.",
+      "why": "Pas goes right after the auxiliary."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Nous ___ partis à huit heures.",
+        "choices": [
+          "avons",
+          "sommes",
+          "ont"
+        ],
+        "answer": 1,
+        "why": "Partir takes être."
+      },
+      {
+        "prompt": "Choose: J'ai ___ un livre. (lire)",
+        "choices": [
+          "lit",
+          "lu",
+          "lis"
+        ],
+        "answer": 1,
+        "why": "The participle of lire is lu."
+      },
+      {
+        "prompt": "Choose: Ma mère est ___ en 1960.",
+        "choices": [
+          "né",
+          "née",
+          "nés"
+        ],
+        "answer": 1,
+        "why": "Agree with the subject after être."
+      },
+      {
+        "prompt": "Choose: Je n'ai vu ___.",
+        "choices": [
+          "personne pas",
+          "personne",
+          "pas personne"
+        ],
+        "answer": 1,
+        "why": "Personne follows the participle."
+      },
+      {
+        "prompt": "Choose: ___-t-il appelé ?",
+        "choices": [
+          "As",
+          "A",
+          "Est"
+        ],
+        "answer": 1,
+        "why": "Il a → A-t-il, with -t- between two vowels."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you worked on Saturday. (J'…)",
+        "answers": [
+          "J'ai travaillé samedi."
+        ],
+        "why": "Avoir + -é."
+      },
+      {
+        "prompt": "Say she arrived yesterday. (Elle…)",
+        "answers": [
+          "Elle est arrivée hier."
+        ],
+        "why": "Être + agreement."
+      },
+      {
+        "prompt": "Make it negative: J'ai compris.",
+        "answers": [
+          "Je n'ai pas compris."
+        ],
+        "why": "Ne…pas around ai."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "Last week, we went to Toronto by train.",
+        "answer": "La semaine dernière, nous sommes allés à Toronto en train.",
+        "distractors": [
+          "avons",
+          "allé"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-02-1": {
+      "examples": [
+        {
+          "french": "Hier, j'ai travaillé jusqu'à vingt heures.",
+          "english": "Yesterday, I worked until 8 p.m."
+        },
+        {
+          "french": "Nous avons mangé une poutine à Québec.",
+          "english": "We ate a poutine in Québec City."
+        },
+        {
+          "french": "Il y a deux jours, elle a appelé sa mère.",
+          "english": "Two days ago, she called her mother."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Hier, je parlé à Marc.",
+            "Hier, j'ai parlé à Marc.",
+            "Hier, je suis parlé à Marc."
+          ],
+          "answer": 1,
+          "why": "Avoir + participle."
+        },
+        {
+          "prompt": "Choose: Tu as ___ la télé ?",
+          "choices": [
+            "regarder",
+            "regardé",
+            "regardes"
+          ],
+          "answer": 1,
+          "why": "The participle ends in -é."
+        },
+        {
+          "prompt": "Which word marks the past?",
+          "choices": [
+            "demain",
+            "hier",
+            "maintenant"
+          ],
+          "answer": 1,
+          "why": "Hier = yesterday."
+        },
+        {
+          "prompt": "« Il y a trois jours » means:",
+          "choices": [
+            "in three days",
+            "three days ago",
+            "for three days"
+          ],
+          "answer": 1,
+          "why": "Il y a + time = ago."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you called your sister. (J'…)",
+          "answers": [
+            "J'ai appelé ma sœur."
+          ],
+          "why": "Avoir + appelé."
+        },
+        {
+          "prompt": "Say they watched a film last night (hier soir). (Ils…)",
+          "answers": [
+            "Ils ont regardé un film hier soir.",
+            "Hier soir, ils ont regardé un film."
+          ],
+          "why": "Ils ont + participle."
+        },
+        {
+          "prompt": "Say we visited Ottawa last week. (Nous…)",
+          "answers": [
+            "Nous avons visité Ottawa la semaine dernière.",
+            "La semaine dernière, nous avons visité Ottawa."
+          ],
+          "why": "Nous avons + participle."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She bought a coat yesterday. (elle)",
+          "answer": "Elle a acheté un manteau hier.",
+          "distractors": [
+            "est",
+            "acheter"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Samedi dernier, Paolo a invité ses amis. Ils ont mangé de la pizza et ils ont regardé le match de hockey. Le Canadien a gagné !",
+        "english": "Last Saturday, Paolo invited his friends. They ate pizza and watched the hockey game. The Canadiens won!",
+        "glosses": [
+          {
+            "text": "invité",
+            "lemma": "inviter",
+            "gloss": "invite"
+          },
+          {
+            "text": "gagné",
+            "lemma": "gagner",
+            "gloss": "win"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about what you did last weekend with -er verbs.",
+        "rubric": [
+          "Uses avoir + a participle in -é",
+          "Uses a past time marker",
+          "Writes four different verbs"
+        ],
+        "model": "Samedi dernier, j'ai travaillé le matin. L'après-midi, j'ai joué au soccer. Le soir, j'ai regardé un film. Dimanche, j'ai téléphoné à mes parents.",
+        "model_translation": "Last Saturday, I worked in the morning. In the afternoon, I played soccer. In the evening, I watched a film. On Sunday, I called my parents."
+      }
+    },
+    "A2-02-2": {
+      "examples": [
+        {
+          "french": "J'ai fini mon rapport à midi.",
+          "english": "I finished my report at noon."
+        },
+        {
+          "french": "Nous avons pris le métro.",
+          "english": "We took the metro."
+        },
+        {
+          "french": "Tu as vu le nouveau film ?",
+          "english": "Did you see the new film?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: J'ai ___ le bus. (prendre)",
+          "choices": [
+            "prendé",
+            "pris",
+            "prenu"
+          ],
+          "answer": 1,
+          "why": "Prendre → pris."
+        },
+        {
+          "prompt": "Choose: Elle a ___ ses devoirs. (faire)",
+          "choices": [
+            "faisé",
+            "fait",
+            "faite"
+          ],
+          "answer": 1,
+          "why": "Faire → fait."
+        },
+        {
+          "prompt": "Choose: Ils ont ___ la lettre. (écrire)",
+          "choices": [
+            "écrivé",
+            "écrit",
+            "écri"
+          ],
+          "answer": 1,
+          "why": "Écrire → écrit."
+        },
+        {
+          "prompt": "« J'ai été au bureau » means:",
+          "choices": [
+            "I went to the office",
+            "I was at the office",
+            "I will be at the office"
+          ],
+          "answer": 1,
+          "why": "J'ai été = I was / have been."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you finished the book. (J'…)",
+          "answers": [
+            "J'ai fini le livre."
+          ],
+          "why": "Finir → fini."
+        },
+        {
+          "prompt": "Say she waited twenty minutes. (Elle…)",
+          "answers": [
+            "Elle a attendu vingt minutes."
+          ],
+          "why": "Attendre → attendu."
+        },
+        {
+          "prompt": "Say we had a problem. (Nous…)",
+          "answers": [
+            "Nous avons eu un problème."
+          ],
+          "why": "Avoir → eu."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I read the newspaper this morning.",
+          "answer": "J'ai lu le journal ce matin.",
+          "distractors": [
+            "lit",
+            "suis"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Hier, Amira a pris l'autobus pour aller au centre-ville. Elle a vu une exposition au musée et elle a bu un café avec une amie. Le soir, elle a écrit à sa famille.",
+        "english": "Yesterday, Amira took the bus downtown. She saw an exhibition at the museum and had a coffee with a friend. In the evening, she wrote to her family.",
+        "glosses": [
+          {
+            "text": "exposition",
+            "lemma": "exposition",
+            "gloss": "exhibition"
+          },
+          {
+            "text": "bu",
+            "lemma": "boire",
+            "gloss": "drink"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about yesterday with four irregular participles.",
+        "rubric": [
+          "Uses four different irregular participles",
+          "Uses avoir correctly",
+          "Gives a time for at least one action"
+        ],
+        "model": "Hier, j'ai pris le train à sept heures. J'ai lu un livre pendant le voyage. J'ai fait les courses. Le soir, j'ai vu mes amis.",
+        "model_translation": "Yesterday, I took the train at seven. I read a book during the trip. I did the shopping. In the evening, I saw my friends."
+      }
+    },
+    "A2-02-3": {
+      "examples": [
+        {
+          "french": "Elle est partie à six heures.",
+          "english": "She left at six o'clock."
+        },
+        {
+          "french": "Paul et Lina sont arrivés hier soir.",
+          "english": "Paul and Lina arrived last night."
+        },
+        {
+          "french": "Mes sœurs sont nées à Montréal.",
+          "english": "My sisters were born in Montréal."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Marie est ___ à Toronto. (aller)",
+          "choices": [
+            "allé",
+            "allée",
+            "allés"
+          ],
+          "answer": 1,
+          "why": "Agree with Marie: feminine."
+        },
+        {
+          "prompt": "Choose: Elle a ___ une pomme. (manger)",
+          "choices": [
+            "mangée",
+            "mangé",
+            "mangés"
+          ],
+          "answer": 1,
+          "why": "No agreement with the subject after avoir."
+        },
+        {
+          "prompt": "Choose: Paul et Lina sont ___. (partir)",
+          "choices": [
+            "parties",
+            "partis",
+            "parti"
+          ],
+          "answer": 1,
+          "why": "Mixed group: masculine plural."
+        },
+        {
+          "prompt": "Choose: Les filles sont ___. (rentrer)",
+          "choices": [
+            "rentrés",
+            "rentrées",
+            "rentré"
+          ],
+          "answer": 1,
+          "why": "Feminine plural: -ées."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say your mother was born in 1965. (Ma mère…)",
+          "answers": [
+            "Ma mère est née en 1965."
+          ],
+          "why": "Née: feminine."
+        },
+        {
+          "prompt": "Say the children (les enfants) left. (Les enfants…)",
+          "answers": [
+            "Les enfants sont partis."
+          ],
+          "why": "Masculine plural."
+        },
+        {
+          "prompt": "Say she watched TV (la télé). (Elle…)",
+          "answers": [
+            "Elle a regardé la télé."
+          ],
+          "why": "Avoir: no agreement."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My friends (female) arrived late. (mes amies)",
+          "answer": "Mes amies sont arrivées en retard.",
+          "distractors": [
+            "arrivés",
+            "ont"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Mes parents sont arrivés au Canada en 2005. Ma sœur est née à Winnipeg deux ans plus tard. Ma mère a trouvé un emploi et elle est restée dans la même entreprise.",
+        "english": "My parents arrived in Canada in 2005. My sister was born in Winnipeg two years later. My mother found a job and stayed with the same company.",
+        "glosses": [
+          {
+            "text": "plus tard",
+            "lemma": "plus tard",
+            "gloss": "later"
+          },
+          {
+            "text": "restée",
+            "lemma": "rester",
+            "gloss": "stay"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about your family's past with être and one with avoir.",
+        "rubric": [
+          "Makes the participle agree after être",
+          "Leaves the participle unchanged after avoir",
+          "Uses a mixed group once"
+        ],
+        "model": "Mon père est né au Liban. Ma mère est arrivée au Canada en 2010. Mes parents sont allés à Vancouver. Ma sœur a fini l'université.",
+        "model_translation": "My father was born in Lebanon. My mother arrived in Canada in 2010. My parents went to Vancouver. My sister finished university."
+      }
+    },
+    "A2-02-4": {
+      "examples": [
+        {
+          "french": "Je n'ai pas compris la question.",
+          "english": "I didn't understand the question."
+        },
+        {
+          "french": "Il n'a jamais visité Vancouver.",
+          "english": "He has never visited Vancouver."
+        },
+        {
+          "french": "Nous n'avons vu personne.",
+          "english": "We didn't see anyone."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je n'ai fini pas.",
+            "Je n'ai pas fini.",
+            "Je ne pas ai fini."
+          ],
+          "answer": 1,
+          "why": "Pas follows the auxiliary."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je n'ai personne vu.",
+            "Je n'ai vu personne.",
+            "Je n'ai pas vu personne."
+          ],
+          "answer": 1,
+          "why": "Personne follows the participle."
+        },
+        {
+          "prompt": "Which one is right?",
+          "choices": [
+            "Je n'ai pas acheté du pain.",
+            "Je n'ai pas acheté de pain.",
+            "Je n'ai acheté pas de pain."
+          ],
+          "answer": 1,
+          "why": "After a negative: de."
+        },
+        {
+          "prompt": "« Elle n'a rien dit » means:",
+          "choices": [
+            "she said everything",
+            "she said nothing",
+            "she didn't say it"
+          ],
+          "answer": 1,
+          "why": "Ne…rien = nothing."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Make it negative: Elle est venue.",
+          "answers": [
+            "Elle n'est pas venue."
+          ],
+          "why": "Ne…pas around est."
+        },
+        {
+          "prompt": "Say you have never eaten sushi (de sushis). (Je…)",
+          "answers": [
+            "Je n'ai jamais mangé de sushis.",
+            "Je n'ai jamais mangé de sushi."
+          ],
+          "why": "Ne…jamais around the auxiliary."
+        },
+        {
+          "prompt": "Say he didn't buy anything. (Il…)",
+          "answers": [
+            "Il n'a rien acheté."
+          ],
+          "why": "Rien goes before the participle."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We didn't see anyone at the party. (nous)",
+          "answer": "Nous n'avons vu personne à la fête.",
+          "distractors": [
+            "pas",
+            "rien"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Hier, Tom est allé à la banque, mais il n'a pas trouvé de stationnement. Il n'a vu personne de la banque et il n'a rien fait. Il n'est plus jamais allé là-bas à midi !",
+        "english": "Yesterday, Tom went to the bank, but he didn't find any parking. He didn't see anyone from the bank and got nothing done. He has never again gone there at noon!",
+        "glosses": [
+          {
+            "text": "stationnement",
+            "lemma": "stationnement",
+            "gloss": "parking"
+          },
+          {
+            "text": "là-bas",
+            "lemma": "là-bas",
+            "gloss": "there"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four negative sentences about last week.",
+        "rubric": [
+          "Uses ne…pas around the auxiliary",
+          "Uses ne…jamais or ne…rien",
+          "Uses ne…personne with personne after the participle"
+        ],
+        "model": "Je n'ai pas travaillé lundi. Je n'ai rien acheté. Je n'ai vu personne mardi. Je ne suis jamais allé au gym.",
+        "model_translation": "I didn't work on Monday. I didn't buy anything. I didn't see anyone on Tuesday. I never went to the gym."
+      }
+    },
+    "A2-02-5": {
+      "examples": [
+        {
+          "french": "Tu as bien dormi ?",
+          "english": "Did you sleep well?"
+        },
+        {
+          "french": "Est-ce que vous avez reçu mon courriel ?",
+          "english": "Did you receive my email?"
+        },
+        {
+          "french": "Où es-tu allé samedi ?",
+          "english": "Where did you go on Saturday?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which inversion is correct?",
+          "choices": [
+            "Fini-tu ?",
+            "As-tu fini ?",
+            "Tu as-fini ?"
+          ],
+          "answer": 1,
+          "why": "Invert the auxiliary."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "A-il appelé ?",
+            "A-t-il appelé ?",
+            "Il a-t-appelé ?"
+          ],
+          "answer": 1,
+          "why": "Add -t- between two vowels."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Qu'est-ce que tu as fais ?",
+            "Qu'est-ce que tu as fait ?",
+            "Qu'est-ce que tu fait ?"
+          ],
+          "answer": 1,
+          "why": "The participle is fait."
+        },
+        {
+          "prompt": "Choose: Où ___-vous allés ?",
+          "choices": [
+            "avez",
+            "êtes",
+            "sont"
+          ],
+          "answer": 1,
+          "why": "Aller takes être."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask with est-ce que: Tu as mangé.",
+          "answers": [
+            "Est-ce que tu as mangé ?"
+          ],
+          "why": "Est-ce que + statement."
+        },
+        {
+          "prompt": "Ask with inversion: Vous avez fini.",
+          "answers": [
+            "Avez-vous fini ?"
+          ],
+          "why": "Invert the auxiliary."
+        },
+        {
+          "prompt": "Ask what she did, with qu'est-ce que.",
+          "answers": [
+            "Qu'est-ce qu'elle a fait ?"
+          ],
+          "why": "Qu'est-ce que elides before elle."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Where did you go last night? (tu, to a man, est-ce que)",
+          "answer": "Où est-ce que tu es allé hier soir ?",
+          "distractors": [
+            "as",
+            "vas"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Lundi matin, Nadia demande à son collègue : « Tu as passé une bonne fin de semaine ? Qu'est-ce que tu as fait ? » Il répond : « Je suis allé au chalet avec ma famille. »",
+        "english": "On Monday morning, Nadia asks her colleague: \"Did you have a good weekend? What did you do?\" He answers: \"I went to the cottage with my family.\"",
+        "glosses": [
+          {
+            "text": "chalet",
+            "lemma": "chalet",
+            "gloss": "cottage"
+          },
+          {
+            "text": "passé",
+            "lemma": "passer",
+            "gloss": "spend"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four questions to ask a friend about her weekend.",
+        "rubric": [
+          "Uses est-ce que once",
+          "Uses inversion once",
+          "Asks one information question (où, qu'est-ce que…)"
+        ],
+        "model": "Tu as passé une bonne fin de semaine ? Est-ce que tu as vu tes parents ? Où es-tu allée samedi ? Qu'est-ce que tu as mangé ?",
+        "model_translation": "Did you have a good weekend? Did you see your parents? Where did you go on Saturday? What did you eat?"
+      }
+    },
+    "A2-02-6": {
+      "examples": [
+        {
+          "french": "Je suis allé à Montréal en août.",
+          "english": "I went to Montréal in August."
+        },
+        {
+          "french": "Nous sommes restés à la maison.",
+          "english": "We stayed home."
+        },
+        {
+          "french": "Il est tombé dans la neige.",
+          "english": "He fell in the snow."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ arrivé en retard.",
+          "choices": [
+            "ai",
+            "suis",
+            "es"
+          ],
+          "answer": 1,
+          "why": "Arriver takes être."
+        },
+        {
+          "prompt": "Choose: J'___ mangé au restaurant.",
+          "choices": [
+            "suis",
+            "ai",
+            "est"
+          ],
+          "answer": 1,
+          "why": "Manger takes avoir."
+        },
+        {
+          "prompt": "Choose: Elle ___ restée chez elle.",
+          "choices": [
+            "a",
+            "est",
+            "ai"
+          ],
+          "answer": 1,
+          "why": "Rester takes être."
+        },
+        {
+          "prompt": "Which verb takes être?",
+          "choices": [
+            "prendre",
+            "venir",
+            "faire"
+          ],
+          "answer": 1,
+          "why": "Venir is in the house of être."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you went to the bank. (Je…)",
+          "answers": [
+            "Je suis allé à la banque.",
+            "Je suis allée à la banque."
+          ],
+          "why": "Aller takes être."
+        },
+        {
+          "prompt": "Say they came yesterday. (Ils…)",
+          "answers": [
+            "Ils sont venus hier."
+          ],
+          "why": "Venir takes être."
+        },
+        {
+          "prompt": "Say we went out last night (sortir). (Nous…)",
+          "answers": [
+            "Nous sommes sortis hier soir.",
+            "Nous sommes sorties hier soir.",
+            "Hier soir, nous sommes sortis."
+          ],
+          "why": "Sortir takes être."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "He stayed in Halifax for a week.",
+          "answer": "Il est resté à Halifax pendant une semaine.",
+          "distractors": [
+            "a",
+            "restée"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "L'an dernier, Ana est allée au Nouveau-Brunswick. Elle est arrivée à Moncton en juillet et elle est restée deux semaines. Elle est rentrée à Toronto en août.",
+        "english": "Last year, Ana went to New Brunswick. She arrived in Moncton in July and stayed two weeks. She came back to Toronto in August.",
+        "glosses": [
+          {
+            "text": "l'an dernier",
+            "lemma": "l'an dernier",
+            "gloss": "last year"
+          },
+          {
+            "text": "rentrée",
+            "lemma": "rentrer",
+            "gloss": "come back"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write about a trip in four sentences with être verbs.",
+        "rubric": [
+          "Uses four verbs from the house of être",
+          "Makes each participle agree",
+          "Gives when it happened"
+        ],
+        "model": "L'été dernier, je suis allée à Québec. Je suis partie en train. Je suis restée trois jours. Je suis rentrée dimanche.",
+        "model_translation": "Last summer, I went to Québec City. I left by train. I stayed three days. I came back on Sunday."
+      }
+    }
+  }
+}

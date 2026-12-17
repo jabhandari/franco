@@ -1,0 +1,467 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je le vais appeler.",
+      "right": "Je vais l'appeler.",
+      "why": "The pronoun goes before the infinitive."
+    },
+    {
+      "wrong": "Quand j'arrive demain, je t'appellerai.",
+      "right": "Quand j'arriverai demain, je t'appellerai.",
+      "why": "After quand about the future, use the future."
+    },
+    {
+      "wrong": "Je allerai à Québec.",
+      "right": "J'irai à Québec.",
+      "why": "Aller has the future stem ir-."
+    },
+    {
+      "wrong": "Je reviens en deux jours. (two days from now)",
+      "right": "Je reviens dans deux jours.",
+      "why": "Dans + time = from now."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Je ne vais ___ venir.",
+        "choices": [
+          "venir pas",
+          "pas",
+          "jamais pas"
+        ],
+        "answer": 1,
+        "why": "Ne…pas wraps aller."
+      },
+      {
+        "prompt": "Choose: Demain, il ___ beau. (forecast)",
+        "choices": [
+          "fait",
+          "fera",
+          "faira"
+        ],
+        "answer": 1,
+        "why": "Faire → fer-."
+      },
+      {
+        "prompt": "Choose: Nous ___ à Vancouver l'été prochain. (aller, futur simple)",
+        "choices": [
+          "allerons",
+          "irons",
+          "allions"
+        ],
+        "answer": 1,
+        "why": "Aller → ir- in the futur simple."
+      },
+      {
+        "prompt": "Choose: Je vous réponds ___ vendredi. (by Friday)",
+        "choices": [
+          "jusqu'à",
+          "d'ici",
+          "dans"
+        ],
+        "answer": 1,
+        "why": "D'ici = by (deadline)."
+      },
+      {
+        "prompt": "Choose: Quand tu ___ à Ottawa, appelle-moi. (arriver)",
+        "choices": [
+          "arrives",
+          "arriveras",
+          "arrivais"
+        ],
+        "answer": 1,
+        "why": "Quand + future."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you are going to call her (l'appeler). (Je…)",
+        "answers": [
+          "Je vais l'appeler."
+        ],
+        "why": "Pronoun before the infinitive."
+      },
+      {
+        "prompt": "Put in the futur simple: Je (prendre) le train.",
+        "answers": [
+          "Je prendrai le train."
+        ],
+        "why": "Drop the e of -re verbs."
+      },
+      {
+        "prompt": "Say you will start on Monday, with à partir de. (Je commence…)",
+        "answers": [
+          "Je commence à partir de lundi.",
+          "À partir de lundi, je commence."
+        ],
+        "why": "À partir de = starting from."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "Next week, I will have more time.",
+        "answer": "La semaine prochaine, j'aurai plus de temps.",
+        "distractors": [
+          "avoirai",
+          "dernière"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-04-1": {
+      "examples": [
+        {
+          "french": "Ce soir, je vais me coucher tôt.",
+          "english": "Tonight, I'm going to go to bed early."
+        },
+        {
+          "french": "Tu vas lui téléphoner ?",
+          "english": "Are you going to call him?"
+        },
+        {
+          "french": "Nous n'allons pas partir en vacances cette année.",
+          "english": "We aren't going to go on vacation this year."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je le vais acheter.",
+            "Je vais l'acheter.",
+            "Je vais acheter le."
+          ],
+          "answer": 1,
+          "why": "Pronoun before the infinitive."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je ne vais venir pas.",
+            "Je ne vais pas venir.",
+            "Je vais ne venir pas."
+          ],
+          "answer": 1,
+          "why": "Ne…pas wraps aller."
+        },
+        {
+          "prompt": "Which is natural for \"I'm going to go to Montréal\"?",
+          "choices": [
+            "Je vais aller aller à Montréal.",
+            "Je vais aller à Montréal.",
+            "Je vais à aller à Montréal."
+          ],
+          "answer": 1,
+          "why": "Je vais aller is fine."
+        },
+        {
+          "prompt": "« Le cours commence lundi » uses the present for:",
+          "choices": [
+            "a past habit",
+            "a scheduled event",
+            "an action in progress"
+          ],
+          "answer": 1,
+          "why": "Timetables use the present."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are going to see them (les voir). (Je…)",
+          "answers": [
+            "Je vais les voir."
+          ],
+          "why": "Pronoun before the infinitive."
+        },
+        {
+          "prompt": "Make it negative: Il va pleuvoir.",
+          "answers": [
+            "Il ne va pas pleuvoir."
+          ],
+          "why": "Ne…pas around va."
+        },
+        {
+          "prompt": "Ask with inversion: Vous allez partir.",
+          "answers": [
+            "Allez-vous partir ?"
+          ],
+          "why": "Invert aller."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She is going to get up at six. (se lever)",
+          "answer": "Elle va se lever à six heures.",
+          "distractors": [
+            "levera",
+            "vais"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Cette fin de semaine, Karim va déménager. Ses amis vont l'aider samedi matin. Dimanche, il ne va pas travailler : il va se reposer !",
+        "english": "This weekend, Karim is going to move. His friends are going to help him on Saturday morning. On Sunday, he isn't going to work: he's going to rest!",
+        "glosses": [
+          {
+            "text": "déménager",
+            "lemma": "déménager",
+            "gloss": "move (house)"
+          },
+          {
+            "text": "reposer",
+            "lemma": "se reposer",
+            "gloss": "rest"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about your plans for tonight.",
+        "rubric": [
+          "Uses aller + infinitive",
+          "Places one pronoun before the infinitive",
+          "Makes one sentence negative"
+        ],
+        "model": "Ce soir, je vais faire mes devoirs. Je vais appeler ma mère ; je vais l'appeler à vingt heures. Je ne vais pas regarder la télé. Je vais me coucher tôt.",
+        "model_translation": "Tonight, I'm going to do my homework. I'm going to call my mother; I'll call her at 8 p.m. I'm not going to watch TV. I'm going to go to bed early."
+      }
+    },
+    "A2-04-2": {
+      "examples": [
+        {
+          "french": "Demain, il neigera dans le nord.",
+          "english": "Tomorrow, it will snow in the north."
+        },
+        {
+          "french": "Je te promets que je viendrai.",
+          "english": "I promise you I'll come."
+        },
+        {
+          "french": "Quand je serai au Canada, je travaillerai.",
+          "english": "When I'm in Canada, I'll work."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ demain. (partir)",
+          "choices": [
+            "partrai",
+            "partirai",
+            "partiré"
+          ],
+          "answer": 1,
+          "why": "Regular: infinitive + -ai."
+        },
+        {
+          "prompt": "Choose: Tu ___ le temps ? (avoir)",
+          "choices": [
+            "avoiras",
+            "auras",
+            "aurais"
+          ],
+          "answer": 1,
+          "why": "Avoir → aur-."
+        },
+        {
+          "prompt": "Choose: Ils ___ là à midi. (être)",
+          "choices": [
+            "êteront",
+            "seront",
+            "sont"
+          ],
+          "answer": 1,
+          "why": "Être → ser-."
+        },
+        {
+          "prompt": "Choose: Quand je ___ riche, j'achèterai une maison.",
+          "choices": [
+            "suis",
+            "serai",
+            "étais"
+          ],
+          "answer": 1,
+          "why": "Quand + future."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Put in the futur simple: Nous (finir) à cinq heures.",
+          "answers": [
+            "Nous finirons à cinq heures."
+          ],
+          "why": "Infinitive + -ons."
+        },
+        {
+          "prompt": "Put in the futur simple: Elle (venir) demain.",
+          "answers": [
+            "Elle viendra demain."
+          ],
+          "why": "Venir → viendr-."
+        },
+        {
+          "prompt": "Put in the futur simple: Je (faire) les courses.",
+          "answers": [
+            "Je ferai les courses."
+          ],
+          "why": "Faire → fer-."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "When you arrive, I will call you. (tu)",
+          "answer": "Quand tu arriveras, je t'appellerai.",
+          "distractors": [
+            "arrives",
+            "appelle"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "La météo annonce une tempête pour demain. Il fera moins quinze et il neigera toute la journée. Les écoles seront probablement fermées.",
+        "english": "The forecast announces a storm for tomorrow. It will be minus fifteen and it will snow all day. Schools will probably be closed.",
+        "glosses": [
+          {
+            "text": "tempête",
+            "lemma": "tempête",
+            "gloss": "storm"
+          },
+          {
+            "text": "météo",
+            "lemma": "météo",
+            "gloss": "weather forecast"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four predictions or promises about your life in five years.",
+        "rubric": [
+          "Uses the futur simple",
+          "Uses two irregular stems (ir-, aur-, ser-, fer-…)",
+          "Uses quand + futur once"
+        ],
+        "model": "Dans cinq ans, j'aurai un bon emploi. Je serai citoyen canadien. Quand je parlerai bien français, je travaillerai au gouvernement. J'irai en France avec ma famille.",
+        "model_translation": "In five years, I'll have a good job. I'll be a Canadian citizen. When I speak French well, I'll work for the government. I'll go to France with my family."
+      }
+    },
+    "A2-04-3": {
+      "examples": [
+        {
+          "french": "Je reviens dans trois jours.",
+          "english": "I'll be back in three days."
+        },
+        {
+          "french": "Envoyez le formulaire d'ici vendredi.",
+          "english": "Send the form by Friday."
+        },
+        {
+          "french": "À partir de lundi, le bureau ouvre à huit heures.",
+          "english": "Starting Monday, the office opens at eight."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "\"Two days from now\" is:",
+          "choices": [
+            "en deux jours",
+            "dans deux jours",
+            "il y a deux jours"
+          ],
+          "answer": 1,
+          "why": "Dans + time."
+        },
+        {
+          "prompt": "Choose: Le magasin est fermé ___ 3 janvier.",
+          "choices": [
+            "jusqu'à le",
+            "jusqu'au",
+            "jusque le"
+          ],
+          "answer": 1,
+          "why": "À + le = au."
+        },
+        {
+          "prompt": "\"Next week\" is:",
+          "choices": [
+            "la prochaine semaine",
+            "la semaine prochaine",
+            "la semaine dernière"
+          ],
+          "answer": 1,
+          "why": "Prochaine follows semaine."
+        },
+        {
+          "prompt": "« Après-demain » means:",
+          "choices": [
+            "yesterday",
+            "the day after tomorrow",
+            "the day before yesterday"
+          ],
+          "answer": 1,
+          "why": "Après-demain."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you will finish the report by Thursday, with d'ici. (Je finirai…)",
+          "answers": [
+            "Je finirai le rapport d'ici jeudi.",
+            "D'ici jeudi, je finirai le rapport."
+          ],
+          "why": "D'ici = by."
+        },
+        {
+          "prompt": "Say the course starts in two weeks. (Le cours commence…)",
+          "answers": [
+            "Le cours commence dans deux semaines."
+          ],
+          "why": "Dans + time."
+        },
+        {
+          "prompt": "Suggest meeting the day after tomorrow, with on. (On se voit…)",
+          "answers": [
+            "On se voit après-demain ?",
+            "On se voit après-demain."
+          ],
+          "why": "Après-demain."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The pool is closed until the 15th. (la piscine)",
+          "answer": "La piscine est fermée jusqu'au 15.",
+          "distractors": [
+            "jusqu'à le",
+            "ouverte"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Message de l'école : à partir de lundi, les cours commencent à huit heures quinze. Les inscriptions sont ouvertes jusqu'au 30 septembre. Envoyez votre formulaire d'ici vendredi.",
+        "english": "Message from the school: starting Monday, classes start at 8:15. Registration is open until September 30. Send your form by Friday.",
+        "glosses": [
+          {
+            "text": "inscriptions",
+            "lemma": "inscription",
+            "gloss": "registration"
+          },
+          {
+            "text": "d'ici",
+            "lemma": "d'ici",
+            "gloss": "by"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a message to plan a meeting with a colleague.",
+        "rubric": [
+          "Proposes a day with dans, la semaine prochaine or après-demain",
+          "Gives a deadline with d'ici or jusqu'à",
+          "Asks for confirmation"
+        ],
+        "model": "Bonjour Sarah, on peut se voir la semaine prochaine ? Je propose mardi, dans l'après-midi. Je dois finir la présentation d'ici jeudi. Tu me confirmes ?",
+        "model_translation": "Hi Sarah, can we meet next week? I suggest Tuesday afternoon. I have to finish the presentation by Thursday. Can you confirm?"
+      }
+    }
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je dormis jusqu'à huit heures.",
+      "right": "Je dors jusqu'à huit heures.",
+      "why": "Dormir is a partir-type verb: je dors."
+    },
+    {
+      "wrong": "Ils appelent leur mère.",
+      "right": "Ils appellent leur mère.",
+      "why": "Appeler doubles the L in the boot forms."
+    },
+    {
+      "wrong": "Je connais nager.",
+      "right": "Je sais nager.",
+      "why": "Skills take savoir."
+    },
+    {
+      "wrong": "J'ai travaillé ici depuis six mois.",
+      "right": "Je travaille ici depuis six mois.",
+      "why": "Depuis + present for something still true."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Ils ___ beaucoup. (dormir)",
+        "choices": [
+          "dormes",
+          "dorment",
+          "dormient"
+        ],
+        "answer": 1,
+        "why": "Plural ending -ent."
+      },
+      {
+        "prompt": "Choose: Vous ___ la vérité. (dire)",
+        "choices": [
+          "disez",
+          "dites",
+          "dizez"
+        ],
+        "answer": 1,
+        "why": "Vous dites, like vous faites."
+      },
+      {
+        "prompt": "Choose: Je ___ Montréal.",
+        "choices": [
+          "sais",
+          "connais",
+          "savoir"
+        ],
+        "answer": 1,
+        "why": "Places take connaître."
+      },
+      {
+        "prompt": "Choose: Nous ___ le cours à neuf heures. (commencer)",
+        "choices": [
+          "commencons",
+          "commençons",
+          "commenssons"
+        ],
+        "answer": 1,
+        "why": "Ç keeps the soft sound before o."
+      },
+      {
+        "prompt": "Choose: Elle vient ___ arriver.",
+        "choices": [
+          "de",
+          "d'",
+          "à"
+        ],
+        "answer": 1,
+        "why": "De elides before a vowel."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Conjugate: ils (finir) le travail à cinq heures.",
+        "answers": [
+          "Ils finissent le travail à cinq heures."
+        ],
+        "why": "Finir-type: -issent."
+      },
+      {
+        "prompt": "Say you have lived in Calgary for two years. (J'habite…)",
+        "answers": [
+          "J'habite à Calgary depuis deux ans."
+        ],
+        "why": "Depuis + present."
+      },
+      {
+        "prompt": "Say you know how to drive. (Je…)",
+        "answers": [
+          "Je sais conduire."
+        ],
+        "why": "Savoir + infinitive."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "We have just finished our homework.",
+        "answer": "Nous venons de finir nos devoirs.",
+        "distractors": [
+          "avons",
+          "fini"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-01-1": {
+      "examples": [
+        {
+          "french": "Nous choisissons un cadeau pour Maya.",
+          "english": "We are choosing a gift for Maya."
+        },
+        {
+          "french": "Tu pars à quelle heure ?",
+          "english": "What time are you leaving?"
+        },
+        {
+          "french": "Il attend l'autobus depuis vingt minutes.",
+          "english": "He has been waiting for the bus for twenty minutes."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ le formulaire. (remplir)",
+          "choices": [
+            "rempli",
+            "remplis",
+            "remplit"
+          ],
+          "answer": 1,
+          "why": "Finir-type: je remplis."
+        },
+        {
+          "prompt": "Choose: Je ___ tôt. (partir)",
+          "choices": [
+            "partis",
+            "pars",
+            "partissons"
+          ],
+          "answer": 1,
+          "why": "Partir: je pars."
+        },
+        {
+          "prompt": "Choose: Il ___ le métro. (attendre)",
+          "choices": [
+            "attendt",
+            "attend",
+            "attende"
+          ],
+          "answer": 1,
+          "why": "The il form of -re verbs has no ending."
+        },
+        {
+          "prompt": "Choose: Elles ___ huit heures par nuit. (dormir)",
+          "choices": [
+            "dormes",
+            "dorment",
+            "dormissent"
+          ],
+          "answer": 1,
+          "why": "Plural ending -ent."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate: nous (réfléchir) au problème.",
+          "answers": [
+            "Nous réfléchissons au problème."
+          ],
+          "why": "Finir-type: -issons."
+        },
+        {
+          "prompt": "Conjugate: tu (vendre) ta voiture ?",
+          "answers": [
+            "Tu vends ta voiture ?"
+          ],
+          "why": "-re: tu vends."
+        },
+        {
+          "prompt": "Conjugate: ils (sortir) ce soir.",
+          "answers": [
+            "Ils sortent ce soir."
+          ],
+          "why": "Partir-type: ils sortent."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "They are choosing a new apartment. (ils)",
+          "answer": "Ils choisissent un nouvel appartement.",
+          "distractors": [
+            "choisent",
+            "nouveau"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le vendredi, Marc finit le travail à quinze heures. Il part tout de suite et il attend sa fille devant l'école. Ensemble, ils choisissent un film pour le soir.",
+        "english": "On Fridays, Marc finishes work at 3 p.m. He leaves right away and waits for his daughter in front of the school. Together, they choose a film for the evening.",
+        "glosses": [
+          {
+            "text": "part",
+            "lemma": "partir",
+            "gloss": "leave"
+          },
+          {
+            "text": "choisissent",
+            "lemma": "choisir",
+            "gloss": "choose"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about your week with one verb from each group.",
+        "rubric": [
+          "Uses an -er verb correctly",
+          "Uses a finir-type verb with -iss- in the plural",
+          "Uses a partir-type or -re verb correctly"
+        ],
+        "model": "Je travaille du lundi au vendredi. Nous finissons tard le mercredi. Je pars à sept heures. J'attends le bus au coin de la rue.",
+        "model_translation": "I work Monday to Friday. We finish late on Wednesdays. I leave at seven. I wait for the bus at the corner."
+      }
+    },
+    "A2-01-2": {
+      "examples": [
+        {
+          "french": "J'achète mes légumes au marché Jean-Talon.",
+          "english": "I buy my vegetables at the Jean-Talon market."
+        },
+        {
+          "french": "Nous mangeons à midi.",
+          "english": "We eat at noon."
+        },
+        {
+          "french": "Je t'envoie le document ce soir.",
+          "english": "I'm sending you the document tonight."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Nous ___ souvent. (voyager)",
+          "choices": [
+            "voyagons",
+            "voyageons",
+            "voyagions"
+          ],
+          "answer": 1,
+          "why": "Keep the e before o."
+        },
+        {
+          "prompt": "Choose: Vous ___ du café ? (préférer)",
+          "choices": [
+            "préfèrez",
+            "préférez",
+            "préferez"
+          ],
+          "answer": 1,
+          "why": "Vous is outside the boot: no change."
+        },
+        {
+          "prompt": "Choose: Ils ___ leur mère. (appeler)",
+          "choices": [
+            "appelent",
+            "appellent",
+            "apèlent"
+          ],
+          "answer": 1,
+          "why": "Double the L in the boot."
+        },
+        {
+          "prompt": "Choose: J'___ un courriel. (envoyer)",
+          "choices": [
+            "envoye",
+            "envoie",
+            "envois"
+          ],
+          "answer": 1,
+          "why": "-oyer: j'envoie."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate: je (acheter) une tuque.",
+          "answers": [
+            "J'achète une tuque."
+          ],
+          "why": "Boot form: è."
+        },
+        {
+          "prompt": "Conjugate: nous (commencer) demain.",
+          "answers": [
+            "Nous commençons demain."
+          ],
+          "why": "Ç before o."
+        },
+        {
+          "prompt": "Conjugate: tu (s'appeler) comment ?",
+          "answers": [
+            "Tu t'appelles comment ?",
+            "Comment tu t'appelles ?"
+          ],
+          "why": "Double the L in the boot."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "They prefer the train. (elles)",
+          "answer": "Elles préfèrent le train.",
+          "distractors": [
+            "préferent",
+            "la"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au travail, Sophie envoie beaucoup de courriels. Ses collègues l'appellent souvent. Le midi, ils mangent ensemble et ils partagent la facture.",
+        "english": "At work, Sophie sends a lot of emails. Her colleagues often call her. At lunchtime, they eat together and split the bill.",
+        "glosses": [
+          {
+            "text": "envoie",
+            "lemma": "envoyer",
+            "gloss": "send"
+          },
+          {
+            "text": "partagent",
+            "lemma": "partager",
+            "gloss": "share"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences with acheter, préférer, appeler and envoyer.",
+        "rubric": [
+          "Uses è or é correctly in the boot forms",
+          "Doubles the L in appeler where needed",
+          "Writes -oie for envoyer in the boot forms"
+        ],
+        "model": "J'achète du pain le samedi. Ma sœur préfère le thé. Mes parents m'appellent le dimanche. J'envoie des photos à ma famille.",
+        "model_translation": "I buy bread on Saturdays. My sister prefers tea. My parents call me on Sundays. I send photos to my family."
+      }
+    },
+    "A2-01-3": {
+      "examples": [
+        {
+          "french": "Je connais bien Québec, mais je ne sais pas où est la gare.",
+          "english": "I know Québec City well, but I don't know where the station is."
+        },
+        {
+          "french": "Vous dites toujours la vérité.",
+          "english": "You always tell the truth."
+        },
+        {
+          "french": "Ils boivent du thé le matin.",
+          "english": "They drink tea in the morning."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ jouer du piano.",
+          "choices": [
+            "connais",
+            "sais",
+            "conais"
+          ],
+          "answer": 1,
+          "why": "Skills take savoir."
+        },
+        {
+          "prompt": "Choose: Tu ___ mon frère ?",
+          "choices": [
+            "sais",
+            "connais",
+            "savoir"
+          ],
+          "answer": 1,
+          "why": "People take connaître."
+        },
+        {
+          "prompt": "Choose: Ils ___ de l'eau. (boire)",
+          "choices": [
+            "boient",
+            "boivent",
+            "buvent"
+          ],
+          "answer": 1,
+          "why": "Ils boivent."
+        },
+        {
+          "prompt": "Choose: Nous ___ le journal. (lire)",
+          "choices": [
+            "lions",
+            "lisons",
+            "lirons"
+          ],
+          "answer": 1,
+          "why": "Lire: nous lisons."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate: vous (faire) quoi ce soir ?",
+          "answers": [
+            "Vous faites quoi ce soir ?"
+          ],
+          "why": "Vous faites."
+        },
+        {
+          "prompt": "Conjugate: ils (recevoir) une lettre.",
+          "answers": [
+            "Ils reçoivent une lettre."
+          ],
+          "why": "Ils reçoivent."
+        },
+        {
+          "prompt": "Say you know where the bank is. (Je…)",
+          "answers": [
+            "Je sais où est la banque.",
+            "Je sais où se trouve la banque."
+          ],
+          "why": "Savoir + où."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Do you know Marie? (tu, intonation)",
+          "answer": "Tu connais Marie ?",
+          "distractors": [
+            "sais",
+            "savoir"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Léo connaît bien Sherbrooke. Il sait où trouver les meilleurs cafés. Le dimanche, il lit le journal et il boit un grand café au lait.",
+        "english": "Léo knows Sherbrooke well. He knows where to find the best cafés. On Sundays, he reads the newspaper and drinks a big café au lait.",
+        "glosses": [
+          {
+            "text": "meilleurs",
+            "lemma": "meilleur",
+            "gloss": "best"
+          },
+          {
+            "text": "lit",
+            "lemma": "lire",
+            "gloss": "read"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences with savoir and two with connaître.",
+        "rubric": [
+          "Uses savoir for a skill or fact",
+          "Uses connaître for a person or place",
+          "Conjugates both correctly"
+        ],
+        "model": "Je sais cuisiner. Je sais où habite mon professeur. Je sais parler espagnol. Je connais bien Ottawa. Je connais tes parents.",
+        "model_translation": "I can cook. I know where my teacher lives. I can speak Spanish. I know Ottawa well. I know your parents."
+      }
+    },
+    "A2-01-4": {
+      "examples": [
+        {
+          "french": "Je suis en train de préparer le souper.",
+          "english": "I'm in the middle of making supper."
+        },
+        {
+          "french": "Je viens d'arriver au bureau.",
+          "english": "I've just arrived at the office."
+        },
+        {
+          "french": "Ça fait trois ans que j'apprends le français.",
+          "english": "I've been learning French for three years."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'ai étudié ici depuis un an.",
+            "J'étudie ici depuis un an.",
+            "J'étudiais ici depuis un an."
+          ],
+          "answer": 1,
+          "why": "Depuis + present for something still true."
+        },
+        {
+          "prompt": "Choose: Il vient ___ appeler.",
+          "choices": [
+            "de",
+            "d'",
+            "à"
+          ],
+          "answer": 1,
+          "why": "De elides before a vowel."
+        },
+        {
+          "prompt": "« Je viens de Lima » means:",
+          "choices": [
+            "I just did Lima",
+            "I come from Lima",
+            "I'm going to Lima"
+          ],
+          "answer": 1,
+          "why": "Venir de + place = origin."
+        },
+        {
+          "prompt": "« Le train part à 18 h » uses the present for:",
+          "choices": [
+            "a habit",
+            "a scheduled future event",
+            "a general truth"
+          ],
+          "answer": 1,
+          "why": "Timetables use the present."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are in the middle of working. (Je…)",
+          "answers": [
+            "Je suis en train de travailler."
+          ],
+          "why": "Être en train de + infinitive."
+        },
+        {
+          "prompt": "Say she has just left. (Elle…)",
+          "answers": [
+            "Elle vient de partir."
+          ],
+          "why": "Venir de + infinitive."
+        },
+        {
+          "prompt": "Say you have been waiting for an hour, with ça fait.",
+          "answers": [
+            "Ça fait une heure que j'attends."
+          ],
+          "why": "Ça fait + time + que + present."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We have known them for ten years. (nous, depuis)",
+          "answer": "Nous les connaissons depuis dix ans.",
+          "distractors": [
+            "avons",
+            "connu"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ça fait deux ans qu'Ines habite à Halifax. Elle vient de trouver un nouvel emploi. En ce moment, elle est en train de chercher un appartement plus près du bureau.",
+        "english": "Ines has been living in Halifax for two years. She has just found a new job. Right now, she is looking for an apartment closer to the office.",
+        "glosses": [
+          {
+            "text": "en ce moment",
+            "lemma": "en ce moment",
+            "gloss": "right now"
+          },
+          {
+            "text": "trouver",
+            "lemma": "trouver",
+            "gloss": "find"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about your French: duration, something you just did, something in progress.",
+        "rubric": [
+          "Uses depuis or ça fait… que with the present",
+          "Uses venir de + infinitive",
+          "Uses être en train de"
+        ],
+        "model": "J'apprends le français depuis huit mois. Je viens de finir une leçon. Je suis en train de préparer le TEF.",
+        "model_translation": "I've been learning French for eight months. I've just finished a lesson. I'm preparing for the TEF."
+      }
+    }
+  }
+}

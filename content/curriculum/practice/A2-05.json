@@ -1,0 +1,586 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je souviens de ce jour.",
+      "right": "Je me souviens de ce jour.",
+      "why": "Se souvenir keeps its pronoun."
+    },
+    {
+      "wrong": "Je me ai levé tôt.",
+      "right": "Je me suis levé tôt.",
+      "why": "Reflexive verbs take être in the passé composé."
+    },
+    {
+      "wrong": "Je ne suis pas me levé.",
+      "right": "Je ne me suis pas levé.",
+      "why": "Ne + pronoun + auxiliary + pas."
+    },
+    {
+      "wrong": "Elles se sont téléphonées.",
+      "right": "Elles se sont téléphoné.",
+      "why": "Téléphoner à: indirect pronoun, no agreement."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Je m'intéresse ___ la politique.",
+        "choices": [
+          "de",
+          "à",
+          "pour"
+        ],
+        "answer": 1,
+        "why": "S'intéresser à."
+      },
+      {
+        "prompt": "Choose: Nous ___ amusons bien.",
+        "choices": [
+          "se",
+          "nous",
+          "vous"
+        ],
+        "answer": 1,
+        "why": "Nous + nous."
+      },
+      {
+        "prompt": "Choose: Elle ___ couchée tard.",
+        "choices": [
+          "a",
+          "s'est",
+          "est"
+        ],
+        "answer": 1,
+        "why": "Reflexive: se + être."
+      },
+      {
+        "prompt": "Choose: Ils se sont ___. (lever)",
+        "choices": [
+          "levé",
+          "levés",
+          "levées"
+        ],
+        "answer": 1,
+        "why": "Usual case: agree with the subject."
+      },
+      {
+        "prompt": "Choose: On se ___ demain ? (voir)",
+        "choices": [
+          "voyons",
+          "voit",
+          "voient"
+        ],
+        "answer": 1,
+        "why": "On takes the il form."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you remember your first day. (Je…)",
+        "answers": [
+          "Je me souviens de mon premier jour."
+        ],
+        "why": "Se souvenir de."
+      },
+      {
+        "prompt": "Say she got up at seven. (Elle…)",
+        "answers": [
+          "Elle s'est levée à sept heures."
+        ],
+        "why": "Être + agreement."
+      },
+      {
+        "prompt": "Say we call each other every day. (Nous…)",
+        "answers": [
+          "Nous nous téléphonons tous les jours.",
+          "On se téléphone tous les jours."
+        ],
+        "why": "Reciprocal: nous nous."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "They met each other in Montréal in 2018. (ils)",
+        "answer": "Ils se sont rencontrés à Montréal en 2018.",
+        "distractors": [
+          "ont",
+          "rencontré"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-05-1": {
+      "examples": [
+        {
+          "french": "Je me souviens de mon arrivée à Toronto.",
+          "english": "I remember my arrival in Toronto."
+        },
+        {
+          "french": "Elle s'intéresse à l'histoire du Québec.",
+          "english": "She is interested in the history of Québec."
+        },
+        {
+          "french": "Nous nous amusons bien à la fête.",
+          "english": "We are having a good time at the party."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je souviens de toi.",
+            "Je me souviens de toi.",
+            "Je me souviens toi."
+          ],
+          "answer": 1,
+          "why": "Se souvenir de."
+        },
+        {
+          "prompt": "Choose: Tu t'intéresses ___ la musique ?",
+          "choices": [
+            "de",
+            "à",
+            "pour"
+          ],
+          "answer": 1,
+          "why": "S'intéresser à."
+        },
+        {
+          "prompt": "« Je m'ennuie » means:",
+          "choices": [
+            "I'm annoyed",
+            "I'm bored",
+            "I'm hurrying"
+          ],
+          "answer": 1,
+          "why": "S'ennuyer = be bored."
+        },
+        {
+          "prompt": "« Il s'en va » means:",
+          "choices": [
+            "he is going there",
+            "he is leaving",
+            "he is coming back"
+          ],
+          "answer": 1,
+          "why": "S'en aller = leave."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are bored. (Je…)",
+          "answers": [
+            "Je m'ennuie."
+          ],
+          "why": "S'ennuyer."
+        },
+        {
+          "prompt": "Say they are hurrying. (Ils…)",
+          "answers": [
+            "Ils se dépêchent."
+          ],
+          "why": "Se dépêcher."
+        },
+        {
+          "prompt": "Say you are interested in sports. (Je…)",
+          "answers": [
+            "Je m'intéresse au sport.",
+            "Je m'intéresse aux sports."
+          ],
+          "why": "S'intéresser à."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We are having fun at the cottage. (nous)",
+          "answer": "Nous nous amusons au chalet.",
+          "distractors": [
+            "amusez",
+            "se"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au travail, Julie s'ennuie un peu. Elle s'intéresse beaucoup à l'informatique, alors elle se prépare pour un nouveau poste. Elle se souvient encore de son premier jour au bureau.",
+        "english": "At work, Julie is a little bored. She is very interested in IT, so she is preparing for a new position. She still remembers her first day at the office.",
+        "glosses": [
+          {
+            "text": "informatique",
+            "lemma": "informatique",
+            "gloss": "IT"
+          },
+          {
+            "text": "prépare",
+            "lemma": "se préparer",
+            "gloss": "prepare"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about yourself with four different reflexive verbs.",
+        "rubric": [
+          "Uses four reflexives beyond the morning routine",
+          "Keeps the pronoun with each verb",
+          "Uses s'intéresser à or se souvenir de"
+        ],
+        "model": "Je m'intéresse à la cuisine. Je me souviens bien de mon enfance. Le dimanche, je me repose. Je ne m'ennuie jamais.",
+        "model_translation": "I'm interested in cooking. I remember my childhood well. On Sundays, I rest. I'm never bored."
+      }
+    },
+    "A2-05-2": {
+      "examples": [
+        {
+          "french": "Mes parents et moi, nous nous parlons tous les dimanches.",
+          "english": "My parents and I talk to each other every Sunday."
+        },
+        {
+          "french": "Ils s'écrivent des lettres.",
+          "english": "They write each other letters."
+        },
+        {
+          "french": "On se voit ce soir ?",
+          "english": "Shall we see each other tonight?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "\"We talk to each other every day\" is:",
+          "choices": [
+            "Nous parlons tous les jours.",
+            "Nous nous parlons tous les jours.",
+            "Nous parlons nous tous les jours."
+          ],
+          "answer": 1,
+          "why": "The reciprocal needs nous nous."
+        },
+        {
+          "prompt": "Choose: On se ___ à huit heures ? (retrouver)",
+          "choices": [
+            "retrouvons",
+            "retrouve",
+            "retrouvent"
+          ],
+          "answer": 1,
+          "why": "On takes the il form."
+        },
+        {
+          "prompt": "« Je me parle » means:",
+          "choices": [
+            "we talk to each other",
+            "I talk to myself",
+            "I talk to him"
+          ],
+          "answer": 1,
+          "why": "A singular subject can't be reciprocal."
+        },
+        {
+          "prompt": "Which is reciprocal?",
+          "choices": [
+            "Elle se lave.",
+            "Ils se regardent dans les yeux.",
+            "Je me lève."
+          ],
+          "answer": 1,
+          "why": "Plural subject, each other."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say they see each other every week. (Ils…)",
+          "answers": [
+            "Ils se voient chaque semaine.",
+            "Ils se voient toutes les semaines."
+          ],
+          "why": "Reciprocal: se voir."
+        },
+        {
+          "prompt": "Say you and your sister write to each other, with nous. (Ma sœur et moi, nous…)",
+          "answers": [
+            "Ma sœur et moi, nous nous écrivons."
+          ],
+          "why": "Nous nous écrivons."
+        },
+        {
+          "prompt": "Suggest meeting tomorrow, with on. (On se…)",
+          "answers": [
+            "On se voit demain ?",
+            "On se rencontre demain ?"
+          ],
+          "why": "On + il form."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My friends and I call each other on weekends. (nous)",
+          "answer": "Mes amis et moi, nous nous téléphonons la fin de semaine.",
+          "distractors": [
+            "téléphonez",
+            "se"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Léa habite à Vancouver et sa meilleure amie habite à Montréal. Elles se parlent tous les jours sur leur téléphone. Elles se voient seulement une fois par année, en été.",
+        "english": "Léa lives in Vancouver and her best friend lives in Montréal. They talk to each other every day on their phones. They see each other only once a year, in summer.",
+        "glosses": [
+          {
+            "text": "seulement",
+            "lemma": "seulement",
+            "gloss": "only"
+          },
+          {
+            "text": "voient",
+            "lemma": "se voir",
+            "gloss": "see each other"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe how you keep in touch with someone far away.",
+        "rubric": [
+          "Uses two reciprocal verbs",
+          "Uses a plural subject or on",
+          "Says how often"
+        ],
+        "model": "Mon frère habite en Inde. Nous nous parlons tous les samedis. Nous nous écrivons aussi des messages. On se voit une fois par année.",
+        "model_translation": "My brother lives in India. We talk to each other every Saturday. We also write each other messages. We see each other once a year."
+      }
+    },
+    "A2-05-3": {
+      "examples": [
+        {
+          "french": "Ce matin, je me suis levé à six heures.",
+          "english": "This morning, I got up at six."
+        },
+        {
+          "french": "Tu t'es bien amusé hier soir ?",
+          "english": "Did you have fun last night?"
+        },
+        {
+          "french": "Nous ne nous sommes pas reposés.",
+          "english": "We didn't rest."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je me ai réveillé.",
+            "Je me suis réveillé.",
+            "J'ai me réveillé."
+          ],
+          "answer": 1,
+          "why": "Reflexives take être."
+        },
+        {
+          "prompt": "Which negative is correct?",
+          "choices": [
+            "Je ne suis pas me levé.",
+            "Je ne me suis pas levé.",
+            "Je me ne suis pas levé."
+          ],
+          "answer": 1,
+          "why": "Ne + pronoun + auxiliary + pas."
+        },
+        {
+          "prompt": "Which is standard French?",
+          "choices": [
+            "Je suis levé à sept heures.",
+            "Je me suis levé à sept heures.",
+            "J'ai levé à sept heures."
+          ],
+          "answer": 1,
+          "why": "Keep the pronoun in the past."
+        },
+        {
+          "prompt": "Choose: À quelle heure ___-tu couché ?",
+          "choices": [
+            "t'as",
+            "t'es",
+            "es"
+          ],
+          "answer": 1,
+          "why": "Question: t'es-tu… / tu t'es…"
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you went to bed late (male speaker). (Je…)",
+          "answers": [
+            "Je me suis couché tard."
+          ],
+          "why": "Me + suis."
+        },
+        {
+          "prompt": "Make it negative: Il s'est rasé.",
+          "answers": [
+            "Il ne s'est pas rasé."
+          ],
+          "why": "Ne + s' + est + pas."
+        },
+        {
+          "prompt": "Ask a friend if she had fun, with intonation (tu).",
+          "answers": [
+            "Tu t'es amusée ?",
+            "Tu t'es bien amusée ?"
+          ],
+          "why": "Tu + t'es."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We got dressed quickly. (nous, male)",
+          "answer": "Nous nous sommes habillés vite.",
+          "distractors": [
+            "avons",
+            "habillé"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Hier, Omar ne s'est pas réveillé à temps. Il s'est dépêché, il s'est habillé en deux minutes et il ne s'est pas rasé. Il est arrivé au travail à neuf heures !",
+        "english": "Yesterday, Omar didn't wake up on time. He hurried, got dressed in two minutes and didn't shave. He got to work at nine!",
+        "glosses": [
+          {
+            "text": "à temps",
+            "lemma": "à temps",
+            "gloss": "on time"
+          },
+          {
+            "text": "dépêché",
+            "lemma": "se dépêcher",
+            "gloss": "hurry"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your morning yesterday in four sentences with reflexive verbs.",
+        "rubric": [
+          "Uses être with each reflexive verb",
+          "Places the pronoun before the auxiliary",
+          "Makes one sentence negative"
+        ],
+        "model": "Hier, je me suis réveillée à six heures. Je me suis douchée. Je me suis habillée vite. Je ne me suis pas maquillée.",
+        "model_translation": "Yesterday, I woke up at six. I showered. I got dressed quickly. I didn't put on makeup."
+      }
+    },
+    "A2-05-4": {
+      "examples": [
+        {
+          "french": "Elle s'est levée tôt.",
+          "english": "She got up early."
+        },
+        {
+          "french": "Elle s'est lavé les mains.",
+          "english": "She washed her hands."
+        },
+        {
+          "french": "Ils se sont parlé au téléphone.",
+          "english": "They talked to each other on the phone."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Elles se sont ___. (lever)",
+          "choices": [
+            "levé",
+            "levées",
+            "levés"
+          ],
+          "answer": 1,
+          "why": "Usual case: agree with the subject."
+        },
+        {
+          "prompt": "Choose: Elle s'est ___ les cheveux. (laver)",
+          "choices": [
+            "lavée",
+            "lavé",
+            "lavées"
+          ],
+          "answer": 1,
+          "why": "A body part follows: no agreement."
+        },
+        {
+          "prompt": "Choose: Ils se sont ___. (téléphoner)",
+          "choices": [
+            "téléphonés",
+            "téléphoné",
+            "téléphonées"
+          ],
+          "answer": 1,
+          "why": "Téléphoner à: no agreement."
+        },
+        {
+          "prompt": "Choose: Marie et Paul se sont ___ en 2010. (rencontrer)",
+          "choices": [
+            "rencontré",
+            "rencontrés",
+            "rencontrées"
+          ],
+          "answer": 1,
+          "why": "Rencontrer quelqu'un: direct, so agreement."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say she woke up at seven. (Elle…)",
+          "answers": [
+            "Elle s'est réveillée à sept heures."
+          ],
+          "why": "Agreement: -ée."
+        },
+        {
+          "prompt": "Say she brushed her teeth. (Elle…)",
+          "answers": [
+            "Elle s'est brossé les dents."
+          ],
+          "why": "Body part follows: no agreement."
+        },
+        {
+          "prompt": "Say they (female) wrote to each other. (Elles…)",
+          "answers": [
+            "Elles se sont écrit."
+          ],
+          "why": "Écrire à: no agreement."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My daughters went to bed at nine. (mes filles)",
+          "answer": "Mes filles se sont couchées à neuf heures.",
+          "distractors": [
+            "couchés",
+            "ont"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Lina et son mari se sont rencontrés à l'université. Ils se sont parlé pendant des heures le premier soir. Le jour du mariage, Lina s'est maquillée seule et elle s'est coiffé les cheveux elle-même.",
+        "english": "Lina and her husband met at university. They talked to each other for hours the first evening. On their wedding day, Lina did her own makeup and styled her hair herself.",
+        "glosses": [
+          {
+            "text": "mariage",
+            "lemma": "mariage",
+            "gloss": "wedding"
+          },
+          {
+            "text": "elle-même",
+            "lemma": "elle-même",
+            "gloss": "herself"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four past sentences about two people with reflexive verbs, showing each agreement rule.",
+        "rubric": [
+          "Agrees in the usual case",
+          "Leaves the participle unchanged before a body part",
+          "Leaves it unchanged with se parler or se téléphoner"
+        ],
+        "model": "Ma sœur s'est levée à six heures. Elle s'est lavé le visage. Ma mère et elle se sont téléphoné. Ensuite, elles se sont retrouvées au café.",
+        "model_translation": "My sister got up at six. She washed her face. My mother and she called each other. Then they met at the café."
+      }
+    }
+  }
+}
