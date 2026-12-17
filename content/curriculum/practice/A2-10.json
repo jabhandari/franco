@@ -1,0 +1,586 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "J'entre la maison.",
+      "right": "J'entre dans la maison.",
+      "why": "Entrer takes dans."
+    },
+    {
+      "wrong": "Je quitte de Montréal.",
+      "right": "Je quitte Montréal.",
+      "why": "Quitter takes a direct object."
+    },
+    {
+      "wrong": "en Japon",
+      "right": "au Japon",
+      "why": "Masculine countries take au."
+    },
+    {
+      "wrong": "un billet retour (round trip)",
+      "right": "un aller-retour",
+      "why": "A round trip is un aller-retour."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Je monte ___ l'autobus.",
+        "choices": [
+          "à",
+          "dans",
+          "sur"
+        ],
+        "answer": 1,
+        "why": "Monter dans a vehicle."
+      },
+      {
+        "prompt": "Choose: Elle vient ___ États-Unis.",
+        "choices": [
+          "de les",
+          "des",
+          "du"
+        ],
+        "answer": 1,
+        "why": "De + les = des."
+      },
+      {
+        "prompt": "Choose: Le Yukon est ___ nord-ouest du Canada.",
+        "choices": [
+          "au",
+          "dans le",
+          "du"
+        ],
+        "answer": 1,
+        "why": "Inside the country: dans le nord-ouest."
+      },
+      {
+        "prompt": "Choose: Nous passons ___ Kingston.",
+        "choices": [
+          "à travers",
+          "par",
+          "de"
+        ],
+        "answer": 1,
+        "why": "Passer par for a route."
+      },
+      {
+        "prompt": "\"I missed my flight\" is:",
+        "choices": [
+          "J'ai perdu mon vol.",
+          "J'ai manqué mon vol.",
+          "J'ai quitté mon vol."
+        ],
+        "answer": 1,
+        "why": "Manquer or rater un vol."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you are leaving Toronto tomorrow, with quitter. (Je…)",
+        "answers": [
+          "Je quitte Toronto demain.",
+          "Demain, je quitte Toronto."
+        ],
+        "why": "Quitter + place."
+      },
+      {
+        "prompt": "Say you live in Cuba. (J'habite…)",
+        "answers": [
+          "J'habite à Cuba."
+        ],
+        "why": "Most islands take à."
+      },
+      {
+        "prompt": "Ask for a round-trip ticket to Québec, formally (Je voudrais…).",
+        "answers": [
+          "Je voudrais un aller-retour pour Québec.",
+          "Je voudrais un billet aller-retour pour Québec."
+        ],
+        "why": "Un aller-retour."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "The cottage is 100 km north of Montréal.",
+        "answer": "Le chalet est à 100 km au nord de Montréal.",
+        "distractors": [
+          "du",
+          "dans"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-10-1": {
+      "examples": [
+        {
+          "french": "Nous entrons dans le musée à dix heures.",
+          "english": "We go into the museum at ten."
+        },
+        {
+          "french": "Il traverse le pont Jacques-Cartier à vélo.",
+          "english": "He crosses the Jacques-Cartier Bridge by bike."
+        },
+        {
+          "french": "Pour aller à Ottawa, je passe par Montréal.",
+          "english": "To get to Ottawa, I go through Montréal."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Elle entre le bureau.",
+            "Elle entre dans le bureau.",
+            "Elle entre à le bureau."
+          ],
+          "answer": 1,
+          "why": "Entrer dans."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je traverse à travers la rue.",
+            "Je traverse la rue.",
+            "Je traverse dans la rue."
+          ],
+          "answer": 1,
+          "why": "Traverser is direct."
+        },
+        {
+          "prompt": "Which one is right?",
+          "choices": [
+            "Il quitte de la maison à huit heures.",
+            "Il quitte la maison à huit heures.",
+            "Il quitte à la maison à huit heures."
+          ],
+          "answer": 1,
+          "why": "Quitter is direct."
+        },
+        {
+          "prompt": "Choose: Je pars ___ Québec ce soir.",
+          "choices": [
+            "à partir",
+            "de",
+            "du"
+          ],
+          "answer": 1,
+          "why": "Partir de + city."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you get on the train. (Je…)",
+          "answers": [
+            "Je monte dans le train."
+          ],
+          "why": "Monter dans."
+        },
+        {
+          "prompt": "Say they leave the office at five, with quitter. (Ils…)",
+          "answers": [
+            "Ils quittent le bureau à cinq heures.",
+            "Ils quittent le bureau à dix-sept heures."
+          ],
+          "why": "Quitter + place."
+        },
+        {
+          "prompt": "Say we cross the park. (Nous…)",
+          "answers": [
+            "Nous traversons le parc."
+          ],
+          "why": "Traverser + place."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She gets off the bus in front of the school. (descendre)",
+          "answer": "Elle descend de l'autobus devant l'école.",
+          "distractors": [
+            "dans",
+            "du"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Chaque matin, Aïcha quitte la maison à sept heures. Elle monte dans l'autobus, traverse le pont et descend au centre-ville. Elle entre dans son bureau à huit heures pile.",
+        "english": "Every morning, Aïcha leaves home at seven. She gets on the bus, crosses the bridge and gets off downtown. She walks into her office at eight sharp.",
+        "glosses": [
+          {
+            "text": "pile",
+            "lemma": "pile",
+            "gloss": "sharp (time)"
+          },
+          {
+            "text": "descend",
+            "lemma": "descendre",
+            "gloss": "get off"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your trip to work with four movement verbs.",
+        "rubric": [
+          "Uses quitter or partir de",
+          "Uses monter dans or entrer dans",
+          "Uses traverser or passer par"
+        ],
+        "model": "Je quitte mon appartement à huit heures. Je monte dans le métro. Je passe par la station Berri. J'entre dans mon bureau à neuf heures.",
+        "model_translation": "I leave my apartment at eight. I get on the metro. I go through Berri station. I walk into my office at nine."
+      }
+    },
+    "A2-10-2": {
+      "examples": [
+        {
+          "french": "J'ai vécu au Mexique et en Espagne.",
+          "english": "I lived in Mexico and in Spain."
+        },
+        {
+          "french": "Mon collègue vient des Philippines.",
+          "english": "My colleague comes from the Philippines."
+        },
+        {
+          "french": "Cet été, nous allons à Cuba, puis en Floride.",
+          "english": "This summer, we're going to Cuba, then to Florida."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Il habite ___ Japon.",
+          "choices": [
+            "en",
+            "au",
+            "à"
+          ],
+          "answer": 1,
+          "why": "Le Japon: au."
+        },
+        {
+          "prompt": "Choose: Elle habite ___ Pays-Bas.",
+          "choices": [
+            "des",
+            "aux",
+            "au"
+          ],
+          "answer": 1,
+          "why": "Plural countries: aux."
+        },
+        {
+          "prompt": "Choose: Je viens ___ Chili.",
+          "choices": [
+            "de",
+            "du",
+            "des"
+          ],
+          "answer": 1,
+          "why": "De + le = du."
+        },
+        {
+          "prompt": "Choose: Nous allons ___ Cuba.",
+          "choices": [
+            "en",
+            "à",
+            "au"
+          ],
+          "answer": 1,
+          "why": "Say à Cuba (Haïti is different: en Haïti)."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you come from the United States. (Je…)",
+          "answers": [
+            "Je viens des États-Unis."
+          ],
+          "why": "Des États-Unis."
+        },
+        {
+          "prompt": "Say she works in Asia (l'Asie). (Elle…)",
+          "answers": [
+            "Elle travaille en Asie."
+          ],
+          "why": "Continents take en."
+        },
+        {
+          "prompt": "Say they live in Manitoba (le Manitoba). (Ils…)",
+          "answers": [
+            "Ils habitent au Manitoba."
+          ],
+          "why": "Masculine province: au."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My parents came from Vietnam to Canada in 1990.",
+          "answer": "Mes parents sont venus du Vietnam au Canada en 1990.",
+          "distractors": [
+            "de",
+            "à"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Juan est né au Pérou. Il a habité aux États-Unis, puis il est venu au Canada. Aujourd'hui, il habite en Alberta et il voyage souvent en Europe.",
+        "english": "Juan was born in Peru. He lived in the United States, then he came to Canada. Today, he lives in Alberta and often travels to Europe.",
+        "glosses": [
+          {
+            "text": "né",
+            "lemma": "naître",
+            "gloss": "be born"
+          },
+          {
+            "text": "voyage",
+            "lemma": "voyager",
+            "gloss": "travel"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe a trip across three places with the right prepositions.",
+        "rubric": [
+          "Uses en, au or aux with countries",
+          "Uses à with a city or island",
+          "Uses de, du or des for a starting point"
+        ],
+        "model": "L'an dernier, je suis parti de Toronto. Je suis allé au Portugal, puis en Italie. J'ai fini mon voyage à Malte.",
+        "model_translation": "Last year, I left from Toronto. I went to Portugal, then to Italy. I ended my trip in Malta."
+      }
+    },
+    "A2-10-3": {
+      "examples": [
+        {
+          "french": "Chicoutimi est dans le nord du Québec.",
+          "english": "Chicoutimi is in the north of Québec."
+        },
+        {
+          "french": "Le chalet est à deux heures de route de Montréal.",
+          "english": "The cottage is two hours' drive from Montréal."
+        },
+        {
+          "french": "Au rond-point, prenez la deuxième sortie.",
+          "english": "At the roundabout, take the second exit."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Laval est ___ nord de Montréal.",
+          "choices": [
+            "dans le",
+            "au",
+            "en"
+          ],
+          "answer": 1,
+          "why": "Laval is outside Montréal: au nord de."
+        },
+        {
+          "prompt": "Choose: Gaspé est ___ est du Québec.",
+          "choices": [
+            "à l'",
+            "dans l'",
+            "en"
+          ],
+          "answer": 1,
+          "why": "Inside the region: dans l'est."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "80 km du nord d'Ottawa",
+            "à 80 km au nord d'Ottawa",
+            "en 80 km nord d'Ottawa"
+          ],
+          "answer": 1,
+          "why": "À + distance + au nord de."
+        },
+        {
+          "prompt": "« Suivez les panneaux » means:",
+          "choices": [
+            "pass the signs",
+            "follow the signs",
+            "read the signs"
+          ],
+          "answer": 1,
+          "why": "Suivre = follow."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say the school is ten minutes away on foot. (L'école est…)",
+          "answers": [
+            "L'école est à dix minutes à pied."
+          ],
+          "why": "À + time + à pied."
+        },
+        {
+          "prompt": "Say Kingston is west of Montréal (l'ouest). (Kingston est…)",
+          "answers": [
+            "Kingston est à l'ouest de Montréal."
+          ],
+          "why": "À l'ouest de."
+        },
+        {
+          "prompt": "Give the instruction \"take exit 35\" (vous).",
+          "answers": [
+            "Prenez la sortie 35."
+          ],
+          "why": "Prenez la sortie."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The airport is 20 km south of the city.",
+          "answer": "L'aéroport est à 20 km au sud de la ville.",
+          "distractors": [
+            "dans",
+            "du"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Pour aller au parc national, prenez l'autoroute 40 vers l'est. Après quarante minutes, prenez la sortie 228. Au rond-point, suivez les panneaux : le parc est à cinq kilomètres.",
+        "english": "To get to the national park, take Highway 40 east. After forty minutes, take exit 228. At the roundabout, follow the signs: the park is five kilometres away.",
+        "glosses": [
+          {
+            "text": "rond-point",
+            "lemma": "rond-point",
+            "gloss": "roundabout"
+          },
+          {
+            "text": "panneaux",
+            "lemma": "panneau",
+            "gloss": "sign"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Give driving directions to a place near your city.",
+        "rubric": [
+          "Uses a compass point",
+          "Gives a distance or travel time",
+          "Uses one instruction (prenez, suivez, tournez)"
+        ],
+        "model": "Le lac est à une heure au nord de la ville. Prenez l'autoroute 15. Prenez la sortie 60 et suivez les panneaux.",
+        "model_translation": "The lake is an hour north of the city. Take Highway 15. Take exit 60 and follow the signs."
+      }
+    },
+    "A2-10-4": {
+      "examples": [
+        {
+          "french": "Je voudrais un aller simple pour Toronto.",
+          "english": "I'd like a one-way ticket to Toronto."
+        },
+        {
+          "french": "L'embarquement commence à la porte 12.",
+          "english": "Boarding starts at gate 12."
+        },
+        {
+          "french": "Mon vol est annulé ; qu'est-ce que je peux faire ?",
+          "english": "My flight is cancelled; what can I do?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "A one-way ticket is:",
+          "choices": [
+            "un aller-retour",
+            "un aller simple",
+            "un billet seul"
+          ],
+          "answer": 1,
+          "why": "Aller simple."
+        },
+        {
+          "prompt": "\"The gate\" at the airport is:",
+          "choices": [
+            "la gate",
+            "la porte d'embarquement",
+            "le portail"
+          ],
+          "answer": 1,
+          "why": "La porte (d'embarquement)."
+        },
+        {
+          "prompt": "Which does NOT mean \"I missed my flight\"?",
+          "choices": [
+            "J'ai manqué mon vol.",
+            "J'ai perdu mon vol.",
+            "J'ai raté mon vol."
+          ],
+          "answer": 1,
+          "why": "Perdre un vol isn't used."
+        },
+        {
+          "prompt": "« Le train a vingt minutes de retard » means:",
+          "choices": [
+            "it left early",
+            "it's twenty minutes late",
+            "it's twenty minutes away"
+          ],
+          "answer": 1,
+          "why": "En retard = late."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask to book a room for two nights, formally (Je voudrais…).",
+          "answers": [
+            "Je voudrais réserver une chambre pour deux nuits."
+          ],
+          "why": "Réserver une chambre."
+        },
+        {
+          "prompt": "Say your bag is lost (ma valise). (Ma valise…)",
+          "answers": [
+            "Ma valise est perdue.",
+            "J'ai perdu ma valise."
+          ],
+          "why": "Perdue agrees with valise."
+        },
+        {
+          "prompt": "Ask which gate it is, formally (C'est quelle…).",
+          "answers": [
+            "C'est quelle porte ?",
+            "C'est quelle porte d'embarquement ?"
+          ],
+          "why": "La porte."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My flight is delayed by one hour. (mon vol, retard)",
+          "answer": "Mon vol a une heure de retard.",
+          "distractors": [
+            "annulé",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À l'aéroport de Montréal, Nina apprend que son vol pour Halifax est annulé. Elle va au comptoir et demande poliment : « Est-ce qu'il y a un autre vol aujourd'hui ? » L'agent lui propose un vol à dix-huit heures.",
+        "english": "At the Montréal airport, Nina learns that her flight to Halifax is cancelled. She goes to the counter and asks politely: \"Is there another flight today?\" The agent offers her a flight at 6 p.m.",
+        "glosses": [
+          {
+            "text": "comptoir",
+            "lemma": "comptoir",
+            "gloss": "counter"
+          },
+          {
+            "text": "annulé",
+            "lemma": "annuler",
+            "gloss": "cancel"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write what you say at the airport counter when your flight is cancelled.",
+        "rubric": [
+          "Greets politely and explains the problem",
+          "Asks for a solution",
+          "Uses one travel word (vol, porte, aller-retour, embarquement)"
+        ],
+        "model": "Bonjour, mon vol pour Vancouver est annulé. Est-ce qu'il y a un autre vol ce soir ? Je voudrais garder ma place près de la fenêtre. Merci beaucoup.",
+        "model_translation": "Hello, my flight to Vancouver is cancelled. Is there another flight tonight? I'd like to keep my window seat. Thank you very much."
+      }
+    }
+  }
+}

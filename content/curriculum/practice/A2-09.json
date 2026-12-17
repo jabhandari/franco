@@ -1,0 +1,698 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Elle habite avec sa mari.",
+      "right": "Elle habite avec son mari.",
+      "why": "The possessive agrees with mari, not with the owner."
+    },
+    {
+      "wrong": "ce appartement",
+      "right": "cet appartement",
+      "why": "Before a vowel or silent h: cet."
+    },
+    {
+      "wrong": "Je vais avec il.",
+      "right": "Je vais avec lui.",
+      "why": "After a preposition, use the stressed pronoun."
+    },
+    {
+      "wrong": "J'ai deux. (children)",
+      "right": "J'en ai deux.",
+      "why": "A number needs en."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Paul aime ___ voiture.",
+        "choices": [
+          "son",
+          "sa",
+          "ses"
+        ],
+        "answer": 1,
+        "why": "Voiture is feminine: sa."
+      },
+      {
+        "prompt": "Choose: Je préfère ___ hôtel-ci.",
+        "choices": [
+          "ce",
+          "cet",
+          "cette"
+        ],
+        "answer": 1,
+        "why": "Silent h: cet."
+      },
+      {
+        "prompt": "Choose: Il mange chez ___. (= at his parents' place)",
+        "choices": [
+          "ils",
+          "eux",
+          "leur"
+        ],
+        "answer": 1,
+        "why": "Stressed pronoun after chez: eux."
+      },
+      {
+        "prompt": "Choose: Tu vas à Québec ? Oui, j'___ vais demain.",
+        "choices": [
+          "en",
+          "y",
+          "le"
+        ],
+        "answer": 1,
+        "why": "Y replaces a place."
+      },
+      {
+        "prompt": "Choose: Du café ? Oui, j'___ veux bien.",
+        "choices": [
+          "y",
+          "en",
+          "le"
+        ],
+        "answer": 1,
+        "why": "En replaces a partitive."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Replace the place: Je vais à la banque.",
+        "answers": [
+          "J'y vais."
+        ],
+        "why": "Y before the verb."
+      },
+      {
+        "prompt": "Replace the quantity: J'ai trois sœurs.",
+        "answers": [
+          "J'en ai trois."
+        ],
+        "why": "En + the number at the end."
+      },
+      {
+        "prompt": "Say this is for him. (C'est…)",
+        "answers": [
+          "C'est pour lui."
+        ],
+        "why": "Stressed pronoun after pour."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "This coat is mine, and that one is yours. (tu)",
+        "answer": "Ce manteau est le mien, et celui-là est le tien.",
+        "distractors": [
+          "mon",
+          "ton"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-09-1": {
+      "examples": [
+        {
+          "french": "Notre maison est petite, mais leur maison est grande.",
+          "english": "Our house is small, but their house is big."
+        },
+        {
+          "french": "Sophie habite avec son copain.",
+          "english": "Sophie lives with her boyfriend."
+        },
+        {
+          "french": "Ce n'est pas ma clé, c'est la tienne.",
+          "english": "It's not my key, it's yours."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Lina parle à ___ père.",
+          "choices": [
+            "sa",
+            "son",
+            "ses"
+          ],
+          "answer": 1,
+          "why": "Père is masculine."
+        },
+        {
+          "prompt": "Choose: Marc cherche ___ clés.",
+          "choices": [
+            "son",
+            "ses",
+            "sa"
+          ],
+          "answer": 1,
+          "why": "Plural thing: ses."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Le mien voiture est rouge.",
+            "La mienne est rouge.",
+            "Ma mienne est rouge."
+          ],
+          "answer": 1,
+          "why": "The pronoun replaces the noun."
+        },
+        {
+          "prompt": "Choose: C'est ___ maison. (our)",
+          "choices": [
+            "nôtre",
+            "notre",
+            "la nôtre"
+          ],
+          "answer": 1,
+          "why": "The determiner has no accent."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write \"her husband\" in French.",
+          "answers": [
+            "son mari"
+          ],
+          "why": "Mari is masculine: son."
+        },
+        {
+          "prompt": "Say it's not my phone, it's yours (tu). (Ce n'est pas mon téléphone, c'est…)",
+          "answers": [
+            "Ce n'est pas mon téléphone, c'est le tien."
+          ],
+          "why": "Le tien replaces téléphone."
+        },
+        {
+          "prompt": "Write \"their children\" in French.",
+          "answers": [
+            "leurs enfants"
+          ],
+          "why": "Plural thing: leurs."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Our apartment is smaller than theirs.",
+          "answer": "Notre appartement est plus petit que le leur.",
+          "distractors": [
+            "nôtre",
+            "leurs"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Martin et sa femme ont deux voitures. Celle de Martin est vieille, mais celle de sa femme est neuve. Leurs enfants préfèrent la voiture de leur mère.",
+        "english": "Martin and his wife have two cars. Martin's is old, but his wife's is new. Their children prefer their mother's car.",
+        "glosses": [
+          {
+            "text": "neuve",
+            "lemma": "neuf",
+            "gloss": "new"
+          },
+          {
+            "text": "vieille",
+            "lemma": "vieux",
+            "gloss": "old"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Compare your things with a friend's, using possessive determiners and pronouns.",
+        "rubric": [
+          "Uses son, sa or ses correctly",
+          "Uses a possessive pronoun (le mien, la tienne…)",
+          "Uses notre, votre or leur"
+        ],
+        "model": "Mon appartement est petit. Le tien est plus grand. Ta cuisine est moderne, mais la mienne est vieille. Notre quartier est calme.",
+        "model_translation": "My apartment is small. Yours is bigger. Your kitchen is modern, but mine is old. Our neighbourhood is quiet."
+      }
+    },
+    "A2-09-2": {
+      "examples": [
+        {
+          "french": "Cet appartement est à louer.",
+          "english": "This apartment is for rent."
+        },
+        {
+          "french": "Je préfère cette robe-ci à celle-là.",
+          "english": "I prefer this dress to that one."
+        },
+        {
+          "french": "Ces chaussures sont trop petites.",
+          "english": "These shoes are too small."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: ___ arbre est très vieux.",
+          "choices": [
+            "Ce",
+            "Cet",
+            "Cette"
+          ],
+          "answer": 1,
+          "why": "Before a vowel: cet."
+        },
+        {
+          "prompt": "Choose: ___ problème est sérieux.",
+          "choices": [
+            "Cette",
+            "Ce",
+            "Cet"
+          ],
+          "answer": 1,
+          "why": "Problème is masculine."
+        },
+        {
+          "prompt": "Choose: Quel gâteau ? ___. (that one)",
+          "choices": [
+            "Ce-là",
+            "Celui-là",
+            "Celle-là"
+          ],
+          "answer": 1,
+          "why": "Pronoun: celui-là."
+        },
+        {
+          "prompt": "Choose: Mes photos et ___ de Paul.",
+          "choices": [
+            "celui",
+            "celles",
+            "ceux"
+          ],
+          "answer": 1,
+          "why": "Photos is feminine plural: celles."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write \"this hotel\" in French.",
+          "answers": [
+            "cet hôtel"
+          ],
+          "why": "Silent h: cet."
+        },
+        {
+          "prompt": "Say you prefer this one (la chemise) to that one. (Je préfère…)",
+          "answers": [
+            "Je préfère celle-ci à celle-là."
+          ],
+          "why": "Celle for a feminine noun."
+        },
+        {
+          "prompt": "Say these books are interesting. (Ces…)",
+          "answers": [
+            "Ces livres sont intéressants."
+          ],
+          "why": "Plural: ces."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Which shoes? These ones or those ones? (les chaussures)",
+          "answer": "Quelles chaussures ? Celles-ci ou celles-là ?",
+          "distractors": [
+            "ceux",
+            "cettes"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au magasin, Inès hésite entre deux manteaux. Celui-ci est chaud, mais celui-là est moins cher. Finalement, elle achète ce manteau noir avec cette tuque grise.",
+        "english": "At the store, Inès is hesitating between two coats. This one is warm, but that one is cheaper. In the end, she buys this black coat with this grey winter hat.",
+        "glosses": [
+          {
+            "text": "hésite",
+            "lemma": "hésiter",
+            "gloss": "hesitate"
+          },
+          {
+            "text": "finalement",
+            "lemma": "finalement",
+            "gloss": "in the end"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short dialogue choosing between two items in a store.",
+        "rubric": [
+          "Uses ce, cet, cette or ces correctly",
+          "Uses -ci and -là",
+          "Uses celui, celle, ceux or celles"
+        ],
+        "model": "— Quel sac préférez-vous ? — Ce sac-ci est joli, mais celui-là est plus pratique. — Et ces bottes ? — Je prends celles-là.",
+        "model_translation": "— Which bag do you prefer? — This bag is nice, but that one is more practical. — And these boots? — I'll take those."
+      }
+    },
+    "A2-09-3": {
+      "examples": [
+        {
+          "french": "Moi, j'adore l'hiver.",
+          "english": "Me, I love winter."
+        },
+        {
+          "french": "Tu viens avec nous ?",
+          "english": "Are you coming with us?"
+        },
+        {
+          "french": "Ce sont eux qui ont gagné.",
+          "english": "They're the ones who won."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je travaille avec ___. (him)",
+          "choices": [
+            "il",
+            "lui",
+            "le"
+          ],
+          "answer": 1,
+          "why": "Stressed pronoun after avec."
+        },
+        {
+          "prompt": "Choose: Qui est là ? — C'est ___.",
+          "choices": [
+            "je",
+            "moi",
+            "me"
+          ],
+          "answer": 1,
+          "why": "C'est moi."
+        },
+        {
+          "prompt": "Choose: J'aime le café. — ___ aussi.",
+          "choices": [
+            "Je",
+            "Moi",
+            "Me"
+          ],
+          "answer": 1,
+          "why": "Moi aussi."
+        },
+        {
+          "prompt": "Choose: Ils rentrent chez ___.",
+          "choices": [
+            "ils",
+            "eux",
+            "leur"
+          ],
+          "answer": 1,
+          "why": "Chez eux."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you're going to her place. (Je vais…)",
+          "answers": [
+            "Je vais chez elle."
+          ],
+          "why": "Chez + elle."
+        },
+        {
+          "prompt": "Answer: Je n'aime pas le froid. — (me neither)",
+          "answers": [
+            "Moi non plus."
+          ],
+          "why": "Moi non plus."
+        },
+        {
+          "prompt": "Say she is taller than him. (Elle…)",
+          "answers": [
+            "Elle est plus grande que lui."
+          ],
+          "why": "Stressed pronoun after que."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "They did it themselves. (ils)",
+          "answer": "Ils l'ont fait eux-mêmes.",
+          "distractors": [
+            "ils-mêmes",
+            "leur"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Mon frère et moi, nous habitons à Laval. Lui, il travaille au centre-ville, mais moi, je travaille près de chez nous. Le dimanche, nos parents mangent avec nous.",
+        "english": "My brother and I live in Laval. He works downtown, but I work near home. On Sundays, our parents eat with us.",
+        "glosses": [
+          {
+            "text": "près de",
+            "lemma": "près de",
+            "gloss": "near"
+          },
+          {
+            "text": "nous",
+            "lemma": "nous",
+            "gloss": "us"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences with stressed pronouns.",
+        "rubric": [
+          "Uses a stressed pronoun after a preposition",
+          "Uses one for emphasis with the subject",
+          "Uses moi aussi or moi non plus"
+        ],
+        "model": "Moi, j'habite à Ottawa. Mes parents habitent chez eux, à Toronto. Je téléphone souvent à mon frère, mais lui ne m'appelle pas. Ma sœur aime le hockey, et moi aussi.",
+        "model_translation": "Me, I live in Ottawa. My parents live in their own home, in Toronto. I often call my brother, but he doesn't call me. My sister likes hockey, and so do I."
+      }
+    },
+    "A2-09-4": {
+      "examples": [
+        {
+          "french": "Tu vas au marché ? Oui, j'y vais samedi.",
+          "english": "Are you going to the market? Yes, I'm going there on Saturday."
+        },
+        {
+          "french": "Je pense à mon examen ; j'y pense tout le temps.",
+          "english": "I'm thinking about my exam; I think about it all the time."
+        },
+        {
+          "french": "Nous allons y aller en train.",
+          "english": "We're going to go there by train."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je vais aller y.",
+            "Je vais y aller.",
+            "J'y vais aller."
+          ],
+          "answer": 1,
+          "why": "Y before the infinitive."
+        },
+        {
+          "prompt": "Choose: Tu penses à ton voyage ? Oui, j'___ pense.",
+          "choices": [
+            "en",
+            "y",
+            "le"
+          ],
+          "answer": 1,
+          "why": "Penser à + thing: y."
+        },
+        {
+          "prompt": "Choose: Tu penses à ta mère ? Oui, je pense ___.",
+          "choices": [
+            "y",
+            "à elle",
+            "lui"
+          ],
+          "answer": 1,
+          "why": "For people: à elle."
+        },
+        {
+          "prompt": "Which answers « Tu vas à Toronto ? »",
+          "choices": [
+            "Oui, je vais.",
+            "Oui, j'y vais.",
+            "Oui, je le vais."
+          ],
+          "answer": 1,
+          "why": "French needs y."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Replace the place: Elle va au bureau à pied.",
+          "answers": [
+            "Elle y va à pied."
+          ],
+          "why": "Y before the verb."
+        },
+        {
+          "prompt": "Replace with y and keep the negative: Je ne vais pas au gym.",
+          "answers": [
+            "Je n'y vais pas."
+          ],
+          "why": "Ne + y + verb + pas."
+        },
+        {
+          "prompt": "Replace with y: Je réponds à la question.",
+          "answers": [
+            "J'y réponds."
+          ],
+          "why": "À + thing: y."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We are going to go there tomorrow. (nous)",
+          "answer": "Nous allons y aller demain.",
+          "distractors": [
+            "là",
+            "en"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le Vieux-Québec ? J'y suis allée l'été dernier. J'y pense souvent et je veux y retourner avec mes parents.",
+        "english": "Old Québec? I went there last summer. I think about it often and I want to go back there with my parents.",
+        "glosses": [
+          {
+            "text": "retourner",
+            "lemma": "retourner",
+            "gloss": "go back"
+          },
+          {
+            "text": "souvent",
+            "lemma": "souvent",
+            "gloss": "often"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Answer three questions about places with y.",
+        "rubric": [
+          "Uses y before a conjugated verb",
+          "Uses y before an infinitive",
+          "Uses y in a negative"
+        ],
+        "model": "Tu vas au parc ? Oui, j'y vais le dimanche. Tu vas aller au Yukon ? Oui, je vais y aller en juin. Tu vas à la piscine ? Non, je n'y vais jamais.",
+        "model_translation": "Are you going to the park? Yes, I go there on Sundays. Are you going to go to the Yukon? Yes, I'm going to go there in June. Do you go to the pool? No, I never go there."
+      }
+    },
+    "A2-09-5": {
+      "examples": [
+        {
+          "french": "Tu veux du thé ? Oui, j'en veux bien.",
+          "english": "Would you like some tea? Yes, I'd like some."
+        },
+        {
+          "french": "Combien d'enfants avez-vous ? J'en ai deux.",
+          "english": "How many children do you have? I have two."
+        },
+        {
+          "french": "Il parle de son travail ; il en parle souvent.",
+          "english": "He talks about his work; he talks about it often."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'ai deux.",
+            "J'en ai deux.",
+            "J'en ai deux enfants."
+          ],
+          "answer": 1,
+          "why": "En + the number."
+        },
+        {
+          "prompt": "Choose: Des pommes ? J'___ ai acheté.",
+          "choices": [
+            "les",
+            "en",
+            "y"
+          ],
+          "answer": 1,
+          "why": "Some: en."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "J'en ai beaucoup de livres.",
+            "J'en ai beaucoup.",
+            "J'ai en beaucoup."
+          ],
+          "answer": 1,
+          "why": "Don't repeat the noun."
+        },
+        {
+          "prompt": "Choose: Tu reviens de Montréal ? Oui, j'___ reviens.",
+          "choices": [
+            "y",
+            "en",
+            "le"
+          ],
+          "answer": 1,
+          "why": "De + place: en."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Replace with en: Je bois du café.",
+          "answers": [
+            "J'en bois."
+          ],
+          "why": "En replaces du café."
+        },
+        {
+          "prompt": "Replace with en: Elle a cinq cousins.",
+          "answers": [
+            "Elle en a cinq."
+          ],
+          "why": "The number stays at the end."
+        },
+        {
+          "prompt": "Replace with en and keep the negative: Je n'ai pas de voiture.",
+          "answers": [
+            "Je n'en ai pas."
+          ],
+          "why": "Ne + en + verb + pas."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We have a lot of them. (nous)",
+          "answer": "Nous en avons beaucoup.",
+          "distractors": [
+            "y",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au marché, Paul demande : « Vous avez des fraises du Québec ? » La vendeuse répond : « Oui, j'en ai. Vous en voulez combien ? » Il en prend deux paniers.",
+        "english": "At the market, Paul asks: \"Do you have strawberries from Québec?\" The seller answers: \"Yes, I have some. How many do you want?\" He takes two baskets.",
+        "glosses": [
+          {
+            "text": "paniers",
+            "lemma": "panier",
+            "gloss": "basket"
+          },
+          {
+            "text": "fraises",
+            "lemma": "fraise",
+            "gloss": "strawberry"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Answer three shopping questions with en.",
+        "rubric": [
+          "Uses en for a partitive",
+          "Uses en with a number at the end",
+          "Uses en in a negative"
+        ],
+        "model": "Vous voulez du pain ? Oui, j'en veux. Combien de bananes ? J'en prends six. Vous avez des sacs ? Non, je n'en ai pas.",
+        "model_translation": "Do you want bread? Yes, I want some. How many bananas? I'll take six. Do you have bags? No, I don't have any."
+      }
+    }
+  }
+}

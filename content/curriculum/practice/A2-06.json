@@ -1,0 +1,582 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je connais les.",
+      "right": "Je les connais.",
+      "why": "The pronoun goes before the conjugated verb."
+    },
+    {
+      "wrong": "Je la téléphone.",
+      "right": "Je lui téléphone.",
+      "why": "Téléphoner à takes lui."
+    },
+    {
+      "wrong": "Appelle-me.",
+      "right": "Appelle-moi.",
+      "why": "After an affirmative command, use moi."
+    },
+    {
+      "wrong": "Je le vais faire.",
+      "right": "Je vais le faire.",
+      "why": "With an infinitive, the pronoun goes before the infinitive."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Le gâteau ? Je ___ mange.",
+        "choices": [
+          "la",
+          "le",
+          "lui"
+        ],
+        "answer": 1,
+        "why": "Gâteau is masculine: le."
+      },
+      {
+        "prompt": "Choose: Mes parents ? Je ___ parle tous les jours.",
+        "choices": [
+          "les",
+          "leur",
+          "leurs"
+        ],
+        "answer": 1,
+        "why": "Parler à + people: leur."
+      },
+      {
+        "prompt": "Choose: Il ___ écoute. (= he listens to me)",
+        "choices": [
+          "moi",
+          "m'",
+          "me"
+        ],
+        "answer": 1,
+        "why": "Me elides before a vowel."
+      },
+      {
+        "prompt": "Choose: La lettre ? Je ne ___ ai pas lue.",
+        "choices": [
+          "la",
+          "l'",
+          "le"
+        ],
+        "answer": 1,
+        "why": "Before the auxiliary, elided."
+      },
+      {
+        "prompt": "Choose: Ta clé ? ___. (take it)",
+        "choices": [
+          "Le prends",
+          "Prends-la",
+          "La prends"
+        ],
+        "answer": 1,
+        "why": "Affirmative command: verb-pronoun."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Replace the object: Je regarde le film.",
+        "answers": [
+          "Je le regarde."
+        ],
+        "why": "Le before the verb."
+      },
+      {
+        "prompt": "Replace the object: Je donne le livre à Sophie. (à Sophie only)",
+        "answers": [
+          "Je lui donne le livre."
+        ],
+        "why": "À + person = lui."
+      },
+      {
+        "prompt": "Replace the object: Je vais acheter la robe.",
+        "answers": [
+          "Je vais l'acheter."
+        ],
+        "why": "Before the infinitive."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I called her yesterday, but she didn't answer me.",
+        "answer": "Je lui ai téléphoné hier, mais elle ne m'a pas répondu.",
+        "distractors": [
+          "la",
+          "moi"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-06-1": {
+      "examples": [
+        {
+          "french": "Le café ? Je le prends noir.",
+          "english": "The coffee? I take it black."
+        },
+        {
+          "french": "Tu connais Lina ? Oui, je la connais bien.",
+          "english": "Do you know Lina? Yes, I know her well."
+        },
+        {
+          "french": "Mes clés ? Je les cherche partout !",
+          "english": "My keys? I'm looking for them everywhere!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: La voiture ? Je ___ lave le samedi.",
+          "choices": [
+            "le",
+            "la",
+            "les"
+          ],
+          "answer": 1,
+          "why": "Voiture is feminine."
+        },
+        {
+          "prompt": "Choose: Les enfants ? Je ___ attends devant l'école.",
+          "choices": [
+            "leur",
+            "les",
+            "lui"
+          ],
+          "answer": 1,
+          "why": "Attendre is direct: les."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je regarde les.",
+            "Je les regarde.",
+            "Je les regarde les."
+          ],
+          "answer": 1,
+          "why": "Pronoun before the verb."
+        },
+        {
+          "prompt": "Choose: L'autobus ? Je ___ prends à huit heures.",
+          "choices": [
+            "la",
+            "le",
+            "l'"
+          ],
+          "answer": 1,
+          "why": "Elision depends on the next word: prends starts with a consonant."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Replace the object: Je lis le journal.",
+          "answers": [
+            "Je le lis."
+          ],
+          "why": "Le before the verb."
+        },
+        {
+          "prompt": "Replace the object: Tu aimes la poutine ?",
+          "answers": [
+            "Tu l'aimes ?"
+          ],
+          "why": "Elide before a vowel."
+        },
+        {
+          "prompt": "Replace the object: Nous invitons nos voisins.",
+          "answers": [
+            "Nous les invitons."
+          ],
+          "why": "Plural: les."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My sister? I see her every Sunday.",
+          "answer": "Ma sœur ? Je la vois tous les dimanches.",
+          "distractors": [
+            "lui",
+            "le"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ma voisine a un chien. Je le promène quand elle travaille tard. Elle a aussi des plantes : je les arrose le week-end.",
+        "english": "My neighbour has a dog. I walk it when she works late. She also has plants: I water them on weekends.",
+        "glosses": [
+          {
+            "text": "promène",
+            "lemma": "promener",
+            "gloss": "walk (a dog)"
+          },
+          {
+            "text": "arrose",
+            "lemma": "arroser",
+            "gloss": "water"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Answer three questions with le, la, l' or les.",
+        "rubric": [
+          "Uses the pronoun before the verb",
+          "Picks the pronoun by gender and number",
+          "Elides before a vowel"
+        ],
+        "model": "Tu prends le métro ? Oui, je le prends. Tu connais mes parents ? Oui, je les connais. Tu aimes cette chanson ? Oui, je l'aime.",
+        "model_translation": "Do you take the metro? Yes, I take it. Do you know my parents? Yes, I know them. Do you like this song? Yes, I like it."
+      }
+    },
+    "A2-06-2": {
+      "examples": [
+        {
+          "french": "Je téléphone à ma mère ; je lui téléphone le dimanche.",
+          "english": "I call my mother; I call her on Sundays."
+        },
+        {
+          "french": "Tu leur as parlé ?",
+          "english": "Did you talk to them?"
+        },
+        {
+          "french": "Nous lui donnons un cadeau.",
+          "english": "We're giving him a gift."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Marc ? Je ___ parle souvent.",
+          "choices": [
+            "le",
+            "lui",
+            "leur"
+          ],
+          "answer": 1,
+          "why": "Parler à: lui."
+        },
+        {
+          "prompt": "Choose: Mes amis ? Je ___ écris.",
+          "choices": [
+            "les",
+            "leur",
+            "leurs"
+          ],
+          "answer": 1,
+          "why": "Leur never takes -s."
+        },
+        {
+          "prompt": "Choose: Ma collègue ? Je ___ aide.",
+          "choices": [
+            "lui",
+            "l'",
+            "la"
+          ],
+          "answer": 1,
+          "why": "Aider is direct: l'."
+        },
+        {
+          "prompt": "« Je lui réponds » can mean:",
+          "choices": [
+            "only \"I answer him\"",
+            "\"I answer him\" or \"I answer her\"",
+            "\"I answer them\""
+          ],
+          "answer": 1,
+          "why": "Lui = to him or to her."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Replace the object: Je demande à mon patron.",
+          "answers": [
+            "Je lui demande."
+          ],
+          "why": "À + person = lui."
+        },
+        {
+          "prompt": "Replace the object: Elle téléphone à ses parents.",
+          "answers": [
+            "Elle leur téléphone."
+          ],
+          "why": "Plural: leur."
+        },
+        {
+          "prompt": "Replace the object: Tu donnes ton numéro à Julie ? (à Julie only)",
+          "answers": [
+            "Tu lui donnes ton numéro ?"
+          ],
+          "why": "Lui before the verb."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I write to them every month. (them = my grandparents)",
+          "answer": "Je leur écris tous les mois.",
+          "distractors": [
+            "lui",
+            "leurs"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ce soir, Sami téléphone à sa grand-mère. Il lui parle de son nouveau travail. Ensuite, il écrit à ses cousins et il leur envoie des photos.",
+        "english": "Tonight, Sami calls his grandmother. He talks to her about his new job. Then he writes to his cousins and sends them photos.",
+        "glosses": [
+          {
+            "text": "envoie",
+            "lemma": "envoyer",
+            "gloss": "send"
+          },
+          {
+            "text": "cousins",
+            "lemma": "cousin",
+            "gloss": "cousin"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about people you contact, using lui and leur.",
+        "rubric": [
+          "Uses lui for one person",
+          "Uses leur for several people",
+          "Uses verbs with à (parler, téléphoner, écrire…)"
+        ],
+        "model": "Je téléphone à ma sœur ; je lui téléphone le samedi. J'écris à mes amis ; je leur écris des courriels. Je parle à mon voisin ; je lui parle le matin.",
+        "model_translation": "I call my sister; I call her on Saturdays. I write to my friends; I write them emails. I talk to my neighbour; I talk to him in the morning."
+      }
+    },
+    "A2-06-3": {
+      "examples": [
+        {
+          "french": "La facture ? Je vais la payer demain.",
+          "english": "The bill? I'm going to pay it tomorrow."
+        },
+        {
+          "french": "Le film ? Je ne l'ai pas vu.",
+          "english": "The film? I haven't seen it."
+        },
+        {
+          "french": "Les photos ? Je les ai prises à Québec.",
+          "english": "The photos? I took them in Québec City."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je la vais appeler.",
+            "Je vais l'appeler.",
+            "Je vais appeler la."
+          ],
+          "answer": 1,
+          "why": "Before the infinitive."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je n'ai pas le vu.",
+            "Je ne l'ai pas vu.",
+            "Je ne ai pas le vu."
+          ],
+          "answer": 1,
+          "why": "Before the auxiliary."
+        },
+        {
+          "prompt": "Choose: Les lettres ? Je les ai ___. (écrire)",
+          "choices": [
+            "écrit",
+            "écrites",
+            "écrits"
+          ],
+          "answer": 1,
+          "why": "Agree with the preceding les (feminine plural)."
+        },
+        {
+          "prompt": "Choose: Le formulaire ? ___. (fill it in)",
+          "choices": [
+            "Le remplis",
+            "Remplis-le",
+            "Remplis le"
+          ],
+          "answer": 1,
+          "why": "Command: verb-hyphen-pronoun."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Replace the object: Je vais visiter le musée.",
+          "answers": [
+            "Je vais le visiter."
+          ],
+          "why": "Before the infinitive."
+        },
+        {
+          "prompt": "Replace the object and keep the negative: Je ne vois pas ta sœur.",
+          "answers": [
+            "Je ne la vois pas."
+          ],
+          "why": "Ne + pronoun + verb + pas."
+        },
+        {
+          "prompt": "Replace the object: J'ai vu la maison.",
+          "answers": [
+            "Je l'ai vue."
+          ],
+          "why": "Agree with la: vue."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The keys? I found them under the sofa.",
+          "answer": "Les clés ? Je les ai trouvées sous le sofa.",
+          "distractors": [
+            "trouvé",
+            "leur"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "J'ai fait ma valise hier soir et je l'ai fermée. Mais mon passeport, je ne le trouve pas ! Je vais le chercher dans la cuisine.",
+        "english": "I packed my suitcase last night and closed it. But my passport, I can't find it! I'm going to look for it in the kitchen.",
+        "glosses": [
+          {
+            "text": "valise",
+            "lemma": "valise",
+            "gloss": "suitcase"
+          },
+          {
+            "text": "chercher",
+            "lemma": "chercher",
+            "gloss": "look for"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Answer three questions with a pronoun in three positions.",
+        "rubric": [
+          "Places the pronoun before an infinitive",
+          "Places it before the auxiliary in the passé composé, with agreement",
+          "Places it after an affirmative command"
+        ],
+        "model": "Tu vas appeler Marie ? Oui, je vais l'appeler. Tu as acheté la voiture ? Oui, je l'ai achetée. Le livre ? Prends-le !",
+        "model_translation": "Are you going to call Marie? Yes, I'm going to call her. Did you buy the car? Yes, I bought it. The book? Take it!"
+      }
+    },
+    "A2-06-4": {
+      "examples": [
+        {
+          "french": "Tu m'appelles ce soir ?",
+          "english": "Will you call me tonight?"
+        },
+        {
+          "french": "Je vous écoute, Madame.",
+          "english": "I'm listening to you, Madam."
+        },
+        {
+          "french": "Attends-moi devant le cinéma !",
+          "english": "Wait for me in front of the cinema!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Il ___ parle. (to me)",
+          "choices": [
+            "moi",
+            "me",
+            "m'"
+          ],
+          "answer": 1,
+          "why": "Me before a consonant."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je te aime.",
+            "Je t'aime.",
+            "Je aime te."
+          ],
+          "answer": 1,
+          "why": "Elide before a vowel."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Appelle-me demain.",
+            "Appelle-moi demain.",
+            "Me appelle demain."
+          ],
+          "answer": 1,
+          "why": "Affirmative command: moi."
+        },
+        {
+          "prompt": "Choose: Le professeur ___ explique la règle. (to us)",
+          "choices": [
+            "nos",
+            "nous",
+            "notre"
+          ],
+          "answer": 1,
+          "why": "Nous as an object."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say he understands you (tu). (Il…)",
+          "answers": [
+            "Il te comprend."
+          ],
+          "why": "Te before the verb."
+        },
+        {
+          "prompt": "Tell a friend \"Call me tomorrow!\" (tu).",
+          "answers": [
+            "Appelle-moi demain !",
+            "Appelle-moi demain."
+          ],
+          "why": "Command + moi."
+        },
+        {
+          "prompt": "Say the teacher helps us. (Le professeur…)",
+          "answers": [
+            "Le professeur nous aide."
+          ],
+          "why": "Nous before the verb."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Can you send me the document? (vous)",
+          "answer": "Pouvez-vous m'envoyer le document ?",
+          "distractors": [
+            "moi",
+            "me"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au téléphone, Mme Roy dit : « Je vous écoute. » Le client répond : « Pouvez-vous m'aider ? Mon colis n'est pas arrivé. » Elle dit : « Envoyez-moi votre numéro de commande. »",
+        "english": "On the phone, Ms. Roy says: \"I'm listening.\" The customer answers: \"Can you help me? My parcel hasn't arrived.\" She says: \"Send me your order number.\"",
+        "glosses": [
+          {
+            "text": "colis",
+            "lemma": "colis",
+            "gloss": "parcel"
+          },
+          {
+            "text": "commande",
+            "lemma": "commande",
+            "gloss": "order"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short text message to a friend with me, te and a command with moi.",
+        "rubric": [
+          "Uses me or m' before a verb",
+          "Uses te or t' before a verb",
+          "Uses an affirmative command with moi"
+        ],
+        "model": "Salut ! Tu me manques. Je t'appelle ce soir ? Envoie-moi ton adresse, je vais t'écrire une carte.",
+        "model_translation": "Hi! I miss you. Shall I call you tonight? Send me your address; I'm going to write you a card."
+      }
+    }
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "lentment",
+      "right": "lentement",
+      "why": "Build -ment adverbs from the feminine adjective."
+    },
+    {
+      "wrong": "J'aime très le café.",
+      "right": "J'aime beaucoup le café.",
+      "why": "With a verb, use beaucoup."
+    },
+    {
+      "wrong": "Je jamais vais au gym.",
+      "right": "Je ne vais jamais au gym.",
+      "why": "Ne…jamais wraps the verb."
+    },
+    {
+      "wrong": "J'ai dormi bien.",
+      "right": "J'ai bien dormi.",
+      "why": "Short adverbs go before the participle."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose the adverb of prudent:",
+        "choices": [
+          "prudentment",
+          "prudemment",
+          "prudament"
+        ],
+        "answer": 1,
+        "why": "-ent → -emment."
+      },
+      {
+        "prompt": "Choose: Il y a ___ bruit ici.",
+        "choices": [
+          "trop du",
+          "trop de",
+          "très"
+        ],
+        "answer": 1,
+        "why": "With a noun: trop de."
+      },
+      {
+        "prompt": "« Tous les deux jours » means:",
+        "choices": [
+          "both days",
+          "every other day",
+          "two days ago"
+        ],
+        "answer": 1,
+        "why": "Tous les deux jours = every two days."
+      },
+      {
+        "prompt": "Choose: J'ai ___ mangé.",
+        "choices": [
+          "bien beaucoup",
+          "beaucoup",
+          "très"
+        ],
+        "answer": 1,
+        "why": "Short adverb before the participle."
+      },
+      {
+        "prompt": "The adverb of bon is:",
+        "choices": [
+          "bonnement",
+          "bien",
+          "bonement"
+        ],
+        "answer": 1,
+        "why": "Bon → bien."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you learn easily (facile). (J'apprends…)",
+        "answers": [
+          "J'apprends facilement."
+        ],
+        "why": "Facile + -ment."
+      },
+      {
+        "prompt": "Say you work too much. (Je…)",
+        "answers": [
+          "Je travaille trop."
+        ],
+        "why": "Trop after the verb."
+      },
+      {
+        "prompt": "Put the adverb in: J'ai compris. (vite)",
+        "answers": [
+          "J'ai vite compris."
+        ],
+        "why": "Short adverb before the participle."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "She speaks French really well.",
+        "answer": "Elle parle vraiment bien français.",
+        "distractors": [
+          "vraiement",
+          "très bon"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-08-1": {
+      "examples": [
+        {
+          "french": "Elle conduit prudemment sur la glace.",
+          "english": "She drives carefully on the ice."
+        },
+        {
+          "french": "Parlez lentement, s'il vous plaît.",
+          "english": "Speak slowly, please."
+        },
+        {
+          "french": "Il répond toujours gentiment.",
+          "english": "He always answers kindly."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose the adverb of lent:",
+          "choices": [
+            "lentment",
+            "lentement",
+            "lentemment"
+          ],
+          "answer": 1,
+          "why": "Feminine lente + -ment."
+        },
+        {
+          "prompt": "Choose the adverb of évident:",
+          "choices": [
+            "évidentment",
+            "évidemment",
+            "évidament"
+          ],
+          "answer": 1,
+          "why": "-ent → -emment."
+        },
+        {
+          "prompt": "Choose the adverb of vrai:",
+          "choices": [
+            "vraiement",
+            "vraiment",
+            "vrament"
+          ],
+          "answer": 1,
+          "why": "Vowel ending: masculine + -ment."
+        },
+        {
+          "prompt": "Choose the adverb of constant:",
+          "choices": [
+            "constantment",
+            "constamment",
+            "constemment"
+          ],
+          "answer": 1,
+          "why": "-ant → -amment."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Start with \"fortunately\" (heureux): il fait beau.",
+          "answers": [
+            "Heureusement, il fait beau."
+          ],
+          "why": "Feminine heureuse + -ment."
+        },
+        {
+          "prompt": "Say he answers politely (poli). (Il répond…)",
+          "answers": [
+            "Il répond poliment."
+          ],
+          "why": "Vowel ending: masculine + -ment."
+        },
+        {
+          "prompt": "Say she waits patiently (patient). (Elle attend…)",
+          "answers": [
+            "Elle attend patiemment."
+          ],
+          "why": "-ent → -emment."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "He speaks quickly and clearly.",
+          "answer": "Il parle vite et clairement.",
+          "distractors": [
+            "clairment",
+            "rapide"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Pendant la tempête, Paul conduit lentement et prudemment. Heureusement, les routes sont déneigées rapidement. Il arrive tranquillement à la maison.",
+        "english": "During the storm, Paul drives slowly and carefully. Fortunately, the roads are cleared quickly. He gets home calmly.",
+        "glosses": [
+          {
+            "text": "déneigées",
+            "lemma": "déneiger",
+            "gloss": "clear the snow"
+          },
+          {
+            "text": "tranquillement",
+            "lemma": "tranquillement",
+            "gloss": "calmly"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe how three people do things, with three -ment adverbs.",
+        "rubric": [
+          "Builds one adverb from a feminine form",
+          "Uses one -amment or -emment adverb",
+          "Places the adverb after the verb"
+        ],
+        "model": "Ma mère cuisine lentement. Mon collègue répond poliment. Mon fils écoute patiemment.",
+        "model_translation": "My mother cooks slowly. My colleague answers politely. My son listens patiently."
+      }
+    },
+    "A2-08-2": {
+      "examples": [
+        {
+          "french": "Ce manteau est un peu cher.",
+          "english": "This coat is a little expensive."
+        },
+        {
+          "french": "J'aime beaucoup ce quartier.",
+          "english": "I really like this neighbourhood."
+        },
+        {
+          "french": "Il y a trop de monde au centre commercial.",
+          "english": "There are too many people at the mall."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'aime très la musique.",
+            "J'aime beaucoup la musique.",
+            "J'aime trop de la musique."
+          ],
+          "answer": 1,
+          "why": "Beaucoup with a verb."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Il fait beaucoup froid.",
+            "Il fait très froid.",
+            "Il fait trop de froid."
+          ],
+          "answer": 1,
+          "why": "Très with an adjective."
+        },
+        {
+          "prompt": "Choose: Nous avons ___ temps.",
+          "choices": [
+            "assez du",
+            "assez de",
+            "assez"
+          ],
+          "answer": 1,
+          "why": "Assez de + noun."
+        },
+        {
+          "prompt": "« C'est trop cher » in standard French is:",
+          "choices": [
+            "a compliment",
+            "a complaint",
+            "a neutral fact"
+          ],
+          "answer": 1,
+          "why": "Trop = too much."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say the soup is very hot. (La soupe…)",
+          "answers": [
+            "La soupe est très chaude."
+          ],
+          "why": "Très + adjective."
+        },
+        {
+          "prompt": "Say you don't have enough money. (Je…)",
+          "answers": [
+            "Je n'ai pas assez d'argent."
+          ],
+          "why": "Assez de + noun."
+        },
+        {
+          "prompt": "Say she reads a lot. (Elle…)",
+          "answers": [
+            "Elle lit beaucoup."
+          ],
+          "why": "Beaucoup with a verb."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There is too much traffic this morning. (la circulation)",
+          "answer": "Il y a trop de circulation ce matin.",
+          "distractors": [
+            "très",
+            "du"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le nouveau bureau de Rania est plutôt grand et très lumineux. Elle aime beaucoup ses collègues. Le seul problème : il y a trop de bruit à l'heure du dîner.",
+        "english": "Rania's new office is rather big and very bright. She really likes her colleagues. The only problem: there is too much noise at lunchtime.",
+        "glosses": [
+          {
+            "text": "plutôt",
+            "lemma": "plutôt",
+            "gloss": "rather"
+          },
+          {
+            "text": "bruit",
+            "lemma": "bruit",
+            "gloss": "noise"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your neighbourhood with four degree words.",
+        "rubric": [
+          "Uses très or plutôt with an adjective",
+          "Uses beaucoup with a verb",
+          "Uses trop de or assez de with a noun"
+        ],
+        "model": "Mon quartier est assez calme. Il est très vert. J'aime beaucoup les parcs. Mais il n'y a pas assez de magasins.",
+        "model_translation": "My neighbourhood is fairly quiet. It's very green. I really like the parks. But there aren't enough stores."
+      }
+    },
+    "A2-08-3": {
+      "examples": [
+        {
+          "french": "De temps en temps, je mange au restaurant.",
+          "english": "From time to time, I eat at a restaurant."
+        },
+        {
+          "french": "Généralement, elle arrive à l'heure.",
+          "english": "Generally, she arrives on time."
+        },
+        {
+          "french": "Quand j'étais petit, j'allais souvent chez mes grands-parents.",
+          "english": "When I was little, I often went to my grandparents'."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is the least often?",
+          "choices": [
+            "parfois",
+            "rarement",
+            "souvent"
+          ],
+          "answer": 1,
+          "why": "Rarement = rarely."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je jamais mange de viande.",
+            "Je ne mange jamais de viande.",
+            "Je ne jamais mange de viande."
+          ],
+          "answer": 1,
+          "why": "Ne + verb + jamais."
+        },
+        {
+          "prompt": "The standard form is:",
+          "choices": [
+            "une fois dans la semaine",
+            "une fois par semaine",
+            "une fois de semaine"
+          ],
+          "answer": 1,
+          "why": "Une fois par semaine."
+        },
+        {
+          "prompt": "Choose: L'été dernier, nous ___ à la plage.",
+          "choices": [
+            "souvent sommes allés",
+            "sommes souvent allés",
+            "sommes allés souvents"
+          ],
+          "answer": 1,
+          "why": "In the passé composé, souvent goes after the auxiliary."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you go to the gym every other day. (Je…)",
+          "answers": [
+            "Je vais au gym tous les deux jours."
+          ],
+          "why": "Tous les deux jours."
+        },
+        {
+          "prompt": "Say she generally takes the bus. (Elle…)",
+          "answers": [
+            "Elle prend généralement le bus.",
+            "Généralement, elle prend le bus.",
+            "Elle prend généralement l'autobus."
+          ],
+          "why": "Généralement after the verb or at the start."
+        },
+        {
+          "prompt": "Say they never eat breakfast (déjeuner, Québec). (Ils…)",
+          "answers": [
+            "Ils ne déjeunent jamais."
+          ],
+          "why": "Ne…jamais."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "When I was young, I often played outside.",
+          "answer": "Quand j'étais jeune, je jouais souvent dehors.",
+          "distractors": [
+            "joué",
+            "ai"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Généralement, Hugo travaille de la maison. De temps en temps, il va au bureau, environ une fois par semaine. Avant, il prenait le métro tous les jours !",
+        "english": "Generally, Hugo works from home. From time to time, he goes to the office, about once a week. Before, he took the metro every day!",
+        "glosses": [
+          {
+            "text": "environ",
+            "lemma": "environ",
+            "gloss": "about"
+          },
+          {
+            "text": "avant",
+            "lemma": "avant",
+            "gloss": "before"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about your habits now and before.",
+        "rubric": [
+          "Uses two different frequency expressions",
+          "Uses one with the imparfait",
+          "Uses ne…jamais once"
+        ],
+        "model": "Généralement, je me lève à six heures. Je fais du sport deux fois par semaine. Avant, je fumais souvent. Maintenant, je ne fume jamais.",
+        "model_translation": "Generally, I get up at six. I exercise twice a week. Before, I often smoked. Now I never smoke."
+      }
+    },
+    "A2-08-4": {
+      "examples": [
+        {
+          "french": "J'ai bien dormi cette nuit.",
+          "english": "I slept well last night."
+        },
+        {
+          "french": "Nous allons souvent au cinéma.",
+          "english": "We often go to the cinema."
+        },
+        {
+          "french": "Hier, il a beaucoup neigé.",
+          "english": "Yesterday, it snowed a lot."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'ai mangé bien.",
+            "J'ai bien mangé.",
+            "Bien j'ai mangé."
+          ],
+          "answer": 1,
+          "why": "Short adverb before the participle."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "J'ai hier travaillé.",
+            "Hier, j'ai travaillé.",
+            "J'ai travaillé hier hier."
+          ],
+          "answer": 1,
+          "why": "Time adverbs at the start or end."
+        },
+        {
+          "prompt": "Which one is right?",
+          "choices": [
+            "Je toujours prends un café.",
+            "Je prends toujours un café.",
+            "Toujours je prends café."
+          ],
+          "answer": 1,
+          "why": "After the conjugated verb."
+        },
+        {
+          "prompt": "Where does a long -ment adverb usually go?",
+          "choices": [
+            "between the auxiliary and the participle",
+            "after the participle or at the end",
+            "before the subject only"
+          ],
+          "answer": 1,
+          "why": "J'ai répondu rapidement."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Put the adverb in: Il a mangé. (trop)",
+          "answers": [
+            "Il a trop mangé."
+          ],
+          "why": "Before the participle."
+        },
+        {
+          "prompt": "Put the adverb in: Elle a parlé. (lentement)",
+          "answers": [
+            "Elle a parlé lentement."
+          ],
+          "why": "Long adverb after the participle."
+        },
+        {
+          "prompt": "Put the adverb in: Tu as fini ? (déjà)",
+          "answers": [
+            "Tu as déjà fini ?"
+          ],
+          "why": "Before the participle."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We have already visited Québec City. (nous)",
+          "answer": "Nous avons déjà visité Québec.",
+          "distractors": [
+            "visitée",
+            "sommes"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Samedi, nous avons bien mangé dans un restaurant du Vieux-Port. Nous avons déjà réservé pour la semaine prochaine. Le serveur a parlé rapidement, mais nous avons tout compris !",
+        "english": "On Saturday, we ate well at a restaurant in the Old Port. We have already booked for next week. The waiter spoke quickly, but we understood everything!",
+        "glosses": [
+          {
+            "text": "réservé",
+            "lemma": "réserver",
+            "gloss": "book"
+          },
+          {
+            "text": "serveur",
+            "lemma": "serveur",
+            "gloss": "waiter"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four past sentences with adverbs in the right place.",
+        "rubric": [
+          "Puts a short adverb between the auxiliary and the participle",
+          "Puts a -ment adverb after the participle",
+          "Puts a time adverb at the start or end"
+        ],
+        "model": "Hier, j'ai bien travaillé. J'ai déjà fini mon rapport. J'ai répondu poliment à mon patron. Le soir, j'ai beaucoup dormi.",
+        "model_translation": "Yesterday, I worked well. I've already finished my report. I answered my boss politely. In the evening, I slept a lot."
+      }
+    }
+  }
+}

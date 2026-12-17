@@ -1,0 +1,585 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Il est plus grand de moi.",
+      "right": "Il est plus grand que moi.",
+      "why": "Comparisons use que."
+    },
+    {
+      "wrong": "la ville plus froide",
+      "right": "la ville la plus froide",
+      "why": "When the adjective follows, repeat the article."
+    },
+    {
+      "wrong": "Ce café est plus bon.",
+      "right": "Ce café est meilleur.",
+      "why": "Bon → meilleur."
+    },
+    {
+      "wrong": "J'ai aussi de temps que toi.",
+      "right": "J'ai autant de temps que toi.",
+      "why": "Amounts take autant de."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Montréal est plus grande ___ Québec.",
+        "choices": [
+          "de",
+          "que",
+          "comme"
+        ],
+        "answer": 1,
+        "why": "Plus… que."
+      },
+      {
+        "prompt": "Choose: C'est la ville la plus froide ___ Canada.",
+        "choices": [
+          "dans le",
+          "du",
+          "en"
+        ],
+        "answer": 1,
+        "why": "The group takes de: du Canada."
+      },
+      {
+        "prompt": "Choose: Elle chante ___ que moi.",
+        "choices": [
+          "meilleur",
+          "mieux",
+          "plus bien"
+        ],
+        "answer": 1,
+        "why": "Bien → mieux."
+      },
+      {
+        "prompt": "Choose: Il y a ___ parcs à Ottawa qu'à Gatineau.",
+        "choices": [
+          "plus des",
+          "plus de",
+          "plus que"
+        ],
+        "answer": 1,
+        "why": "Before a noun: plus de."
+      },
+      {
+        "prompt": "Choose: Mon frère est plus âgé que ___.",
+        "choices": [
+          "je",
+          "moi",
+          "me"
+        ],
+        "answer": 1,
+        "why": "Stressed pronoun after que."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say Toronto is bigger than Ottawa. (Toronto…)",
+        "answers": [
+          "Toronto est plus grand qu'Ottawa.",
+          "Toronto est plus grande qu'Ottawa."
+        ],
+        "why": "Plus… que."
+      },
+      {
+        "prompt": "Say this is the best restaurant in the city. (C'est…)",
+        "answers": [
+          "C'est le meilleur restaurant de la ville."
+        ],
+        "why": "Le meilleur + de."
+      },
+      {
+        "prompt": "Say you work as much as your brother. (Je…)",
+        "answers": [
+          "Je travaille autant que mon frère."
+        ],
+        "why": "Verb + autant que."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "Winter in Winnipeg is colder than in Vancouver.",
+        "answer": "L'hiver à Winnipeg est plus froid qu'à Vancouver.",
+        "distractors": [
+          "de",
+          "froide"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-07-1": {
+      "examples": [
+        {
+          "french": "Le métro est plus rapide que l'autobus.",
+          "english": "The metro is faster than the bus."
+        },
+        {
+          "french": "Ma sœur est aussi grande que moi.",
+          "english": "My sister is as tall as me."
+        },
+        {
+          "french": "Ce quartier est moins cher que le centre-ville.",
+          "english": "This neighbourhood is less expensive than downtown."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "plus rapide de toi",
+            "plus rapide que toi",
+            "plus rapide comme toi"
+          ],
+          "answer": 1,
+          "why": "Plus… que."
+        },
+        {
+          "prompt": "Choose: La maison est plus ___.",
+          "choices": [
+            "grand",
+            "grande",
+            "grands"
+          ],
+          "answer": 1,
+          "why": "Agree with maison."
+        },
+        {
+          "prompt": "Choose: Il est moins patient que ___.",
+          "choices": [
+            "elles sont",
+            "elle",
+            "la"
+          ],
+          "answer": 1,
+          "why": "Stressed pronoun after que."
+        },
+        {
+          "prompt": "Which means \"as… as\"?",
+          "choices": [
+            "plus… que",
+            "aussi… que",
+            "moins… que"
+          ],
+          "answer": 1,
+          "why": "Aussi… que = equality."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say Halifax is smaller than Montréal. (Halifax…)",
+          "answers": [
+            "Halifax est plus petit que Montréal.",
+            "Halifax est plus petite que Montréal."
+          ],
+          "why": "Plus… que."
+        },
+        {
+          "prompt": "Say the train is less expensive than the plane. (Le train…)",
+          "answers": [
+            "Le train est moins cher que l'avion."
+          ],
+          "why": "Moins… que."
+        },
+        {
+          "prompt": "Say your daughter is as tall as you. (Ma fille…)",
+          "answers": [
+            "Ma fille est aussi grande que moi."
+          ],
+          "why": "Aussi… que + moi."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "This apartment is bigger than mine. (le mien)",
+          "answer": "Cet appartement est plus grand que le mien.",
+          "distractors": [
+            "de",
+            "grande"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ana compare deux appartements. Le premier est plus grand que le deuxième, mais il est aussi plus cher. Le deuxième est moins lumineux, mais il est plus près du métro.",
+        "english": "Ana is comparing two apartments. The first is bigger than the second, but it is also more expensive. The second is less bright, but it is closer to the metro.",
+        "glosses": [
+          {
+            "text": "lumineux",
+            "lemma": "lumineux",
+            "gloss": "bright"
+          },
+          {
+            "text": "près",
+            "lemma": "près",
+            "gloss": "close"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Compare two cities you know in three sentences.",
+        "rubric": [
+          "Uses plus… que",
+          "Uses moins… que or aussi… que",
+          "Makes the adjective agree"
+        ],
+        "model": "Toronto est plus grande que Montréal. Montréal est moins chère que Toronto. Les deux villes sont aussi intéressantes.",
+        "model_translation": "Toronto is bigger than Montréal. Montréal is less expensive than Toronto. Both cities are as interesting."
+      }
+    },
+    "A2-07-2": {
+      "examples": [
+        {
+          "french": "C'est la ville la plus froide du Canada.",
+          "english": "It's the coldest city in Canada."
+        },
+        {
+          "french": "Le Saint-Laurent est le fleuve le plus long du Québec.",
+          "english": "The St. Lawrence is the longest river in Québec."
+        },
+        {
+          "french": "Ce sont les plus belles maisons de la rue.",
+          "english": "These are the most beautiful houses on the street."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "le restaurant plus cher",
+            "le restaurant le plus cher",
+            "le plus restaurant cher"
+          ],
+          "answer": 1,
+          "why": "Repeat the article after the noun."
+        },
+        {
+          "prompt": "Choose: C'est le plus grand parc ___ ville.",
+          "choices": [
+            "dans la",
+            "de la",
+            "en"
+          ],
+          "answer": 1,
+          "why": "The group takes de."
+        },
+        {
+          "prompt": "Choose: Ce sont les montagnes les plus ___.",
+          "choices": [
+            "haut",
+            "hautes",
+            "hauts"
+          ],
+          "answer": 1,
+          "why": "Agree with montagnes."
+        },
+        {
+          "prompt": "« le moins cher » means:",
+          "choices": [
+            "the most expensive",
+            "the cheapest",
+            "less expensive"
+          ],
+          "answer": 1,
+          "why": "Le moins = the least."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say it's the tallest building in Toronto (l'immeuble). (C'est…)",
+          "answers": [
+            "C'est l'immeuble le plus haut de Toronto.",
+            "C'est le plus haut immeuble de Toronto."
+          ],
+          "why": "Le plus + de."
+        },
+        {
+          "prompt": "Say it's the least expensive hotel (l'hôtel). (C'est…)",
+          "answers": [
+            "C'est l'hôtel le moins cher.",
+            "C'est l'hôtel le moins cher de la ville."
+          ],
+          "why": "Le moins."
+        },
+        {
+          "prompt": "Say she is the youngest in the class (jeune). (Elle est…)",
+          "answers": [
+            "Elle est la plus jeune de la classe."
+          ],
+          "why": "La plus + de."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "It's the most beautiful season of the year.",
+          "answer": "C'est la plus belle saison de l'année.",
+          "distractors": [
+            "dans",
+            "beau"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le Nunavut est le territoire le plus grand du Canada, mais c'est aussi le moins peuplé. Sa capitale, Iqaluit, est une des villes les plus froides du pays.",
+        "english": "Nunavut is the largest territory in Canada, but it is also the least populated. Its capital, Iqaluit, is one of the coldest cities in the country.",
+        "glosses": [
+          {
+            "text": "peuplé",
+            "lemma": "peuplé",
+            "gloss": "populated"
+          },
+          {
+            "text": "pays",
+            "lemma": "pays",
+            "gloss": "country"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three superlatives about your city or country.",
+        "rubric": [
+          "Uses le, la or les plus or moins",
+          "Repeats the article when the adjective follows the noun",
+          "Names the group with de"
+        ],
+        "model": "Le parc du Mont-Royal est le parc le plus connu de Montréal. Janvier est le mois le plus froid de l'année. Le métro est le transport le moins cher.",
+        "model_translation": "Mount Royal Park is the best-known park in Montréal. January is the coldest month of the year. The metro is the cheapest transport."
+      }
+    },
+    "A2-07-3": {
+      "examples": [
+        {
+          "french": "Cette poutine est meilleure que l'autre.",
+          "english": "This poutine is better than the other one."
+        },
+        {
+          "french": "Elle parle mieux anglais que moi.",
+          "english": "She speaks English better than me."
+        },
+        {
+          "french": "C'est le meilleur film de l'année.",
+          "english": "It's the best film of the year."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Ce gâteau est ___ que l'autre.",
+          "choices": [
+            "mieux",
+            "meilleur",
+            "plus bon"
+          ],
+          "answer": 1,
+          "why": "Describes a noun: meilleur."
+        },
+        {
+          "prompt": "Choose: Tu cuisines ___ que moi.",
+          "choices": [
+            "meilleur",
+            "mieux",
+            "plus bien"
+          ],
+          "answer": 1,
+          "why": "Describes a verb: mieux."
+        },
+        {
+          "prompt": "Choose: Cette solution est ___.",
+          "choices": [
+            "meilleur",
+            "meilleure",
+            "mieux"
+          ],
+          "answer": 1,
+          "why": "Agree with solution."
+        },
+        {
+          "prompt": "Choose: C'est lui qui chante le ___.",
+          "choices": [
+            "meilleur",
+            "mieux",
+            "plus bien"
+          ],
+          "answer": 1,
+          "why": "Le mieux with a verb."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say this café is better than the other one. (Ce café…)",
+          "answers": [
+            "Ce café est meilleur que l'autre."
+          ],
+          "why": "Meilleur with a noun."
+        },
+        {
+          "prompt": "Say she dances better than you. (Elle…)",
+          "answers": [
+            "Elle danse mieux que moi."
+          ],
+          "why": "Mieux with a verb."
+        },
+        {
+          "prompt": "Say it's the best idea. (C'est…)",
+          "answers": [
+            "C'est la meilleure idée."
+          ],
+          "why": "La meilleure."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My French is better than last year. (mon français)",
+          "answer": "Mon français est meilleur que l'année dernière.",
+          "distractors": [
+            "mieux",
+            "bon"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Selon Karim, la meilleure poutine de Montréal est dans un petit restaurant du Plateau. Il trouve que les frites y sont meilleures qu'ailleurs. Sa femme, elle, cuisine mieux que tous les chefs !",
+        "english": "According to Karim, the best poutine in Montréal is in a small restaurant on the Plateau. He finds that the fries there are better than anywhere else. His wife, however, cooks better than all the chefs!",
+        "glosses": [
+          {
+            "text": "ailleurs",
+            "lemma": "ailleurs",
+            "gloss": "elsewhere"
+          },
+          {
+            "text": "selon",
+            "lemma": "selon",
+            "gloss": "according to"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences: one with meilleur(e), one with mieux and one with le meilleur or le mieux.",
+        "rubric": [
+          "Uses meilleur with a noun and makes it agree",
+          "Uses mieux with a verb",
+          "Uses a superlative form"
+        ],
+        "model": "Le pain de cette boulangerie est meilleur. Je comprends mieux le français maintenant. C'est la meilleure saison pour visiter Québec.",
+        "model_translation": "The bread from this bakery is better. I understand French better now. It's the best season to visit Québec City."
+      }
+    },
+    "A2-07-4": {
+      "examples": [
+        {
+          "french": "Il y a plus de neige à Québec qu'à Toronto.",
+          "english": "There is more snow in Québec City than in Toronto."
+        },
+        {
+          "french": "J'ai autant de travail que toi.",
+          "english": "I have as much work as you."
+        },
+        {
+          "french": "Elle lit moins que son frère.",
+          "english": "She reads less than her brother."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: J'ai ___ livres que toi.",
+          "choices": [
+            "plus des",
+            "plus de",
+            "plus que"
+          ],
+          "answer": 1,
+          "why": "Plus de + noun."
+        },
+        {
+          "prompt": "Choose: Il travaille ___ que moi.",
+          "choices": [
+            "aussi",
+            "autant",
+            "aussi de"
+          ],
+          "answer": 1,
+          "why": "Verb: autant que."
+        },
+        {
+          "prompt": "Choose: Elle est ___ grande que moi.",
+          "choices": [
+            "autant",
+            "aussi",
+            "autant de"
+          ],
+          "answer": 1,
+          "why": "Adjective: aussi."
+        },
+        {
+          "prompt": "Choose: Nous avons ___ temps que l'an dernier.",
+          "choices": [
+            "moins des",
+            "moins de",
+            "moins que"
+          ],
+          "answer": 1,
+          "why": "Moins de + noun."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you have as many friends as your sister. (J'ai…)",
+          "answers": [
+            "J'ai autant d'amis que ma sœur."
+          ],
+          "why": "Autant de + noun."
+        },
+        {
+          "prompt": "Say he sleeps less than you. (Il…)",
+          "answers": [
+            "Il dort moins que moi."
+          ],
+          "why": "Verb + moins que."
+        },
+        {
+          "prompt": "Say there are more parks in Ottawa. (Il y a…)",
+          "answers": [
+            "Il y a plus de parcs à Ottawa."
+          ],
+          "why": "Plus de + noun."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My son eats as much as my husband.",
+          "answer": "Mon fils mange autant que mon mari.",
+          "distractors": [
+            "aussi",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À Vancouver, il pleut plus qu'à Calgary, mais il y a moins de neige. Les loyers sont plus chers, et les gens travaillent autant que partout ailleurs.",
+        "english": "In Vancouver, it rains more than in Calgary, but there is less snow. Rents are more expensive, and people work as much as anywhere else.",
+        "glosses": [
+          {
+            "text": "loyers",
+            "lemma": "loyer",
+            "gloss": "rent"
+          },
+          {
+            "text": "partout",
+            "lemma": "partout",
+            "gloss": "everywhere"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Compare your life now with five years ago, using amounts.",
+        "rubric": [
+          "Uses plus de or moins de + noun",
+          "Uses autant de or autant que",
+          "Uses aussi only with an adjective"
+        ],
+        "model": "Maintenant, j'ai plus de responsabilités. J'ai moins de temps libre. Je travaille autant qu'avant. Je suis aussi heureux qu'avant.",
+        "model_translation": "Now I have more responsibilities. I have less free time. I work as much as before. I'm as happy as before."
+      }
+    }
+  }
+}
