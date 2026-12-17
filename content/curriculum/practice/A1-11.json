@@ -1,0 +1,710 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Fais-tu parler anglais ?",
+      "right": "Tu parles anglais ?",
+      "why": "French has no helper verb like \"do\"."
+    },
+    {
+      "wrong": "Est-ce que avez-vous une chambre ?",
+      "right": "Est-ce que vous avez une chambre ?",
+      "why": "After est-ce que, keep the statement order."
+    },
+    {
+      "wrong": "Quel heure est-il ?",
+      "right": "Quelle heure est-il ?",
+      "why": "Quel agrees with its noun: heure is feminine."
+    },
+    {
+      "wrong": "Parle-il français ?",
+      "right": "Parle-t-il français ?",
+      "why": "Add -t- between two vowels in inversion."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: ___ heure est-il ?",
+        "choices": [
+          "Quel",
+          "Quelle",
+          "Quels"
+        ],
+        "answer": 1,
+        "why": "Heure is feminine singular."
+      },
+      {
+        "prompt": "Choose: Est-ce ___ il vient ?",
+        "choices": [
+          "que",
+          "qu'",
+          "quoi"
+        ],
+        "answer": 1,
+        "why": "Est-ce que elides before il."
+      },
+      {
+        "prompt": "Choose: ___ coûte ce billet ?",
+        "choices": [
+          "Comment",
+          "Combien",
+          "Quand"
+        ],
+        "answer": 1,
+        "why": "Combien asks about price or quantity."
+      },
+      {
+        "prompt": "Which inversion is correct?",
+        "choices": [
+          "Parle-il anglais ?",
+          "Parle-t-il anglais ?",
+          "Parle il anglais ?"
+        ],
+        "answer": 1,
+        "why": "Add -t- between two vowels, with hyphens."
+      },
+      {
+        "prompt": "Pourquoi tu apprends le français ? — ___ je veux travailler ici.",
+        "choices": [
+          "Pour",
+          "Parce que",
+          "Pourquoi"
+        ],
+        "answer": 1,
+        "why": "Answer pourquoi with parce que."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Ask with est-ce que: Vous avez une réservation.",
+        "answers": [
+          "Est-ce que vous avez une réservation ?"
+        ],
+        "why": "Est-ce que + statement order."
+      },
+      {
+        "prompt": "Ask with inversion: Vous parlez anglais.",
+        "answers": [
+          "Parlez-vous anglais ?"
+        ],
+        "why": "Verb-hyphen-pronoun."
+      },
+      {
+        "prompt": "Ask where the station is, with où and est-ce que. (la gare)",
+        "answers": [
+          "Où est-ce que se trouve la gare ?",
+          "Où est-ce que la gare se trouve ?"
+        ],
+        "why": "Question word + est-ce que."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I would like to know the price of the course.",
+        "answer": "Je voudrais savoir le prix du cours.",
+        "distractors": [
+          "veux",
+          "quel"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-11-1": {
+      "examples": [
+        {
+          "french": "Tu viens ce soir ?",
+          "english": "Are you coming tonight?"
+        },
+        {
+          "french": "Vous habitez à Laval ?",
+          "english": "Do you live in Laval?"
+        },
+        {
+          "french": "Tu n'aimes pas le café ? — Si, j'adore ça !",
+          "english": "You don't like coffee? — Yes, I love it!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you make « Tu parles anglais. » a question by intonation?",
+          "choices": [
+            "Add do: Fais-tu parler anglais ?",
+            "Raise your voice at the end: Tu parles anglais ?",
+            "Change nothing at all"
+          ],
+          "answer": 1,
+          "why": "Intonation: same words, rising voice, question mark."
+        },
+        {
+          "prompt": "« Vous n'êtes pas canadien ? » — You are. Answer:",
+          "choices": [
+            "Oui.",
+            "Si, je suis canadien.",
+            "Non, je suis canadien."
+          ],
+          "answer": 1,
+          "why": "Si contradicts a negative question."
+        },
+        {
+          "prompt": "Which is an intonation question?",
+          "choices": [
+            "Est-ce que tu viens ?",
+            "Tu viens ?",
+            "Viens-tu ?"
+          ],
+          "answer": 1,
+          "why": "Statement order plus a rising voice."
+        },
+        {
+          "prompt": "Which register is intonation?",
+          "choices": [
+            "formal writing",
+            "everyday speech",
+            "legal texts"
+          ],
+          "answer": 1,
+          "why": "Intonation questions are the most common in conversation."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Turn into a question by intonation: Tu as faim.",
+          "answers": [
+            "Tu as faim ?"
+          ],
+          "why": "Same words with a question mark."
+        },
+        {
+          "prompt": "Turn into a question by intonation: Vous travaillez demain.",
+          "answers": [
+            "Vous travaillez demain ?"
+          ],
+          "why": "Same words with a question mark."
+        },
+        {
+          "prompt": "Answer « Tu ne viens pas ? » to say you are coming (start with Si).",
+          "answers": [
+            "Si, je viens.",
+            "Si, je viens !",
+            "Si !"
+          ],
+          "why": "Si contradicts a negative question."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Are you coming tonight? (tu, intonation)",
+          "answer": "Tu viens ce soir ?",
+          "distractors": [
+            "viens-tu",
+            "est-ce"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À la cafétéria, Paolo demande à sa collègue : « Tu viens au lunch demain ? » Elle répond : « Oui ! Tu réserves la table ? »",
+        "english": "At the cafeteria, Paolo asks his colleague: \"Are you coming to lunch tomorrow?\" She answers: \"Yes! Will you book the table?\"",
+        "glosses": [
+          {
+            "text": "cafétéria",
+            "lemma": "cafétéria",
+            "gloss": "cafeteria"
+          },
+          {
+            "text": "réserves",
+            "lemma": "réserver",
+            "gloss": "book"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three intonation questions to ask a new classmate.",
+        "rubric": [
+          "Uses statement order with a question mark",
+          "Uses tu consistently",
+          "Asks three different things"
+        ],
+        "model": "Tu habites à Montréal ? Tu travailles ici ? Tu parles espagnol ?",
+        "model_translation": "Do you live in Montréal? Do you work here? Do you speak Spanish?"
+      }
+    },
+    "A1-11-2": {
+      "examples": [
+        {
+          "french": "Est-ce que vous avez une chambre libre ?",
+          "english": "Do you have a free room?"
+        },
+        {
+          "french": "Est-ce qu'il pleut ?",
+          "english": "Is it raining?"
+        },
+        {
+          "french": "Où est-ce que tu travailles ?",
+          "english": "Where do you work?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Est-ce ___ elle vient ?",
+          "choices": [
+            "que",
+            "qu'",
+            "quoi"
+          ],
+          "answer": 1,
+          "why": "Est-ce que elides before a vowel."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Est-ce que avez-vous un stylo ?",
+            "Est-ce que vous avez un stylo ?",
+            "Est-ce vous avez un stylo ?"
+          ],
+          "answer": 1,
+          "why": "Keep the statement order after est-ce que."
+        },
+        {
+          "prompt": "Choose: ___ est-ce que tu habites ?",
+          "choices": [
+            "Quoi",
+            "Où",
+            "Qui"
+          ],
+          "answer": 1,
+          "why": "Où + est-ce que asks where."
+        },
+        {
+          "prompt": "Choose: ___ est-ce que tu fais ?",
+          "choices": [
+            "Quoi",
+            "Qu'",
+            "Que"
+          ],
+          "answer": 1,
+          "why": "At the start, qu'est-ce que asks what."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask with est-ce que: Il travaille ce soir.",
+          "answers": [
+            "Est-ce qu'il travaille ce soir ?"
+          ],
+          "why": "Elide before il."
+        },
+        {
+          "prompt": "Ask with est-ce que: Tu aimes le hockey.",
+          "answers": [
+            "Est-ce que tu aimes le hockey ?"
+          ],
+          "why": "Est-ce que + statement."
+        },
+        {
+          "prompt": "Ask \"What are you doing?\" with qu'est-ce que. (tu)",
+          "answers": [
+            "Qu'est-ce que tu fais ?"
+          ],
+          "why": "Qu'est-ce que + subject + verb."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Where do you work? (tu, est-ce que)",
+          "answer": "Où est-ce que tu travailles ?",
+          "distractors": [
+            "quoi",
+            "travailles-tu"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À la réception de l'hôtel, Mme Diallo demande : « Est-ce que vous avez une chambre pour deux nuits ? Est-ce qu'il y a le déjeuner ? Où est-ce que je peux stationner ? »",
+        "english": "At the hotel front desk, Ms. Diallo asks: \"Do you have a room for two nights? Is breakfast included? Where can I park?\"",
+        "glosses": [
+          {
+            "text": "déjeuner",
+            "lemma": "déjeuner",
+            "gloss": "breakfast (Québec)"
+          },
+          {
+            "text": "stationner",
+            "lemma": "stationner",
+            "gloss": "park"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Phone a gym to ask three questions with est-ce que (price, hours, classes).",
+        "rubric": [
+          "Uses est-ce que or est-ce qu' three times",
+          "Keeps statement order",
+          "Uses a question word with est-ce que once"
+        ],
+        "model": "Est-ce que le gym est ouvert le dimanche ? Est-ce qu'il y a des cours de yoga ? Combien est-ce que l'abonnement coûte ?",
+        "model_translation": "Is the gym open on Sunday? Are there yoga classes? How much does the membership cost?"
+      }
+    },
+    "A1-11-3": {
+      "examples": [
+        {
+          "french": "Quelle heure est-il ?",
+          "english": "What time is it?"
+        },
+        {
+          "french": "Combien de personnes viennent ?",
+          "english": "How many people are coming?"
+        },
+        {
+          "french": "Pourquoi tu pars ? — Parce que je suis fatigué.",
+          "english": "Why are you leaving? — Because I'm tired."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: ___ est ton numéro ?",
+          "choices": [
+            "Quelle",
+            "Quel",
+            "Quels"
+          ],
+          "answer": 1,
+          "why": "Numéro is masculine: quel."
+        },
+        {
+          "prompt": "Choose: Combien ___ enfants avez-vous ?",
+          "choices": [
+            "des",
+            "d'",
+            "les"
+          ],
+          "answer": 1,
+          "why": "Combien de, elided before a vowel."
+        },
+        {
+          "prompt": "Choose: ___ tu arrives ? — Demain.",
+          "choices": [
+            "Où",
+            "Quand",
+            "Comment"
+          ],
+          "answer": 1,
+          "why": "Quand asks about time."
+        },
+        {
+          "prompt": "Choose: ___ tu t'appelles ?",
+          "choices": [
+            "Quand",
+            "Comment",
+            "Combien"
+          ],
+          "answer": 1,
+          "why": "Comment tu t'appelles = what's your name."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: What time is it?",
+          "answers": [
+            "Quelle heure est-il ?",
+            "Il est quelle heure ?"
+          ],
+          "why": "Quelle agrees with heure."
+        },
+        {
+          "prompt": "Write in French: How many children do you have? (vous)",
+          "answers": [
+            "Combien d'enfants avez-vous ?",
+            "Combien d'enfants est-ce que vous avez ?",
+            "Vous avez combien d'enfants ?"
+          ],
+          "why": "Combien de + noun."
+        },
+        {
+          "prompt": "Answer the question « Pourquoi tu apprends le français ? » (to work in Québec, use parce que)",
+          "answers": [
+            "Parce que je veux travailler au Québec.",
+            "J'apprends le français parce que je veux travailler au Québec.",
+            "Parce que je voudrais travailler au Québec."
+          ],
+          "why": "Answer pourquoi with parce que."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "How many people are coming?",
+          "answer": "Combien de personnes viennent ?",
+          "distractors": [
+            "des",
+            "quand"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le premier jour de travail, Sara pose beaucoup de questions. Où est la cafétéria ? Quand est la pause ? Combien de collègues travaillent dans l'équipe ?",
+        "english": "On her first day of work, Sara asks a lot of questions. Where is the cafeteria? When is the break? How many colleagues work on the team?",
+        "glosses": [
+          {
+            "text": "pause",
+            "lemma": "pause",
+            "gloss": "break"
+          },
+          {
+            "text": "équipe",
+            "lemma": "équipe",
+            "gloss": "team"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four questions for a landlord about an apartment, each with a different question word.",
+        "rubric": [
+          "Uses four different question words",
+          "Makes quel agree if used",
+          "Uses combien de with a noun"
+        ],
+        "model": "Quel est le prix du loyer ? Quand est-ce que l'appartement est libre ? Combien de chambres il y a ? Où est la buanderie ?",
+        "model_translation": "What is the rent? When is the apartment available? How many bedrooms are there? Where is the laundry room?"
+      }
+    },
+    "A1-11-4": {
+      "examples": [
+        {
+          "french": "Parlez-vous anglais ?",
+          "english": "Do you speak English?"
+        },
+        {
+          "french": "Comment allez-vous ?",
+          "english": "How are you?"
+        },
+        {
+          "french": "Habite-t-elle à Québec ?",
+          "english": "Does she live in Québec City?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: ___ anglais ?",
+          "choices": [
+            "Parlez vous",
+            "Parlez-vous",
+            "Vous-parlez"
+          ],
+          "answer": 1,
+          "why": "Inversion needs a hyphen."
+        },
+        {
+          "prompt": "Choose: ___ français ? (il)",
+          "choices": [
+            "Parle-il",
+            "Parle-t-il",
+            "Parle-t-ils"
+          ],
+          "answer": 1,
+          "why": "-t- between two vowels."
+        },
+        {
+          "prompt": "Which fixed inversion asks the time?",
+          "choices": [
+            "Quelle heure il est ?",
+            "Quelle heure est-il ?",
+            "Il est quelle heure ?"
+          ],
+          "answer": 1,
+          "why": "Quelle heure est-il is the fixed formal form."
+        },
+        {
+          "prompt": "With je, what's better than inversion?",
+          "choices": [
+            "Parle-je ?",
+            "Est-ce que je parle ?",
+            "Je-parle ?"
+          ],
+          "answer": 1,
+          "why": "Avoid inversion with je; use est-ce que."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask with inversion: Vous avez une voiture.",
+          "answers": [
+            "Avez-vous une voiture ?"
+          ],
+          "why": "Verb-hyphen-pronoun."
+        },
+        {
+          "prompt": "Ask with inversion: Il aime le sport.",
+          "answers": [
+            "Aime-t-il le sport ?"
+          ],
+          "why": "-t- between two vowels."
+        },
+        {
+          "prompt": "Write the polite greeting: How are you? (vous, inversion)",
+          "answers": [
+            "Comment allez-vous ?"
+          ],
+          "why": "A fixed inversion."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Does she live in Québec City? (inversion)",
+          "answer": "Habite-t-elle à Québec ?",
+          "distractors": [
+            "habite-elle",
+            "est-ce"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans un courriel formel, on écrit souvent des questions avec inversion. Pourriez-vous m'aider ? Avez-vous reçu mon dossier ? Quand puis-je venir au bureau ?",
+        "english": "In a formal email, people often write questions with inversion. Could you help me? Did you receive my file? When can I come to the office?",
+        "glosses": [
+          {
+            "text": "formel",
+            "lemma": "formel",
+            "gloss": "formal"
+          },
+          {
+            "text": "dossier",
+            "lemma": "dossier",
+            "gloss": "file"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three formal questions with inversion for an email to a school.",
+        "rubric": [
+          "Uses inversion with a hyphen three times",
+          "Uses -t- where needed",
+          "Uses vous"
+        ],
+        "model": "Offrez-vous des cours du soir ? Le cours commence-t-il en janvier ? Pouvez-vous m'envoyer les prix ?",
+        "model_translation": "Do you offer evening classes? Does the course start in January? Can you send me the prices?"
+      }
+    },
+    "A1-11-5": {
+      "examples": [
+        {
+          "french": "Je voudrais savoir si le cours est gratuit.",
+          "english": "I'd like to know if the course is free."
+        },
+        {
+          "french": "Pourriez-vous me dire où se trouve le bureau ?",
+          "english": "Could you tell me where the office is?"
+        },
+        {
+          "french": "À quelle heure commence la visite ?",
+          "english": "What time does the tour start?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je voudrais savoir quelle est l'heure ?",
+            "Je voudrais savoir l'heure du rendez-vous.",
+            "Je voudrais savoir est-ce que c'est ouvert ?"
+          ],
+          "answer": 1,
+          "why": "After je voudrais savoir, use statement order and no question mark."
+        },
+        {
+          "prompt": "Choose: Je voudrais savoir ___ le cours est en ligne.",
+          "choices": [
+            "est-ce que",
+            "si",
+            "qu'"
+          ],
+          "answer": 1,
+          "why": "A yes/no question after savoir uses si."
+        },
+        {
+          "prompt": "In a 5-minute information call, what helps most?",
+          "choices": [
+            "Asking est-ce que five times",
+            "Varying openers and question words",
+            "Speaking only in English"
+          ],
+          "answer": 1,
+          "why": "Variety keeps the conversation natural."
+        },
+        {
+          "prompt": "Choose the polite opener:",
+          "choices": [
+            "Dis-moi le prix.",
+            "Pourriez-vous me dire le prix ?",
+            "Le prix ?"
+          ],
+          "answer": 1,
+          "why": "Pourriez-vous me dire is polite."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I'd like to know if the course is free.",
+          "answers": [
+            "Je voudrais savoir si le cours est gratuit."
+          ],
+          "why": "Je voudrais savoir si + statement."
+        },
+        {
+          "prompt": "Write in French: Could you tell me where the office is?",
+          "answers": [
+            "Pourriez-vous me dire où est le bureau ?",
+            "Pourriez-vous me dire où se trouve le bureau ?"
+          ],
+          "why": "Pourriez-vous me dire + où."
+        },
+        {
+          "prompt": "Write in French: What time does the tour start?",
+          "answers": [
+            "À quelle heure commence la visite ?",
+            "À quelle heure la visite commence-t-elle ?",
+            "À quelle heure est-ce que la visite commence ?",
+            "La visite commence à quelle heure ?"
+          ],
+          "why": "À quelle heure."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Could you tell me where the office is?",
+          "answer": "Pourriez-vous me dire où se trouve le bureau ?",
+          "distractors": [
+            "est-ce",
+            "si"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Bonjour, j'appelle pour l'annonce du cours de cuisine. Je voudrais savoir combien coûte le cours. Pourriez-vous me dire aussi à quelle heure il commence ? Est-ce qu'il faut apporter quelque chose ?",
+        "english": "Hello, I'm calling about the ad for the cooking class. I'd like to know how much the course costs. Could you also tell me what time it starts? Do I need to bring anything?",
+        "glosses": [
+          {
+            "text": "annonce",
+            "lemma": "annonce",
+            "gloss": "ad"
+          },
+          {
+            "text": "apporter",
+            "lemma": "apporter",
+            "gloss": "bring"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four questions for a TEF-style phone call about a used bike for sale.",
+        "rubric": [
+          "Uses je voudrais savoir once",
+          "Uses pourriez-vous me dire once",
+          "Varies the other question forms"
+        ],
+        "model": "Bonjour, je voudrais savoir si le vélo est encore disponible. Pourriez-vous me dire son prix ? Est-ce qu'il a des freins neufs ? Quand puis-je venir le voir ?",
+        "model_translation": "Hello, I'd like to know if the bike is still available. Could you tell me its price? Does it have new brakes? When can I come and see it?"
+      }
+    }
+  }
+}

@@ -1,0 +1,1289 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je téléphone ma mère.",
+      "right": "Je téléphone à ma mère.",
+      "why": "Téléphoner takes à."
+    },
+    {
+      "wrong": "J'habite en Canada.",
+      "right": "J'habite au Canada.",
+      "why": "Canada is masculine: au."
+    },
+    {
+      "wrong": "Je vais à la maison de Marie.",
+      "right": "Je vais chez Marie.",
+      "why": "Chez + person is lighter and natural."
+    },
+    {
+      "wrong": "Il y ont deux parcs.",
+      "right": "Il y a deux parcs.",
+      "why": "Il y a never changes."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: J'habite ___ Ontario.",
+        "choices": [
+          "au",
+          "en",
+          "à"
+        ],
+        "answer": 1,
+        "why": "Before a vowel: en."
+      },
+      {
+        "prompt": "Choose: Elle vient ___ États-Unis.",
+        "choices": [
+          "de",
+          "des",
+          "du"
+        ],
+        "answer": 1,
+        "why": "De + les = des."
+      },
+      {
+        "prompt": "Choose: Je vais au travail ___ pied.",
+        "choices": [
+          "en",
+          "à",
+          "par"
+        ],
+        "answer": 1,
+        "why": "À pied."
+      },
+      {
+        "prompt": "Choose: Le chat est ___ la table. (under)",
+        "choices": [
+          "sur",
+          "sous",
+          "dans"
+        ],
+        "answer": 1,
+        "why": "Sous = under."
+      },
+      {
+        "prompt": "Choose: Paul habite avec ___ sœur.",
+        "choices": [
+          "son",
+          "sa",
+          "ses"
+        ],
+        "answer": 1,
+        "why": "Sa agrees with sœur, not with Paul."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you live in Montréal. (J'…)",
+        "answers": [
+          "J'habite à Montréal."
+        ],
+        "why": "Cities take à."
+      },
+      {
+        "prompt": "Say there is no bank here. (Il…)",
+        "answers": [
+          "Il n'y a pas de banque ici."
+        ],
+        "why": "Pas de after a negative."
+      },
+      {
+        "prompt": "Say the pharmacy is next to the park. (La pharmacie…)",
+        "answers": [
+          "La pharmacie est à côté du parc."
+        ],
+        "why": "De + le = du."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I am going to my sister's place by bus.",
+        "answer": "Je vais chez ma sœur en bus.",
+        "distractors": [
+          "à pied",
+          "mon"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-14-1": {
+      "examples": [
+        {
+          "french": "Je parle à mon voisin tous les matins.",
+          "english": "I talk to my neighbour every morning."
+        },
+        {
+          "french": "On se voit à dix-huit heures.",
+          "english": "We'll see each other at six p.m."
+        },
+        {
+          "french": "J'habite à Québec.",
+          "english": "I live in Québec City."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je téléphone ___ mon frère.",
+          "choices": [
+            "– (nothing)",
+            "à",
+            "de"
+          ],
+          "answer": 1,
+          "why": "Téléphoner à quelqu'un."
+        },
+        {
+          "prompt": "How do you say \"in Toronto\"?",
+          "choices": [
+            "dans Toronto",
+            "à Toronto",
+            "en Toronto"
+          ],
+          "answer": 1,
+          "why": "Cities take à."
+        },
+        {
+          "prompt": "Choose: Je parle ___ enfants.",
+          "choices": [
+            "à les",
+            "aux",
+            "des"
+          ],
+          "answer": 1,
+          "why": "À + les = aux."
+        },
+        {
+          "prompt": "Which expression means \"see you soon\"?",
+          "choices": [
+            "à pied",
+            "à bientôt",
+            "à côté"
+          ],
+          "answer": 1,
+          "why": "À bientôt."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are calling your mother. (Je…)",
+          "answers": [
+            "Je téléphone à ma mère."
+          ],
+          "why": "Téléphoner à."
+        },
+        {
+          "prompt": "Say she talks to the students (les étudiants). (Elle…)",
+          "answers": [
+            "Elle parle aux étudiants."
+          ],
+          "why": "À + les = aux."
+        },
+        {
+          "prompt": "Say the class starts at nine o'clock. (Le cours…)",
+          "answers": [
+            "Le cours commence à neuf heures."
+          ],
+          "why": "À + time."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I am talking to the teacher. (le professeur)",
+          "answer": "Je parle au professeur.",
+          "distractors": [
+            "à le",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le lundi, Fatou téléphone à sa mère au Sénégal. Elle parle aussi à ses cousins. Elle finit toujours par « À bientôt ! ».",
+        "english": "On Mondays, Fatou calls her mother in Senegal. She also talks to her cousins. She always ends with \"See you soon!\".",
+        "glosses": [
+          {
+            "text": "téléphone",
+            "lemma": "téléphoner",
+            "gloss": "call"
+          },
+          {
+            "text": "finit",
+            "lemma": "finir",
+            "gloss": "end"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences with à: a city, a time and a person.",
+        "rubric": [
+          "Uses à with a city",
+          "Uses à with a time",
+          "Uses parler à or téléphoner à"
+        ],
+        "model": "J'habite à Gatineau. Je commence le travail à huit heures. Je téléphone à mon père le dimanche.",
+        "model_translation": "I live in Gatineau. I start work at eight. I call my father on Sundays."
+      }
+    },
+    "A1-14-2": {
+      "examples": [
+        {
+          "french": "Je viens de Colombie.",
+          "english": "I come from Colombia."
+        },
+        {
+          "french": "C'est la voiture de mon frère.",
+          "english": "It's my brother's car."
+        },
+        {
+          "french": "Je suis un cours de français le soir.",
+          "english": "I take a French class in the evening."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you say \"Marc's car\"?",
+          "choices": [
+            "la Marc voiture",
+            "la voiture de Marc",
+            "la voiture à Marc's"
+          ],
+          "answer": 1,
+          "why": "No 's: le/la + noun + de + owner."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "un français cours",
+            "un cours de français",
+            "un cours du français"
+          ],
+          "answer": 1,
+          "why": "The type follows with de."
+        },
+        {
+          "prompt": "Choose: C'est le livre ___ professeur.",
+          "choices": [
+            "de le",
+            "du",
+            "des"
+          ],
+          "answer": 1,
+          "why": "De + le = du."
+        },
+        {
+          "prompt": "Choose: Le magasin est ouvert ___ 9 h ___ 18 h.",
+          "choices": [
+            "à / de",
+            "de / à",
+            "du / au"
+          ],
+          "answer": 1,
+          "why": "De… à… for a range."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say it's Julie's phone. (C'est…)",
+          "answers": [
+            "C'est le téléphone de Julie."
+          ],
+          "why": "Noun + de + owner."
+        },
+        {
+          "prompt": "Write \"a math class\" in French. (les mathématiques)",
+          "answers": [
+            "un cours de mathématiques",
+            "un cours de maths"
+          ],
+          "why": "Type after de."
+        },
+        {
+          "prompt": "Say you work from Monday to Friday. (Je…)",
+          "answers": [
+            "Je travaille du lundi au vendredi.",
+            "Je travaille de lundi à vendredi."
+          ],
+          "why": "De… à… for a range."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "This is the teacher's office. (le professeur)",
+          "answer": "C'est le bureau du professeur.",
+          "distractors": [
+            "des",
+            "au"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Je m'appelle Tomás et je viens du Mexique. Je suis un cours d'anglais et un cours de français. Mon cours de français est du lundi au jeudi, de dix-huit heures à vingt heures.",
+        "english": "My name is Tomás and I come from Mexico. I take an English class and a French class. My French class is from Monday to Thursday, from 6 to 8 p.m.",
+        "glosses": [
+          {
+            "text": "viens",
+            "lemma": "venir",
+            "gloss": "come"
+          },
+          {
+            "text": "cours",
+            "lemma": "cours",
+            "gloss": "class"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences with de: origin, possession and a type of class.",
+        "rubric": [
+          "Uses venir de",
+          "Uses noun + de + owner",
+          "Uses cours de + subject"
+        ],
+        "model": "Je viens d'Haïti. C'est la maison de mes parents. Je suis un cours de cuisine.",
+        "model_translation": "I come from Haiti. It's my parents' house. I take a cooking class."
+      }
+    },
+    "A1-14-3": {
+      "examples": [
+        {
+          "french": "Ma sœur habite en France.",
+          "english": "My sister lives in France."
+        },
+        {
+          "french": "Nous allons aux États-Unis en juillet.",
+          "english": "We are going to the United States in July."
+        },
+        {
+          "french": "Mon ami vient du Japon.",
+          "english": "My friend comes from Japan."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: J'habite ___ Canada.",
+          "choices": [
+            "en",
+            "au",
+            "à"
+          ],
+          "answer": 1,
+          "why": "Canada is masculine: au."
+        },
+        {
+          "prompt": "Choose: Il travaille ___ Mexique.",
+          "choices": [
+            "en",
+            "au",
+            "à la"
+          ],
+          "answer": 1,
+          "why": "Le Mexique is masculine despite the -e."
+        },
+        {
+          "prompt": "Choose: Elle vient ___ Chine.",
+          "choices": [
+            "du",
+            "de",
+            "des"
+          ],
+          "answer": 1,
+          "why": "Feminine country: de."
+        },
+        {
+          "prompt": "Choose: Nous habitons ___ Alberta.",
+          "choices": [
+            "au",
+            "en",
+            "à l'"
+          ],
+          "answer": 1,
+          "why": "Before a vowel: en."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you live in Québec province. (J'…)",
+          "answers": [
+            "J'habite au Québec."
+          ],
+          "why": "Le Québec (province): au."
+        },
+        {
+          "prompt": "Say he comes from Brazil (le Brésil). (Il…)",
+          "answers": [
+            "Il vient du Brésil."
+          ],
+          "why": "De + le = du."
+        },
+        {
+          "prompt": "Say they are going to Italy (l'Italie). (Ils…)",
+          "answers": [
+            "Ils vont en Italie."
+          ],
+          "why": "Feminine country: en."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My parents live in Morocco. (le Maroc)",
+          "answer": "Mes parents habitent au Maroc.",
+          "distractors": [
+            "en",
+            "du"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ravi vient de l'Inde. Il habite maintenant en Ontario, à Ottawa. L'été prochain, il va aller au Portugal avec sa femme.",
+        "english": "Ravi comes from India. He now lives in Ontario, in Ottawa. Next summer, he is going to go to Portugal with his wife.",
+        "glosses": [
+          {
+            "text": "maintenant",
+            "lemma": "maintenant",
+            "gloss": "now"
+          },
+          {
+            "text": "prochain",
+            "lemma": "prochain",
+            "gloss": "next"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write where you come from, where you live now and one country you want to visit.",
+        "rubric": [
+          "Uses de, du or des for origin",
+          "Uses en, au or aux for a country",
+          "Uses à for a city"
+        ],
+        "model": "Je viens du Vietnam. J'habite à Vancouver, en Colombie-Britannique. Un jour, je veux aller au Pérou.",
+        "model_translation": "I come from Vietnam. I live in Vancouver, in British Columbia. One day, I want to go to Peru."
+      }
+    },
+    "A1-14-4": {
+      "examples": [
+        {
+          "french": "Ce soir, je mange chez Marie.",
+          "english": "Tonight, I'm eating at Marie's."
+        },
+        {
+          "french": "J'ai rendez-vous chez le dentiste.",
+          "english": "I have an appointment at the dentist's."
+        },
+        {
+          "french": "Viens chez moi samedi !",
+          "english": "Come to my place on Saturday!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is natural?",
+          "choices": [
+            "Je vais à la maison de Paul.",
+            "Je vais chez Paul.",
+            "Je vais chez la maison de Paul."
+          ],
+          "answer": 1,
+          "why": "Chez + person."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je vais chez la pharmacie.",
+            "Je vais à la pharmacie.",
+            "Je vais chez pharmacie."
+          ],
+          "answer": 1,
+          "why": "Chez goes with people, not places."
+        },
+        {
+          "prompt": "How do you say \"at his place\"?",
+          "choices": [
+            "chez il",
+            "chez lui",
+            "chez son"
+          ],
+          "answer": 1,
+          "why": "Stressed pronoun after chez."
+        },
+        {
+          "prompt": "Choose: Ils rentrent ___. (to their place)",
+          "choices": [
+            "chez ils",
+            "chez eux",
+            "chez leur"
+          ],
+          "answer": 1,
+          "why": "Chez eux."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are going to the doctor's (le médecin). (Je…)",
+          "answers": [
+            "Je vais chez le médecin."
+          ],
+          "why": "Chez + professional."
+        },
+        {
+          "prompt": "Say she is at home. (Elle est…)",
+          "answers": [
+            "Elle est chez elle."
+          ],
+          "why": "Chez + stressed pronoun."
+        },
+        {
+          "prompt": "Say we are eating at Paul's tonight. (Nous…)",
+          "answers": [
+            "Nous mangeons chez Paul ce soir.",
+            "Ce soir, nous mangeons chez Paul."
+          ],
+          "why": "Chez + name."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I'm going to the hairdresser's tomorrow. (le coiffeur)",
+          "answer": "Je vais chez le coiffeur demain.",
+          "distractors": [
+            "à la",
+            "au"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Samedi, Élodie va chez le coiffeur le matin. L'après-midi, elle va chez ses parents. Le soir, ses amis viennent chez elle pour souper.",
+        "english": "On Saturday, Élodie goes to the hairdresser's in the morning. In the afternoon, she goes to her parents' place. In the evening, her friends come to her place for supper.",
+        "glosses": [
+          {
+            "text": "coiffeur",
+            "lemma": "coiffeur",
+            "gloss": "hairdresser"
+          },
+          {
+            "text": "viennent",
+            "lemma": "venir",
+            "gloss": "come"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences with chez: a person, a professional and your home.",
+        "rubric": [
+          "Uses chez + a name or person",
+          "Uses chez + a professional",
+          "Uses chez + a stressed pronoun"
+        ],
+        "model": "Dimanche, je vais chez ma grand-mère. Lundi, j'ai rendez-vous chez le dentiste. Le soir, je reste chez moi.",
+        "model_translation": "On Sunday, I'm going to my grandmother's. On Monday, I have an appointment at the dentist's. In the evening, I stay home."
+      }
+    },
+    "A1-14-5": {
+      "examples": [
+        {
+          "french": "Les clés sont sur la table.",
+          "english": "The keys are on the table."
+        },
+        {
+          "french": "Il y a un café en face de la gare.",
+          "english": "There is a café across from the train station."
+        },
+        {
+          "french": "Le chien dort sous le lit.",
+          "english": "The dog sleeps under the bed."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "à côté de le parc",
+            "à côté du parc",
+            "à côté le parc"
+          ],
+          "answer": 1,
+          "why": "De + le = du."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "en face la gare",
+            "en face de la gare",
+            "en face à la gare"
+          ],
+          "answer": 1,
+          "why": "Keep the de."
+        },
+        {
+          "prompt": "The opposite of devant is:",
+          "choices": [
+            "entre",
+            "derrière",
+            "dans"
+          ],
+          "answer": 1,
+          "why": "Devant = in front; derrière = behind."
+        },
+        {
+          "prompt": "Choose: La banque est ___ la poste et le café.",
+          "choices": [
+            "sous",
+            "entre",
+            "sur"
+          ],
+          "answer": 1,
+          "why": "Entre = between."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say the cat is under the chair. (Le chat…)",
+          "answers": [
+            "Le chat est sous la chaise."
+          ],
+          "why": "Sous = under."
+        },
+        {
+          "prompt": "Say the school is near the park. (L'école…)",
+          "answers": [
+            "L'école est près du parc."
+          ],
+          "why": "Près de + le = du."
+        },
+        {
+          "prompt": "Say the bus stop is in front of the library. (L'arrêt…)",
+          "answers": [
+            "L'arrêt d'autobus est devant la bibliothèque.",
+            "L'arrêt est devant la bibliothèque."
+          ],
+          "why": "Devant = in front of."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The pharmacy is far from the hospital. (l'hôpital)",
+          "answer": "La pharmacie est loin de l'hôpital.",
+          "distractors": [
+            "près",
+            "du"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Mon appartement est près du métro. En face de mon immeuble, il y a une boulangerie. À côté de la boulangerie, il y a une petite épicerie.",
+        "english": "My apartment is near the metro. Across from my building, there is a bakery. Next to the bakery, there is a small grocery store.",
+        "glosses": [
+          {
+            "text": "immeuble",
+            "lemma": "immeuble",
+            "gloss": "building"
+          },
+          {
+            "text": "boulangerie",
+            "lemma": "boulangerie",
+            "gloss": "bakery"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe where three things are in your room or street.",
+        "rubric": [
+          "Uses sur, sous, dans, devant, derrière or entre",
+          "Uses one phrase with de (à côté de, en face de, près de)",
+          "Contracts de + le to du when needed"
+        ],
+        "model": "Mon lit est entre la fenêtre et la porte. Mon ordinateur est sur le bureau. Il y a un parc à côté du stationnement.",
+        "model_translation": "My bed is between the window and the door. My computer is on the desk. There is a park next to the parking lot."
+      }
+    },
+    "A1-14-6": {
+      "examples": [
+        {
+          "french": "Excusez-moi, où est la gare, s'il vous plaît ?",
+          "english": "Excuse me, where is the train station, please?"
+        },
+        {
+          "french": "Allez tout droit, puis tournez à gauche.",
+          "english": "Go straight ahead, then turn left."
+        },
+        {
+          "french": "C'est la deuxième rue à droite.",
+          "english": "It's the second street on the right."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Tournez à la gauche.",
+            "Tournez à gauche.",
+            "Tournez en gauche."
+          ],
+          "answer": 1,
+          "why": "No article after tourner à."
+        },
+        {
+          "prompt": "Choose: C'est la ___ rue à droite.",
+          "choices": [
+            "premier",
+            "première",
+            "premiers"
+          ],
+          "answer": 1,
+          "why": "Rue is feminine."
+        },
+        {
+          "prompt": "Which asks for directions politely?",
+          "choices": [
+            "Où gare ?",
+            "Pardon, où se trouve la gare, s'il vous plaît ?",
+            "Tu sais la gare ?"
+          ],
+          "answer": 1,
+          "why": "Polite opener + où se trouve."
+        },
+        {
+          "prompt": "« Traversez le pont » means:",
+          "choices": [
+            "turn at the bridge",
+            "cross the bridge",
+            "go under the bridge"
+          ],
+          "answer": 1,
+          "why": "Traverser = cross."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Give the instruction \"turn right\" (vous).",
+          "answers": [
+            "Tournez à droite."
+          ],
+          "why": "Command form, no article."
+        },
+        {
+          "prompt": "Give the instruction \"go straight ahead\" (vous).",
+          "answers": [
+            "Allez tout droit."
+          ],
+          "why": "Allez tout droit."
+        },
+        {
+          "prompt": "Give the instruction \"take the first street on the left\" (vous).",
+          "answers": [
+            "Prenez la première rue à gauche."
+          ],
+          "why": "Première for rue."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Cross the street and turn left. (vous)",
+          "answer": "Traversez la rue et tournez à gauche.",
+          "distractors": [
+            "droite",
+            "au"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Pour aller à la bibliothèque, sortez de la station de métro. Allez tout droit jusqu'au feu. Ensuite, tournez à droite : la bibliothèque est en face du parc.",
+        "english": "To get to the library, exit the metro station. Go straight ahead until the traffic light. Then turn right: the library is across from the park.",
+        "glosses": [
+          {
+            "text": "feu",
+            "lemma": "feu",
+            "gloss": "traffic light"
+          },
+          {
+            "text": "sortez",
+            "lemma": "sortir",
+            "gloss": "exit"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write directions from a bus stop to your home in three sentences.",
+        "rubric": [
+          "Uses command forms (tournez, allez, prenez)",
+          "Uses à gauche or à droite",
+          "Uses one ordinal (la première, la deuxième)"
+        ],
+        "model": "Descendez à l'arrêt Sainte-Catherine. Allez tout droit et prenez la deuxième rue à gauche. Ma maison est à côté de l'école.",
+        "model_translation": "Get off at the Sainte-Catherine stop. Go straight ahead and take the second street on the left. My house is next to the school."
+      }
+    },
+    "A1-14-7": {
+      "examples": [
+        {
+          "french": "Il y a trois chambres dans l'appartement.",
+          "english": "There are three bedrooms in the apartment."
+        },
+        {
+          "french": "Est-ce qu'il y a un guichet automatique ici ?",
+          "english": "Is there an ATM here?"
+        },
+        {
+          "french": "J'ai déménagé à Halifax il y a deux ans.",
+          "english": "I moved to Halifax two years ago."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Il y sont deux parcs.",
+            "Il y a deux parcs.",
+            "Il ont deux parcs."
+          ],
+          "answer": 1,
+          "why": "Il y a never changes."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Il n'y a pas un parc.",
+            "Il n'y a pas de parc.",
+            "Il n'y a pas le parc."
+          ],
+          "answer": 1,
+          "why": "Pas de after a negative."
+        },
+        {
+          "prompt": "« Il y a trois ans » means:",
+          "choices": [
+            "there are three years",
+            "three years ago",
+            "in three years"
+          ],
+          "answer": 1,
+          "why": "Il y a + time = ago."
+        },
+        {
+          "prompt": "« Il a un chien » means:",
+          "choices": [
+            "there is a dog",
+            "he has a dog",
+            "he is a dog"
+          ],
+          "answer": 1,
+          "why": "Il a = he has; il y a = there is."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask if there is a pharmacy near here. (Est-ce qu'…)",
+          "answers": [
+            "Est-ce qu'il y a une pharmacie près d'ici ?"
+          ],
+          "why": "Est-ce qu'il y a + noun."
+        },
+        {
+          "prompt": "Say there are no restaurants in the street. (Il…)",
+          "answers": [
+            "Il n'y a pas de restaurants dans la rue.",
+            "Il n'y a pas de restaurant dans la rue."
+          ],
+          "why": "Pas de after a negative."
+        },
+        {
+          "prompt": "Say you arrived in Canada five years ago. (Je suis arrivé…)",
+          "answers": [
+            "Je suis arrivé au Canada il y a cinq ans.",
+            "Je suis arrivée au Canada il y a cinq ans."
+          ],
+          "why": "Il y a + time = ago."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There is a big park in my neighbourhood.",
+          "answer": "Il y a un grand parc dans mon quartier.",
+          "distractors": [
+            "sont",
+            "ma"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon village, il y a une église, une école et un dépanneur. Il n'y a pas de cinéma. Je suis arrivée ici il y a dix ans.",
+        "english": "In my village, there is a church, a school and a corner store. There is no cinema. I arrived here ten years ago.",
+        "glosses": [
+          {
+            "text": "église",
+            "lemma": "église",
+            "gloss": "church"
+          },
+          {
+            "text": "arrivée",
+            "lemma": "arriver",
+            "gloss": "arrive"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write what there is and isn't in your neighbourhood, and when you arrived there.",
+        "rubric": [
+          "Uses il y a + noun",
+          "Uses il n'y a pas de",
+          "Uses il y a + time for \"ago\""
+        ],
+        "model": "Dans mon quartier, il y a un parc et deux écoles. Il n'y a pas de piscine. Je suis arrivé ici il y a trois ans.",
+        "model_translation": "In my neighbourhood, there is a park and two schools. There is no pool. I arrived here three years ago."
+      }
+    },
+    "A1-14-8": {
+      "examples": [
+        {
+          "french": "Notre appartement est petit mais confortable.",
+          "english": "Our apartment is small but comfortable."
+        },
+        {
+          "french": "Anna habite avec son frère.",
+          "english": "Anna lives with her brother."
+        },
+        {
+          "french": "Leurs enfants vont à la même école.",
+          "english": "Their children go to the same school."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Marie aime ___ père.",
+          "choices": [
+            "sa",
+            "son",
+            "ses"
+          ],
+          "answer": 1,
+          "why": "Son agrees with père (masculine)."
+        },
+        {
+          "prompt": "Choose: Paul aime ___ mère.",
+          "choices": [
+            "son",
+            "sa",
+            "ses"
+          ],
+          "answer": 1,
+          "why": "Sa agrees with mère (feminine)."
+        },
+        {
+          "prompt": "Choose: ___ amie est infirmière.",
+          "choices": [
+            "Ma",
+            "Mon",
+            "Ta"
+          ],
+          "answer": 1,
+          "why": "Before a vowel: mon."
+        },
+        {
+          "prompt": "Choose: Ils aiment ___ enfants.",
+          "choices": [
+            "leur",
+            "leurs",
+            "ses"
+          ],
+          "answer": 1,
+          "why": "Plural thing: leurs."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write \"our house\" in French.",
+          "answers": [
+            "notre maison"
+          ],
+          "why": "Notre for one thing."
+        },
+        {
+          "prompt": "Write \"their parents\" in French.",
+          "answers": [
+            "leurs parents"
+          ],
+          "why": "Plural: leurs."
+        },
+        {
+          "prompt": "Say it is Sophie's dog. (C'est…)",
+          "answers": [
+            "C'est le chien de Sophie."
+          ],
+          "why": "Noun + de + owner."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Your keys are on your desk. (vous)",
+          "answer": "Vos clés sont sur votre bureau.",
+          "distractors": [
+            "vous",
+            "tes"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Lina et son mari habitent à Moncton avec leurs trois enfants. Leur maison est près de l'école. Le frère de Lina habite à côté avec sa femme.",
+        "english": "Lina and her husband live in Moncton with their three children. Their house is near the school. Lina's brother lives next door with his wife.",
+        "glosses": [
+          {
+            "text": "mari",
+            "lemma": "mari",
+            "gloss": "husband"
+          },
+          {
+            "text": "à côté",
+            "lemma": "à côté",
+            "gloss": "next door"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe a family you know with four possessives.",
+        "rubric": [
+          "Uses son, sa or ses agreeing with the thing owned",
+          "Uses leur or leurs",
+          "Uses noun + de + owner once"
+        ],
+        "model": "Mon ami Karim habite avec sa femme et ses deux filles. Leur appartement est grand. Sa fille aînée s'appelle Noor. La voiture de Karim est rouge.",
+        "model_translation": "My friend Karim lives with his wife and his two daughters. Their apartment is big. His older daughter is named Noor. Karim's car is red."
+      }
+    },
+    "A1-14-9": {
+      "examples": [
+        {
+          "french": "J'aime l'hiver parce que je fais du ski.",
+          "english": "I like winter because I ski."
+        },
+        {
+          "french": "Il pleut, alors je prends mon parapluie.",
+          "english": "It's raining, so I take my umbrella."
+        },
+        {
+          "french": "J'aime aussi les sports d'été, par exemple le vélo.",
+          "english": "I also like summer sports, for example cycling."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je reste à la maison ___ je suis malade.",
+          "choices": [
+            "alors",
+            "parce que",
+            "puis"
+          ],
+          "answer": 1,
+          "why": "Parce que gives the reason."
+        },
+        {
+          "prompt": "Choose: Je suis fatigué, ___ je me couche.",
+          "choices": [
+            "parce que",
+            "alors",
+            "aussi"
+          ],
+          "answer": 1,
+          "why": "Alors gives the consequence."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "parce que la neige",
+            "parce qu'il y a de la neige",
+            "parce que de la neige"
+          ],
+          "answer": 1,
+          "why": "Parce que + a full sentence."
+        },
+        {
+          "prompt": "Which word introduces an example?",
+          "choices": [
+            "donc",
+            "par exemple",
+            "enfin"
+          ],
+          "answer": 1,
+          "why": "Par exemple = for example."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Join with parce que: Je mange. J'ai faim.",
+          "answers": [
+            "Je mange parce que j'ai faim."
+          ],
+          "why": "Parce que + reason."
+        },
+        {
+          "prompt": "Join with alors: Il fait froid. Je mets une tuque.",
+          "answers": [
+            "Il fait froid, alors je mets une tuque."
+          ],
+          "why": "Alors + consequence."
+        },
+        {
+          "prompt": "Join with donc: Le magasin est fermé. Je rentre.",
+          "answers": [
+            "Le magasin est fermé, donc je rentre."
+          ],
+          "why": "Donc + consequence."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I'm learning French because I live in Québec.",
+          "answer": "J'apprends le français parce que j'habite au Québec.",
+          "distractors": [
+            "alors",
+            "en"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "J'apprends le français parce que je travaille à Montréal. Mes collègues parlent français, alors je pratique tous les jours. J'écoute aussi des balados, par exemple « Ici Première ».",
+        "english": "I'm learning French because I work in Montréal. My colleagues speak French, so I practise every day. I also listen to podcasts, for example \"Ici Première\".",
+        "glosses": [
+          {
+            "text": "balados",
+            "lemma": "balado",
+            "gloss": "podcast (Québec)"
+          },
+          {
+            "text": "pratique",
+            "lemma": "pratiquer",
+            "gloss": "practise"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about why you learn French.",
+        "rubric": [
+          "Uses parce que + a full sentence",
+          "Uses alors or donc",
+          "Uses aussi or par exemple"
+        ],
+        "model": "J'apprends le français parce que je veux immigrer au Canada. Je veux réussir le TEF, alors j'étudie le soir. J'écoute aussi la radio, par exemple Radio-Canada.",
+        "model_translation": "I'm learning French because I want to immigrate to Canada. I want to pass the TEF, so I study in the evening. I also listen to the radio, for example Radio-Canada."
+      }
+    },
+    "A1-14-10": {
+      "examples": [
+        {
+          "french": "Je vais au travail en métro.",
+          "english": "I go to work by metro."
+        },
+        {
+          "french": "Mes enfants vont à l'école à pied.",
+          "english": "My children walk to school."
+        },
+        {
+          "french": "Je prends le bus à sept heures.",
+          "english": "I take the bus at seven o'clock."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "en pied",
+            "à pied",
+            "par pied"
+          ],
+          "answer": 1,
+          "why": "À pied."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je vais au travail par bus.",
+            "Je vais au travail en bus.",
+            "Je vais au travail à le bus."
+          ],
+          "answer": 1,
+          "why": "En bus."
+        },
+        {
+          "prompt": "Which one is right?",
+          "choices": [
+            "Je prends bus.",
+            "Je prends le bus.",
+            "Je prends en bus."
+          ],
+          "answer": 1,
+          "why": "Keep the article after prendre."
+        },
+        {
+          "prompt": "Choose: Je vais à Vancouver ___ avion.",
+          "choices": [
+            "à",
+            "en",
+            "par"
+          ],
+          "answer": 1,
+          "why": "En avion."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you go to work by car. (Je vais au travail…)",
+          "answers": [
+            "Je vais au travail en voiture."
+          ],
+          "why": "En voiture."
+        },
+        {
+          "prompt": "Say she takes the metro. (Elle…)",
+          "answers": [
+            "Elle prend le métro."
+          ],
+          "why": "Prendre + le."
+        },
+        {
+          "prompt": "Say we walk to the store, with à pied. (Nous allons…)",
+          "answers": [
+            "Nous allons au magasin à pied."
+          ],
+          "why": "À pied."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I take the train to Toronto every month.",
+          "answer": "Je prends le train pour Toronto tous les mois.",
+          "distractors": [
+            "en",
+            "chaque"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Chaque matin, Nadia va à la station à pied. Ensuite, elle prend le métro jusqu'au centre-ville. Le vendredi, elle rentre en taxi parce qu'elle est fatiguée.",
+        "english": "Every morning, Nadia walks to the station. Then she takes the metro downtown. On Fridays, she goes home by taxi because she is tired.",
+        "glosses": [
+          {
+            "text": "rentre",
+            "lemma": "rentrer",
+            "gloss": "go home"
+          },
+          {
+            "text": "fatiguée",
+            "lemma": "fatigué",
+            "gloss": "tired"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your commute in three sentences.",
+        "rubric": [
+          "Uses en or à with a means of transport",
+          "Uses prendre + le, la or l'",
+          "Says how long or when"
+        ],
+        "model": "Je vais au travail en autobus. Je prends le bus à huit heures. Le soir, je rentre à pied.",
+        "model_translation": "I go to work by bus. I take the bus at eight o'clock. In the evening, I walk home."
+      }
+    }
+  }
+}

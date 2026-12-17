@@ -1,0 +1,1201 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je suis 30 ans.",
+      "right": "J'ai 30 ans.",
+      "why": "Age uses avoir in French."
+    },
+    {
+      "wrong": "J'ai besoin un manteau.",
+      "right": "J'ai besoin d'un manteau.",
+      "why": "Avoir besoin keeps de before the noun."
+    },
+    {
+      "wrong": "Je vais à le parc.",
+      "right": "Je vais au parc.",
+      "why": "À + le contracts to au."
+    },
+    {
+      "wrong": "Je peux paye.",
+      "right": "Je peux payer.",
+      "why": "After pouvoir, vouloir or devoir, the second verb stays in the infinitive."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Vous ___ en retard.",
+        "choices": [
+          "êtez",
+          "êtes",
+          "sont"
+        ],
+        "answer": 1,
+        "why": "Être: vous êtes."
+      },
+      {
+        "prompt": "Choose: J'___ froid.",
+        "choices": [
+          "suis",
+          "ai",
+          "vais"
+        ],
+        "answer": 1,
+        "why": "Feeling cold uses avoir: j'ai froid."
+      },
+      {
+        "prompt": "Choose: Nous ___ au cinéma ce soir.",
+        "choices": [
+          "vons",
+          "allons",
+          "allez"
+        ],
+        "answer": 1,
+        "why": "Aller: nous allons."
+      },
+      {
+        "prompt": "Choose: Il ___ beau aujourd'hui.",
+        "choices": [
+          "est",
+          "fait",
+          "a"
+        ],
+        "answer": 1,
+        "why": "Weather uses il fait."
+      },
+      {
+        "prompt": "Choose: Je ___ partir à 17 h. (I have to)",
+        "choices": [
+          "dois de",
+          "dois",
+          "doit"
+        ],
+        "answer": 1,
+        "why": "Devoir + infinitive, no de."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write in French: I am 28 years old.",
+        "answers": [
+          "J'ai 28 ans.",
+          "J'ai vingt-huit ans."
+        ],
+        "why": "Age uses avoir."
+      },
+      {
+        "prompt": "Write in French: We are going to the market.",
+        "answers": [
+          "Nous allons au marché.",
+          "On va au marché."
+        ],
+        "why": "Aller + au."
+      },
+      {
+        "prompt": "Write in French: I would like a coffee, please.",
+        "answers": [
+          "Je voudrais un café, s'il vous plaît.",
+          "Je voudrais un café s'il vous plaît.",
+          "Je voudrais un café, s'il te plaît."
+        ],
+        "why": "Je voudrais for a polite request."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "Can you help me, please? (vous)",
+        "answer": "Vous pouvez m'aider, s'il vous plaît ?",
+        "distractors": [
+          "pouvez-vous",
+          "aide"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-08-1": {
+      "examples": [
+        {
+          "french": "Je suis infirmière à Montréal.",
+          "english": "I'm a nurse in Montréal."
+        },
+        {
+          "french": "Nous sommes d'accord.",
+          "english": "We agree."
+        },
+        {
+          "french": "Ils sont en retard ce matin.",
+          "english": "They're late this morning."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Tu ___ étudiant ?",
+          "choices": [
+            "est",
+            "es",
+            "êtes"
+          ],
+          "answer": 1,
+          "why": "Être: tu es."
+        },
+        {
+          "prompt": "Choose: Vous ___ canadiens ?",
+          "choices": [
+            "sont",
+            "êtes",
+            "êtez"
+          ],
+          "answer": 1,
+          "why": "Être: vous êtes."
+        },
+        {
+          "prompt": "Which uses être correctly?",
+          "choices": [
+            "Je suis faim.",
+            "Je suis fatigué.",
+            "Je suis 30 ans."
+          ],
+          "answer": 1,
+          "why": "Hunger and age take avoir; tiredness takes être."
+        },
+        {
+          "prompt": "Choose: Nous ___ à la maison.",
+          "choices": [
+            "est",
+            "sommes",
+            "êtes"
+          ],
+          "answer": 1,
+          "why": "Être: nous sommes."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: She is a doctor.",
+          "answers": [
+            "Elle est médecin."
+          ],
+          "why": "No article for a job after être."
+        },
+        {
+          "prompt": "Write in French: We agree.",
+          "answers": [
+            "Nous sommes d'accord.",
+            "On est d'accord."
+          ],
+          "why": "Être d'accord = to agree."
+        },
+        {
+          "prompt": "Write in French: They (masculine) are late.",
+          "answers": [
+            "Ils sont en retard."
+          ],
+          "why": "Être en retard = to be late."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I'm a nurse in Montréal. (a woman speaking)",
+          "answer": "Je suis infirmière à Montréal.",
+          "distractors": [
+            "infirmier",
+            "ai"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Je m'appelle Leila. Je suis infirmière et je suis marocaine. Mon mari est ingénieur. Nous sommes très heureux à Montréal.",
+        "english": "My name is Leila. I'm a nurse and I'm Moroccan. My husband is an engineer. We're very happy in Montréal.",
+        "glosses": [
+          {
+            "text": "infirmière",
+            "lemma": "infirmier",
+            "gloss": "nurse"
+          },
+          {
+            "text": "heureux",
+            "lemma": "heureux",
+            "gloss": "happy"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Introduce yourself and one family member with être (3 sentences).",
+        "rubric": [
+          "Uses être at least three times",
+          "Uses the right form for each subject",
+          "Uses no article before a job"
+        ],
+        "model": "Je suis étudiant à Ottawa. Ma sœur est comptable. Nous sommes indiens.",
+        "model_translation": "I'm a student in Ottawa. My sister is an accountant. We're Indian."
+      }
+    },
+    "A1-08-2": {
+      "examples": [
+        {
+          "french": "J'ai deux enfants.",
+          "english": "I have two children."
+        },
+        {
+          "french": "Tu as faim ?",
+          "english": "Are you hungry?"
+        },
+        {
+          "french": "Il y a un parc près de chez moi.",
+          "english": "There's a park near my place."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Elle ___ 25 ans.",
+          "choices": [
+            "est",
+            "a",
+            "as"
+          ],
+          "answer": 1,
+          "why": "Age takes avoir."
+        },
+        {
+          "prompt": "Choose: Ils ___ une voiture.",
+          "choices": [
+            "sont",
+            "ont",
+            "avons"
+          ],
+          "answer": 1,
+          "why": "Avoir: ils ont."
+        },
+        {
+          "prompt": "Choose: J'ai besoin ___ aide.",
+          "choices": [
+            "un",
+            "d'",
+            "de l'"
+          ],
+          "answer": 1,
+          "why": "Avoir besoin de + noun; de becomes d' before a vowel."
+        },
+        {
+          "prompt": "Choose: ___ un problème avec ma carte.",
+          "choices": [
+            "Il est",
+            "Il y a",
+            "Il a"
+          ],
+          "answer": 1,
+          "why": "Il y a = there is."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I'm cold.",
+          "answers": [
+            "J'ai froid."
+          ],
+          "why": "Feeling cold uses avoir."
+        },
+        {
+          "prompt": "Write in French: We have a meeting at 10 a.m.",
+          "answers": [
+            "Nous avons une réunion à 10 h.",
+            "On a une réunion à 10 h.",
+            "Nous avons une réunion à 10 heures.",
+            "On a une réunion à 10 heures."
+          ],
+          "why": "Avoir: nous avons."
+        },
+        {
+          "prompt": "Write in French: I need a coat.",
+          "answers": [
+            "J'ai besoin d'un manteau."
+          ],
+          "why": "Avoir besoin de + noun."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There is a park near my place.",
+          "answer": "Il y a un parc près de chez moi.",
+          "distractors": [
+            "est",
+            "ont"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon quartier, il y a une école, un parc et un dépanneur. J'ai deux enfants. Le samedi, ils ont faim après le soccer, alors nous achetons des sandwichs.",
+        "english": "In my neighbourhood, there's a school, a park and a corner store. I have two children. On Saturdays, they're hungry after soccer, so we buy sandwiches.",
+        "glosses": [
+          {
+            "text": "quartier",
+            "lemma": "quartier",
+            "gloss": "neighbourhood"
+          },
+          {
+            "text": "dépanneur",
+            "lemma": "dépanneur",
+            "gloss": "corner store"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your home and your needs (3 sentences) with avoir and il y a.",
+        "rubric": [
+          "Uses avoir for possession or age",
+          "Uses an avoir expression (faim, froid, besoin de)",
+          "Uses il y a"
+        ],
+        "model": "J'ai un petit appartement. Il y a deux chambres et une cuisine. J'ai besoin d'une nouvelle table.",
+        "model_translation": "I have a small apartment. There are two bedrooms and a kitchen. I need a new table."
+      }
+    },
+    "A1-08-3": {
+      "examples": [
+        {
+          "french": "Je vais au parc avec mes enfants.",
+          "english": "I go to the park with my children."
+        },
+        {
+          "french": "Elles vont à la bibliothèque.",
+          "english": "They go to the library."
+        },
+        {
+          "french": "Ça va ? — Ça va bien, merci.",
+          "english": "How are you? — Fine, thanks."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ au cinéma.",
+          "choices": [
+            "alle",
+            "vais",
+            "va"
+          ],
+          "answer": 1,
+          "why": "Aller: je vais."
+        },
+        {
+          "prompt": "Choose: Nous allons ___ parc.",
+          "choices": [
+            "à le",
+            "au",
+            "à la"
+          ],
+          "answer": 1,
+          "why": "À + le = au."
+        },
+        {
+          "prompt": "Choose: Tu vas ___ banque ?",
+          "choices": [
+            "au",
+            "à la",
+            "aux"
+          ],
+          "answer": 1,
+          "why": "Banque is feminine: à la."
+        },
+        {
+          "prompt": "Choose: Ils ___ à l'école.",
+          "choices": [
+            "allent",
+            "vont",
+            "vas"
+          ],
+          "answer": 1,
+          "why": "Aller: ils vont."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I'm going to the hospital.",
+          "answers": [
+            "Je vais à l'hôpital."
+          ],
+          "why": "À + l' before a vowel or silent h."
+        },
+        {
+          "prompt": "Write in French: We're going to Halifax.",
+          "answers": [
+            "Nous allons à Halifax.",
+            "On va à Halifax."
+          ],
+          "why": "À + a city."
+        },
+        {
+          "prompt": "Write in French: I'm going to study tonight. (near future)",
+          "answers": [
+            "Je vais étudier ce soir."
+          ],
+          "why": "Aller + infinitive."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "They go to the library. (elles)",
+          "answer": "Elles vont à la bibliothèque.",
+          "distractors": [
+            "vas",
+            "au"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le samedi, je vais au marché. Mes enfants vont au parc avec leur père. Le soir, nous allons à la piscine.",
+        "english": "On Saturdays, I go to the market. My children go to the park with their father. In the evening, we go to the pool.",
+        "glosses": [
+          {
+            "text": "piscine",
+            "lemma": "piscine",
+            "gloss": "pool"
+          },
+          {
+            "text": "marché",
+            "lemma": "marché",
+            "gloss": "market"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write your plans for Saturday (3 sentences) using aller with au, à la and an infinitive.",
+        "rubric": [
+          "Uses aller with au or aux",
+          "Uses aller with à la or à l'",
+          "Uses aller + infinitive once"
+        ],
+        "model": "Samedi matin, je vais au marché. L'après-midi, je vais à la bibliothèque. Le soir, je vais regarder un film.",
+        "model_translation": "Saturday morning, I'm going to the market. In the afternoon, I'm going to the library. In the evening, I'm going to watch a movie."
+      }
+    },
+    "A1-08-4": {
+      "examples": [
+        {
+          "french": "Je fais du sport le lundi.",
+          "english": "I do sport on Mondays."
+        },
+        {
+          "french": "Il fait froid aujourd'hui.",
+          "english": "It's cold today."
+        },
+        {
+          "french": "Qu'est-ce que tu fais ce week-end ?",
+          "english": "What are you doing this weekend?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Vous ___ la cuisine ?",
+          "choices": [
+            "faisez",
+            "faites",
+            "font"
+          ],
+          "answer": 1,
+          "why": "Faire: vous faites."
+        },
+        {
+          "prompt": "Choose the weather: ___ chaud.",
+          "choices": [
+            "C'est",
+            "Il fait",
+            "Il est"
+          ],
+          "answer": 1,
+          "why": "Weather uses il fait."
+        },
+        {
+          "prompt": "Choose: Je fais ___ sport.",
+          "choices": [
+            "le",
+            "du",
+            "de"
+          ],
+          "answer": 1,
+          "why": "Faire du sport."
+        },
+        {
+          "prompt": "Choose: Nous ___ les courses le samedi.",
+          "choices": [
+            "faisez",
+            "faisons",
+            "font"
+          ],
+          "answer": 1,
+          "why": "Faire: nous faisons."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: It's cold today.",
+          "answers": [
+            "Il fait froid aujourd'hui."
+          ],
+          "why": "Weather: il fait."
+        },
+        {
+          "prompt": "Write in French: We do the shopping on Saturdays.",
+          "answers": [
+            "Nous faisons les courses le samedi.",
+            "On fait les courses le samedi.",
+            "Nous faisons l'épicerie le samedi.",
+            "On fait l'épicerie le samedi."
+          ],
+          "why": "Faire les courses (faire l'épicerie in Québec)."
+        },
+        {
+          "prompt": "Write in French: What are you doing? (tu)",
+          "answers": [
+            "Qu'est-ce que tu fais ?",
+            "Tu fais quoi ?"
+          ],
+          "why": "Faire in a question."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "It's cold today.",
+          "answer": "Il fait froid aujourd'hui.",
+          "distractors": [
+            "est",
+            "fais"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Aujourd'hui, il fait moins quinze. Mon frère fait du ski et ma sœur fait la cuisine. Moi, je fais mes devoirs au chaud !",
+        "english": "Today, it's minus fifteen. My brother is skiing and my sister is cooking. Me, I'm doing my homework where it's warm!",
+        "glosses": [
+          {
+            "text": "devoirs",
+            "lemma": "devoir",
+            "gloss": "homework"
+          },
+          {
+            "text": "au chaud",
+            "lemma": "au chaud",
+            "gloss": "where it's warm"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe the weather and your activities today (3 sentences) with faire.",
+        "rubric": [
+          "Uses il fait for the weather",
+          "Uses faire + du, de la or des for an activity",
+          "Uses the right form of faire for each subject"
+        ],
+        "model": "Il fait beau et chaud. Je fais du vélo au parc. Mes amis font un pique-nique.",
+        "model_translation": "It's nice and warm. I'm biking at the park. My friends are having a picnic."
+      }
+    },
+    "A1-08-5": {
+      "examples": [
+        {
+          "french": "Je viens du Mexique.",
+          "english": "I come from Mexico."
+        },
+        {
+          "french": "Elle vient de Toronto.",
+          "english": "She comes from Toronto."
+        },
+        {
+          "french": "Ils deviennent infirmiers.",
+          "english": "They're becoming nurses."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je viens ___ Maroc.",
+          "choices": [
+            "de le",
+            "du",
+            "de la"
+          ],
+          "answer": 1,
+          "why": "De + le = du."
+        },
+        {
+          "prompt": "Choose: Elle vient ___ Philippines.",
+          "choices": [
+            "de",
+            "des",
+            "du"
+          ],
+          "answer": 1,
+          "why": "A plural country: des."
+        },
+        {
+          "prompt": "Choose: Ils ___ de Chine.",
+          "choices": [
+            "venent",
+            "viennent",
+            "vienent"
+          ],
+          "answer": 1,
+          "why": "Venir: ils viennent, double n."
+        },
+        {
+          "prompt": "Choose: Nous ___ du travail à six heures. (come back)",
+          "choices": [
+            "venons",
+            "revenons",
+            "revenent"
+          ],
+          "answer": 1,
+          "why": "Revenir = come back: nous revenons."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I come from India.",
+          "answers": [
+            "Je viens de l'Inde.",
+            "Je viens d'Inde."
+          ],
+          "why": "Venir de + country."
+        },
+        {
+          "prompt": "Write in French: We come from Brazil.",
+          "answers": [
+            "Nous venons du Brésil.",
+            "On vient du Brésil."
+          ],
+          "why": "Du for a masculine country."
+        },
+        {
+          "prompt": "Write in French: She is becoming a teacher.",
+          "answers": [
+            "Elle devient enseignante.",
+            "Elle devient professeure.",
+            "Elle devient prof."
+          ],
+          "why": "Devenir follows venir."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She comes from Toronto.",
+          "answer": "Elle vient de Toronto.",
+          "distractors": [
+            "du",
+            "venir"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon cours de français, il y a beaucoup de nationalités. Sofia vient du Mexique, Rahul vient de l'Inde et Amina vient des Philippines. Le prof, lui, vient de Québec.",
+        "english": "In my French class, there are many nationalities. Sofia comes from Mexico, Rahul comes from India and Amina comes from the Philippines. The teacher comes from Québec City.",
+        "glosses": [
+          {
+            "text": "nationalités",
+            "lemma": "nationalité",
+            "gloss": "nationalities"
+          },
+          {
+            "text": "prof",
+            "lemma": "prof",
+            "gloss": "teacher"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 sentences about where people in your life come from, with venir de, du and des.",
+        "rubric": [
+          "Uses venir with de for a city or feminine country",
+          "Uses du or des correctly",
+          "Uses the right form of venir"
+        ],
+        "model": "Je viens de Lagos, au Nigeria. Ma voisine vient du Portugal. Mes collègues viennent des États-Unis.",
+        "model_translation": "I come from Lagos, in Nigeria. My neighbour comes from Portugal. My colleagues come from the United States."
+      }
+    },
+    "A1-08-6": {
+      "examples": [
+        {
+          "french": "Je prends le métro le matin.",
+          "english": "I take the metro in the morning."
+        },
+        {
+          "french": "Nous prenons un café ensemble.",
+          "english": "We're having a coffee together."
+        },
+        {
+          "french": "Tu comprends la question ?",
+          "english": "Do you understand the question?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Nous ___ l'autobus.",
+          "choices": [
+            "prendons",
+            "prenons",
+            "prennons"
+          ],
+          "answer": 1,
+          "why": "Prendre: nous prenons."
+        },
+        {
+          "prompt": "Choose: Ils ___ le train.",
+          "choices": [
+            "prendent",
+            "prennent",
+            "prenent"
+          ],
+          "answer": 1,
+          "why": "Prendre: ils prennent."
+        },
+        {
+          "prompt": "Choose: Je ___ le français.",
+          "choices": [
+            "apprende",
+            "apprends",
+            "apprend"
+          ],
+          "answer": 1,
+          "why": "Apprendre: j'apprends."
+        },
+        {
+          "prompt": "Which is correct in writing?",
+          "choices": [
+            "Je comprends pas.",
+            "Je ne comprends pas.",
+            "Je ne comprends."
+          ],
+          "answer": 1,
+          "why": "In writing, keep ne."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I take the bus to work.",
+          "answers": [
+            "Je prends l'autobus pour aller au travail.",
+            "Je prends le bus pour aller au travail.",
+            "Je prends l'autobus pour le travail.",
+            "Je prends le bus pour le travail."
+          ],
+          "why": "Prendre for transport."
+        },
+        {
+          "prompt": "Write in French: We are learning French.",
+          "answers": [
+            "Nous apprenons le français.",
+            "On apprend le français."
+          ],
+          "why": "Apprendre follows prendre."
+        },
+        {
+          "prompt": "Write in French: I don't understand.",
+          "answers": [
+            "Je ne comprends pas."
+          ],
+          "why": "Ne…pas around the verb."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We're having a coffee together. (prendre)",
+          "answer": "Nous prenons un café ensemble.",
+          "distractors": [
+            "prendons",
+            "prennent"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Chaque matin, Amir prend le métro à 7 h 30. Il prend un café au bureau. Le soir, il apprend le français en ligne. Il ne comprend pas tout, mais il progresse.",
+        "english": "Every morning, Amir takes the metro at 7:30. He has a coffee at the office. In the evening, he learns French online. He doesn't understand everything, but he's making progress.",
+        "glosses": [
+          {
+            "text": "en ligne",
+            "lemma": "en ligne",
+            "gloss": "online"
+          },
+          {
+            "text": "progresse",
+            "lemma": "progresser",
+            "gloss": "makes progress"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your morning (3 sentences) using prendre and one of apprendre or comprendre.",
+        "rubric": [
+          "Uses prendre for transport or food",
+          "Uses apprendre or comprendre",
+          "Conjugates each verb correctly"
+        ],
+        "model": "Je prends le petit-déjeuner à 7 h. Ensuite, je prends l'autobus. Dans l'autobus, j'apprends des mots en français.",
+        "model_translation": "I have breakfast at 7. Then I take the bus. On the bus, I learn words in French."
+      }
+    },
+    "A1-08-7": {
+      "examples": [
+        {
+          "french": "Je peux payer par carte ?",
+          "english": "Can I pay by card?"
+        },
+        {
+          "french": "Vous pouvez répéter, s'il vous plaît ?",
+          "english": "Can you repeat, please?"
+        },
+        {
+          "french": "Ils peuvent venir samedi.",
+          "english": "They can come on Saturday."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je peux ___ demain.",
+          "choices": [
+            "viens",
+            "venir",
+            "venu"
+          ],
+          "answer": 1,
+          "why": "Pouvoir + infinitive."
+        },
+        {
+          "prompt": "Choose: Ils ___ m'aider.",
+          "choices": [
+            "peut",
+            "peuvent",
+            "peuvents"
+          ],
+          "answer": 1,
+          "why": "Pouvoir: ils peuvent."
+        },
+        {
+          "prompt": "Choose the polite question:",
+          "choices": [
+            "Tu payes ?",
+            "Est-ce que je peux payer par carte ?",
+            "Je paye carte."
+          ],
+          "answer": 1,
+          "why": "Est-ce que je peux… asks politely."
+        },
+        {
+          "prompt": "Choose: Nous ___ partir à 16 h.",
+          "choices": [
+            "peuvons",
+            "pouvons",
+            "pouvez"
+          ],
+          "answer": 1,
+          "why": "Pouvoir: nous pouvons."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: Can I pay by card? (est-ce que)",
+          "answers": [
+            "Est-ce que je peux payer par carte ?",
+            "Est-ce que je peux payer avec une carte ?",
+            "Est-ce que je peux payer avec ma carte ?"
+          ],
+          "why": "Est-ce que je peux + infinitive."
+        },
+        {
+          "prompt": "Write in French: Can you repeat, please? (vous)",
+          "answers": [
+            "Vous pouvez répéter, s'il vous plaît ?",
+            "Pouvez-vous répéter, s'il vous plaît ?",
+            "Est-ce que vous pouvez répéter, s'il vous plaît ?"
+          ],
+          "why": "Pouvoir + infinitive."
+        },
+        {
+          "prompt": "Write in French: She can't come.",
+          "answers": [
+            "Elle ne peut pas venir."
+          ],
+          "why": "Ne…pas around pouvoir."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "They can come on Saturday. (ils)",
+          "answer": "Ils peuvent venir samedi.",
+          "distractors": [
+            "peut",
+            "viennent"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À la pharmacie, Julien demande : « Est-ce que je peux payer par carte ? » La pharmacienne répond : « Oui, vous pouvez. Vous pouvez aussi payer avec votre téléphone. »",
+        "english": "At the pharmacy, Julien asks: \"Can I pay by card?\" The pharmacist answers: \"Yes, you can. You can also pay with your phone.\"",
+        "glosses": [
+          {
+            "text": "pharmacienne",
+            "lemma": "pharmacien",
+            "gloss": "pharmacist"
+          },
+          {
+            "text": "payer",
+            "lemma": "payer",
+            "gloss": "pay"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "You're at a store counter. Write 3 polite questions with pouvoir.",
+        "rubric": [
+          "Uses est-ce que je peux or vous pouvez",
+          "Keeps the second verb in the infinitive",
+          "Uses vous with the clerk"
+        ],
+        "model": "Est-ce que je peux essayer cette veste ? Vous pouvez me donner un sac, s'il vous plaît ? Est-ce que je peux payer comptant ?",
+        "model_translation": "Can I try on this jacket? Can you give me a bag, please? Can I pay cash?"
+      }
+    },
+    "A1-08-8": {
+      "examples": [
+        {
+          "french": "Je voudrais un billet pour Québec.",
+          "english": "I'd like a ticket to Québec City."
+        },
+        {
+          "french": "Tu veux venir au cinéma ?",
+          "english": "Do you want to come to the movies?"
+        },
+        {
+          "french": "Ils veulent un appartement plus grand.",
+          "english": "They want a bigger apartment."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose the polite request at a counter:",
+          "choices": [
+            "Je veux un café.",
+            "Je voudrais un café.",
+            "Je voulez un café."
+          ],
+          "answer": 1,
+          "why": "Je voudrais is polite."
+        },
+        {
+          "prompt": "Choose: Ils ___ partir.",
+          "choices": [
+            "voulent",
+            "veulent",
+            "veut"
+          ],
+          "answer": 1,
+          "why": "Vouloir: ils veulent."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je voudrais de partir.",
+            "Je voudrais partir.",
+            "Je voudrais à partir."
+          ],
+          "answer": 1,
+          "why": "No de after vouloir."
+        },
+        {
+          "prompt": "Choose: Vous ___ du thé ?",
+          "choices": [
+            "voulons",
+            "voulez",
+            "veulez"
+          ],
+          "answer": 1,
+          "why": "Vouloir: vous voulez."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I would like a receipt, please.",
+          "answers": [
+            "Je voudrais un reçu, s'il vous plaît.",
+            "Je voudrais un reçu s'il vous plaît.",
+            "Je voudrais un reçu, s'il te plaît."
+          ],
+          "why": "Je voudrais for a polite request."
+        },
+        {
+          "prompt": "Write in French: Do you want to come? (tu)",
+          "answers": [
+            "Tu veux venir ?",
+            "Est-ce que tu veux venir ?",
+            "Veux-tu venir ?"
+          ],
+          "why": "Vouloir + infinitive."
+        },
+        {
+          "prompt": "Write in French: We want a bigger apartment.",
+          "answers": [
+            "Nous voulons un appartement plus grand.",
+            "On veut un appartement plus grand.",
+            "Nous voulons un plus grand appartement.",
+            "On veut un plus grand appartement."
+          ],
+          "why": "Vouloir + noun."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I'd like a ticket to Québec City.",
+          "answer": "Je voudrais un billet pour Québec.",
+          "distractors": [
+            "veux",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au guichet de la gare, Nina dit : « Bonjour, je voudrais un billet pour Québec, s'il vous plaît. » L'agent demande : « Vous voulez un aller simple ou un aller-retour ? »",
+        "english": "At the station ticket counter, Nina says: \"Hello, I'd like a ticket to Québec City, please.\" The agent asks: \"Do you want a one-way or a round trip?\"",
+        "glosses": [
+          {
+            "text": "guichet",
+            "lemma": "guichet",
+            "gloss": "ticket counter"
+          },
+          {
+            "text": "aller-retour",
+            "lemma": "aller-retour",
+            "gloss": "round trip"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Order at a café (3 sentences) using je voudrais and one question with vouloir.",
+        "rubric": [
+          "Uses je voudrais politely",
+          "Uses vouloir + noun or infinitive",
+          "Uses s'il vous plaît"
+        ],
+        "model": "Bonjour, je voudrais un café au lait, s'il vous plaît. Je voudrais aussi un muffin. Vous voulez ma carte de fidélité ?",
+        "model_translation": "Hello, I'd like a latte, please. I'd also like a muffin. Do you want my loyalty card?"
+      }
+    },
+    "A1-08-9": {
+      "examples": [
+        {
+          "french": "Je dois partir à 17 h.",
+          "english": "I have to leave at 5 p.m."
+        },
+        {
+          "french": "Vous devez remplir ce formulaire.",
+          "english": "You have to fill out this form."
+        },
+        {
+          "french": "Je vous dois combien ?",
+          "english": "How much do I owe you?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je dois ___ ce soir.",
+          "choices": [
+            "travaille",
+            "travailler",
+            "de travailler"
+          ],
+          "answer": 1,
+          "why": "Devoir + infinitive."
+        },
+        {
+          "prompt": "Choose: Ils ___ partir.",
+          "choices": [
+            "devent",
+            "doivent",
+            "doit"
+          ],
+          "answer": 1,
+          "why": "Devoir: ils doivent."
+        },
+        {
+          "prompt": "What does « Je vous dois combien ? » mean?",
+          "choices": [
+            "How much do you owe me?",
+            "How much do I owe you?",
+            "How much does it weigh?"
+          ],
+          "answer": 1,
+          "why": "Devoir also means to owe."
+        },
+        {
+          "prompt": "Choose the impersonal rule: ___ réserver à l'avance.",
+          "choices": [
+            "Je dois",
+            "Il faut",
+            "Il doit"
+          ],
+          "answer": 1,
+          "why": "Il faut + infinitive for a general rule."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I have to leave.",
+          "answers": [
+            "Je dois partir.",
+            "Il faut que je parte."
+          ],
+          "why": "Devoir + infinitive."
+        },
+        {
+          "prompt": "Write in French: You have to sign here. (vous)",
+          "answers": [
+            "Vous devez signer ici."
+          ],
+          "why": "Devoir + infinitive."
+        },
+        {
+          "prompt": "Write in French: How much do I owe you? (vous)",
+          "answers": [
+            "Je vous dois combien ?",
+            "Combien est-ce que je vous dois ?",
+            "Combien je vous dois ?"
+          ],
+          "why": "Devoir = to owe."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "You have to fill out this form. (vous)",
+          "answer": "Vous devez remplir ce formulaire.",
+          "distractors": [
+            "de",
+            "doit"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au bureau de Service Canada, l'agent explique : « Vous devez remplir ce formulaire et montrer une pièce d'identité. Il faut aussi une preuve d'adresse. » Je dois revenir demain avec mon bail.",
+        "english": "At the Service Canada office, the agent explains: \"You have to fill out this form and show a piece of ID. You also need proof of address.\" I have to come back tomorrow with my lease.",
+        "glosses": [
+          {
+            "text": "pièce d'identité",
+            "lemma": "pièce d'identité",
+            "gloss": "piece of ID"
+          },
+          {
+            "text": "bail",
+            "lemma": "bail",
+            "gloss": "lease"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 obligations for this week with devoir and il faut.",
+        "rubric": [
+          "Uses devoir + infinitive twice",
+          "Uses il faut + infinitive once",
+          "No de after devoir"
+        ],
+        "model": "Lundi, je dois aller chez le dentiste. Mercredi, je dois payer mon loyer. Il faut aussi acheter du lait.",
+        "model_translation": "On Monday, I have to go to the dentist. On Wednesday, I have to pay my rent. I also need to buy milk."
+      }
+    }
+  }
+}

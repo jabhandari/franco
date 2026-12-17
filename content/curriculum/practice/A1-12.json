@@ -1,0 +1,1296 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "quatre-vingts-cinq",
+      "right": "quatre-vingt-cinq",
+      "why": "Quatre-vingts drops its -s when another number follows."
+    },
+    {
+      "wrong": "Mars 3",
+      "right": "le 3 mars",
+      "why": "French puts the day before the month, with le."
+    },
+    {
+      "wrong": "C'est trois heures.",
+      "right": "Il est trois heures.",
+      "why": "Time takes il est."
+    },
+    {
+      "wrong": "C'est froid aujourd'hui.",
+      "right": "Il fait froid aujourd'hui.",
+      "why": "Weather takes il fait."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose the number 90.",
+        "choices": [
+          "quatre-vingts-dix",
+          "quatre-vingt-dix",
+          "neuf-dix"
+        ],
+        "answer": 1,
+        "why": "4 × 20 + 10, one word with hyphens."
+      },
+      {
+        "prompt": "Choose: Je vais ___ bibliothèque.",
+        "choices": [
+          "au",
+          "à la",
+          "à le"
+        ],
+        "answer": 1,
+        "why": "Bibliothèque is feminine: à la."
+      },
+      {
+        "prompt": "Choose: Il ___ chaud en juillet.",
+        "choices": [
+          "est",
+          "fait",
+          "a"
+        ],
+        "answer": 1,
+        "why": "Weather takes il fait."
+      },
+      {
+        "prompt": "Choose the shoe word: Quelle est votre ___ ? (shoe size)",
+        "choices": [
+          "taille",
+          "pointure",
+          "mesure"
+        ],
+        "answer": 1,
+        "why": "Shoes use la pointure."
+      },
+      {
+        "prompt": "The first of May is:",
+        "choices": [
+          "le un mai",
+          "le premier mai",
+          "le une mai"
+        ],
+        "answer": 1,
+        "why": "The first day of a month is le premier."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write the price in words: 15,50 $",
+        "answers": [
+          "quinze dollars cinquante",
+          "quinze dollars et cinquante cents"
+        ],
+        "why": "Dollars, then the cents."
+      },
+      {
+        "prompt": "Write the date in French: May 1",
+        "answers": [
+          "le premier mai",
+          "le 1er mai"
+        ],
+        "why": "The first is le premier."
+      },
+      {
+        "prompt": "Say it is a quarter past eight (Il est…).",
+        "answers": [
+          "Il est huit heures et quart."
+        ],
+        "why": "Heures + et quart."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "In winter, it is cold and it snows.",
+        "answer": "En hiver, il fait froid et il neige.",
+        "distractors": [
+          "au",
+          "est"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-12-1": {
+      "examples": [
+        {
+          "french": "Ça coûte quatre-vingt-quinze dollars.",
+          "english": "That costs ninety-five dollars."
+        },
+        {
+          "french": "J'ai soixante-dix ans.",
+          "english": "I am seventy years old."
+        },
+        {
+          "french": "Le café coûte 2,75 $.",
+          "english": "The coffee costs $2.75."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which number is 71?",
+          "choices": [
+            "soixante-onze",
+            "soixante-et-onze",
+            "septante-un"
+          ],
+          "answer": 1,
+          "why": "71 = 60 + 11, with et."
+        },
+        {
+          "prompt": "Which number is 81?",
+          "choices": [
+            "quatre-vingt-et-un",
+            "quatre-vingt-un",
+            "huitante-un"
+          ],
+          "answer": 1,
+          "why": "No et in 81 and 91."
+        },
+        {
+          "prompt": "Which is 80 written correctly?",
+          "choices": [
+            "quatre-vingt",
+            "quatre-vingts",
+            "quatre-vingt-zéro"
+          ],
+          "answer": 1,
+          "why": "80 alone keeps its -s."
+        },
+        {
+          "prompt": "How do you write $12.99 in Canadian French?",
+          "choices": [
+            "$12.99",
+            "12,99 $",
+            "12.99$"
+          ],
+          "answer": 1,
+          "why": "Comma for cents, dollar sign after."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are 75 years old, in letters. (J'ai…)",
+          "answers": [
+            "J'ai soixante-quinze ans."
+          ],
+          "why": "60 + 15."
+        },
+        {
+          "prompt": "Write the price in words: 92 $",
+          "answers": [
+            "quatre-vingt-douze dollars"
+          ],
+          "why": "4 × 20 + 12."
+        },
+        {
+          "prompt": "Write the price in words: 3,25 $",
+          "answers": [
+            "trois dollars vingt-cinq",
+            "trois dollars et vingt-cinq cents"
+          ],
+          "why": "Dollars, then the cents."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The book costs eighty dollars.",
+          "answer": "Le livre coûte quatre-vingts dollars.",
+          "distractors": [
+            "quatre-vingt",
+            "coûtent"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au dépanneur, Karim achète du lait et du pain. Le lait coûte 4,59 $ et le pain coûte 3,99 $. Il paie avec un billet de dix dollars.",
+        "english": "At the corner store, Karim buys milk and bread. The milk costs $4.59 and the bread costs $3.99. He pays with a ten-dollar bill.",
+        "glosses": [
+          {
+            "text": "dépanneur",
+            "lemma": "dépanneur",
+            "gloss": "corner store (Québec)"
+          },
+          {
+            "text": "billet",
+            "lemma": "billet",
+            "gloss": "bill (money)"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three prices from a grocery receipt, in figures and in words.",
+        "rubric": [
+          "Uses a comma for the cents",
+          "Puts the dollar sign after the number",
+          "Writes each price in words"
+        ],
+        "model": "2,49 $ : deux dollars quarante-neuf. 7,80 $ : sept dollars quatre-vingts. 15,00 $ : quinze dollars.",
+        "model_translation": "$2.49: two dollars forty-nine. $7.80: seven dollars eighty. $15.00: fifteen dollars."
+      }
+    },
+    "A1-12-2": {
+      "examples": [
+        {
+          "french": "Mon anniversaire est le 14 février.",
+          "english": "My birthday is February 14."
+        },
+        {
+          "french": "Aujourd'hui, c'est lundi.",
+          "english": "Today is Monday."
+        },
+        {
+          "french": "Je suis né en deux mille un.",
+          "english": "I was born in two thousand one."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Mardi, le 5 Avril",
+            "mardi 5 avril",
+            "mardi avril 5"
+          ],
+          "answer": 1,
+          "why": "Days and months take lower case; day before month."
+        },
+        {
+          "prompt": "How do you say July 1?",
+          "choices": [
+            "le un juillet",
+            "le premier juillet",
+            "le une juillet"
+          ],
+          "answer": 1,
+          "why": "The first is le premier."
+        },
+        {
+          "prompt": "How do you ask the date?",
+          "choices": [
+            "Quelle heure est-il ?",
+            "Quelle est la date ?",
+            "Quel jour est l'heure ?"
+          ],
+          "answer": 1,
+          "why": "Quelle est la date ?"
+        },
+        {
+          "prompt": "How do you say 2026?",
+          "choices": [
+            "vingt vingt-six",
+            "deux mille vingt-six",
+            "deux milles vingt-six"
+          ],
+          "answer": 1,
+          "why": "Mille never takes -s."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the date in French: March 3",
+          "answers": [
+            "le 3 mars",
+            "le trois mars"
+          ],
+          "why": "Day, then month, lower case."
+        },
+        {
+          "prompt": "Write the date in French: December 25",
+          "answers": [
+            "le 25 décembre",
+            "le vingt-cinq décembre"
+          ],
+          "why": "Day, then month, lower case."
+        },
+        {
+          "prompt": "Say tomorrow is Tuesday. (Demain…)",
+          "answers": [
+            "Demain, c'est mardi.",
+            "Demain, on est mardi."
+          ],
+          "why": "Lundi, mardi, mercredi…"
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My appointment is on Friday, June 12.",
+          "answer": "Mon rendez-vous est le vendredi 12 juin.",
+          "distractors": [
+            "juillet",
+            "au"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le 24 juin, c'est la Fête nationale du Québec. Le premier juillet, c'est la fête du Canada. Beaucoup de gens déménagent aussi le premier juillet !",
+        "english": "June 24 is Québec's national holiday. July 1 is Canada Day. Many people also move on July 1!",
+        "glosses": [
+          {
+            "text": "fête",
+            "lemma": "fête",
+            "gloss": "holiday"
+          },
+          {
+            "text": "déménagent",
+            "lemma": "déménager",
+            "gloss": "move (house)"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write the dates of three important days in your year.",
+        "rubric": [
+          "Puts the day before the month",
+          "Writes days and months in lower case",
+          "Uses le premier for the 1st"
+        ],
+        "model": "Mon anniversaire est le 9 octobre. Le premier janvier, c'est le jour de l'An. Mon examen est le 15 mars.",
+        "model_translation": "My birthday is October 9. January 1 is New Year's Day. My exam is March 15."
+      }
+    },
+    "A1-12-3": {
+      "examples": [
+        {
+          "french": "Il est sept heures et demie.",
+          "english": "It is half past seven."
+        },
+        {
+          "french": "Le train part à 14 h 30.",
+          "english": "The train leaves at 2:30 p.m."
+        },
+        {
+          "french": "À quelle heure commence le cours ?",
+          "english": "What time does the class start?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you say \"It is eight o'clock\"?",
+          "choices": [
+            "Il est huit.",
+            "Il est huit heures.",
+            "C'est huit heures."
+          ],
+          "answer": 1,
+          "why": "Il est + number + heures."
+        },
+        {
+          "prompt": "How do you say 6:45?",
+          "choices": [
+            "six heures moins le quart",
+            "sept heures moins le quart",
+            "six heures et trois quarts"
+          ],
+          "answer": 1,
+          "why": "6:45 = seven minus a quarter."
+        },
+        {
+          "prompt": "Choose: Il est trois heures et ___. (3:30)",
+          "choices": [
+            "demi",
+            "demie",
+            "demis"
+          ],
+          "answer": 1,
+          "why": "After heures (feminine), write et demie."
+        },
+        {
+          "prompt": "In a schedule, 17 h 00 is:",
+          "choices": [
+            "7 p.m.",
+            "5 p.m.",
+            "7 a.m."
+          ],
+          "answer": 1,
+          "why": "17 − 12 = 5 p.m."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the time in words: 9:15 (Il est…)",
+          "answers": [
+            "Il est neuf heures et quart.",
+            "Il est neuf heures quinze."
+          ],
+          "why": "Heures + et quart."
+        },
+        {
+          "prompt": "Write the time in words: 3:30 (Il est…)",
+          "answers": [
+            "Il est trois heures et demie.",
+            "Il est trois heures trente."
+          ],
+          "why": "Et demie after heures."
+        },
+        {
+          "prompt": "Ask what time it is (Quelle…).",
+          "answers": [
+            "Quelle heure est-il ?",
+            "Quelle heure il est ?"
+          ],
+          "why": "Quelle + heure."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The store closes at nine o'clock.",
+          "answer": "Le magasin ferme à neuf heures.",
+          "distractors": [
+            "dix",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le matin, Léa prend l'autobus à sept heures et quart. Elle commence le travail à huit heures. Elle dîne à midi et finit à seize heures trente.",
+        "english": "In the morning, Léa takes the bus at a quarter past seven. She starts work at eight o'clock. She has lunch at noon and finishes at 4:30 p.m.",
+        "glosses": [
+          {
+            "text": "autobus",
+            "lemma": "autobus",
+            "gloss": "bus"
+          },
+          {
+            "text": "dîne",
+            "lemma": "dîner",
+            "gloss": "have lunch (Québec)"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your weekday schedule with four times.",
+        "rubric": [
+          "Uses il est or à + time",
+          "Adds heures after each number",
+          "Uses one of et quart, et demie or moins le quart"
+        ],
+        "model": "Je me lève à six heures et demie. Je pars à sept heures et quart. Je dîne à midi. Je rentre à dix-sept heures.",
+        "model_translation": "I get up at half past six. I leave at a quarter past seven. I have lunch at noon. I come home at 5 p.m."
+      }
+    },
+    "A1-12-4": {
+      "examples": [
+        {
+          "french": "J'ai deux frères et une sœur.",
+          "english": "I have two brothers and one sister."
+        },
+        {
+          "french": "Mon oncle habite à Gatineau.",
+          "english": "My uncle lives in Gatineau."
+        },
+        {
+          "french": "Mes grands-parents sont à la retraite.",
+          "english": "My grandparents are retired."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: ___ amie s'appelle Inès.",
+          "choices": [
+            "Ma",
+            "Mon",
+            "Mes"
+          ],
+          "answer": 1,
+          "why": "Before a vowel, use mon, even for a feminine word."
+        },
+        {
+          "prompt": "Choose: ___ oncle est médecin.",
+          "choices": [
+            "Ma",
+            "Mon",
+            "Mes"
+          ],
+          "answer": 1,
+          "why": "Oncle is masculine."
+        },
+        {
+          "prompt": "What is a conjoint de fait?",
+          "choices": [
+            "a cousin",
+            "a common-law partner",
+            "a stepfather"
+          ],
+          "answer": 1,
+          "why": "Canadian term for a common-law partner."
+        },
+        {
+          "prompt": "Your mother's sister is your:",
+          "choices": [
+            "cousine",
+            "tante",
+            "nièce"
+          ],
+          "answer": 1,
+          "why": "Tante = aunt."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write \"my daughter\" in French.",
+          "answers": [
+            "ma fille"
+          ],
+          "why": "Fille is feminine: ma."
+        },
+        {
+          "prompt": "Write \"my parents\" in French.",
+          "answers": [
+            "mes parents"
+          ],
+          "why": "Plural: mes."
+        },
+        {
+          "prompt": "Write \"my aunt\" in French.",
+          "answers": [
+            "ma tante"
+          ],
+          "why": "Tante is feminine: ma."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My son is ten years old. (le fils)",
+          "answer": "Mon fils a dix ans.",
+          "distractors": [
+            "est",
+            "Ma"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Je m'appelle Ana. J'habite à Montréal avec mon conjoint et nos deux enfants. Ma mère vit au Brésil, mais mon frère habite aussi à Montréal.",
+        "english": "My name is Ana. I live in Montréal with my partner and our two children. My mother lives in Brazil, but my brother also lives in Montréal.",
+        "glosses": [
+          {
+            "text": "conjoint",
+            "lemma": "conjoint",
+            "gloss": "partner"
+          },
+          {
+            "text": "vit",
+            "lemma": "vivre",
+            "gloss": "live"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your family in four sentences.",
+        "rubric": [
+          "Uses mon, ma or mes correctly",
+          "Names at least three family members",
+          "Uses mon before a vowel"
+        ],
+        "model": "J'ai une grande famille. Mon père s'appelle Ravi. Ma sœur habite à Toronto. Mon amie Julie est comme une sœur.",
+        "model_translation": "I have a big family. My father's name is Ravi. My sister lives in Toronto. My friend Julie is like a sister."
+      }
+    },
+    "A1-12-5": {
+      "examples": [
+        {
+          "french": "Je travaille comme caissière dans une épicerie.",
+          "english": "I work as a cashier in a grocery store."
+        },
+        {
+          "french": "Il est infirmier à l'hôpital.",
+          "english": "He is a nurse at the hospital."
+        },
+        {
+          "french": "Je cherche un emploi à temps partiel.",
+          "english": "I am looking for a part-time job."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je travaille comme un cuisinier.",
+            "Je travaille comme cuisinier.",
+            "Je travaille comme le cuisinier."
+          ],
+          "answer": 1,
+          "why": "No article after comme."
+        },
+        {
+          "prompt": "How do you say \"She works full time\"?",
+          "choices": [
+            "Elle travaille temps plein.",
+            "Elle travaille à temps plein.",
+            "Elle travaille en temps plein."
+          ],
+          "answer": 1,
+          "why": "À temps plein / à temps partiel."
+        },
+        {
+          "prompt": "Which word suits a formal letter?",
+          "choices": [
+            "un job",
+            "un emploi",
+            "une job"
+          ],
+          "answer": 1,
+          "why": "Un emploi is the standard word."
+        },
+        {
+          "prompt": "Your work schedule is:",
+          "choices": [
+            "votre salaire",
+            "votre horaire",
+            "votre collègue"
+          ],
+          "answer": 1,
+          "why": "Horaire = schedule."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you work as a cook (male speaker).",
+          "answers": [
+            "Je travaille comme cuisinier.",
+            "Je suis cuisinier."
+          ],
+          "why": "No article after comme."
+        },
+        {
+          "prompt": "Say she works part time (Elle…).",
+          "answers": [
+            "Elle travaille à temps partiel."
+          ],
+          "why": "À temps partiel."
+        },
+        {
+          "prompt": "Write \"my colleague\" for a woman.",
+          "answers": [
+            "ma collègue"
+          ],
+          "why": "Collègue is masculine or feminine."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She is looking for a full-time job.",
+          "answer": "Elle cherche un emploi à temps plein.",
+          "distractors": [
+            "partiel",
+            "job"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Samir travaille comme chauffeur d'autobus à Laval. Son horaire change chaque semaine. Il aime son emploi parce que ses collègues sont sympathiques.",
+        "english": "Samir works as a bus driver in Laval. His schedule changes every week. He likes his job because his colleagues are friendly.",
+        "glosses": [
+          {
+            "text": "horaire",
+            "lemma": "horaire",
+            "gloss": "schedule"
+          },
+          {
+            "text": "sympathiques",
+            "lemma": "sympathique",
+            "gloss": "friendly"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your job or a job you want in three sentences.",
+        "rubric": [
+          "Uses comme without an article",
+          "Says where you work",
+          "Says full or part time"
+        ],
+        "model": "Je travaille comme réceptionniste. Je travaille dans un hôtel au centre-ville. Je travaille à temps plein.",
+        "model_translation": "I work as a receptionist. I work in a hotel downtown. I work full time."
+      }
+    },
+    "A1-12-6": {
+      "examples": [
+        {
+          "french": "Le matin, je mange des céréales.",
+          "english": "In the morning, I eat cereal."
+        },
+        {
+          "french": "Au Québec, le dîner est à midi.",
+          "english": "In Québec, dîner is at noon."
+        },
+        {
+          "french": "Je voudrais une tarte aux pommes.",
+          "english": "I would like an apple pie."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "In Québec, le dîner is:",
+          "choices": [
+            "breakfast",
+            "lunch",
+            "a snack"
+          ],
+          "answer": 1,
+          "why": "Québec: déjeuner, dîner, souper."
+        },
+        {
+          "prompt": "Choose: un sandwich ___ poulet",
+          "choices": [
+            "de",
+            "au",
+            "avec le"
+          ],
+          "answer": 1,
+          "why": "Filling takes à + article."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je mange riz.",
+            "Je mange du riz.",
+            "Je mange de riz."
+          ],
+          "answer": 1,
+          "why": "Partitive du for an amount."
+        },
+        {
+          "prompt": "In Québec, the evening meal is:",
+          "choices": [
+            "le dîner",
+            "le souper",
+            "le déjeuner"
+          ],
+          "answer": 1,
+          "why": "Souper = supper."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you eat rice. (Je…)",
+          "answers": [
+            "Je mange du riz."
+          ],
+          "why": "Partitive du."
+        },
+        {
+          "prompt": "Write \"a strawberry pie\" (la fraise).",
+          "answers": [
+            "une tarte aux fraises"
+          ],
+          "why": "Aux + plural fruit."
+        },
+        {
+          "prompt": "Say you drink coffee. (Je…)",
+          "answers": [
+            "Je bois du café."
+          ],
+          "why": "Partitive du."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "In Québec, we eat supper at six o'clock. (on)",
+          "answer": "Au Québec, on soupe à six heures.",
+          "distractors": [
+            "dîner",
+            "déjeuner"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au Québec, on prend le déjeuner le matin. On dîne vers midi et on soupe vers dix-huit heures. En France, le dîner est le repas du soir.",
+        "english": "In Québec, people have breakfast in the morning. They have lunch around noon and supper around 6 p.m. In France, dîner is the evening meal.",
+        "glosses": [
+          {
+            "text": "repas",
+            "lemma": "repas",
+            "gloss": "meal"
+          },
+          {
+            "text": "vers",
+            "lemma": "vers",
+            "gloss": "around"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write what you eat for three meals, using Québec meal names.",
+        "rubric": [
+          "Uses déjeuner, dîner and souper",
+          "Uses du, de la or des",
+          "Names at least four foods"
+        ],
+        "model": "Au déjeuner, je mange du pain et je bois du café. Au dîner, je mange une salade. Au souper, je mange du poulet avec des légumes.",
+        "model_translation": "For breakfast, I eat bread and drink coffee. For lunch, I eat a salad. For supper, I eat chicken with vegetables."
+      }
+    },
+    "A1-12-7": {
+      "examples": [
+        {
+          "french": "Je cherche un manteau d'hiver.",
+          "english": "I am looking for a winter coat."
+        },
+        {
+          "french": "Est-ce que je peux essayer ce pantalon ?",
+          "english": "Can I try on these trousers?"
+        },
+        {
+          "french": "Quelle est votre pointure ?",
+          "english": "What is your shoe size?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "One pair of trousers is:",
+          "choices": [
+            "des pantalons",
+            "un pantalon",
+            "une pantalon"
+          ],
+          "answer": 1,
+          "why": "French uses the singular."
+        },
+        {
+          "prompt": "For shoes, ask for the:",
+          "choices": [
+            "taille",
+            "pointure",
+            "couleur"
+          ],
+          "answer": 1,
+          "why": "Shoes use la pointure."
+        },
+        {
+          "prompt": "The jacket (la veste) is perfect. — Je ___ prends.",
+          "choices": [
+            "le",
+            "la",
+            "les"
+          ],
+          "answer": 1,
+          "why": "La veste → je la prends."
+        },
+        {
+          "prompt": "Which item keeps your head warm?",
+          "choices": [
+            "des mitaines",
+            "une tuque",
+            "des bottes"
+          ],
+          "answer": 1,
+          "why": "Tuque = winter hat (Canada)."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask the price, formally (Combien…).",
+          "answers": [
+            "Combien coûte ce manteau ?",
+            "Combien ça coûte ?"
+          ],
+          "why": "Combien + coûter."
+        },
+        {
+          "prompt": "Say you take the boots (les bottes). (Je…)",
+          "answers": [
+            "Je les prends."
+          ],
+          "why": "Plural: les."
+        },
+        {
+          "prompt": "Ask to try on the dress (la robe), formally (Est-ce que…).",
+          "answers": [
+            "Est-ce que je peux essayer la robe ?",
+            "Est-ce que je peux essayer cette robe ?"
+          ],
+          "why": "Pouvoir + essayer."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I am looking for warm mittens.",
+          "answer": "Je cherche des mitaines chaudes.",
+          "distractors": [
+            "chaud",
+            "une"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans le magasin, Yuki essaie une tuque et des mitaines. La tuque est trop petite, mais les mitaines sont parfaites. Elle les prend et paie à la caisse.",
+        "english": "In the store, Yuki tries on a winter hat and mittens. The hat is too small, but the mittens are perfect. She takes them and pays at the checkout.",
+        "glosses": [
+          {
+            "text": "caisse",
+            "lemma": "caisse",
+            "gloss": "checkout"
+          },
+          {
+            "text": "essaie",
+            "lemma": "essayer",
+            "gloss": "try on"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short dialogue: you buy a winter coat in a store.",
+        "rubric": [
+          "Asks for a size or a colour",
+          "Asks the price",
+          "Uses le, la or les to say you take it"
+        ],
+        "model": "— Bonjour, je cherche un manteau d'hiver, taille moyenne. — Voici un manteau noir. — Combien coûte-t-il ? — 150 $. — Je le prends.",
+        "model_translation": "— Hello, I'm looking for a winter coat, size medium. — Here is a black coat. — How much is it? — $150. — I'll take it."
+      }
+    },
+    "A1-12-8": {
+      "examples": [
+        {
+          "french": "Je vais au parc avec mon chien.",
+          "english": "I go to the park with my dog."
+        },
+        {
+          "french": "Il y a une pharmacie près de chez moi.",
+          "english": "There is a pharmacy near my home."
+        },
+        {
+          "french": "Elle va à l'hôpital.",
+          "english": "She is going to the hospital."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je vais ___ cinéma.",
+          "choices": [
+            "à le",
+            "au",
+            "à la"
+          ],
+          "answer": 1,
+          "why": "À + le = au."
+        },
+        {
+          "prompt": "Choose: Nous allons ___ école.",
+          "choices": [
+            "au",
+            "à l'",
+            "à la"
+          ],
+          "answer": 1,
+          "why": "Before a vowel: à l'."
+        },
+        {
+          "prompt": "Where do you borrow books?",
+          "choices": [
+            "à la librairie",
+            "à la bibliothèque",
+            "à la poste"
+          ],
+          "answer": 1,
+          "why": "Bibliothèque = library; librairie = bookstore."
+        },
+        {
+          "prompt": "Where do you mail a letter?",
+          "choices": [
+            "au poste",
+            "à la poste",
+            "à la poste de police"
+          ],
+          "answer": 1,
+          "why": "La poste = post office."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are going to the bank (la banque). (Je…)",
+          "answers": [
+            "Je vais à la banque."
+          ],
+          "why": "Feminine: à la."
+        },
+        {
+          "prompt": "Say there is a park in your neighbourhood. (Il y a…)",
+          "answers": [
+            "Il y a un parc dans mon quartier."
+          ],
+          "why": "Il y a + noun."
+        },
+        {
+          "prompt": "Say we are going to the airport (l'aéroport). (Nous…)",
+          "answers": [
+            "Nous allons à l'aéroport."
+          ],
+          "why": "Before a vowel: à l'."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There is a bookstore near the station. (la gare)",
+          "answer": "Il y a une librairie près de la gare.",
+          "distractors": [
+            "bibliothèque",
+            "au"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon quartier, il y a une épicerie, une pharmacie et un petit parc. Le samedi, je vais au marché et à la bibliothèque. Il n'y a pas de cinéma, alors je vais au centre-ville.",
+        "english": "In my neighbourhood, there is a grocery store, a pharmacy and a small park. On Saturdays, I go to the market and the library. There is no cinema, so I go downtown.",
+        "glosses": [
+          {
+            "text": "quartier",
+            "lemma": "quartier",
+            "gloss": "neighbourhood"
+          },
+          {
+            "text": "marché",
+            "lemma": "marché",
+            "gloss": "market"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your neighbourhood in four sentences.",
+        "rubric": [
+          "Uses il y a",
+          "Uses au, à la or à l' with aller",
+          "Names at least four places"
+        ],
+        "model": "Dans mon quartier, il y a une école et un parc. Il y a aussi une banque. Je vais souvent à la pharmacie. Le dimanche, je vais au café.",
+        "model_translation": "In my neighbourhood, there is a school and a park. There is also a bank. I often go to the pharmacy. On Sundays, I go to the café."
+      }
+    },
+    "A1-12-9": {
+      "examples": [
+        {
+          "french": "Il neige beaucoup en janvier.",
+          "english": "It snows a lot in January."
+        },
+        {
+          "french": "Il fait moins vingt ce matin !",
+          "english": "It's minus twenty this morning!"
+        },
+        {
+          "french": "Au printemps, il pleut souvent.",
+          "english": "In spring, it often rains."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which describes the weather?",
+          "choices": [
+            "C'est froid.",
+            "Il fait froid.",
+            "Il est froid."
+          ],
+          "answer": 1,
+          "why": "Weather takes il fait."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Il est pleut.",
+            "Il pleut.",
+            "Il fait pleut."
+          ],
+          "answer": 1,
+          "why": "The verb alone: il pleut."
+        },
+        {
+          "prompt": "Choose: ___ printemps",
+          "choices": [
+            "En",
+            "Au",
+            "À la"
+          ],
+          "answer": 1,
+          "why": "Au printemps; en été, en automne, en hiver."
+        },
+        {
+          "prompt": "− 15 °C is:",
+          "choices": [
+            "quinze degrés",
+            "moins quinze degrés",
+            "sous quinze degrés"
+          ],
+          "answer": 1,
+          "why": "Below zero: moins."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say it is hot. (Il…)",
+          "answers": [
+            "Il fait chaud."
+          ],
+          "why": "Il fait + adjective."
+        },
+        {
+          "prompt": "Say it is snowing. (Il…)",
+          "answers": [
+            "Il neige."
+          ],
+          "why": "The verb alone."
+        },
+        {
+          "prompt": "Write \"in winter\" in French.",
+          "answers": [
+            "en hiver"
+          ],
+          "why": "En hiver."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "In summer, it is sunny. (le soleil)",
+          "answer": "En été, il y a du soleil.",
+          "distractors": [
+            "Au",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au Québec, l'hiver est long. En janvier, il fait souvent moins vingt degrés et il neige beaucoup. Mais en été, il fait chaud et humide.",
+        "english": "In Québec, winter is long. In January, it's often minus twenty degrees and it snows a lot. But in summer, it's hot and humid.",
+        "glosses": [
+          {
+            "text": "degrés",
+            "lemma": "degré",
+            "gloss": "degree"
+          },
+          {
+            "text": "humide",
+            "lemma": "humide",
+            "gloss": "humid"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe the weather in your city in two seasons.",
+        "rubric": [
+          "Uses il fait, il pleut or il neige",
+          "Uses au printemps, en été, en automne or en hiver",
+          "Gives one temperature"
+        ],
+        "model": "En hiver, il fait froid et il neige. Il fait moins dix degrés. En été, il fait beau et chaud.",
+        "model_translation": "In winter, it's cold and it snows. It's minus ten degrees. In summer, it's nice and hot."
+      }
+    },
+    "A1-12-10": {
+      "examples": [
+        {
+          "french": "J'habite dans un 4 ½ au deuxième étage.",
+          "english": "I live in a 4½ on the second floor."
+        },
+        {
+          "french": "Le loyer est de 1 200 $ par mois.",
+          "english": "The rent is $1,200 a month."
+        },
+        {
+          "french": "L'appartement a deux chambres et une grande cuisine.",
+          "english": "The apartment has two bedrooms and a big kitchen."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "A bedroom is:",
+          "choices": [
+            "une pièce",
+            "une chambre",
+            "un salon"
+          ],
+          "answer": 1,
+          "why": "Chambre = bedroom; pièce = any room."
+        },
+        {
+          "prompt": "The tenant is:",
+          "choices": [
+            "le propriétaire",
+            "le locataire",
+            "le concierge"
+          ],
+          "answer": 1,
+          "why": "Locataire = tenant."
+        },
+        {
+          "prompt": "In Québec, a 3 ½ usually has:",
+          "choices": [
+            "three bedrooms",
+            "one bedroom, a kitchen and a living room",
+            "three bathrooms"
+          ],
+          "answer": 1,
+          "why": "The ½ is the bathroom; one bedroom."
+        },
+        {
+          "prompt": "« Chauffé, éclairé » in an ad means:",
+          "choices": [
+            "no heat, no light",
+            "heating and electricity included",
+            "heated pool"
+          ],
+          "answer": 1,
+          "why": "Heat and lighting are included in the rent."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask how much the rent is, formally (Quel…).",
+          "answers": [
+            "Quel est le loyer ?",
+            "Quel est le prix du loyer ?"
+          ],
+          "why": "Le loyer = the rent."
+        },
+        {
+          "prompt": "Write \"the kitchen\" in French.",
+          "answers": [
+            "la cuisine"
+          ],
+          "why": "La cuisine."
+        },
+        {
+          "prompt": "Say the apartment has three rooms. (L'appartement…)",
+          "answers": [
+            "L'appartement a trois pièces."
+          ],
+          "why": "Pièce = any room."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The landlord lives on the first floor.",
+          "answer": "Le propriétaire habite au premier étage.",
+          "distractors": [
+            "locataire",
+            "à la"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À louer : 4 ½ à Sherbrooke, deux chambres, chauffé et éclairé. Le loyer est de 950 $ par mois. Libre le premier juillet.",
+        "english": "For rent: 4½ in Sherbrooke, two bedrooms, heat and electricity included. The rent is $950 a month. Available July 1.",
+        "glosses": [
+          {
+            "text": "chauffé",
+            "lemma": "chauffé",
+            "gloss": "heated"
+          },
+          {
+            "text": "loyer",
+            "lemma": "loyer",
+            "gloss": "rent"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short rental ad for your home.",
+        "rubric": [
+          "Gives the size or the number of rooms",
+          "Gives the rent per month",
+          "Says what is included"
+        ],
+        "model": "À louer : 3 ½ à Québec, une chambre, cuisine moderne. Loyer : 800 $ par mois, chauffé. Libre le premier août.",
+        "model_translation": "For rent: 3½ in Québec City, one bedroom, modern kitchen. Rent: $800 a month, heated. Available August 1."
+      }
+    }
+  }
+}

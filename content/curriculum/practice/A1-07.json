@@ -1,0 +1,826 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je parler français.",
+      "right": "Je parle français.",
+      "why": "After a subject, the verb is conjugated, not left in the infinitive."
+    },
+    {
+      "wrong": "Tu parle anglais ?",
+      "right": "Tu parles anglais ?",
+      "why": "With tu, -er verbs end in -es."
+    },
+    {
+      "wrong": "Nous finons à 17 h.",
+      "right": "Nous finissons à 17 h.",
+      "why": "-ir verbs like finir add -iss- in the plural."
+    },
+    {
+      "wrong": "J'attends pour le bus.",
+      "right": "J'attends le bus.",
+      "why": "Attendre already means \"wait for\"."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Nous ___ français.",
+        "choices": [
+          "parle",
+          "parlons",
+          "parlez"
+        ],
+        "answer": 1,
+        "why": "Nous takes -ons."
+      },
+      {
+        "prompt": "Choose: Ils ___ leurs devoirs.",
+        "choices": [
+          "finit",
+          "finissent",
+          "finent"
+        ],
+        "answer": 1,
+        "why": "Finir: ils finissent."
+      },
+      {
+        "prompt": "Choose: Il ___ le métro.",
+        "choices": [
+          "attendt",
+          "attend",
+          "attende"
+        ],
+        "answer": 1,
+        "why": "The il form of attendre has no ending."
+      },
+      {
+        "prompt": "Choose: Nous ___ des pommes.",
+        "choices": [
+          "mangons",
+          "mangeons",
+          "mangez"
+        ],
+        "answer": 1,
+        "why": "Keep the e: nous mangeons."
+      },
+      {
+        "prompt": "How do you say \"I am working\" in French?",
+        "choices": [
+          "Je suis travaille.",
+          "Je travaille.",
+          "Je suis travailler."
+        ],
+        "answer": 1,
+        "why": "One present tense covers \"I work\" and \"I am working\"."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Conjugate: vous (parler)",
+        "answers": [
+          "vous parlez"
+        ],
+        "why": "-er verbs: vous -ez."
+      },
+      {
+        "prompt": "Conjugate: elles (choisir)",
+        "answers": [
+          "elles choisissent"
+        ],
+        "why": "-ir like finir: -issent."
+      },
+      {
+        "prompt": "Write in French: I have lived here for three years.",
+        "answers": [
+          "J'habite ici depuis trois ans.",
+          "J'habite ici depuis 3 ans."
+        ],
+        "why": "Present + depuis for an ongoing situation."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "We wait for the bus every morning.",
+        "answer": "Nous attendons l'autobus chaque matin.",
+        "distractors": [
+          "pour",
+          "attendre"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-07-1": {
+      "examples": [
+        {
+          "french": "Le verbe parler a le radical parl- et la terminaison -er.",
+          "english": "The verb parler has the stem parl- and the ending -er."
+        },
+        {
+          "french": "Je parle, tu parles, nous parlons.",
+          "english": "I speak, you speak, we speak."
+        },
+        {
+          "french": "Finir et attendre sont des verbes réguliers.",
+          "english": "Finir and attendre are regular verbs."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "What is the infinitive in « nous regardons » ?",
+          "choices": [
+            "regardons",
+            "regarder",
+            "regard"
+          ],
+          "answer": 1,
+          "why": "The infinitive is the dictionary form, ending in -er here."
+        },
+        {
+          "prompt": "What is the stem of « finir » ?",
+          "choices": [
+            "finir",
+            "fin-",
+            "-ir"
+          ],
+          "answer": 1,
+          "why": "Remove the ending -ir."
+        },
+        {
+          "prompt": "Which group does « vendre » belong to?",
+          "choices": [
+            "-er",
+            "-ir",
+            "-re"
+          ],
+          "answer": 2,
+          "why": "Vendre ends in -re."
+        },
+        {
+          "prompt": "Which sentence is correct?",
+          "choices": [
+            "Je parler français.",
+            "Je parle français.",
+            "Je parlé français."
+          ],
+          "answer": 1,
+          "why": "Conjugate the verb after the subject."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the infinitive of: tu finis",
+          "answers": [
+            "finir"
+          ],
+          "why": "The dictionary form."
+        },
+        {
+          "prompt": "Write the stem of: chanter",
+          "answers": [
+            "chant"
+          ],
+          "why": "Remove -er."
+        },
+        {
+          "prompt": "Correct: Elle travailler à Montréal.",
+          "answers": [
+            "Elle travaille à Montréal."
+          ],
+          "why": "Conjugate after the subject."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I speak French and English.",
+          "answer": "Je parle français et anglais.",
+          "distractors": [
+            "parler",
+            "parles"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Chaque verbe a un infinitif, par exemple aimer. Pour conjuguer, on garde le radical aim- et on ajoute une terminaison. J'aime le café, tu aimes le thé.",
+        "english": "Every verb has an infinitive, for example aimer. To conjugate, you keep the stem aim- and add an ending. I like coffee, you like tea.",
+        "glosses": [
+          {
+            "text": "radical",
+            "lemma": "radical",
+            "gloss": "stem"
+          },
+          {
+            "text": "terminaison",
+            "lemma": "terminaison",
+            "gloss": "ending"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 short sentences about you with three different regular verbs, and name each infinitive in brackets.",
+        "rubric": [
+          "Conjugates each verb correctly",
+          "Names the right infinitive",
+          "Uses three different verbs"
+        ],
+        "model": "J'habite à Laval (habiter). Je finis le travail à 17 h (finir). J'attends le train (attendre).",
+        "model_translation": "I live in Laval (habiter). I finish work at 5 p.m. (finir). I wait for the train (attendre)."
+      }
+    },
+    "A1-07-2": {
+      "examples": [
+        {
+          "french": "Nous travaillons à l'hôpital.",
+          "english": "We work at the hospital."
+        },
+        {
+          "french": "Tu regardes la télé ?",
+          "english": "Are you watching TV?"
+        },
+        {
+          "french": "Ils habitent à Winnipeg.",
+          "english": "They live in Winnipeg."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Tu ___ beaucoup.",
+          "choices": [
+            "travaille",
+            "travailles",
+            "travaillez"
+          ],
+          "answer": 1,
+          "why": "Tu takes -es."
+        },
+        {
+          "prompt": "Which four forms sound the same?",
+          "choices": [
+            "je, nous, vous, ils",
+            "je, tu, il, ils",
+            "nous, vous, il, elle"
+          ],
+          "answer": 1,
+          "why": "Parle, parles, parle, parlent all sound alike."
+        },
+        {
+          "prompt": "How do you say « ils regardent » ?",
+          "choices": [
+            "il re-gard-ENT",
+            "like il regarde",
+            "il re-gar-DON"
+          ],
+          "answer": 1,
+          "why": "The -ent is silent."
+        },
+        {
+          "prompt": "Choose: Vous ___ à Québec ?",
+          "choices": [
+            "habitons",
+            "habitez",
+            "habitent"
+          ],
+          "answer": 1,
+          "why": "Vous takes -ez."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate: nous (étudier)",
+          "answers": [
+            "nous étudions"
+          ],
+          "why": "Keep the i of the stem."
+        },
+        {
+          "prompt": "Write in French: They (masculine) like music.",
+          "answers": [
+            "Ils aiment la musique."
+          ],
+          "why": "-ent for ils."
+        },
+        {
+          "prompt": "Write in French: Do you speak English? (tu)",
+          "answers": [
+            "Tu parles anglais ?",
+            "Parles-tu anglais ?",
+            "Est-ce que tu parles anglais ?"
+          ],
+          "why": "Tu takes -es."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We work at the hospital.",
+          "answer": "Nous travaillons à l'hôpital.",
+          "distractors": [
+            "travaille",
+            "travaillez"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Sofia habite à Halifax. Elle travaille dans une boutique. Le soir, elle et sa sœur regardent des films et elles parlent avec leurs parents au téléphone.",
+        "english": "Sofia lives in Halifax. She works in a shop. In the evening, she and her sister watch movies and they talk with their parents on the phone.",
+        "glosses": [
+          {
+            "text": "boutique",
+            "lemma": "boutique",
+            "gloss": "shop"
+          },
+          {
+            "text": "sœur",
+            "lemma": "sœur",
+            "gloss": "sister"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your typical week (3 sentences) with three -er verbs and two different subjects.",
+        "rubric": [
+          "Uses at least three -er verbs",
+          "Uses two different subjects",
+          "Uses the right endings (-e, -es, -ons, -ez, -ent)"
+        ],
+        "model": "Je travaille du lundi au vendredi. Le samedi, nous visitons nos amis. Mes enfants jouent au soccer le dimanche.",
+        "model_translation": "I work Monday to Friday. On Saturday, we visit our friends. My children play soccer on Sunday."
+      }
+    },
+    "A1-07-5": {
+      "examples": [
+        {
+          "french": "Nous mangeons à midi.",
+          "english": "We eat at noon."
+        },
+        {
+          "french": "J'achète du pain le samedi.",
+          "english": "I buy bread on Saturdays."
+        },
+        {
+          "french": "Je m'appelle Karim.",
+          "english": "My name is Karim."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Nous ___ le cours à 9 h.",
+          "choices": [
+            "commencons",
+            "commençons",
+            "commenssons"
+          ],
+          "answer": 1,
+          "why": "The c needs a cedilla before o."
+        },
+        {
+          "prompt": "Choose: J'___ des fruits.",
+          "choices": [
+            "achete",
+            "achète",
+            "achéte"
+          ],
+          "answer": 1,
+          "why": "The e takes a grave accent."
+        },
+        {
+          "prompt": "Choose: Vous ___ comment ?",
+          "choices": [
+            "appellez",
+            "appelez",
+            "appelles"
+          ],
+          "answer": 1,
+          "why": "Outside the boot (nous, vous), one l."
+        },
+        {
+          "prompt": "Which forms change in the \"boot\"?",
+          "choices": [
+            "nous and vous",
+            "je, tu, il, ils",
+            "all forms"
+          ],
+          "answer": 1,
+          "why": "The spelling changes happen in je, tu, il, ils."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate: nous (voyager)",
+          "answers": [
+            "nous voyageons"
+          ],
+          "why": "Keep the e after g."
+        },
+        {
+          "prompt": "Conjugate: je (préférer)",
+          "answers": [
+            "je préfère"
+          ],
+          "why": "The second é becomes è in the boot."
+        },
+        {
+          "prompt": "Conjugate: ils (appeler)",
+          "answers": [
+            "ils appellent"
+          ],
+          "why": "Double l in the boot."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We eat at noon.",
+          "answer": "Nous mangeons à midi.",
+          "distractors": [
+            "mangons",
+            "mange"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le samedi, j'achète des légumes au marché Atwater. Ma fille préfère les fruits. Nous mangeons ensemble et nous commençons toujours par la soupe.",
+        "english": "On Saturdays, I buy vegetables at the Atwater Market. My daughter prefers fruit. We eat together and we always start with soup.",
+        "glosses": [
+          {
+            "text": "légumes",
+            "lemma": "légume",
+            "gloss": "vegetables"
+          },
+          {
+            "text": "ensemble",
+            "lemma": "ensemble",
+            "gloss": "together"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 sentences about your weekend shopping and meals using nous mangeons, j'achète and one more spelling-change verb.",
+        "rubric": [
+          "Spells nous mangeons with e",
+          "Spells j'achète with è",
+          "Uses a third spelling-change verb correctly"
+        ],
+        "model": "Le dimanche, j'achète du poisson. Nous mangeons à 18 h. Mon fils préfère le riz.",
+        "model_translation": "On Sundays, I buy fish. We eat at 6 p.m. My son prefers rice."
+      }
+    },
+    "A1-07-3": {
+      "examples": [
+        {
+          "french": "Je finis le travail à 17 h.",
+          "english": "I finish work at 5 p.m."
+        },
+        {
+          "french": "Nous choisissons un restaurant.",
+          "english": "We're choosing a restaurant."
+        },
+        {
+          "french": "Les enfants grandissent vite.",
+          "english": "Children grow up fast."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Nous ___ à 18 h.",
+          "choices": [
+            "finons",
+            "finissons",
+            "finisons"
+          ],
+          "answer": 1,
+          "why": "The plural needs -iss-."
+        },
+        {
+          "prompt": "Choose: Elles ___ un cadeau.",
+          "choices": [
+            "choisit",
+            "choisissent",
+            "choisent"
+          ],
+          "answer": 1,
+          "why": "-ir like finir: -issent."
+        },
+        {
+          "prompt": "Choose: Je ___ à 7 h. (partir, to leave)",
+          "choices": [
+            "partis",
+            "pars",
+            "partis-je"
+          ],
+          "answer": 1,
+          "why": "Partir doesn't follow finir: je pars."
+        },
+        {
+          "prompt": "How do il finit and ils finissent sound?",
+          "choices": [
+            "the same",
+            "different: the plural has \"ss\"",
+            "both end in \"t\""
+          ],
+          "answer": 1,
+          "why": "The -iss- is audible in the plural."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate: tu (réussir)",
+          "answers": [
+            "tu réussis"
+          ],
+          "why": "-ir like finir: tu -is."
+        },
+        {
+          "prompt": "Conjugate: vous (finir)",
+          "answers": [
+            "vous finissez"
+          ],
+          "why": "-iss- in the plural."
+        },
+        {
+          "prompt": "Write in French: We choose a movie.",
+          "answers": [
+            "Nous choisissons un film.",
+            "On choisit un film."
+          ],
+          "why": "-iss- with nous."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Children grow up fast.",
+          "answer": "Les enfants grandissent vite.",
+          "distractors": [
+            "grandit",
+            "grandent"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À l'école de Lucas, les cours finissent à 15 h. Les élèves choisissent une activité : soccer ou musique. Lucas réussit bien en musique.",
+        "english": "At Lucas's school, classes end at 3 p.m. The students choose an activity: soccer or music. Lucas does well in music.",
+        "glosses": [
+          {
+            "text": "élèves",
+            "lemma": "élève",
+            "gloss": "students"
+          },
+          {
+            "text": "réussit",
+            "lemma": "réussir",
+            "gloss": "does well"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 sentences about your day using finir, choisir and réussir.",
+        "rubric": [
+          "Conjugates finir, choisir and réussir correctly",
+          "Uses -iss- in at least one plural form",
+          "Uses at least two subjects"
+        ],
+        "model": "Je finis le travail à 16 h. Mes enfants choisissent le souper. Nous réussissons à manger ensemble.",
+        "model_translation": "I finish work at 4 p.m. My children choose supper. We manage to eat together."
+      }
+    },
+    "A1-07-6": {
+      "examples": [
+        {
+          "french": "J'attends l'autobus.",
+          "english": "I'm waiting for the bus."
+        },
+        {
+          "french": "Elle répond au professeur.",
+          "english": "She answers the teacher."
+        },
+        {
+          "french": "Nous vendons notre voiture.",
+          "english": "We're selling our car."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Il ___ son ami.",
+          "choices": [
+            "attendt",
+            "attend",
+            "attende"
+          ],
+          "answer": 1,
+          "why": "The il form has no ending."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'attends pour le bus.",
+            "J'attends le bus.",
+            "J'attends à le bus."
+          ],
+          "answer": 1,
+          "why": "Attendre already includes \"for\"."
+        },
+        {
+          "prompt": "Choose: Je réponds ___ professeur.",
+          "choices": [
+            "le",
+            "au",
+            "du"
+          ],
+          "answer": 1,
+          "why": "Répondre à + le = au."
+        },
+        {
+          "prompt": "Choose: Vous ___ la musique ?",
+          "choices": [
+            "entendons",
+            "entendez",
+            "entendent"
+          ],
+          "answer": 1,
+          "why": "Vous takes -ez."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Conjugate: nous (vendre)",
+          "answers": [
+            "nous vendons"
+          ],
+          "why": "-re verbs: nous -ons."
+        },
+        {
+          "prompt": "Conjugate: tu (perdre)",
+          "answers": [
+            "tu perds"
+          ],
+          "why": "-re verbs: tu -s."
+        },
+        {
+          "prompt": "Write in French: She answers the email.",
+          "answers": [
+            "Elle répond au courriel.",
+            "Elle répond au mail.",
+            "Elle répond au message."
+          ],
+          "why": "Répondre à."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We are selling our car.",
+          "answer": "Nous vendons notre voiture.",
+          "distractors": [
+            "vend",
+            "vendez"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Chaque matin, j'attends le métro à la station Berri. J'entends les annonces en français. Parfois, je perds mon billet, alors je réponds aux questions de l'agent !",
+        "english": "Every morning, I wait for the metro at Berri station. I hear the announcements in French. Sometimes I lose my ticket, so I answer the agent's questions!",
+        "glosses": [
+          {
+            "text": "annonces",
+            "lemma": "annonce",
+            "gloss": "announcements"
+          },
+          {
+            "text": "billet",
+            "lemma": "billet",
+            "gloss": "ticket"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short text message to a friend (3 sentences) using attendre, répondre and one other -re verb.",
+        "rubric": [
+          "Conjugates each -re verb correctly",
+          "Doesn't add pour after attendre",
+          "Uses répondre à"
+        ],
+        "model": "Je t'attends devant le café. Tu ne réponds pas à mes messages ! Je descends dans deux minutes.",
+        "model_translation": "I'm waiting for you in front of the café. You're not answering my messages! I'm coming down in two minutes."
+      }
+    },
+    "A1-07-4": {
+      "examples": [
+        {
+          "french": "Je travaille en ce moment.",
+          "english": "I'm working right now."
+        },
+        {
+          "french": "J'habite ici depuis deux ans.",
+          "english": "I've been living here for two years."
+        },
+        {
+          "french": "Demain, je visite le musée.",
+          "english": "Tomorrow I'm visiting the museum."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you say \"I'm eating\"?",
+          "choices": [
+            "Je suis mange.",
+            "Je mange.",
+            "Je suis manger."
+          ],
+          "answer": 1,
+          "why": "One present form."
+        },
+        {
+          "prompt": "Choose: J'habite ici ___ 2023.",
+          "choices": [
+            "pour",
+            "depuis",
+            "pendant"
+          ],
+          "answer": 1,
+          "why": "Present + depuis for an ongoing situation."
+        },
+        {
+          "prompt": "Which stresses \"right now\"?",
+          "choices": [
+            "Je travaille.",
+            "Je suis en train de travailler.",
+            "J'ai travaillé."
+          ],
+          "answer": 1,
+          "why": "Être en train de + infinitive."
+        },
+        {
+          "prompt": "Choose: Elle ___ ici depuis trois ans.",
+          "choices": [
+            "a habité",
+            "habite",
+            "habitait"
+          ],
+          "answer": 1,
+          "why": "An ongoing situation takes the present with depuis."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I'm reading a book.",
+          "answers": [
+            "Je lis un livre."
+          ],
+          "why": "One present form."
+        },
+        {
+          "prompt": "Write in French: We have been learning French for six months.",
+          "answers": [
+            "Nous apprenons le français depuis six mois.",
+            "On apprend le français depuis six mois.",
+            "Nous étudions le français depuis six mois.",
+            "On étudie le français depuis six mois."
+          ],
+          "why": "Present + depuis."
+        },
+        {
+          "prompt": "Write in French: I'm busy cooking right now. (être en train de)",
+          "answers": [
+            "Je suis en train de cuisiner.",
+            "Je suis en train de faire la cuisine.",
+            "Je suis en train de préparer le repas."
+          ],
+          "why": "Être en train de + infinitive."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I've been living here for two years.",
+          "answer": "J'habite ici depuis deux ans.",
+          "distractors": [
+            "ai",
+            "pour"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ana habite à Calgary depuis un an. En ce moment, elle est en train de chercher un emploi. Demain, elle passe une entrevue dans une banque.",
+        "english": "Ana has been living in Calgary for a year. Right now, she's looking for a job. Tomorrow, she has an interview at a bank.",
+        "glosses": [
+          {
+            "text": "entrevue",
+            "lemma": "entrevue",
+            "gloss": "interview"
+          },
+          {
+            "text": "emploi",
+            "lemma": "emploi",
+            "gloss": "job"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 sentences about yourself: something you've done for a while, something you're doing now, and a plan for tomorrow.",
+        "rubric": [
+          "Uses the present + depuis",
+          "Uses être en train de",
+          "Uses the present for a planned near future"
+        ],
+        "model": "J'apprends le français depuis un an. En ce moment, je suis en train de faire mes devoirs. Demain, je commence un nouveau cours.",
+        "model_translation": "I've been learning French for a year. Right now, I'm doing my homework. Tomorrow, I start a new course."
+      }
+    }
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je ne peux venir pas.",
+      "right": "Je ne peux pas venir.",
+      "why": "Pas goes right after the conjugated verb."
+    },
+    {
+      "wrong": "Je ne aime pas le café.",
+      "right": "Je n'aime pas le café.",
+      "why": "Ne becomes n' before a vowel."
+    },
+    {
+      "wrong": "Je n'ai pas une voiture.",
+      "right": "Je n'ai pas de voiture.",
+      "why": "After a negative, un, une and des become de."
+    },
+    {
+      "wrong": "Je ne mange pas jamais de viande.",
+      "right": "Je ne mange jamais de viande.",
+      "why": "Use jamais instead of pas, not both."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Je ___ parle ___ anglais.",
+        "choices": [
+          "ne / non",
+          "ne / pas",
+          "pas / ne"
+        ],
+        "answer": 1,
+        "why": "Ne…pas wraps the verb."
+      },
+      {
+        "prompt": "Choose: Il n'a pas ___ enfants.",
+        "choices": [
+          "des",
+          "d'",
+          "les"
+        ],
+        "answer": 1,
+        "why": "After a negative, des becomes d' before a vowel."
+      },
+      {
+        "prompt": "Choose: Je n'aime pas ___ café.",
+        "choices": [
+          "de",
+          "le",
+          "du"
+        ],
+        "answer": 1,
+        "why": "Le, la, les don't change after a negative."
+      },
+      {
+        "prompt": "« Tu ne viens pas ? » — You are coming. Answer:",
+        "choices": [
+          "Oui !",
+          "Si !",
+          "Non !"
+        ],
+        "answer": 1,
+        "why": "Si contradicts a negative question."
+      },
+      {
+        "prompt": "« Je n'aime pas le froid. » — You agree:",
+        "choices": [
+          "Moi aussi.",
+          "Moi non plus.",
+          "Pas moi."
+        ],
+        "answer": 1,
+        "why": "After a negative, agree with moi non plus."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write in French: I don't understand.",
+        "answers": [
+          "Je ne comprends pas."
+        ],
+        "why": "Ne…pas around the verb."
+      },
+      {
+        "prompt": "Write in French: We don't have any milk anymore.",
+        "answers": [
+          "Nous n'avons plus de lait.",
+          "On n'a plus de lait."
+        ],
+        "why": "Ne…plus de + noun."
+      },
+      {
+        "prompt": "Write in French: She never drinks coffee.",
+        "answers": [
+          "Elle ne boit jamais de café."
+        ],
+        "why": "Ne…jamais de + noun."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I can't come on Saturday.",
+        "answer": "Je ne peux pas venir samedi.",
+        "distractors": [
+          "viens",
+          "jamais"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-10-1": {
+      "examples": [
+        {
+          "french": "Je ne travaille pas le dimanche.",
+          "english": "I don't work on Sundays."
+        },
+        {
+          "french": "Elle n'habite pas à Ottawa.",
+          "english": "She doesn't live in Ottawa."
+        },
+        {
+          "french": "Nous ne pouvons pas venir.",
+          "english": "We can't come."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ travaille ___ le lundi.",
+          "choices": [
+            "pas / ne",
+            "ne / pas",
+            "ne / non"
+          ],
+          "answer": 1,
+          "why": "Ne before the verb, pas after."
+        },
+        {
+          "prompt": "Choose: Il ___ aime pas le froid.",
+          "choices": [
+            "ne",
+            "n'",
+            "non"
+          ],
+          "answer": 1,
+          "why": "Ne becomes n' before a vowel."
+        },
+        {
+          "prompt": "Where does pas go in « Je ne peux venir » ?",
+          "choices": [
+            "after venir",
+            "after peux",
+            "before ne"
+          ],
+          "answer": 1,
+          "why": "Pas follows the conjugated verb."
+        },
+        {
+          "prompt": "Which is the spoken form?",
+          "choices": [
+            "Je ne sais pas.",
+            "Je sais pas.",
+            "Je pas sais."
+          ],
+          "answer": 1,
+          "why": "In speech, ne often drops; in writing, keep it."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Make it negative: Je parle espagnol.",
+          "answers": [
+            "Je ne parle pas espagnol.",
+            "Je ne parle pas l'espagnol."
+          ],
+          "why": "Ne…pas around the verb."
+        },
+        {
+          "prompt": "Make it negative: Elle aime le sport.",
+          "answers": [
+            "Elle n'aime pas le sport."
+          ],
+          "why": "Ne becomes n' before a vowel."
+        },
+        {
+          "prompt": "Make it negative: Nous pouvons venir.",
+          "answers": [
+            "Nous ne pouvons pas venir."
+          ],
+          "why": "Ne…pas around the conjugated verb."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She doesn't live in Ottawa.",
+          "answer": "Elle n'habite pas à Ottawa.",
+          "distractors": [
+            "ne",
+            "jamais"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Marc ne travaille pas le week-end. Il n'aime pas rester à la maison, alors il fait du vélo. Sa femme ne peut pas venir avec lui : elle travaille le samedi.",
+        "english": "Marc doesn't work on weekends. He doesn't like staying home, so he goes biking. His wife can't come with him: she works on Saturdays.",
+        "glosses": [
+          {
+            "text": "rester",
+            "lemma": "rester",
+            "gloss": "stay"
+          },
+          {
+            "text": "vélo",
+            "lemma": "vélo",
+            "gloss": "bike"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 things you don't do on Sundays.",
+        "rubric": [
+          "Uses ne…pas three times",
+          "Elides n' before a vowel at least once",
+          "Keeps ne in writing"
+        ],
+        "model": "Le dimanche, je ne travaille pas. Je n'achète pas de vêtements. Je ne regarde pas mes courriels.",
+        "model_translation": "On Sundays, I don't work. I don't buy clothes. I don't look at my emails."
+      }
+    },
+    "A1-10-5": {
+      "examples": [
+        {
+          "french": "Je n'ai pas de voiture.",
+          "english": "I don't have a car."
+        },
+        {
+          "french": "Il n'y a pas de lait.",
+          "english": "There's no milk."
+        },
+        {
+          "french": "Ce n'est pas un problème.",
+          "english": "It's not a problem."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je n'ai pas ___ enfants.",
+          "choices": [
+            "des",
+            "d'",
+            "les"
+          ],
+          "answer": 1,
+          "why": "After a negative, des becomes d' before a vowel."
+        },
+        {
+          "prompt": "Choose: Je n'aime pas ___ thé.",
+          "choices": [
+            "de",
+            "le",
+            "du"
+          ],
+          "answer": 1,
+          "why": "Le doesn't change after a negative."
+        },
+        {
+          "prompt": "Choose: Ce n'est pas ___ problème.",
+          "choices": [
+            "de",
+            "un",
+            "du"
+          ],
+          "answer": 1,
+          "why": "After ce n'est pas, un stays."
+        },
+        {
+          "prompt": "Choose: Il n'y a pas ___ pain.",
+          "choices": [
+            "du",
+            "de",
+            "le"
+          ],
+          "answer": 1,
+          "why": "Du becomes de after a negative."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Make it negative: J'ai une voiture.",
+          "answers": [
+            "Je n'ai pas de voiture."
+          ],
+          "why": "Une becomes de."
+        },
+        {
+          "prompt": "Make it negative: Il y a du lait.",
+          "answers": [
+            "Il n'y a pas de lait."
+          ],
+          "why": "Du becomes de."
+        },
+        {
+          "prompt": "Make it negative: J'aime les chiens.",
+          "answers": [
+            "Je n'aime pas les chiens."
+          ],
+          "why": "Les doesn't change."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There's no milk in the fridge.",
+          "answer": "Il n'y a pas de lait dans le frigo.",
+          "distractors": [
+            "du",
+            "une"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon nouvel appartement, il n'y a pas de lave-vaisselle et je n'ai pas de télé. Ce n'est pas un problème : j'aime lire. Mais je n'aime pas le froid, et il n'y a pas de chauffage dans la salle de bain !",
+        "english": "In my new apartment, there's no dishwasher and I don't have a TV. That's not a problem: I like reading. But I don't like the cold, and there's no heating in the bathroom!",
+        "glosses": [
+          {
+            "text": "lave-vaisselle",
+            "lemma": "lave-vaisselle",
+            "gloss": "dishwasher"
+          },
+          {
+            "text": "chauffage",
+            "lemma": "chauffage",
+            "gloss": "heating"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 sentences about what your apartment doesn't have, and one thing you don't like.",
+        "rubric": [
+          "Uses pas de after a negative",
+          "Keeps le, la or les after aimer",
+          "Uses il n'y a pas de at least once"
+        ],
+        "model": "Il n'y a pas de balcon. Je n'ai pas de laveuse. Je n'aime pas la cuisine : elle est petite.",
+        "model_translation": "There's no balcony. I don't have a washer. I don't like the kitchen: it's small."
+      }
+    },
+    "A1-10-2": {
+      "examples": [
+        {
+          "french": "Je ne mange jamais de viande.",
+          "english": "I never eat meat."
+        },
+        {
+          "french": "Il n'est jamais en retard.",
+          "english": "He's never late."
+        },
+        {
+          "french": "Tu vas au gym ? — Jamais !",
+          "english": "Do you go to the gym? — Never!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ bois ___ de café.",
+          "choices": [
+            "ne / pas jamais",
+            "ne / jamais",
+            "jamais / ne"
+          ],
+          "answer": 1,
+          "why": "Jamais replaces pas."
+        },
+        {
+          "prompt": "Choose: Elle ne mange jamais ___ viande.",
+          "choices": [
+            "de la",
+            "de",
+            "la"
+          ],
+          "answer": 1,
+          "why": "After a negative: de."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je jamais mange.",
+            "Je ne mange jamais.",
+            "Je ne mange pas jamais."
+          ],
+          "answer": 1,
+          "why": "Ne…jamais wraps the verb."
+        },
+        {
+          "prompt": "Order from always to never:",
+          "choices": [
+            "jamais, souvent, toujours",
+            "toujours, souvent, parfois, jamais",
+            "souvent, jamais, parfois"
+          ],
+          "answer": 1,
+          "why": "Toujours > souvent > parfois > jamais."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I never eat meat.",
+          "answers": [
+            "Je ne mange jamais de viande."
+          ],
+          "why": "Ne…jamais de + noun."
+        },
+        {
+          "prompt": "Write in French: He's never late.",
+          "answers": [
+            "Il n'est jamais en retard."
+          ],
+          "why": "N' before a vowel."
+        },
+        {
+          "prompt": "Answer « Tu fumes ? » with non and never.",
+          "answers": [
+            "Non, jamais.",
+            "Non, jamais !",
+            "Non jamais"
+          ],
+          "why": "Jamais can answer a question on its own: non, jamais."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I never eat meat.",
+          "answer": "Je ne mange jamais de viande.",
+          "distractors": [
+            "pas",
+            "la"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ma colocataire ne cuisine jamais. Elle mange souvent au restaurant et elle ne fait jamais la vaisselle ! Moi, je cuisine toujours le dimanche.",
+        "english": "My roommate never cooks. She often eats at restaurants and she never does the dishes! Me, I always cook on Sundays.",
+        "glosses": [
+          {
+            "text": "colocataire",
+            "lemma": "colocataire",
+            "gloss": "roommate"
+          },
+          {
+            "text": "vaisselle",
+            "lemma": "vaisselle",
+            "gloss": "dishes"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write about your habits (3 sentences) with toujours, souvent and ne…jamais.",
+        "rubric": [
+          "Uses ne…jamais correctly",
+          "Uses jamais de with a noun",
+          "Uses at least two frequency words"
+        ],
+        "model": "Je bois toujours du thé le matin. Je fais souvent du sport. Je ne mange jamais de bonbons.",
+        "model_translation": "I always drink tea in the morning. I often do sport. I never eat candy."
+      }
+    },
+    "A1-10-3": {
+      "examples": [
+        {
+          "french": "Je ne fume plus.",
+          "english": "I don't smoke anymore."
+        },
+        {
+          "french": "Il n'y a plus de pain.",
+          "english": "There's no more bread."
+        },
+        {
+          "french": "Elle habite encore à Laval ? — Non, elle n'habite plus là.",
+          "english": "Does she still live in Laval? — No, she doesn't live there anymore."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "What does « Je ne mange plus » mean?",
+          "choices": [
+            "I eat more.",
+            "I don't eat anymore.",
+            "I eat again."
+          ],
+          "answer": 1,
+          "why": "Ne…plus = no longer."
+        },
+        {
+          "prompt": "Choose: Il n'y a plus ___ café.",
+          "choices": [
+            "du",
+            "de",
+            "le"
+          ],
+          "answer": 1,
+          "why": "Plus de + noun."
+        },
+        {
+          "prompt": "Choose the opposite of « encore » (still):",
+          "choices": [
+            "toujours",
+            "ne…plus",
+            "souvent"
+          ],
+          "answer": 1,
+          "why": "Encore = still; ne…plus = no longer."
+        },
+        {
+          "prompt": "Choose: Nous ___ habitons ___ à Toronto.",
+          "choices": [
+            "ne / pas plus",
+            "ne / plus",
+            "plus / ne"
+          ],
+          "answer": 1,
+          "why": "Ne…plus wraps the verb."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: I don't work there anymore.",
+          "answers": [
+            "Je ne travaille plus là.",
+            "Je ne travaille plus là-bas.",
+            "Je n'y travaille plus."
+          ],
+          "why": "Ne…plus = no longer."
+        },
+        {
+          "prompt": "Write in French: There's no more bread.",
+          "answers": [
+            "Il n'y a plus de pain."
+          ],
+          "why": "Plus de + noun."
+        },
+        {
+          "prompt": "Write in French: She doesn't live in Montréal anymore.",
+          "answers": [
+            "Elle n'habite plus à Montréal."
+          ],
+          "why": "N' before a vowel."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There's no more bread.",
+          "answer": "Il n'y a plus de pain.",
+          "distractors": [
+            "du",
+            "pas"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Avant, j'habitais à Toronto. Je n'habite plus là : maintenant, j'habite à Ottawa. Je ne prends plus le métro ; je prends l'autobus. Il n'y a plus de longs trajets !",
+        "english": "Before, I lived in Toronto. I don't live there anymore: now I live in Ottawa. I don't take the metro anymore; I take the bus. No more long commutes!",
+        "glosses": [
+          {
+            "text": "trajets",
+            "lemma": "trajet",
+            "gloss": "commutes"
+          },
+          {
+            "text": "avant",
+            "lemma": "avant",
+            "gloss": "before"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 things that changed in your life (things you don't do anymore).",
+        "rubric": [
+          "Uses ne…plus at least twice",
+          "Uses plus de with a noun",
+          "Keeps ne in writing"
+        ],
+        "model": "Je ne fume plus. Je n'habite plus chez mes parents. Il n'y a plus de neige dans mon jardin.",
+        "model_translation": "I don't smoke anymore. I don't live with my parents anymore. There's no more snow in my yard."
+      }
+    },
+    "A1-10-4": {
+      "examples": [
+        {
+          "french": "Tu ne viens pas ? — Si, je viens !",
+          "english": "You're not coming? — Yes, I am!"
+        },
+        {
+          "french": "Je n'aime pas le froid. — Moi non plus.",
+          "english": "I don't like the cold. — Me neither."
+        },
+        {
+          "french": "Tu as fini ? — Pas encore.",
+          "english": "Have you finished? — Not yet."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "« Tu n'aimes pas le hockey ? » — You do like it:",
+          "choices": [
+            "Oui.",
+            "Si !",
+            "Non."
+          ],
+          "answer": 1,
+          "why": "Si contradicts a negative question."
+        },
+        {
+          "prompt": "« J'aime le café. » — You agree:",
+          "choices": [
+            "Moi non plus.",
+            "Moi aussi.",
+            "Pas du tout."
+          ],
+          "answer": 1,
+          "why": "Moi aussi after a positive statement."
+        },
+        {
+          "prompt": "« Je ne parle pas allemand. » — You don't either:",
+          "choices": [
+            "Moi aussi.",
+            "Moi non plus.",
+            "Si."
+          ],
+          "answer": 1,
+          "why": "Moi non plus after a negative."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Pas de tout.",
+            "Pas du tout.",
+            "Pas tout."
+          ],
+          "answer": 1,
+          "why": "The expression is pas du tout."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Answer « Tu ne viens pas ? » to say you are coming (start with Si).",
+          "answers": [
+            "Si, je viens !",
+            "Si, je viens.",
+            "Si !"
+          ],
+          "why": "Si contradicts a negative question."
+        },
+        {
+          "prompt": "Agree with « Je ne mange pas de viande. »",
+          "answers": [
+            "Moi non plus.",
+            "Moi non plus !"
+          ],
+          "why": "Moi non plus after a negative."
+        },
+        {
+          "prompt": "Answer « Tu as fini ? » to say not yet.",
+          "answers": [
+            "Pas encore.",
+            "Non, pas encore.",
+            "Pas encore !"
+          ],
+          "why": "Pas encore = not yet."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I don't like the cold. Me neither.",
+          "answer": "Je n'aime pas le froid. Moi non plus.",
+          "distractors": [
+            "aussi",
+            "si"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Léa demande à Tom : « Tu ne viens pas au cinéma ce soir ? » Tom répond : « Si, je viens ! » Léa n'aime pas les films d'horreur, et Tom dit : « Moi non plus, pas du tout ! »",
+        "english": "Léa asks Tom: \"Aren't you coming to the movies tonight?\" Tom answers: \"Yes, I am!\" Léa doesn't like horror movies, and Tom says: \"Me neither, not at all!\"",
+        "glosses": [
+          {
+            "text": "films d'horreur",
+            "lemma": "film d'horreur",
+            "gloss": "horror movies"
+          },
+          {
+            "text": "répond",
+            "lemma": "répondre",
+            "gloss": "answers"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short text exchange (4 lines) with a friend using si, moi non plus and pas du tout.",
+        "rubric": [
+          "Uses si to answer a negative question",
+          "Uses moi non plus after a negative",
+          "Uses pas du tout or pas encore"
+        ],
+        "model": "— Tu n'as pas faim ? — Si, j'ai très faim ! — Je n'aime pas les sushis. — Moi non plus, pas du tout !",
+        "model_translation": "— Aren't you hungry? — Yes, I'm very hungry! — I don't like sushi. — Me neither, not at all!"
+      }
+    }
+  }
+}

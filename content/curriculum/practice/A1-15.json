@@ -1,0 +1,1061 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je vais travaille demain.",
+      "right": "Je vais travailler demain.",
+      "why": "After aller, the second verb stays in the infinitive."
+    },
+    {
+      "wrong": "Je veux le poulet.",
+      "right": "Je vais prendre le poulet.",
+      "why": "Je vais prendre or je voudrais sounds politer."
+    },
+    {
+      "wrong": "faire un rendez-vous",
+      "right": "prendre rendez-vous",
+      "why": "French says prendre rendez-vous."
+    },
+    {
+      "wrong": "Cher Monsieur, (to a stranger)",
+      "right": "Bonjour, Monsieur,",
+      "why": "Cher sounds too familiar to a stranger in Canada."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Je ne vais ___ partir.",
+        "choices": [
+          "jamais pas",
+          "pas",
+          "rien"
+        ],
+        "answer": 1,
+        "why": "Ne…pas wraps aller only."
+      },
+      {
+        "prompt": "Choose: Je voudrais ___ un rendez-vous.",
+        "choices": [
+          "faire",
+          "prendre",
+          "donner"
+        ],
+        "answer": 1,
+        "why": "Prendre rendez-vous."
+      },
+      {
+        "prompt": "On a form, « prénom » means:",
+        "choices": [
+          "family name",
+          "first name",
+          "nickname"
+        ],
+        "answer": 1,
+        "why": "Nom = family name; prénom = first name."
+      },
+      {
+        "prompt": "In a restaurant, l'entrée is:",
+        "choices": [
+          "the main course",
+          "the starter",
+          "the dessert"
+        ],
+        "answer": 1,
+        "why": "Entrée = starter."
+      },
+      {
+        "prompt": "To end a formal email, write:",
+        "choices": [
+          "Bisous",
+          "Cordialement",
+          "À plus"
+        ],
+        "answer": 1,
+        "why": "Cordialement is a neutral formal close."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you are going to visit Québec City next week. (Je…)",
+        "answers": [
+          "Je vais visiter Québec la semaine prochaine.",
+          "La semaine prochaine, je vais visiter Québec."
+        ],
+        "why": "Aller + infinitive."
+      },
+      {
+        "prompt": "Ask for the bill politely, formally (L'addition…).",
+        "answers": [
+          "L'addition, s'il vous plaît."
+        ],
+        "why": "L'addition = the bill."
+      },
+      {
+        "prompt": "Say you are calling about the apartment, formally (Je vous appelle…).",
+        "answers": [
+          "Je vous appelle au sujet de l'appartement."
+        ],
+        "why": "Au sujet de + topic."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I am going to make an appointment with the dentist.",
+        "answer": "Je vais prendre rendez-vous chez le dentiste.",
+        "distractors": [
+          "faire",
+          "un"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-15-1": {
+      "examples": [
+        {
+          "french": "Bonjour, je m'appelle Priya et je viens de l'Inde.",
+          "english": "Hello, my name is Priya and I come from India."
+        },
+        {
+          "french": "J'habite au Canada depuis deux ans.",
+          "english": "I have lived in Canada for two years."
+        },
+        {
+          "french": "Je travaille comme comptable, mais je veux devenir enseignante.",
+          "english": "I work as an accountant, but I want to become a teacher."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'ai habité ici depuis deux ans.",
+            "J'habite ici depuis deux ans.",
+            "J'habite ici pour deux ans."
+          ],
+          "answer": 1,
+          "why": "Depuis + present for something still true."
+        },
+        {
+          "prompt": "Which word joins two contrasting ideas?",
+          "choices": [
+            "et",
+            "mais",
+            "alors"
+          ],
+          "answer": 1,
+          "why": "Mais = but."
+        },
+        {
+          "prompt": "To a recruiter, you say:",
+          "choices": [
+            "Salut, moi c'est Ana.",
+            "Bonjour, je m'appelle Ana.",
+            "Allô, Ana ici."
+          ],
+          "answer": 1,
+          "why": "Formal situation: bonjour + je m'appelle."
+        },
+        {
+          "prompt": "Which sentence states a goal?",
+          "choices": [
+            "J'ai deux enfants.",
+            "Je veux travailler dans un hôpital.",
+            "Je viens du Pérou."
+          ],
+          "answer": 1,
+          "why": "Vouloir + infinitive for a goal."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you have lived in Montréal for three years. (J'habite…)",
+          "answers": [
+            "J'habite à Montréal depuis trois ans."
+          ],
+          "why": "Depuis + present."
+        },
+        {
+          "prompt": "Join with parce que: J'apprends le français. Je veux travailler ici.",
+          "answers": [
+            "J'apprends le français parce que je veux travailler ici."
+          ],
+          "why": "Parce que gives the reason."
+        },
+        {
+          "prompt": "Say you want to become a nurse (female speaker). (Je veux…)",
+          "answers": [
+            "Je veux devenir infirmière."
+          ],
+          "why": "Vouloir + devenir."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I have been in Canada for one year. (être)",
+          "answer": "Je suis au Canada depuis un an.",
+          "distractors": [
+            "pour",
+            "ai"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Bonjour ! Je m'appelle Lucas et je viens du Chili. Je suis au Canada depuis huit mois avec ma femme. Je suis électricien et, dans mes temps libres, j'aime courir.",
+        "english": "Hello! My name is Lucas and I come from Chile. I've been in Canada for eight months with my wife. I'm an electrician and, in my free time, I like running.",
+        "glosses": [
+          {
+            "text": "depuis",
+            "lemma": "depuis",
+            "gloss": "for (since)"
+          },
+          {
+            "text": "temps libres",
+            "lemma": "temps libre",
+            "gloss": "free time"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a six-sentence self-introduction for a job interview.",
+        "rubric": [
+          "Uses vous-level politeness (bonjour, je m'appelle)",
+          "Uses depuis + present",
+          "Links ideas with et, mais or parce que"
+        ],
+        "model": "Bonjour, je m'appelle Mei. Je viens de Chine. J'habite à Montréal depuis un an avec mon mari. Je suis comptable, mais je travaille dans une épicerie. J'aime le yoga et la lecture. Je veux travailler dans une banque parce que j'aime les chiffres.",
+        "model_translation": "Hello, my name is Mei. I come from China. I've lived in Montréal for a year with my husband. I'm an accountant, but I work in a grocery store. I like yoga and reading. I want to work in a bank because I like numbers."
+      }
+    },
+    "A1-15-2": {
+      "examples": [
+        {
+          "french": "Je voudrais réserver une table pour quatre personnes.",
+          "english": "I would like to book a table for four people."
+        },
+        {
+          "french": "Comme plat principal, je vais prendre le saumon.",
+          "english": "For the main course, I'll have the salmon."
+        },
+        {
+          "french": "Est-ce qu'on peut avoir l'addition, s'il vous plaît ?",
+          "english": "Can we have the bill, please?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "In France, the menu card is:",
+          "choices": [
+            "le menu",
+            "la carte",
+            "l'entrée"
+          ],
+          "answer": 1,
+          "why": "In France, le menu is a fixed-price set."
+        },
+        {
+          "prompt": "Which order is politest?",
+          "choices": [
+            "Je veux le poulet.",
+            "Je voudrais le poulet, s'il vous plaît.",
+            "Donne-moi le poulet."
+          ],
+          "answer": 1,
+          "why": "Je voudrais + s'il vous plaît."
+        },
+        {
+          "prompt": "In Canada, the tip is called:",
+          "choices": [
+            "l'addition",
+            "le pourboire",
+            "la carte"
+          ],
+          "answer": 1,
+          "why": "Pourboire = tip."
+        },
+        {
+          "prompt": "What comes after the main course?",
+          "choices": [
+            "l'entrée",
+            "le dessert",
+            "l'apéritif"
+          ],
+          "answer": 1,
+          "why": "Entrée, plat principal, dessert."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Book a table for two, formally (Je voudrais…).",
+          "answers": [
+            "Je voudrais réserver une table pour deux personnes.",
+            "Je voudrais réserver une table pour deux."
+          ],
+          "why": "Je voudrais réserver."
+        },
+        {
+          "prompt": "Order the soup politely (Je vais…).",
+          "answers": [
+            "Je vais prendre la soupe.",
+            "Je vais prendre la soupe, s'il vous plaît."
+          ],
+          "why": "Je vais prendre."
+        },
+        {
+          "prompt": "Ask for the menu, formally (La carte…).",
+          "answers": [
+            "La carte, s'il vous plaît."
+          ],
+          "why": "La carte works everywhere."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "For dessert, I would like the chocolate cake.",
+          "answer": "Comme dessert, je voudrais le gâteau au chocolat.",
+          "distractors": [
+            "veux",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au restaurant, Mathieu commande une soupe comme entrée et le poulet comme plat principal. Il ne prend pas de dessert. À la fin, il demande l'addition et laisse un pourboire de quinze pour cent.",
+        "english": "At the restaurant, Mathieu orders a soup as a starter and the chicken as a main course. He doesn't have dessert. At the end, he asks for the bill and leaves a fifteen percent tip.",
+        "glosses": [
+          {
+            "text": "commande",
+            "lemma": "commander",
+            "gloss": "order"
+          },
+          {
+            "text": "laisse",
+            "lemma": "laisser",
+            "gloss": "leave"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short restaurant dialogue: book, order and pay.",
+        "rubric": [
+          "Uses je voudrais or je vais prendre",
+          "Names at least two courses",
+          "Asks for the bill"
+        ],
+        "model": "— Bonjour, une table pour deux, s'il vous plaît. — Bien sûr. — Comme entrée, je voudrais la salade. Comme plat principal, je vais prendre le steak. — Très bien. — L'addition, s'il vous plaît.",
+        "model_translation": "— Hello, a table for two, please. — Of course. — As a starter, I'd like the salad. As a main course, I'll have the steak. — Very good. — The bill, please."
+      }
+    },
+    "A1-15-3": {
+      "examples": [
+        {
+          "french": "Je voudrais prendre rendez-vous pour une coupe de cheveux.",
+          "english": "I would like to make an appointment for a haircut."
+        },
+        {
+          "french": "Je voudrais échanger ce chandail, il est trop petit.",
+          "english": "I would like to exchange this sweater; it's too small."
+        },
+        {
+          "french": "Est-ce que vous avez le reçu ?",
+          "english": "Do you have the receipt?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "To return an item for a refund, say:",
+          "choices": [
+            "Je voudrais retourner ce pantalon.",
+            "Je voudrais rapporter ce pantalon.",
+            "Je voudrais tourner ce pantalon."
+          ],
+          "answer": 1,
+          "why": "Retourner = go back; rapporter = bring back."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "faire un rendez-vous",
+            "prendre rendez-vous",
+            "avoir un rendez-vous faire"
+          ],
+          "answer": 1,
+          "why": "Prendre rendez-vous."
+        },
+        {
+          "prompt": "The paper you keep after paying is:",
+          "choices": [
+            "la facture",
+            "le reçu",
+            "la carte"
+          ],
+          "answer": 1,
+          "why": "Le reçu = receipt."
+        },
+        {
+          "prompt": "At the pharmacy, you ask for:",
+          "choices": [
+            "une coupe",
+            "un médicament contre la toux",
+            "un timbre"
+          ],
+          "answer": 1,
+          "why": "Pharmacy = medicine."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask to make an appointment, formally (Je voudrais…).",
+          "answers": [
+            "Je voudrais prendre rendez-vous."
+          ],
+          "why": "Prendre rendez-vous."
+        },
+        {
+          "prompt": "Ask if you can be refunded (Est-ce que je peux…).",
+          "answers": [
+            "Est-ce que je peux être remboursé ?",
+            "Est-ce que je peux être remboursée ?"
+          ],
+          "why": "Être remboursé = get a refund."
+        },
+        {
+          "prompt": "Say you would like to send a parcel (un colis), formally (Je voudrais…).",
+          "answers": [
+            "Je voudrais envoyer un colis."
+          ],
+          "why": "Envoyer = send."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I would like to exchange these shoes. (ces chaussures)",
+          "answer": "Je voudrais échanger ces chaussures.",
+          "distractors": [
+            "retourner",
+            "veux"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À la caisse, Nour montre son reçu. « Bonjour, je voudrais échanger ce manteau. Il est trop grand. » La vendeuse répond : « Pas de problème, vous voulez une taille plus petite ? »",
+        "english": "At the checkout, Nour shows her receipt. \"Hello, I'd like to exchange this coat. It's too big.\" The saleswoman answers: \"No problem, do you want a smaller size?\"",
+        "glosses": [
+          {
+            "text": "reçu",
+            "lemma": "reçu",
+            "gloss": "receipt"
+          },
+          {
+            "text": "vendeuse",
+            "lemma": "vendeuse",
+            "gloss": "saleswoman"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write what you say to exchange an item in a store.",
+        "rubric": [
+          "Greets politely",
+          "Uses je voudrais échanger or rapporter",
+          "Gives a reason"
+        ],
+        "model": "Bonjour, je voudrais échanger ce chandail. Il est trop petit. Voici mon reçu. Est-ce que vous avez une taille moyenne ?",
+        "model_translation": "Hello, I'd like to exchange this sweater. It's too small. Here is my receipt. Do you have a medium size?"
+      }
+    },
+    "A1-15-4": {
+      "examples": [
+        {
+          "french": "Bonjour, Madame, je vous écris au sujet de mon fils.",
+          "english": "Hello, Madam, I'm writing to you about my son."
+        },
+        {
+          "french": "Salut Léa ! Tu es libre samedi ?",
+          "english": "Hi Léa! Are you free on Saturday?"
+        },
+        {
+          "french": "Merci d'avance. Cordialement, Julien Roy",
+          "english": "Thank you in advance. Best regards, Julien Roy"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you open an email to an unknown official?",
+          "choices": [
+            "Cher Monsieur,",
+            "Madame, Monsieur,",
+            "Salut,"
+          ],
+          "answer": 1,
+          "why": "Madame, Monsieur is the safe formal opening."
+        },
+        {
+          "prompt": "Which close is informal?",
+          "choices": [
+            "Cordialement",
+            "À bientôt ! Bisous",
+            "Veuillez agréer…"
+          ],
+          "answer": 1,
+          "why": "Bisous is for friends and family."
+        },
+        {
+          "prompt": "Which belongs in a formal email?",
+          "choices": [
+            "slt, cv ?",
+            "Je vous remercie de votre réponse.",
+            "mdr"
+          ],
+          "answer": 1,
+          "why": "No text abbreviations in formal writing."
+        },
+        {
+          "prompt": "In a formal email, you write to the person with:",
+          "choices": [
+            "tu",
+            "vous",
+            "toi"
+          ],
+          "answer": 1,
+          "why": "Formal = vous, all the way through."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write a formal email opening for a man you don't know.",
+          "answers": [
+            "Bonjour, Monsieur,"
+          ],
+          "why": "Bonjour, Monsieur."
+        },
+        {
+          "prompt": "Thank the reader in advance, formally (Merci…).",
+          "answers": [
+            "Merci d'avance.",
+            "Merci à l'avance."
+          ],
+          "why": "A polite close before Cordialement."
+        },
+        {
+          "prompt": "Ask a friend if she is free on Sunday (tu).",
+          "answers": [
+            "Tu es libre dimanche ?",
+            "Es-tu libre dimanche ?"
+          ],
+          "why": "Tu for a friend."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I am writing to you about the rent. (vous)",
+          "answer": "Je vous écris au sujet du loyer.",
+          "distractors": [
+            "te",
+            "de le"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Bonjour, Monsieur Tremblay, je vous écris au sujet du chauffage. Il ne fonctionne pas dans ma chambre depuis lundi. Pouvez-vous envoyer un technicien ? Merci d'avance.",
+        "english": "Hello, Mr. Tremblay, I'm writing to you about the heating. It hasn't worked in my bedroom since Monday. Can you send a technician? Thank you in advance.",
+        "glosses": [
+          {
+            "text": "chauffage",
+            "lemma": "chauffage",
+            "gloss": "heating"
+          },
+          {
+            "text": "fonctionne",
+            "lemma": "fonctionner",
+            "gloss": "work"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a 40 to 60 word email to your landlord about a problem.",
+        "rubric": [
+          "Uses a formal opening and closing",
+          "Uses vous throughout",
+          "States the problem and a request"
+        ],
+        "model": "Bonjour, Madame, je vous écris au sujet de la cuisine. Le robinet coule depuis trois jours. Pouvez-vous envoyer un plombier cette semaine ? Je suis à la maison après dix-sept heures. Merci d'avance. Cordialement, Omar Haddad",
+        "model_translation": "Hello, Madam, I'm writing to you about the kitchen. The tap has been leaking for three days. Can you send a plumber this week? I'm home after 5 p.m. Thank you in advance. Best regards, Omar Haddad"
+      }
+    },
+    "A1-15-5": {
+      "examples": [
+        {
+          "french": "Demain, je vais visiter le Vieux-Québec.",
+          "english": "Tomorrow, I'm going to visit Old Québec."
+        },
+        {
+          "french": "Nous n'allons pas partir ce soir.",
+          "english": "We aren't going to leave tonight."
+        },
+        {
+          "french": "Je vais me lever tôt samedi.",
+          "english": "I'm going to get up early on Saturday."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je vais travaille.",
+            "Je vais travailler.",
+            "Je vais à travailler."
+          ],
+          "answer": 1,
+          "why": "Aller + infinitive."
+        },
+        {
+          "prompt": "Which negative is correct?",
+          "choices": [
+            "Je ne vais travailler pas.",
+            "Je ne vais pas travailler.",
+            "Je vais ne pas travailler pas."
+          ],
+          "answer": 1,
+          "why": "Ne…pas wraps aller."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je me vais lever.",
+            "Je vais me lever.",
+            "Je vais lever me."
+          ],
+          "answer": 1,
+          "why": "The pronoun goes with the infinitive."
+        },
+        {
+          "prompt": "« Dans deux jours » means:",
+          "choices": [
+            "two days ago",
+            "in two days",
+            "for two days"
+          ],
+          "answer": 1,
+          "why": "Dans + time = in (future)."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are going to cook tonight. (Je…)",
+          "answers": [
+            "Je vais cuisiner ce soir.",
+            "Ce soir, je vais cuisiner."
+          ],
+          "why": "Aller + infinitive."
+        },
+        {
+          "prompt": "Make it negative: Elle va venir.",
+          "answers": [
+            "Elle ne va pas venir."
+          ],
+          "why": "Ne…pas around va."
+        },
+        {
+          "prompt": "Say they are going to move next month (déménager). (Ils…)",
+          "answers": [
+            "Ils vont déménager le mois prochain.",
+            "Le mois prochain, ils vont déménager."
+          ],
+          "why": "Vont + infinitive."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We are going to take the train tomorrow. (nous)",
+          "answer": "Nous allons prendre le train demain.",
+          "distractors": [
+            "prenons",
+            "vont"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ce week-end, Amina va aller à Ottawa avec ses enfants. Samedi, ils vont visiter un musée. Dimanche, ils ne vont pas rester longtemps : ils vont rentrer à midi.",
+        "english": "This weekend, Amina is going to go to Ottawa with her children. On Saturday, they are going to visit a museum. On Sunday, they aren't going to stay long: they're going to come home at noon.",
+        "glosses": [
+          {
+            "text": "musée",
+            "lemma": "musée",
+            "gloss": "museum"
+          },
+          {
+            "text": "longtemps",
+            "lemma": "longtemps",
+            "gloss": "long (time)"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write your plans for next weekend in four sentences.",
+        "rubric": [
+          "Uses aller + infinitive",
+          "Uses one negative futur proche",
+          "Uses a future time word"
+        ],
+        "model": "Samedi, je vais faire l'épicerie. Ensuite, je vais voir mes amis. Dimanche, je ne vais pas travailler. Je vais me reposer.",
+        "model_translation": "On Saturday, I'm going to do the groceries. Then I'm going to see my friends. On Sunday, I'm not going to work. I'm going to rest."
+      }
+    },
+    "A1-15-6": {
+      "examples": [
+        {
+          "french": "Pardon, pouvez-vous répéter, s'il vous plaît ?",
+          "english": "Sorry, can you repeat, please?"
+        },
+        {
+          "french": "Le rendez-vous est à quinze heures… non, plutôt à seize heures.",
+          "english": "The appointment is at three… no, rather at four."
+        },
+        {
+          "french": "Comment dit-on « parking » en français ?",
+          "english": "How do you say \"parking\" in French?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "You hear: « Le train part à 10 h… pardon, à 11 h. » The train leaves at:",
+          "choices": [
+            "10 h",
+            "11 h",
+            "10 h 11"
+          ],
+          "answer": 1,
+          "why": "Wait for the correction after pardon."
+        },
+        {
+          "prompt": "Before listening, you should:",
+          "choices": [
+            "translate every word",
+            "read the questions and predict",
+            "close your eyes"
+          ],
+          "answer": 1,
+          "why": "Prepare: read and predict."
+        },
+        {
+          "prompt": "Which phrase asks someone to slow down?",
+          "choices": [
+            "Je ne sais pas.",
+            "Pouvez-vous parler plus lentement ?",
+            "C'est tout."
+          ],
+          "answer": 1,
+          "why": "Plus lentement = more slowly."
+        },
+        {
+          "prompt": "You forget a word. A good repair phrase is:",
+          "choices": [
+            "(silence)",
+            "Je ne sais pas le mot, mais c'est une chose pour…",
+            "Je pars."
+          ],
+          "answer": 1,
+          "why": "Describe the word and keep talking."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask the speaker to repeat, formally (Pouvez-vous…).",
+          "answers": [
+            "Pouvez-vous répéter, s'il vous plaît ?",
+            "Pouvez-vous répéter ?"
+          ],
+          "why": "Pouvez-vous + infinitive."
+        },
+        {
+          "prompt": "Ask how to say \"laptop\" in French (Comment…).",
+          "answers": [
+            "Comment dit-on « laptop » en français ?",
+            "Comment on dit « laptop » en français ?"
+          ],
+          "why": "Comment dit-on…"
+        },
+        {
+          "prompt": "Say you don't understand. (Je…)",
+          "answers": [
+            "Je ne comprends pas."
+          ],
+          "why": "Ne…pas around comprends."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Can you speak more slowly, please? (vous)",
+          "answer": "Pouvez-vous parler plus lentement, s'il vous plaît ?",
+          "distractors": [
+            "vite",
+            "peux"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Message : « Bonjour, c'est la clinique. Votre rendez-vous est mardi à neuf heures… non, pardon, mercredi à neuf heures. Merci ! »",
+        "english": "Message: \"Hello, this is the clinic. Your appointment is Tuesday at nine… no, sorry, Wednesday at nine. Thank you!\"",
+        "glosses": [
+          {
+            "text": "clinique",
+            "lemma": "clinique",
+            "gloss": "clinic"
+          },
+          {
+            "text": "pardon",
+            "lemma": "pardon",
+            "gloss": "sorry"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four repair phrases you can use when you don't understand.",
+        "rubric": [
+          "Asks for repetition",
+          "Asks to slow down",
+          "Asks how to say a word"
+        ],
+        "model": "Pardon ? Pouvez-vous répéter, s'il vous plaît ? Pouvez-vous parler plus lentement ? Comment dit-on « receipt » en français ?",
+        "model_translation": "Sorry? Can you repeat, please? Can you speak more slowly? How do you say \"receipt\" in French?"
+      }
+    },
+    "A1-15-7": {
+      "examples": [
+        {
+          "french": "Bonjour, je vous appelle au sujet de l'annonce.",
+          "english": "Hello, I'm calling about the ad."
+        },
+        {
+          "french": "Ne quittez pas, je vous le passe.",
+          "english": "Hold on, I'll put you through."
+        },
+        {
+          "french": "Donc, c'est jeudi à dix-neuf heures ?",
+          "english": "So, it's Thursday at seven p.m.?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "« Ne quittez pas » means:",
+          "choices": [
+            "don't leave the building",
+            "hold the line",
+            "don't quit your job"
+          ],
+          "answer": 1,
+          "why": "Phone phrase: hold on."
+        },
+        {
+          "prompt": "How do you confirm a detail?",
+          "choices": [
+            "Au revoir.",
+            "Donc, c'est mardi à quinze heures ?",
+            "Allô ?"
+          ],
+          "answer": 1,
+          "why": "Repeat the detail back."
+        },
+        {
+          "prompt": "How do you say your number?",
+          "choices": [
+            "very fast, all at once",
+            "slowly, in groups, then repeat",
+            "only the last four digits"
+          ],
+          "answer": 1,
+          "why": "Slow, grouped, repeated."
+        },
+        {
+          "prompt": "Which is the most natural for an official call?",
+          "choices": [
+            "Je téléphone pour toi.",
+            "Je vous appelle au sujet de mon dossier.",
+            "Salut, c'est moi."
+          ],
+          "answer": 1,
+          "why": "Je vous appelle au sujet de…"
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Start a call about the apartment ad, formally (Bonjour, je vous appelle…).",
+          "answers": [
+            "Bonjour, je vous appelle au sujet de l'annonce.",
+            "Bonjour, je vous appelle au sujet de l'appartement."
+          ],
+          "why": "Au sujet de."
+        },
+        {
+          "prompt": "Confirm the time back: lundi, 10 h (Donc…).",
+          "answers": [
+            "Donc, c'est lundi à dix heures ?",
+            "Donc, lundi à dix heures ?"
+          ],
+          "why": "Repeat the detail back."
+        },
+        {
+          "prompt": "Leave your number: 514-555-0192 (Mon numéro est le…).",
+          "answers": [
+            "Mon numéro est le 514-555-0192."
+          ],
+          "why": "Say it in groups."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Can you call me back tomorrow? (vous)",
+          "answer": "Pouvez-vous me rappeler demain ?",
+          "distractors": [
+            "appeler",
+            "te"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Message vocal : « Bonjour, c'est Sofia Lopez. Je vous appelle au sujet du cours de français. Pouvez-vous me rappeler au 438-555-0147 ? Merci et bonne journée ! »",
+        "english": "Voicemail: \"Hello, this is Sofia Lopez. I'm calling about the French class. Can you call me back at 438-555-0147? Thank you and have a nice day!\"",
+        "glosses": [
+          {
+            "text": "rappeler",
+            "lemma": "rappeler",
+            "gloss": "call back"
+          },
+          {
+            "text": "vocal",
+            "lemma": "vocal",
+            "gloss": "voice"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short voicemail to a school to ask about a course.",
+        "rubric": [
+          "Gives your name",
+          "States the purpose with au sujet de",
+          "Leaves a number and asks for a call back"
+        ],
+        "model": "Bonjour, c'est Ahmed Karimi. Je vous appelle au sujet du cours d'anglais du soir. Pouvez-vous me rappeler au 613-555-0118 ? Merci, au revoir.",
+        "model_translation": "Hello, this is Ahmed Karimi. I'm calling about the evening English course. Can you call me back at 613-555-0118? Thank you, goodbye."
+      }
+    },
+    "A1-15-8": {
+      "examples": [
+        {
+          "french": "Écrivez votre nom en lettres moulées.",
+          "english": "Write your name in block letters."
+        },
+        {
+          "french": "Cochez la case qui correspond.",
+          "english": "Check the box that applies."
+        },
+        {
+          "french": "Date de naissance : 1990-04-12",
+          "english": "Date of birth: 1990-04-12"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "On a form, « nom » means:",
+          "choices": [
+            "first name",
+            "family name",
+            "nickname"
+          ],
+          "answer": 1,
+          "why": "Nom = family name."
+        },
+        {
+          "prompt": "« Célibataire » means:",
+          "choices": [
+            "celibate",
+            "single (not married)",
+            "divorced"
+          ],
+          "answer": 1,
+          "why": "Célibataire = single."
+        },
+        {
+          "prompt": "The format AAAA-MM-JJ means:",
+          "choices": [
+            "day-month-year",
+            "year-month-day",
+            "month-day-year"
+          ],
+          "answer": 1,
+          "why": "A = année, M = mois, J = jour."
+        },
+        {
+          "prompt": "« Signez ici » means:",
+          "choices": [
+            "write here",
+            "sign here",
+            "check here"
+          ],
+          "answer": 1,
+          "why": "Signer = sign."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the date-of-birth line for April 12, 1990, in the format AAAA-MM-JJ. (Date de naissance : …)",
+          "answers": [
+            "Date de naissance : 1990-04-12"
+          ],
+          "why": "Year, month, day."
+        },
+        {
+          "prompt": "Write the instruction \"check the box\" (vous).",
+          "answers": [
+            "Cochez la case."
+          ],
+          "why": "Cocher = check."
+        },
+        {
+          "prompt": "Write the instruction \"sign here\" (vous).",
+          "answers": [
+            "Signez ici."
+          ],
+          "why": "Command form."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Write your first name in block letters. (vous)",
+          "answer": "Écrivez votre prénom en lettres moulées.",
+          "distractors": [
+            "nom",
+            "ton"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Formulaire d'inscription : écrivez votre nom et votre prénom en lettres moulées. Cochez « marié(e) », « célibataire » ou « conjoint(e) de fait ». N'oubliez pas de signer en bas de la page.",
+        "english": "Registration form: write your family name and first name in block letters. Check \"married\", \"single\" or \"common-law partner\". Don't forget to sign at the bottom of the page.",
+        "glosses": [
+          {
+            "text": "moulées",
+            "lemma": "moulé",
+            "gloss": "block (letters)"
+          },
+          {
+            "text": "en bas",
+            "lemma": "en bas",
+            "gloss": "at the bottom"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Fill in a short form with your details, as on a registration form.",
+        "rubric": [
+          "Puts the family name under nom and the first name under prénom",
+          "Writes the date as AAAA-MM-JJ",
+          "Gives a marital status"
+        ],
+        "model": "Nom : SINGH. Prénom : Harpreet. Date de naissance : 1992-08-30. État civil : marié. Ville : Brampton.",
+        "model_translation": "Family name: SINGH. First name: Harpreet. Date of birth: 1992-08-30. Marital status: married. City: Brampton."
+      }
+    }
+  }
+}

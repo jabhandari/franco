@@ -1,0 +1,706 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Elle est content.",
+      "right": "Elle est contente.",
+      "why": "The adjective agrees with elle, even after être."
+    },
+    {
+      "wrong": "une rouge voiture",
+      "right": "une voiture rouge",
+      "why": "Colours go after the noun."
+    },
+    {
+      "wrong": "un beau appartement",
+      "right": "un bel appartement",
+      "why": "Before a vowel, beau becomes bel."
+    },
+    {
+      "wrong": "des sacs oranges",
+      "right": "des sacs orange",
+      "why": "Orange never changes."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Ma sœur est très ___.",
+        "choices": [
+          "gentil",
+          "gentille",
+          "gentile"
+        ],
+        "answer": 1,
+        "why": "Gentil doubles the l in the feminine."
+      },
+      {
+        "prompt": "Choose: Il a une ___ voiture.",
+        "choices": [
+          "rouge",
+          "nouvelle",
+          "verte"
+        ],
+        "answer": 1,
+        "why": "Nouvelle is a short \"BAGS\" adjective and goes before the noun; colours go after."
+      },
+      {
+        "prompt": "Choose: J'habite dans un ___ appartement.",
+        "choices": [
+          "beau",
+          "bel",
+          "belle"
+        ],
+        "answer": 1,
+        "why": "Before a vowel: bel."
+      },
+      {
+        "prompt": "Choose: Elle porte une chemise ___.",
+        "choices": [
+          "blanc",
+          "blanche",
+          "blanches"
+        ],
+        "answer": 1,
+        "why": "Blanc has an irregular feminine: blanche."
+      },
+      {
+        "prompt": "Choose: Il a ___ cheveux noirs.",
+        "choices": [
+          "des",
+          "les",
+          "de"
+        ],
+        "answer": 1,
+        "why": "With hair and eyes, use les."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write in French: a small house",
+        "answers": [
+          "une petite maison"
+        ],
+        "why": "Petit goes before the noun and agrees."
+      },
+      {
+        "prompt": "Write in French: two black cats",
+        "answers": [
+          "deux chats noirs"
+        ],
+        "why": "Colours go after the noun and agree."
+      },
+      {
+        "prompt": "Write in French: She is Italian.",
+        "answers": [
+          "Elle est italienne."
+        ],
+        "why": "Italienne doubles the n; nationality adjectives are lower case."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I live in a big, bright apartment.",
+        "answer": "J'habite dans un grand appartement lumineux.",
+        "distractors": [
+          "lumineuse",
+          "bel"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-09-1": {
+      "examples": [
+        {
+          "french": "Mon frère est grand et ma sœur est grande.",
+          "english": "My brother is tall and my sister is tall."
+        },
+        {
+          "french": "C'est une bonne idée.",
+          "english": "It's a good idea."
+        },
+        {
+          "french": "Elle est sportive et curieuse.",
+          "english": "She's sporty and curious."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Elle est ___. (content)",
+          "choices": [
+            "content",
+            "contente",
+            "contents"
+          ],
+          "answer": 1,
+          "why": "Add -e for the feminine."
+        },
+        {
+          "prompt": "Choose: une ___ femme (jeune)",
+          "choices": [
+            "jeunee",
+            "jeune",
+            "jeunes"
+          ],
+          "answer": 1,
+          "why": "Adjectives ending in -e don't change in the feminine singular."
+        },
+        {
+          "prompt": "Choose: Il est sérieux ; elle est ___.",
+          "choices": [
+            "sérieuxe",
+            "sérieuse",
+            "sérieuze"
+          ],
+          "answer": 1,
+          "why": "-eux becomes -euse."
+        },
+        {
+          "prompt": "Choose: C'est une ___ idée.",
+          "choices": [
+            "bone",
+            "bonne",
+            "bon"
+          ],
+          "answer": 1,
+          "why": "Bon doubles the n: bonne."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the feminine: actif",
+          "answers": [
+            "active"
+          ],
+          "why": "-if becomes -ive."
+        },
+        {
+          "prompt": "Write the feminine: heureux",
+          "answers": [
+            "heureuse"
+          ],
+          "why": "-eux becomes -euse."
+        },
+        {
+          "prompt": "Write in French: My sister is very tall.",
+          "answers": [
+            "Ma sœur est très grande."
+          ],
+          "why": "Grande agrees with sœur."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She's sporty and curious.",
+          "answer": "Elle est sportive et curieuse.",
+          "distractors": [
+            "sportif",
+            "curieux"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ma voisine Julie est très sympathique. Elle est petite, sportive et curieuse. Son mari est grand et un peu timide. Leur fille est joyeuse.",
+        "english": "My neighbour Julie is very nice. She's short, sporty and curious. Her husband is tall and a bit shy. Their daughter is cheerful.",
+        "glosses": [
+          {
+            "text": "timide",
+            "lemma": "timide",
+            "gloss": "shy"
+          },
+          {
+            "text": "joyeuse",
+            "lemma": "joyeux",
+            "gloss": "cheerful"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe two people you know, a man and a woman, with at least three adjectives each.",
+        "rubric": [
+          "Makes each adjective agree with the person",
+          "Uses one adjective in -eux/-euse or -if/-ive",
+          "Uses être correctly"
+        ],
+        "model": "Mon collègue Paul est grand, sérieux et patient. Ma collègue Inès est petite, sérieuse et créative.",
+        "model_translation": "My colleague Paul is tall, serious and patient. My colleague Inès is short, serious and creative."
+      }
+    },
+    "A1-09-2": {
+      "examples": [
+        {
+          "french": "J'ai une petite voiture rouge.",
+          "english": "I have a small red car."
+        },
+        {
+          "french": "C'est un bel appartement.",
+          "english": "It's a beautiful apartment."
+        },
+        {
+          "french": "Il y a de grandes maisons dans ce quartier.",
+          "english": "There are big houses in this neighbourhood."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "une rouge voiture",
+            "une voiture rouge",
+            "une voiture rouges"
+          ],
+          "answer": 1,
+          "why": "Colours go after the noun and agree with it."
+        },
+        {
+          "prompt": "Choose: un ___ hôtel",
+          "choices": [
+            "beau",
+            "bel",
+            "belle"
+          ],
+          "answer": 1,
+          "why": "Before a vowel or silent h: bel."
+        },
+        {
+          "prompt": "Choose (written French): ___ grandes maisons",
+          "choices": [
+            "des",
+            "de",
+            "les"
+          ],
+          "answer": 1,
+          "why": "Before a plural adjective, des becomes de in writing."
+        },
+        {
+          "prompt": "Which adjective goes before the noun?",
+          "choices": [
+            "intelligent",
+            "jeune",
+            "américain"
+          ],
+          "answer": 1,
+          "why": "Jeune is a short \"BAGS\" adjective (age)."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: a beautiful man",
+          "answers": [
+            "un bel homme"
+          ],
+          "why": "Bel before a vowel or silent h."
+        },
+        {
+          "prompt": "Write in French: a new apartment",
+          "answers": [
+            "un nouvel appartement"
+          ],
+          "why": "Nouvel before a vowel."
+        },
+        {
+          "prompt": "Write in French (written style): There are big houses.",
+          "answers": [
+            "Il y a de grandes maisons."
+          ],
+          "why": "De before a plural adjective."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I have a small red car.",
+          "answer": "J'ai une petite voiture rouge.",
+          "distractors": [
+            "rouges",
+            "grande"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Nous habitons dans un vieil immeuble. C'est un bel endroit avec un petit jardin. Dans la rue, il y a de grands arbres et des maisons blanches.",
+        "english": "We live in an old building. It's a beautiful place with a small garden. In the street, there are big trees and white houses.",
+        "glosses": [
+          {
+            "text": "immeuble",
+            "lemma": "immeuble",
+            "gloss": "building"
+          },
+          {
+            "text": "endroit",
+            "lemma": "endroit",
+            "gloss": "place"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your street or building (3 sentences) using one adjective before and one after a noun.",
+        "rubric": [
+          "Uses a BAGS adjective before the noun",
+          "Uses a colour or nationality after the noun",
+          "Uses bel, nouvel or vieil before a vowel if possible"
+        ],
+        "model": "J'habite dans un vieil immeuble. Il y a une porte bleue et un petit balcon. Les voisins ont une grande voiture noire.",
+        "model_translation": "I live in an old building. There's a blue door and a small balcony. The neighbours have a big black car."
+      }
+    },
+    "A1-09-3": {
+      "examples": [
+        {
+          "french": "J'ai un manteau noir et une tuque rouge.",
+          "english": "I have a black coat and a red toque."
+        },
+        {
+          "french": "Elle porte une robe blanche.",
+          "english": "She's wearing a white dress."
+        },
+        {
+          "french": "Mes bottes sont marron.",
+          "english": "My boots are brown."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: une chemise ___",
+          "choices": [
+            "blanc",
+            "blanche",
+            "blancs"
+          ],
+          "answer": 1,
+          "why": "Blanc becomes blanche."
+        },
+        {
+          "prompt": "Choose: des sacs ___",
+          "choices": [
+            "oranges",
+            "orange",
+            "orangés"
+          ],
+          "answer": 1,
+          "why": "Orange never changes."
+        },
+        {
+          "prompt": "Choose: une veste ___",
+          "choices": [
+            "bleue claire",
+            "bleu clair",
+            "bleus clairs"
+          ],
+          "answer": 1,
+          "why": "Colours with a shade don't change."
+        },
+        {
+          "prompt": "Choose: des chaussures ___",
+          "choices": [
+            "marrons",
+            "marron",
+            "marronnes"
+          ],
+          "answer": 1,
+          "why": "Marron never changes."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: a green bag",
+          "answers": [
+            "un sac vert"
+          ],
+          "why": "The colour goes after the noun."
+        },
+        {
+          "prompt": "Write in French: two white cars",
+          "answers": [
+            "deux voitures blanches"
+          ],
+          "why": "Blanches agrees with voitures."
+        },
+        {
+          "prompt": "Write in French: brown eyes (les yeux)",
+          "answers": [
+            "les yeux marron",
+            "les yeux bruns"
+          ],
+          "why": "Marron never changes; brun agrees."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She's wearing a white dress.",
+          "answer": "Elle porte une robe blanche.",
+          "distractors": [
+            "blanc",
+            "blanches"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Pour l'hiver, Ahmed achète un manteau noir, une tuque rouge et des mitaines grises. Sa femme préfère les couleurs vives : elle a des bottes orange.",
+        "english": "For winter, Ahmed buys a black coat, a red toque and grey mittens. His wife prefers bright colours: she has orange boots.",
+        "glosses": [
+          {
+            "text": "tuque",
+            "lemma": "tuque",
+            "gloss": "toque, winter hat"
+          },
+          {
+            "text": "mitaines",
+            "lemma": "mitaine",
+            "gloss": "mittens"
+          },
+          {
+            "text": "vives",
+            "lemma": "vif",
+            "gloss": "bright"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe what you're wearing today (3 sentences) with at least four colours.",
+        "rubric": [
+          "Places each colour after the noun",
+          "Makes the colours agree",
+          "Uses orange or marron without changing it"
+        ],
+        "model": "Aujourd'hui, je porte un pantalon bleu et une chemise blanche. Mon manteau est noir. J'ai aussi des chaussures marron.",
+        "model_translation": "Today, I'm wearing blue pants and a white shirt. My coat is black. I also have brown shoes."
+      }
+    },
+    "A1-09-4": {
+      "examples": [
+        {
+          "french": "Elle est italienne et il est portugais.",
+          "english": "She's Italian and he's Portuguese."
+        },
+        {
+          "french": "Les Canadiens aiment le hockey.",
+          "english": "Canadians like hockey."
+        },
+        {
+          "french": "Je parle français et espagnol.",
+          "english": "I speak French and Spanish."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Elle est ___. (Italian)",
+          "choices": [
+            "italiene",
+            "italienne",
+            "italien"
+          ],
+          "answer": 1,
+          "why": "Double n: italienne."
+        },
+        {
+          "prompt": "Choose: Je parle ___.",
+          "choices": [
+            "Français",
+            "français",
+            "françaises"
+          ],
+          "answer": 1,
+          "why": "Languages are lower case and masculine."
+        },
+        {
+          "prompt": "Noun or adjective? « Les Canadiens aiment le hockey. »",
+          "choices": [
+            "adjective",
+            "noun, so a capital letter",
+            "neither"
+          ],
+          "answer": 1,
+          "why": "As a noun for people, it takes a capital."
+        },
+        {
+          "prompt": "Choose: Il est ___. (Chinese)",
+          "choices": [
+            "chinoise",
+            "chinois",
+            "Chinoise"
+          ],
+          "answer": 1,
+          "why": "A man: chinois."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: She is Mexican.",
+          "answers": [
+            "Elle est mexicaine."
+          ],
+          "why": "Feminine and lower case."
+        },
+        {
+          "prompt": "Write in French: They are Canadian. (all women)",
+          "answers": [
+            "Elles sont canadiennes."
+          ],
+          "why": "Feminine plural."
+        },
+        {
+          "prompt": "Write in French: I speak English and French.",
+          "answers": [
+            "Je parle anglais et français.",
+            "Je parle l'anglais et le français."
+          ],
+          "why": "Languages are lower case."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She's Italian and he's Portuguese.",
+          "answer": "Elle est italienne et il est portugais.",
+          "distractors": [
+            "italien",
+            "portugaise"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans mon équipe, il y a une Brésilienne, un Vietnamien et deux Québécoises. Ma collègue brésilienne parle portugais, anglais et français. Nous parlons français au travail.",
+        "english": "In my team, there's a Brazilian woman, a Vietnamese man and two Québécois women. My Brazilian colleague speaks Portuguese, English and French. We speak French at work.",
+        "glosses": [
+          {
+            "text": "équipe",
+            "lemma": "équipe",
+            "gloss": "team"
+          },
+          {
+            "text": "collègue",
+            "lemma": "collègue",
+            "gloss": "colleague"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Introduce three people from different countries (3 sentences): nationality and languages.",
+        "rubric": [
+          "Makes each nationality adjective agree",
+          "Writes adjectives in lower case and nouns with a capital",
+          "Writes languages in lower case"
+        ],
+        "model": "Mon ami Kenji est japonais ; il parle japonais et anglais. Ma voisine est française. Les Mexicains de mon cours parlent espagnol.",
+        "model_translation": "My friend Kenji is Japanese; he speaks Japanese and English. My neighbour is French. The Mexicans in my class speak Spanish."
+      }
+    },
+    "A1-09-5": {
+      "examples": [
+        {
+          "french": "Il a les cheveux bruns et les yeux verts.",
+          "english": "He has brown hair and green eyes."
+        },
+        {
+          "french": "Mon quartier est assez calme.",
+          "english": "My neighbourhood is fairly quiet."
+        },
+        {
+          "french": "Ma sœur est très drôle.",
+          "english": "My sister is very funny."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Il ___ les cheveux noirs.",
+          "choices": [
+            "est",
+            "a",
+            "fait"
+          ],
+          "answer": 1,
+          "why": "Hair and eyes take avoir."
+        },
+        {
+          "prompt": "Choose: Elle a ___ yeux bleus.",
+          "choices": [
+            "des",
+            "les",
+            "ses"
+          ],
+          "answer": 1,
+          "why": "With body parts, use les."
+        },
+        {
+          "prompt": "What does trop mean?",
+          "choices": [
+            "very",
+            "too (too much)",
+            "a little"
+          ],
+          "answer": 1,
+          "why": "Trop is negative: too much."
+        },
+        {
+          "prompt": "Choose: Ce quartier est ___ bruyant ; je ne dors pas.",
+          "choices": [
+            "assez",
+            "trop",
+            "peu"
+          ],
+          "answer": 1,
+          "why": "The noise is a problem: trop."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write in French: He has brown hair.",
+          "answers": [
+            "Il a les cheveux bruns.",
+            "Il a les cheveux châtains."
+          ],
+          "why": "Avoir + les cheveux."
+        },
+        {
+          "prompt": "Write in French: My city is very beautiful.",
+          "answers": [
+            "Ma ville est très belle."
+          ],
+          "why": "Très + adjective that agrees."
+        },
+        {
+          "prompt": "Write in French: She is a little shy.",
+          "answers": [
+            "Elle est un peu timide."
+          ],
+          "why": "Un peu softens the adjective."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "He has brown hair and green eyes.",
+          "answer": "Il a les cheveux bruns et les yeux verts.",
+          "distractors": [
+            "est",
+            "des"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Mon quartier, Villeray, est assez calme et très vert. Il y a beaucoup de petits restaurants. Ma voisine a les cheveux gris et elle est très gentille.",
+        "english": "My neighbourhood, Villeray, is fairly quiet and very green. There are many small restaurants. My neighbour has grey hair and she's very kind.",
+        "glosses": [
+          {
+            "text": "assez",
+            "lemma": "assez",
+            "gloss": "fairly"
+          },
+          {
+            "text": "gentille",
+            "lemma": "gentil",
+            "gloss": "kind"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe a person and a place you like (4 sentences).",
+        "rubric": [
+          "Uses avoir with hair or eyes",
+          "Uses être with personality adjectives",
+          "Uses un peu, assez, très or trop"
+        ],
+        "model": "Mon ami Malik a les cheveux noirs et les yeux bruns. Il est très drôle et un peu bavard. J'aime le Vieux-Québec. C'est très beau, mais un peu cher.",
+        "model_translation": "My friend Malik has black hair and brown eyes. He's very funny and a bit talkative. I like Old Québec. It's very beautiful, but a bit expensive."
+      }
+    }
+  }
+}

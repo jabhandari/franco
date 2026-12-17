@@ -1,0 +1,699 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je lève à sept heures.",
+      "right": "Je me lève à sept heures.",
+      "why": "Reflexive verbs keep their pronoun."
+    },
+    {
+      "wrong": "Je souvent vais au parc.",
+      "right": "Je vais souvent au parc.",
+      "why": "Frequency adverbs follow the verb."
+    },
+    {
+      "wrong": "Je joue le piano.",
+      "right": "Je joue du piano.",
+      "why": "Instruments take jouer de."
+    },
+    {
+      "wrong": "J'aime de nager.",
+      "right": "J'aime nager.",
+      "why": "No de between aimer and an infinitive."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Tu ___ couches à quelle heure ?",
+        "choices": [
+          "me",
+          "te",
+          "se"
+        ],
+        "answer": 1,
+        "why": "Tu → te."
+      },
+      {
+        "prompt": "Choose: Je vais ___ coucher.",
+        "choices": [
+          "je",
+          "me",
+          "se"
+        ],
+        "answer": 1,
+        "why": "The pronoun goes with the infinitive."
+      },
+      {
+        "prompt": "Choose: Elle joue ___ guitare.",
+        "choices": [
+          "à la",
+          "de la",
+          "la"
+        ],
+        "answer": 1,
+        "why": "Instruments take de."
+      },
+      {
+        "prompt": "Choose: Nous jouons ___ soccer.",
+        "choices": [
+          "du",
+          "au",
+          "le"
+        ],
+        "answer": 1,
+        "why": "Sports and games take à."
+      },
+      {
+        "prompt": "Choose: Je fais du sport ___ semaines.",
+        "choices": [
+          "tous les",
+          "toutes les",
+          "tout le"
+        ],
+        "answer": 1,
+        "why": "Semaine is feminine: toutes les semaines."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you get up at six o'clock. (Je…)",
+        "answers": [
+          "Je me lève à six heures."
+        ],
+        "why": "Je me lève."
+      },
+      {
+        "prompt": "Say you never go to the gym (au gym). (Je…)",
+        "answers": [
+          "Je ne vais jamais au gym."
+        ],
+        "why": "Ne…jamais around the verb."
+      },
+      {
+        "prompt": "Say you play hockey. (Je…)",
+        "answers": [
+          "Je joue au hockey."
+        ],
+        "why": "Jouer à + le = au."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "On weekends, I often play tennis with my sister.",
+        "answer": "La fin de semaine, je joue souvent au tennis avec ma sœur.",
+        "distractors": [
+          "du",
+          "mon"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-13-1": {
+      "examples": [
+        {
+          "french": "Je me lève à six heures et demie.",
+          "english": "I get up at half past six."
+        },
+        {
+          "french": "Tu te couches tard ?",
+          "english": "Do you go to bed late?"
+        },
+        {
+          "french": "Nous ne nous habillons pas encore.",
+          "english": "We aren't getting dressed yet."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Ils ___ douchent le matin.",
+          "choices": [
+            "me",
+            "se",
+            "nous"
+          ],
+          "answer": 1,
+          "why": "Ils/elles → se."
+        },
+        {
+          "prompt": "Choose: Vous ___ réveillez tôt.",
+          "choices": [
+            "se",
+            "vous",
+            "nous"
+          ],
+          "answer": 1,
+          "why": "Vous → vous."
+        },
+        {
+          "prompt": "Which negative is correct?",
+          "choices": [
+            "Je ne lève me pas.",
+            "Je ne me lève pas.",
+            "Je me ne lève pas."
+          ],
+          "answer": 1,
+          "why": "Ne + pronoun + verb + pas."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je me vais coucher.",
+            "Je vais me coucher.",
+            "Je vais coucher me."
+          ],
+          "answer": 1,
+          "why": "The pronoun goes before the infinitive."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say she gets dressed. (Elle…)",
+          "answers": [
+            "Elle s'habille."
+          ],
+          "why": "Se elides before a vowel."
+        },
+        {
+          "prompt": "Make it negative: Je me lève tôt.",
+          "answers": [
+            "Je ne me lève pas tôt."
+          ],
+          "why": "Ne + me + verb + pas."
+        },
+        {
+          "prompt": "Say you are going to go to bed, with aller. (Je…)",
+          "answers": [
+            "Je vais me coucher."
+          ],
+          "why": "Aller + me + infinitive."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We wake up at seven o'clock. (nous)",
+          "answer": "Nous nous réveillons à sept heures.",
+          "distractors": [
+            "vous",
+            "se"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le matin, Hugo se réveille à six heures. Il se lève tout de suite et il se douche. Sa fille ne se lève pas avant sept heures !",
+        "english": "In the morning, Hugo wakes up at six o'clock. He gets up right away and takes a shower. His daughter doesn't get up before seven o'clock!",
+        "glosses": [
+          {
+            "text": "tout de suite",
+            "lemma": "tout de suite",
+            "gloss": "right away"
+          },
+          {
+            "text": "douche",
+            "lemma": "se doucher",
+            "gloss": "take a shower"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three sentences about your morning with reflexive verbs.",
+        "rubric": [
+          "Uses three different reflexive verbs",
+          "Keeps the pronoun with each verb",
+          "Makes one sentence negative"
+        ],
+        "model": "Je me réveille à six heures. Je me douche tout de suite. Je ne me maquille pas le matin.",
+        "model_translation": "I wake up at six. I shower right away. I don't put on makeup in the morning."
+      }
+    },
+    "A1-13-2": {
+      "examples": [
+        {
+          "french": "D'abord, je me lève et je bois un café.",
+          "english": "First, I get up and drink a coffee."
+        },
+        {
+          "french": "Ensuite, je prends l'autobus vers huit heures.",
+          "english": "Then I take the bus around eight o'clock."
+        },
+        {
+          "french": "Je travaille de neuf heures jusqu'à dix-sept heures.",
+          "english": "I work from nine until five."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which word starts a sequence?",
+          "choices": [
+            "enfin",
+            "d'abord",
+            "ensuite"
+          ],
+          "answer": 1,
+          "why": "D'abord = first."
+        },
+        {
+          "prompt": "Which word ends a sequence?",
+          "choices": [
+            "d'abord",
+            "enfin",
+            "puis"
+          ],
+          "answer": 1,
+          "why": "Enfin = finally."
+        },
+        {
+          "prompt": "How do you say \"until 4 p.m.\"?",
+          "choices": [
+            "à seize heures",
+            "jusqu'à seize heures",
+            "pour seize heures"
+          ],
+          "answer": 1,
+          "why": "Jusqu'à = until."
+        },
+        {
+          "prompt": "In Québec, \"I have breakfast\" is usually:",
+          "choices": [
+            "Je dîne.",
+            "Je déjeune.",
+            "Je soupe."
+          ],
+          "answer": 1,
+          "why": "Québec: déjeuner in the morning."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Start the sentence with \"first\": je prends une douche.",
+          "answers": [
+            "D'abord, je prends une douche."
+          ],
+          "why": "D'abord starts a sequence."
+        },
+        {
+          "prompt": "Say you work until six p.m. (Je travaille…)",
+          "answers": [
+            "Je travaille jusqu'à dix-huit heures.",
+            "Je travaille jusqu'à six heures."
+          ],
+          "why": "Jusqu'à = until."
+        },
+        {
+          "prompt": "Start the sentence with \"finally\": je me couche.",
+          "answers": [
+            "Enfin, je me couche."
+          ],
+          "why": "Enfin ends a sequence."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Then I have lunch around noon. (Québec)",
+          "answer": "Ensuite, je dîne vers midi.",
+          "distractors": [
+            "soupe",
+            "à"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "D'abord, Maria déjeune avec ses enfants. Ensuite, elle va au travail en métro. Elle travaille jusqu'à seize heures, puis elle fait l'épicerie. Enfin, elle soupe vers dix-huit heures.",
+        "english": "First, Maria has breakfast with her children. Then she goes to work by metro. She works until 4 p.m., then she does the grocery shopping. Finally, she has supper around 6 p.m.",
+        "glosses": [
+          {
+            "text": "jusqu'à",
+            "lemma": "jusqu'à",
+            "gloss": "until"
+          },
+          {
+            "text": "fait l'épicerie",
+            "lemma": "faire l'épicerie",
+            "gloss": "do the grocery shopping"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe your day in five sentences, in order.",
+        "rubric": [
+          "Uses d'abord, ensuite, puis or après, and enfin",
+          "Gives at least two times",
+          "Uses one reflexive verb"
+        ],
+        "model": "D'abord, je me lève à sept heures. Ensuite, je déjeune. Puis je vais au travail. Je travaille jusqu'à dix-sept heures. Enfin, je me couche à vingt-trois heures.",
+        "model_translation": "First, I get up at seven. Then I have breakfast. Then I go to work. I work until five p.m. Finally, I go to bed at eleven p.m."
+      }
+    },
+    "A1-13-3": {
+      "examples": [
+        {
+          "french": "Je vais souvent au parc le dimanche.",
+          "english": "I often go to the park on Sundays."
+        },
+        {
+          "french": "Elle fait du yoga une fois par semaine.",
+          "english": "She does yoga once a week."
+        },
+        {
+          "french": "Il ne mange jamais de viande.",
+          "english": "He never eats meat."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je toujours prends le métro.",
+            "Je prends toujours le métro.",
+            "Toujours je prends métro."
+          ],
+          "answer": 1,
+          "why": "The adverb follows the verb."
+        },
+        {
+          "prompt": "Choose: une fois ___ mois",
+          "choices": [
+            "un",
+            "par",
+            "le"
+          ],
+          "answer": 1,
+          "why": "Une fois par mois."
+        },
+        {
+          "prompt": "Choose: ___ les jours",
+          "choices": [
+            "toutes",
+            "tous",
+            "tout"
+          ],
+          "answer": 1,
+          "why": "Jour is masculine: tous les jours."
+        },
+        {
+          "prompt": "Which means \"rarely\"?",
+          "choices": [
+            "parfois",
+            "rarement",
+            "souvent"
+          ],
+          "answer": 1,
+          "why": "Rarement = rarely."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Add souvent: Je cuisine.",
+          "answers": [
+            "Je cuisine souvent."
+          ],
+          "why": "The adverb follows the verb."
+        },
+        {
+          "prompt": "Say she swims twice a week. (Elle…)",
+          "answers": [
+            "Elle nage deux fois par semaine."
+          ],
+          "why": "Fois + par."
+        },
+        {
+          "prompt": "Say he never drinks coffee. (Il…)",
+          "answers": [
+            "Il ne boit jamais de café."
+          ],
+          "why": "Ne…jamais; de after the negative."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We sometimes eat at the restaurant. (nous)",
+          "answer": "Nous mangeons parfois au restaurant.",
+          "distractors": [
+            "souvent",
+            "à le"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Laila fait du vélo tous les jours en été. Elle va à la piscine une fois par semaine. Elle ne regarde jamais la télé, mais elle lit souvent le soir.",
+        "english": "Laila cycles every day in summer. She goes to the pool once a week. She never watches TV, but she often reads in the evening.",
+        "glosses": [
+          {
+            "text": "piscine",
+            "lemma": "piscine",
+            "gloss": "pool"
+          },
+          {
+            "text": "lit",
+            "lemma": "lire",
+            "gloss": "read"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about how often you do things.",
+        "rubric": [
+          "Uses tous les or toutes les",
+          "Uses une fois par",
+          "Uses ne…jamais once"
+        ],
+        "model": "Je travaille tous les jours. Je vais au cinéma une fois par mois. Je fais souvent du sport. Je ne fume jamais.",
+        "model_translation": "I work every day. I go to the cinema once a month. I often do sports. I never smoke."
+      }
+    },
+    "A1-13-4": {
+      "examples": [
+        {
+          "french": "La fin de semaine, je joue au soccer.",
+          "english": "On weekends, I play soccer."
+        },
+        {
+          "french": "Ma fille joue du violon.",
+          "english": "My daughter plays the violin."
+        },
+        {
+          "french": "Nous faisons de la randonnée en automne.",
+          "english": "We go hiking in the fall."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Il joue ___ piano.",
+          "choices": [
+            "au",
+            "du",
+            "le"
+          ],
+          "answer": 1,
+          "why": "Instruments: jouer de."
+        },
+        {
+          "prompt": "Choose: Elles jouent ___ cartes.",
+          "choices": [
+            "des",
+            "aux",
+            "les"
+          ],
+          "answer": 1,
+          "why": "Games: jouer à."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je fais natation.",
+            "Je fais de la natation.",
+            "Je fais la natation."
+          ],
+          "answer": 1,
+          "why": "Keep the article: faire de la."
+        },
+        {
+          "prompt": "Choose: Tu fais ___ ski ?",
+          "choices": [
+            "de la",
+            "du",
+            "au"
+          ],
+          "answer": 1,
+          "why": "Ski is masculine: du ski."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you play the guitar. (Je…)",
+          "answers": [
+            "Je joue de la guitare."
+          ],
+          "why": "Guitare is feminine: de la."
+        },
+        {
+          "prompt": "Say we play basketball (le basketball). (Nous…)",
+          "answers": [
+            "Nous jouons au basketball."
+          ],
+          "why": "À + le = au."
+        },
+        {
+          "prompt": "Say she does yoga (le yoga). (Elle…)",
+          "answers": [
+            "Elle fait du yoga."
+          ],
+          "why": "Faire du."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "My son plays the drums on Saturdays. (la batterie)",
+          "answer": "Mon fils joue de la batterie le samedi.",
+          "distractors": [
+            "au",
+            "du"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le samedi, Daniel joue au hockey avec ses amis. Le dimanche, il fait de la natation. Sa femme, elle, joue du piano et fait du jardinage.",
+        "english": "On Saturdays, Daniel plays hockey with his friends. On Sundays, he swims. His wife plays the piano and gardens.",
+        "glosses": [
+          {
+            "text": "natation",
+            "lemma": "natation",
+            "gloss": "swimming"
+          },
+          {
+            "text": "jardinage",
+            "lemma": "jardinage",
+            "gloss": "gardening"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe what you do on weekends in three sentences.",
+        "rubric": [
+          "Uses jouer à for a sport or game",
+          "Uses jouer de or faire de",
+          "Says when (le samedi, la fin de semaine…)"
+        ],
+        "model": "La fin de semaine, je joue au tennis. Le dimanche, je fais du vélo. Le soir, je joue de la guitare.",
+        "model_translation": "On weekends, I play tennis. On Sundays, I go cycling. In the evening, I play the guitar."
+      }
+    },
+    "A1-13-5": {
+      "examples": [
+        {
+          "french": "J'adore le hockey.",
+          "english": "I love hockey."
+        },
+        {
+          "french": "Je déteste me lever tôt.",
+          "english": "I hate getting up early."
+        },
+        {
+          "french": "J'aime bien cuisiner parce que c'est relaxant.",
+          "english": "I quite like cooking because it's relaxing."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'aime du chocolat.",
+            "J'aime le chocolat.",
+            "J'aime de chocolat."
+          ],
+          "answer": 1,
+          "why": "Likes are general: le, la, les."
+        },
+        {
+          "prompt": "How do you say \"I like to swim\"?",
+          "choices": [
+            "J'aime de nager.",
+            "J'aime nager.",
+            "J'aime à nager."
+          ],
+          "answer": 1,
+          "why": "Aimer + infinitive, no de."
+        },
+        {
+          "prompt": "Which is the strongest?",
+          "choices": [
+            "J'aime bien.",
+            "J'adore.",
+            "J'aime."
+          ],
+          "answer": 1,
+          "why": "Adorer is stronger than aimer."
+        },
+        {
+          "prompt": "Choose: Je n'aime pas l'hiver ___ il fait froid.",
+          "choices": [
+            "à cause",
+            "parce qu'",
+            "pour"
+          ],
+          "answer": 1,
+          "why": "Parce que + a sentence."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you love cats (les chats). (J'…)",
+          "answers": [
+            "J'adore les chats."
+          ],
+          "why": "Adorer + les."
+        },
+        {
+          "prompt": "Say you don't like to run. (Je…)",
+          "answers": [
+            "Je n'aime pas courir."
+          ],
+          "why": "Ne…pas around aimer, then the infinitive."
+        },
+        {
+          "prompt": "Say she hates rain (la pluie). (Elle…)",
+          "answers": [
+            "Elle déteste la pluie."
+          ],
+          "why": "Détester + la."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I like music because it is relaxing.",
+          "answer": "J'aime la musique parce que c'est relaxant.",
+          "distractors": [
+            "de",
+            "à cause"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Kofi adore le soccer et il aime bien la natation. Il n'aime pas beaucoup l'hiver parce qu'il fait trop froid. Mais il adore patiner sur le canal Rideau !",
+        "english": "Kofi loves soccer and he quite likes swimming. He doesn't like winter much because it's too cold. But he loves skating on the Rideau Canal!",
+        "glosses": [
+          {
+            "text": "patiner",
+            "lemma": "patiner",
+            "gloss": "skate"
+          },
+          {
+            "text": "trop",
+            "lemma": "trop",
+            "gloss": "too"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write three likes and one dislike, with one reason.",
+        "rubric": [
+          "Uses le, la or les with a noun",
+          "Uses an infinitive after aimer or adorer",
+          "Gives a reason with parce que"
+        ],
+        "model": "J'adore la musique. J'aime bien cuisiner. J'aime les chiens. Je déteste l'hiver parce qu'il fait froid.",
+        "model_translation": "I love music. I quite like cooking. I like dogs. I hate winter because it's cold."
+      }
+    }
+  }
+}

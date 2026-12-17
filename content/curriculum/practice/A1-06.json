@@ -1,0 +1,700 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "le livres",
+      "right": "les livres",
+      "why": "In the plural, the article changes too: le becomes les."
+    },
+    {
+      "wrong": "des journals",
+      "right": "des journaux",
+      "why": "Nouns ending in -al usually make their plural in -aux."
+    },
+    {
+      "wrong": "des œils",
+      "right": "des yeux",
+      "why": "The plural of œil is yeux."
+    },
+    {
+      "wrong": "les Tremblays",
+      "right": "les Tremblay",
+      "why": "Family names don't take an -s in the plural."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Which is the plural of « le livre » ?",
+        "choices": [
+          "les livre",
+          "les livres",
+          "le livres"
+        ],
+        "answer": 1,
+        "why": "Both the article and the noun change: les livres."
+      },
+      {
+        "prompt": "Which is the plural of « le bateau » ?",
+        "choices": [
+          "les bateaus",
+          "les bateaux",
+          "les bateal"
+        ],
+        "answer": 1,
+        "why": "Nouns in -eau take -x."
+      },
+      {
+        "prompt": "Which is the plural of « le journal » ?",
+        "choices": [
+          "les journals",
+          "les journaux",
+          "les journales"
+        ],
+        "answer": 1,
+        "why": "-al becomes -aux."
+      },
+      {
+        "prompt": "You hear « lay zah-mee ». What did the speaker say?",
+        "choices": [
+          "l'ami",
+          "les amis",
+          "la amie"
+        ],
+        "answer": 1,
+        "why": "The article les and the z liaison tell you it's plural."
+      },
+      {
+        "prompt": "Which word is always plural in French?",
+        "choices": [
+          "la personne",
+          "les gens",
+          "le monde"
+        ],
+        "answer": 1,
+        "why": "Les gens (people) is always plural."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Write the plural: le chat",
+        "answers": [
+          "les chats"
+        ],
+        "why": "Add -s to the noun and change le to les."
+      },
+      {
+        "prompt": "Write the plural: un cheval",
+        "answers": [
+          "des chevaux"
+        ],
+        "why": "-al becomes -aux, and un becomes des."
+      },
+      {
+        "prompt": "Write the plural: un œil",
+        "answers": [
+          "des yeux"
+        ],
+        "why": "An irregular plural."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "My friends live in Ottawa. (mes amis)",
+        "answer": "Mes amis habitent à Ottawa.",
+        "distractors": [
+          "ami",
+          "habite"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A1-06-1": {
+      "examples": [
+        {
+          "french": "J'ai deux livres dans mon sac.",
+          "english": "I have two books in my bag."
+        },
+        {
+          "french": "Les tables sont dans la cuisine.",
+          "english": "The tables are in the kitchen."
+        },
+        {
+          "french": "Elle achète des pommes au marché.",
+          "english": "She buys apples at the market."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is the plural of « la table » ?",
+          "choices": [
+            "la tables",
+            "les tables",
+            "les table"
+          ],
+          "answer": 1,
+          "why": "Change both: les tables."
+        },
+        {
+          "prompt": "Which is the plural of « un stylo » ?",
+          "choices": [
+            "des stylos",
+            "des stylo",
+            "les stylo"
+          ],
+          "answer": 0,
+          "why": "Un becomes des, and the noun takes -s."
+        },
+        {
+          "prompt": "How do you say « les livres » ?",
+          "choices": [
+            "lay leev-ruh-ss",
+            "lay leevr",
+            "luh leevr"
+          ],
+          "answer": 1,
+          "why": "The final -s is silent."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "le crayons",
+            "les crayons",
+            "la crayons"
+          ],
+          "answer": 1,
+          "why": "The article changes with the noun."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the plural: la maison",
+          "answers": [
+            "les maisons"
+          ],
+          "why": "Les + noun + s."
+        },
+        {
+          "prompt": "Write the plural: une chaise",
+          "answers": [
+            "des chaises"
+          ],
+          "why": "Une becomes des."
+        },
+        {
+          "prompt": "Write in French: I have three pens.",
+          "answers": [
+            "J'ai trois stylos."
+          ],
+          "why": "The noun takes -s after a number."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "She buys apples at the market.",
+          "answer": "Elle achète des pommes au marché.",
+          "distractors": [
+            "pomme",
+            "une"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dans ma classe, il y a vingt chaises et dix tables. Sur les tables, il y a des livres et des cahiers. Les murs sont blancs.",
+        "english": "In my class, there are twenty chairs and ten tables. On the tables, there are books and notebooks. The walls are white.",
+        "glosses": [
+          {
+            "text": "cahiers",
+            "lemma": "cahier",
+            "gloss": "notebooks"
+          },
+          {
+            "text": "murs",
+            "lemma": "mur",
+            "gloss": "walls"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 sentences about what is in your bag or your room, using plural nouns.",
+        "rubric": [
+          "Uses at least three plural nouns with -s",
+          "Changes the article to les or des",
+          "Uses a number with a plural noun"
+        ],
+        "model": "Dans mon sac, il y a deux livres et trois stylos. J'ai aussi des clés. Les clés sont petites.",
+        "model_translation": "In my bag, there are two books and three pens. I also have keys. The keys are small."
+      }
+    },
+    "A1-06-2": {
+      "examples": [
+        {
+          "french": "Les enfants jouent au parc.",
+          "english": "The children are playing in the park."
+        },
+        {
+          "french": "Mes amis habitent à Gatineau.",
+          "english": "My friends live in Gatineau."
+        },
+        {
+          "french": "Ces étudiants sont sympathiques.",
+          "english": "These students are nice."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you say « les amis » ?",
+          "choices": [
+            "lay ah-mee",
+            "lay zah-mee",
+            "lay sah-mee"
+          ],
+          "answer": 1,
+          "why": "Liaison: the s becomes a z sound before a vowel."
+        },
+        {
+          "prompt": "Which is the plural of « mon ami » ?",
+          "choices": [
+            "mon amis",
+            "mes amis",
+            "mes ami"
+          ],
+          "answer": 1,
+          "why": "Mon becomes mes."
+        },
+        {
+          "prompt": "Which is the plural of « cet hôtel » ?",
+          "choices": [
+            "cet hôtels",
+            "ces hôtels",
+            "ses hôtel"
+          ],
+          "answer": 1,
+          "why": "Cet becomes ces, and the noun takes -s."
+        },
+        {
+          "prompt": "How do you say « deux enfants » ?",
+          "choices": [
+            "deu on-fon",
+            "deu zon-fon",
+            "deuks on-fon"
+          ],
+          "answer": 1,
+          "why": "The liaison after deux sounds like z."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the plural: mon frère",
+          "answers": [
+            "mes frères"
+          ],
+          "why": "Mon becomes mes, the noun takes -s."
+        },
+        {
+          "prompt": "Write the plural: ce livre",
+          "answers": [
+            "ces livres"
+          ],
+          "why": "Ce becomes ces."
+        },
+        {
+          "prompt": "Write in French: her friends (all male)",
+          "answers": [
+            "ses amis"
+          ],
+          "why": "Ses = his or her, plural. Amis is masculine plural."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "These students are nice.",
+          "answer": "Ces étudiants sont sympathiques.",
+          "distractors": [
+            "ce",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Mes amis et moi, nous allons au cinéma. Les enfants de mon voisin viennent aussi. Ces enfants adorent les films d'animation.",
+        "english": "My friends and I are going to the movies. My neighbour's children are coming too. These children love animated films.",
+        "glosses": [
+          {
+            "text": "voisin",
+            "lemma": "voisin",
+            "gloss": "neighbour"
+          },
+          {
+            "text": "films d'animation",
+            "lemma": "film d'animation",
+            "gloss": "animated films"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Introduce 3 people or things in your life with plural determiners (mes, ces, les).",
+        "rubric": [
+          "Uses at least two different plural determiners",
+          "Adds -s to each plural noun",
+          "Uses a noun starting with a vowel after les or mes"
+        ],
+        "model": "Mes amis sont étudiants. Les enfants de ma sœur ont cinq ans. Ces photos sont de Banff.",
+        "model_translation": "My friends are students. My sister's children are five years old. These photos are from Banff."
+      }
+    },
+    "A1-06-3": {
+      "examples": [
+        {
+          "french": "Il y a deux bateaux sur le lac.",
+          "english": "There are two boats on the lake."
+        },
+        {
+          "french": "Les journaux sont sur la table.",
+          "english": "The newspapers are on the table."
+        },
+        {
+          "french": "Les jeux vidéo sont populaires.",
+          "english": "Video games are popular."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is the plural of « un gâteau » ?",
+          "choices": [
+            "des gâteaus",
+            "des gâteaux",
+            "des gâtals"
+          ],
+          "answer": 1,
+          "why": "-eau takes -x."
+        },
+        {
+          "prompt": "Which is the plural of « un animal » ?",
+          "choices": [
+            "des animals",
+            "des animaux",
+            "des animales"
+          ],
+          "answer": 1,
+          "why": "-al becomes -aux."
+        },
+        {
+          "prompt": "Which is the plural of « un festival » ?",
+          "choices": [
+            "des festivaux",
+            "des festivals",
+            "des festivales"
+          ],
+          "answer": 1,
+          "why": "Festival is an exception: -s."
+        },
+        {
+          "prompt": "Which is the plural of « un jeu » ?",
+          "choices": [
+            "des jeus",
+            "des jeux",
+            "des jeuxs"
+          ],
+          "answer": 1,
+          "why": "-eu takes -x."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the plural: un cadeau",
+          "answers": [
+            "des cadeaux"
+          ],
+          "why": "-eau takes -x."
+        },
+        {
+          "prompt": "Write the plural: un hôpital",
+          "answers": [
+            "des hôpitaux"
+          ],
+          "why": "-al becomes -aux."
+        },
+        {
+          "prompt": "Write the plural: un cheveu",
+          "answers": [
+            "des cheveux"
+          ],
+          "why": "-eu takes -x."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "There are two boats on the lake.",
+          "answer": "Il y a deux bateaux sur le lac.",
+          "distractors": [
+            "bateaus",
+            "bateau"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À Québec, en février, il y a des festivals d'hiver. Les journaux parlent des châteaux de glace. Les enfants reçoivent des cadeaux et mangent des gâteaux.",
+        "english": "In Québec City in February, there are winter festivals. The newspapers talk about the ice castles. The children get presents and eat cakes.",
+        "glosses": [
+          {
+            "text": "châteaux",
+            "lemma": "château",
+            "gloss": "castles"
+          },
+          {
+            "text": "reçoivent",
+            "lemma": "recevoir",
+            "gloss": "receive"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 3 sentences about a party or a festival, using at least three nouns with special plurals.",
+        "rubric": [
+          "Uses a plural in -eaux",
+          "Uses a plural in -aux",
+          "Uses festivals correctly if you mention it"
+        ],
+        "model": "Pour l'anniversaire de Léo, il y a des gâteaux et des cadeaux. Ses amis jouent à des jeux. On voit aussi des animaux au parc.",
+        "model_translation": "For Léo's birthday, there are cakes and presents. His friends play games. We also see animals at the park."
+      }
+    },
+    "A1-06-4": {
+      "examples": [
+        {
+          "french": "J'ai les yeux bruns.",
+          "english": "I have brown eyes."
+        },
+        {
+          "french": "Les gens sont gentils ici.",
+          "english": "People are nice here."
+        },
+        {
+          "french": "Les Tremblay habitent à côté.",
+          "english": "The Tremblays live next door."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is the plural of « le bras » ?",
+          "choices": [
+            "les bras's",
+            "les bras",
+            "les brass"
+          ],
+          "answer": 1,
+          "why": "Nouns ending in -s don't change."
+        },
+        {
+          "prompt": "Which is the plural of « un prix » ?",
+          "choices": [
+            "des prixs",
+            "des prix",
+            "des prixes"
+          ],
+          "answer": 1,
+          "why": "Nouns ending in -x don't change."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "la vacance",
+            "les vacances",
+            "le vacances"
+          ],
+          "answer": 1,
+          "why": "Vacances (holidays) is always plural."
+        },
+        {
+          "prompt": "Which is correct for a family name?",
+          "choices": [
+            "les Gagnons",
+            "les Gagnon",
+            "le Gagnons"
+          ],
+          "answer": 1,
+          "why": "Family names don't take -s."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the plural: un nez",
+          "answers": [
+            "des nez"
+          ],
+          "why": "Nouns ending in -z don't change."
+        },
+        {
+          "prompt": "Write in French: I have blue eyes.",
+          "answers": [
+            "J'ai les yeux bleus."
+          ],
+          "why": "The plural of œil is yeux."
+        },
+        {
+          "prompt": "Write in French: Ladies and gentlemen (a formal greeting)",
+          "answers": [
+            "Mesdames et messieurs",
+            "Mesdames et Messieurs"
+          ],
+          "why": "Irregular plurals of madame and monsieur."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "People are nice here.",
+          "answer": "Les gens sont gentils ici.",
+          "distractors": [
+            "personne",
+            "est"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Les Nguyen habitent à Moncton. Ils ont trois enfants aux yeux noirs. En été, ils passent leurs vacances au bord de la mer. Les gens de leur quartier sont très accueillants.",
+        "english": "The Nguyens live in Moncton. They have three children with dark eyes. In summer, they spend their holidays by the sea. The people in their neighbourhood are very welcoming.",
+        "glosses": [
+          {
+            "text": "au bord de la mer",
+            "lemma": "au bord de la mer",
+            "gloss": "by the sea"
+          },
+          {
+            "text": "accueillants",
+            "lemma": "accueillant",
+            "gloss": "welcoming"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe a family you know (3 sentences) using a family name, les yeux and les vacances.",
+        "rubric": [
+          "Doesn't add -s to the family name",
+          "Uses yeux correctly",
+          "Uses vacances in the plural"
+        ],
+        "model": "Les Martin habitent à Sherbrooke. Leur fille a les yeux verts. Ils prennent leurs vacances en juillet.",
+        "model_translation": "The Martins live in Sherbrooke. Their daughter has green eyes. They take their holidays in July."
+      }
+    },
+    "A1-06-5": {
+      "examples": [
+        {
+          "french": "Ils ont deux chiens.",
+          "english": "They have two dogs."
+        },
+        {
+          "french": "Elles finissent à 17 h.",
+          "english": "They finish at 5 p.m."
+        },
+        {
+          "french": "Les élèves arrivent.",
+          "english": "The students are arriving."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "You hear « luh leevr ». Singular or plural?",
+          "choices": [
+            "singular",
+            "plural",
+            "both"
+          ],
+          "answer": 0,
+          "why": "Le (luh) is singular; les (lay) is plural."
+        },
+        {
+          "prompt": "You hear « eel-zon ». What is it?",
+          "choices": [
+            "il a",
+            "ils ont",
+            "ils sont"
+          ],
+          "answer": 1,
+          "why": "The z liaison marks ils ont."
+        },
+        {
+          "prompt": "You hear « eel-fee-neess ». What is it?",
+          "choices": [
+            "il finit",
+            "ils finissent",
+            "il finis"
+          ],
+          "answer": 1,
+          "why": "The audible -ss- marks the plural."
+        },
+        {
+          "prompt": "Where do you hear the plural most clearly?",
+          "choices": [
+            "the final -s of the noun",
+            "the article and liaison",
+            "the end of the sentence"
+          ],
+          "answer": 1,
+          "why": "The noun's -s is silent; listen to les, des and liaison."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write the plural: il a un chat",
+          "answers": [
+            "ils ont des chats",
+            "elles ont des chats"
+          ],
+          "why": "Il a becomes ils ont."
+        },
+        {
+          "prompt": "Write the plural: elle finit le travail",
+          "answers": [
+            "elles finissent le travail"
+          ],
+          "why": "Finir takes -iss- in the plural."
+        },
+        {
+          "prompt": "Write the singular: les enfants arrivent",
+          "answers": [
+            "l'enfant arrive"
+          ],
+          "why": "Les becomes l' before a vowel."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "They have two dogs. (ils)",
+          "answer": "Ils ont deux chiens.",
+          "distractors": [
+            "sont",
+            "a"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au parc, les enfants jouent. Ils ont des ballons rouges. Leurs parents les regardent et ils finissent leur café.",
+        "english": "At the park, the children are playing. They have red balls. Their parents watch them and finish their coffee.",
+        "glosses": [
+          {
+            "text": "ballons",
+            "lemma": "ballon",
+            "gloss": "balls"
+          },
+          {
+            "text": "regardent",
+            "lemma": "regarder",
+            "gloss": "watch"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Listen-style task: write two sentences, one singular and one plural, about the same people (il/ils).",
+        "rubric": [
+          "Changes the article between le and les",
+          "Changes the verb form (a/ont, finit/finissent)",
+          "Keeps the noun spelling correct"
+        ],
+        "model": "Le voisin a un chien. Les voisins ont deux chiens.",
+        "model_translation": "The neighbour has a dog. The neighbours have two dogs."
+      }
+    }
+  }
+}
