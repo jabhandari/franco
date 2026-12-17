@@ -1,0 +1,713 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Et je travaille. Et j'étudie. Et je cuisine.",
+      "right": "Je travaille. En plus, j'étudie et je cuisine.",
+      "why": "Vary your connectors: en plus, de plus, aussi."
+    },
+    {
+      "wrong": "Salut Madame Tremblay, … Bises",
+      "right": "Bonjour Madame Tremblay, … Cordialement",
+      "why": "Keep one register from opening to closing."
+    },
+    {
+      "wrong": "Hier, je suis allé au parc. Tout à coup, il commence à pleuvoir.",
+      "right": "Hier, je suis allé au parc. Tout à coup, il a commencé à pleuvoir.",
+      "why": "Keep the same tense through the story."
+    },
+    {
+      "wrong": "Bonjour ! (when leaving)",
+      "right": "Bonne journée !",
+      "why": "Say bonne journée when you leave."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Il est riche, ___ il n'est pas heureux. (and yet)",
+        "choices": [
+          "donc",
+          "pourtant",
+          "car"
+        ],
+        "answer": 1,
+        "why": "Pourtant = and yet."
+      },
+      {
+        "prompt": "Choose a formal closing for a landlord:",
+        "choices": [
+          "Bises",
+          "Cordialement",
+          "À plus"
+        ],
+        "answer": 1,
+        "why": "Formal: cordialement."
+      },
+      {
+        "prompt": "Choose: Il pleuvait. ___, le téléphone a sonné.",
+        "choices": [
+          "D'abord",
+          "Tout à coup",
+          "Enfin"
+        ],
+        "answer": 1,
+        "why": "A sudden event."
+      },
+      {
+        "prompt": "To keep a dialogue going after answering, add:",
+        "choices": [
+          "Au revoir.",
+          "Et toi ?",
+          "Non."
+        ],
+        "answer": 1,
+        "why": "Ask back."
+      },
+      {
+        "prompt": "« Non, pardon, à onze heures » means the time is:",
+        "choices": [
+          "the first one you heard",
+          "eleven o'clock",
+          "unknown"
+        ],
+        "answer": 1,
+        "why": "The correction replaces the first information."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Join with par contre: Le loyer est cher. Le quartier est calme.",
+        "answers": [
+          "Le loyer est cher. Par contre, le quartier est calme.",
+          "Le loyer est cher ; par contre, le quartier est calme."
+        ],
+        "why": "Par contre = on the other hand."
+      },
+      {
+        "prompt": "Write a formal email opening to Ms. Roy.",
+        "answers": [
+          "Bonjour Madame Roy,",
+          "Madame Roy,"
+        ],
+        "why": "Bonjour + Madame + name."
+      },
+      {
+        "prompt": "React with surprise to news, in two words (Ah…).",
+        "answers": [
+          "Ah bon ?",
+          "Ah bon !"
+        ],
+        "why": "Ah bon ?"
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I'm tired; however, I'm going to finish my report.",
+        "answer": "Je suis fatigué ; pourtant, je vais finir mon rapport.",
+        "distractors": [
+          "donc",
+          "car"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-15-1": {
+      "examples": [
+        {
+          "french": "J'aime Montréal ; par contre, l'hiver est long.",
+          "english": "I like Montréal; on the other hand, the winter is long."
+        },
+        {
+          "french": "Comme je travaille tôt, je me couche à vingt-deux heures.",
+          "english": "As I work early, I go to bed at 10 p.m."
+        },
+        {
+          "french": "Le cours est gratuit. De plus, il est en ligne.",
+          "english": "The course is free. What's more, it's online."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Il fait beau, ___ on va au parc.",
+          "choices": [
+            "car",
+            "donc",
+            "pourtant"
+          ],
+          "answer": 1,
+          "why": "Donc = so (consequence)."
+        },
+        {
+          "prompt": "Choose: ___ le bus est en retard, je prends un taxi.",
+          "choices": [
+            "Car",
+            "Comme",
+            "Donc"
+          ],
+          "answer": 1,
+          "why": "Comme starts a sentence for a cause."
+        },
+        {
+          "prompt": "Which adds an idea?",
+          "choices": [
+            "par contre",
+            "en plus",
+            "pourtant"
+          ],
+          "answer": 1,
+          "why": "En plus = what's more."
+        },
+        {
+          "prompt": "Which connector fits formal writing best?",
+          "choices": [
+            "genre",
+            "de plus",
+            "pis"
+          ],
+          "answer": 1,
+          "why": "De plus is neutral and formal."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Join with car: Je reste chez moi. Il neige beaucoup.",
+          "answers": [
+            "Je reste chez moi, car il neige beaucoup."
+          ],
+          "why": "Car in the middle of the sentence."
+        },
+        {
+          "prompt": "Join with donc: Le magasin est fermé. Je reviens demain.",
+          "answers": [
+            "Le magasin est fermé, donc je reviens demain."
+          ],
+          "why": "Donc = so."
+        },
+        {
+          "prompt": "Join with pourtant: Elle étudie beaucoup. Elle a des difficultés.",
+          "answers": [
+            "Elle étudie beaucoup ; pourtant, elle a des difficultés.",
+            "Elle étudie beaucoup, pourtant elle a des difficultés."
+          ],
+          "why": "Pourtant = and yet."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "As I live far away, I take the train.",
+          "answer": "Comme j'habite loin, je prends le train.",
+          "distractors": [
+            "car",
+            "donc"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ravi aime son nouveau travail. En plus, ses collègues sont sympathiques. Par contre, le bureau est loin de chez lui, donc il se lève à cinq heures.",
+        "english": "Ravi likes his new job. What's more, his colleagues are friendly. On the other hand, the office is far from home, so he gets up at five.",
+        "glosses": [
+          {
+            "text": "par contre",
+            "lemma": "par contre",
+            "gloss": "on the other hand"
+          },
+          {
+            "text": "en plus",
+            "lemma": "en plus",
+            "gloss": "what's more"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 50 to 70 words about your city with five different connectors.",
+        "rubric": [
+          "Uses an addition connector (en plus, de plus, aussi)",
+          "Uses a contrast connector (mais, par contre, pourtant)",
+          "Uses a cause or consequence connector (car, comme, donc, alors)"
+        ],
+        "model": "J'habite à Ottawa depuis trois ans. C'est une ville calme et verte. En plus, il y a beaucoup de musées. Par contre, l'hiver est très froid. Comme j'aime le patin, je vais souvent sur le canal. Donc, finalement, l'hiver n'est pas un problème pour moi !",
+        "model_translation": "I've lived in Ottawa for three years. It's a quiet, green city. What's more, there are many museums. On the other hand, the winter is very cold. As I like skating, I often go on the canal. So, in the end, winter isn't a problem for me!"
+      }
+    },
+    "A2-15-2": {
+      "examples": [
+        {
+          "french": "Bonjour Monsieur Gagnon, je vous écris au sujet de mon inscription.",
+          "english": "Hello Mr. Gagnon, I'm writing to you about my registration."
+        },
+        {
+          "french": "Pourriez-vous me confirmer la date du cours ?",
+          "english": "Could you confirm the date of the course for me?"
+        },
+        {
+          "french": "Salut Inès ! Tu es libre vendredi soir ? Bisous, Marc",
+          "english": "Hi Inès! Are you free on Friday evening? Love, Marc"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which email mixes registers?",
+          "choices": [
+            "Bonjour Monsieur, … Cordialement",
+            "Salut Madame Tremblay, … Cordialement",
+            "Salut Léa, … Bises"
+          ],
+          "answer": 1,
+          "why": "Salut is informal; Madame and cordialement are formal."
+        },
+        {
+          "prompt": "The usual order of an email is:",
+          "choices": [
+            "closing → request → greeting",
+            "greeting → reason → details → request → closing",
+            "details → greeting → closing"
+          ],
+          "answer": 1,
+          "why": "Greeting, reason, details, request, closing."
+        },
+        {
+          "prompt": "The safe opening in Canada is:",
+          "choices": [
+            "Cher Monsieur,",
+            "Bonjour Monsieur,",
+            "Allô Monsieur,"
+          ],
+          "answer": 1,
+          "why": "Bonjour Monsieur."
+        },
+        {
+          "prompt": "Many emails forget the:",
+          "choices": [
+            "greeting",
+            "request",
+            "signature date"
+          ],
+          "answer": 1,
+          "why": "Always ask for something clearly."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Write a formal request: ask the reader to call you back (Pourriez-vous…).",
+          "answers": [
+            "Pourriez-vous me rappeler ?",
+            "Pourriez-vous me rappeler, s'il vous plaît ?"
+          ],
+          "why": "Pourriez-vous + infinitive."
+        },
+        {
+          "prompt": "State the reason for writing to a school, formally (Je vous écris au sujet de…): the French course.",
+          "answers": [
+            "Je vous écris au sujet du cours de français."
+          ],
+          "why": "Au sujet de + le = du."
+        },
+        {
+          "prompt": "Write an informal closing to a friend. (two words)",
+          "answers": [
+            "À bientôt !",
+            "À bientôt",
+            "Bonne soirée !",
+            "Bisous !"
+          ],
+          "why": "Informal closing."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I am writing to you about the heating in my apartment. (vous)",
+          "answer": "Je vous écris au sujet du chauffage dans mon appartement.",
+          "distractors": [
+            "te",
+            "de le"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Bonjour Madame Leblanc, je vous écris au sujet de la réunion de parents de jeudi. Je ne pourrai pas venir, car je travaille le soir. Pourriez-vous m'envoyer les informations par courriel ? Cordialement, Samira Haddad",
+        "english": "Hello Ms. Leblanc, I'm writing to you about Thursday's parents' meeting. I won't be able to come, as I work in the evening. Could you send me the information by email? Best regards, Samira Haddad",
+        "glosses": [
+          {
+            "text": "réunion",
+            "lemma": "réunion",
+            "gloss": "meeting"
+          },
+          {
+            "text": "courriel",
+            "lemma": "courriel",
+            "gloss": "email"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a 60 to 80 word email to your landlord about a problem.",
+        "rubric": [
+          "Uses a formal opening and closing and keeps the vous register",
+          "States the reason and the details",
+          "Makes a clear request"
+        ],
+        "model": "Bonjour Monsieur Lavoie, je vous écris au sujet de la fenêtre de ma chambre. Depuis lundi, elle ne ferme plus et il fait très froid dans l'appartement. J'ai essayé de la réparer, mais je n'ai pas réussi. Pourriez-vous envoyer quelqu'un cette semaine ? Je suis disponible après dix-sept heures. Merci d'avance. Cordialement, Lina Moreau",
+        "model_translation": "Hello Mr. Lavoie, I'm writing to you about my bedroom window. Since Monday, it hasn't closed and it's very cold in the apartment. I tried to fix it, but I didn't succeed. Could you send someone this week? I'm available after 5 p.m. Thank you in advance. Best regards, Lina Moreau"
+      }
+    },
+    "A2-15-3": {
+      "examples": [
+        {
+          "french": "C'était un samedi matin de février.",
+          "english": "It was a Saturday morning in February."
+        },
+        {
+          "french": "J'étais en retard, alors j'ai couru jusqu'à l'arrêt.",
+          "english": "I was late, so I ran to the stop."
+        },
+        {
+          "french": "Finalement, j'ai raté l'autobus, mais j'ai rencontré une vieille amie.",
+          "english": "In the end, I missed the bus, but I met an old friend."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "For the background of a story, use:",
+          "choices": [
+            "the passé composé",
+            "the imparfait",
+            "the futur simple"
+          ],
+          "answer": 1,
+          "why": "Background: imparfait."
+        },
+        {
+          "prompt": "For the main events, use:",
+          "choices": [
+            "the imparfait",
+            "the passé composé",
+            "the present only"
+          ],
+          "answer": 1,
+          "why": "Events: passé composé."
+        },
+        {
+          "prompt": "A strong story also includes:",
+          "choices": [
+            "only events",
+            "one line about feelings",
+            "a list of times"
+          ],
+          "answer": 1,
+          "why": "Add one emotion line."
+        },
+        {
+          "prompt": "The first line is given: « Ce jour-là, il neigeait. » You should:",
+          "choices": [
+            "start a new story",
+            "continue from that line",
+            "translate the line"
+          ],
+          "answer": 1,
+          "why": "Continue from the given line."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Continue in the same tense: Il était sept heures. Je (prendre) mon café quand le téléphone a sonné.",
+          "answers": [
+            "Je prenais mon café quand le téléphone a sonné."
+          ],
+          "why": "Background in progress: imparfait."
+        },
+        {
+          "prompt": "Add a feeling line in the imparfait: I was very nervous.",
+          "answers": [
+            "J'étais très nerveux.",
+            "J'étais très nerveuse."
+          ],
+          "why": "Feeling: imparfait."
+        },
+        {
+          "prompt": "End the story with \"in the end\": nous avons bien ri.",
+          "answers": [
+            "Finalement, nous avons bien ri.",
+            "Enfin, nous avons bien ri."
+          ],
+          "why": "Finalement or enfin."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "It was raining, so I stayed at home. (male speaker)",
+          "answer": "Il pleuvait, alors je suis resté à la maison.",
+          "distractors": [
+            "a plu",
+            "ai"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ce jour-là, il neigeait beaucoup. Martine attendait l'autobus depuis vingt minutes et elle avait très froid. Tout à coup, une voiture s'est arrêtée : c'était sa voisine, qui l'a ramenée chez elle.",
+        "english": "That day, it was snowing heavily. Martine had been waiting for the bus for twenty minutes and she was very cold. Suddenly, a car stopped: it was her neighbour, who drove her home.",
+        "glosses": [
+          {
+            "text": "ramenée",
+            "lemma": "ramener",
+            "gloss": "take back, drive home"
+          },
+          {
+            "text": "s'est arrêtée",
+            "lemma": "s'arrêter",
+            "gloss": "stop"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Continue the story in 80 to 100 words: « Ce matin-là, je suis arrivé au bureau en retard. »",
+        "rubric": [
+          "Keeps the same narrator and past tenses",
+          "Uses the imparfait for the scene and the passé composé for the events",
+          "Adds one feeling and an ending"
+        ],
+        "model": "Ce matin-là, je suis arrivé au bureau en retard. Il pleuvait et tout le monde était déjà dans la salle de réunion. J'étais très gêné. Je suis entré doucement, mais ma patronne m'a vu. Elle a souri et elle a dit : « Bienvenue ! Nous parlons justement de votre projet. » D'abord, j'ai eu peur, mais ensuite, j'ai présenté mes idées. Finalement, la réunion s'est très bien passée et j'étais fier de moi.",
+        "model_translation": "That morning, I arrived at the office late. It was raining and everyone was already in the meeting room. I was very embarrassed. I came in quietly, but my boss saw me. She smiled and said: \"Welcome! We're just talking about your project.\" At first I was scared, but then I presented my ideas. In the end, the meeting went very well and I was proud of myself."
+      }
+    },
+    "A2-15-4": {
+      "examples": [
+        {
+          "french": "Ah bon ? Tu déménages à Calgary ?",
+          "english": "Really? You're moving to Calgary?"
+        },
+        {
+          "french": "Euh… voyons… je pense que oui.",
+          "english": "Um… let's see… I think so."
+        },
+        {
+          "french": "Bon, je dois y aller. Bonne journée !",
+          "english": "Well, I have to go. Have a nice day!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "A natural reaction to good news is:",
+          "choices": [
+            "Ah non.",
+            "Super !",
+            "Pardon ?"
+          ],
+          "answer": 1,
+          "why": "Super ! shows enthusiasm."
+        },
+        {
+          "prompt": "To gain time while thinking, say:",
+          "choices": [
+            "Au revoir.",
+            "Euh… voyons…",
+            "Bonjour."
+          ],
+          "answer": 1,
+          "why": "Fillers buy time."
+        },
+        {
+          "prompt": "« Tu fais quoi ce week-end ? » The best answer is:",
+          "choices": [
+            "Rien.",
+            "Je vais au chalet avec des amis. Et toi ?",
+            "Oui."
+          ],
+          "answer": 1,
+          "why": "Add a detail and ask back."
+        },
+        {
+          "prompt": "When leaving in the morning, say:",
+          "choices": [
+            "Bonjour !",
+            "Bonne journée !",
+            "Bonsoir ! (at noon)"
+          ],
+          "answer": 1,
+          "why": "Bonne journée when you leave."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "React with surprise: \"Really?\" (two words)",
+          "answers": [
+            "Ah bon ?",
+            "C'est vrai ?"
+          ],
+          "why": "Ah bon ? or C'est vrai ?"
+        },
+        {
+          "prompt": "Ask back after answering, informally (tu).",
+          "answers": [
+            "Et toi ?",
+            "Et toi, qu'est-ce que tu fais ?"
+          ],
+          "why": "Et toi ?"
+        },
+        {
+          "prompt": "Close a conversation politely: you have to go. (Bon, je…)",
+          "answers": [
+            "Bon, je dois y aller.",
+            "Bon, je dois partir."
+          ],
+          "why": "Bon, je dois y aller."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Really? And how long are you staying? (tu)",
+          "answer": "C'est vrai ? Et tu restes combien de temps ?",
+          "distractors": [
+            "quand",
+            "vous"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Lundi, Paul raconte sa fin de semaine à sa voisine : il revient de Tadoussac. Sa voisine demande : « C'était comment ? » Paul répond : « Magnifique, on a vu des baleines ! »",
+        "english": "On Monday, Paul tells his neighbour about his weekend: he's just back from Tadoussac. His neighbour asks: \"How was it?\" Paul answers: \"Magnificent, we saw whales!\"",
+        "glosses": [
+          {
+            "text": "revient",
+            "lemma": "revenir",
+            "gloss": "come back"
+          },
+          {
+            "text": "baleines",
+            "lemma": "baleine",
+            "gloss": "whale"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short dialogue with a neighbour: greet, react to news and close.",
+        "rubric": [
+          "Opens with a greeting and a question",
+          "Reacts with Ah bon ?, C'est vrai ? or Super ! and asks a follow-up",
+          "Closes with bonne journée or à bientôt"
+        ],
+        "model": "— Bonjour Madame Diaz ! Comment allez-vous ? — Très bien, merci. Ma fille arrive du Chili demain. — Ah bon ? C'est super ! Elle reste longtemps ? — Un mois. — Bonne visite alors ! Bonne journée !",
+        "model_translation": "— Hello Ms. Diaz! How are you? — Very well, thank you. My daughter arrives from Chile tomorrow. — Really? That's great! Is she staying long? — A month. — Enjoy the visit, then! Have a nice day!"
+      }
+    },
+    "A2-15-5": {
+      "examples": [
+        {
+          "french": "Avant d'écouter, je lis les questions et je prédis le sujet.",
+          "english": "Before listening, I read the questions and predict the topic."
+        },
+        {
+          "french": "Le rendez-vous est à dix heures… non, pardon, à onze heures.",
+          "english": "The appointment is at ten… no, sorry, at eleven."
+        },
+        {
+          "french": "Je n'ai pas compris un mot, mais j'ai continué.",
+          "english": "I didn't understand one word, but I kept going."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "The three-step method is:",
+          "choices": [
+            "listen → predict → read",
+            "predict → listen for gist → listen for details",
+            "details → gist → predict"
+          ],
+          "answer": 1,
+          "why": "Predict, gist, details."
+        },
+        {
+          "prompt": "You hear: « Le vol part à 14 h… non, pardon, à 15 h. » The flight leaves at:",
+          "choices": [
+            "14 h",
+            "15 h",
+            "14 h 15"
+          ],
+          "answer": 1,
+          "why": "The correction wins."
+        },
+        {
+          "prompt": "A common trap is choosing the option:",
+          "choices": [
+            "with the right meaning",
+            "with the most words you heard",
+            "that is shortest"
+          ],
+          "answer": 1,
+          "why": "Check meaning, not just words."
+        },
+        {
+          "prompt": "When you meet an unknown word, you should:",
+          "choices": [
+            "stop listening",
+            "keep going; the answer is often elsewhere",
+            "start again"
+          ],
+          "answer": 1,
+          "why": "Keep going."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are going to read the questions before listening. (Je vais…)",
+          "answers": [
+            "Je vais lire les questions avant d'écouter.",
+            "Avant d'écouter, je vais lire les questions."
+          ],
+          "why": "Avant de + infinitive."
+        },
+        {
+          "prompt": "Write the corrected time: « à neuf heures… non, pardon, à dix heures ». (Le rendez-vous est…)",
+          "answers": [
+            "Le rendez-vous est à dix heures."
+          ],
+          "why": "The correction replaces the first time."
+        },
+        {
+          "prompt": "Ask the speaker to repeat the number, formally (Pouvez-vous…).",
+          "answers": [
+            "Pouvez-vous répéter le numéro ?",
+            "Pouvez-vous répéter le numéro, s'il vous plaît ?"
+          ],
+          "why": "Pouvez-vous répéter."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I didn't understand everything, but I got the main idea. (l'idée principale)",
+          "answer": "Je n'ai pas tout compris, mais j'ai compris l'idée principale.",
+          "distractors": [
+            "rien",
+            "tous"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Annonce à la gare : « Le train numéro 64 pour Québec partira de la voie 3… pardon, de la voie 5, à seize heures dix. Nous nous excusons du retard. »",
+        "english": "Station announcement: \"Train number 64 to Québec City will leave from track 3… sorry, from track 5, at 4:10 p.m. We apologise for the delay.\"",
+        "glosses": [
+          {
+            "text": "voie",
+            "lemma": "voie",
+            "gloss": "track"
+          },
+          {
+            "text": "retard",
+            "lemma": "retard",
+            "gloss": "delay"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write the steps you will follow for a TEF listening question.",
+        "rubric": [
+          "Mentions reading the questions first",
+          "Mentions listening for the gist, then the details",
+          "Mentions watching for corrections (non, pardon)"
+        ],
+        "model": "D'abord, je lis les questions et je prédis le sujet. Ensuite, j'écoute pour comprendre l'idée générale. Puis j'écoute les détails : les chiffres, les heures, les noms. Je fais attention aux mots comme « non, pardon ». Enfin, je choisis la réponse.",
+        "model_translation": "First, I read the questions and predict the topic. Then I listen to understand the general idea. Then I listen for details: numbers, times, names. I pay attention to words like \"non, pardon\". Finally, I choose the answer."
+      }
+    }
+  }
+}

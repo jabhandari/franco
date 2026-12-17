@@ -1,0 +1,590 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "J'aime bien du chocolat.",
+      "right": "J'aime bien le chocolat.",
+      "why": "Likes and dislikes take le, la, les."
+    },
+    {
+      "wrong": "Je préfère le thé que le café.",
+      "right": "Je préfère le thé au café.",
+      "why": "Préférer A à B."
+    },
+    {
+      "wrong": "À mon avis, je pense que c'est cher.",
+      "right": "À mon avis, c'est cher.",
+      "why": "À mon avis and je pense que mean the same: pick one."
+    },
+    {
+      "wrong": "Si on va au parc ? (suggestion)",
+      "right": "Si on allait au parc ?",
+      "why": "Suggestions with si take the imparfait."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Je préfère la montagne ___ la mer.",
+        "choices": [
+          "que",
+          "à",
+          "de"
+        ],
+        "answer": 1,
+        "why": "Préférer A à B."
+      },
+      {
+        "prompt": "Choose: Ce restaurant est ___ que l'autre.",
+        "choices": [
+          "plus bon",
+          "meilleur",
+          "mieux"
+        ],
+        "answer": 1,
+        "why": "Bon → meilleur."
+      },
+      {
+        "prompt": "Choose: Ça te dit ___ aller au cinéma ?",
+        "choices": [
+          "à",
+          "d'",
+          "pour"
+        ],
+        "answer": 1,
+        "why": "Ça te dit de + infinitive."
+      },
+      {
+        "prompt": "Choose: ___ il pleut, on reste à la maison.",
+        "choices": [
+          "Donc",
+          "Comme",
+          "Car"
+        ],
+        "answer": 1,
+        "why": "Comme starts a sentence for a cause."
+      },
+      {
+        "prompt": "Choose: Si on ___ au restaurant ce soir ?",
+        "choices": [
+          "va",
+          "allait",
+          "irait"
+        ],
+        "answer": 1,
+        "why": "Si on + imparfait."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you prefer tea to coffee. (Je…)",
+        "answers": [
+          "Je préfère le thé au café."
+        ],
+        "why": "Préférer A à B."
+      },
+      {
+        "prompt": "Give your opinion with \"I find that\": the city is very clean. (Je trouve que…)",
+        "answers": [
+          "Je trouve que la ville est très propre."
+        ],
+        "why": "Je trouve que + opinion."
+      },
+      {
+        "prompt": "Suggest going skating, with on pourrait.",
+        "answers": [
+          "On pourrait aller patiner.",
+          "On pourrait aller patiner ?"
+        ],
+        "why": "On pourrait + infinitive."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "In my opinion, the train is better than the car because it is faster.",
+        "answer": "À mon avis, le train est meilleur que la voiture parce qu'il est plus rapide.",
+        "distractors": [
+          "mieux",
+          "pense"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-14-1": {
+      "examples": [
+        {
+          "french": "J'adore le hockey, mais je n'aime pas trop le soccer.",
+          "english": "I love hockey, but I don't really like soccer."
+        },
+        {
+          "french": "J'aime mieux l'été que l'hiver.",
+          "english": "I prefer summer to winter."
+        },
+        {
+          "french": "Qu'est-ce que tu préfères, la ville ou la campagne ?",
+          "english": "What do you prefer, the city or the countryside?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "J'aime bien des films d'action.",
+            "J'aime bien les films d'action.",
+            "J'aime bien de films d'action."
+          ],
+          "answer": 1,
+          "why": "Likes take les."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je préfère le vélo que la voiture.",
+            "Je préfère le vélo à la voiture.",
+            "Je préfère le vélo de la voiture."
+          ],
+          "answer": 1,
+          "why": "Préférer A à B."
+        },
+        {
+          "prompt": "Which is the weakest?",
+          "choices": [
+            "J'adore.",
+            "Je n'aime pas trop.",
+            "Je déteste."
+          ],
+          "answer": 1,
+          "why": "Ne pas trop aimer = not really like."
+        },
+        {
+          "prompt": "« J'aime mieux » means:",
+          "choices": [
+            "I like it less",
+            "I prefer",
+            "I like it well"
+          ],
+          "answer": 1,
+          "why": "Aimer mieux = préférer."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you don't really like rap (le rap). (Je…)",
+          "answers": [
+            "Je n'aime pas trop le rap.",
+            "Je n'aime pas beaucoup le rap."
+          ],
+          "why": "Ne pas trop aimer."
+        },
+        {
+          "prompt": "Say you prefer the mountains to the beach, with aimer mieux. (J'aime mieux…)",
+          "answers": [
+            "J'aime mieux la montagne que la plage.",
+            "J'aime mieux les montagnes que la plage."
+          ],
+          "why": "Aimer mieux A que B."
+        },
+        {
+          "prompt": "Ask a friend what he prefers, tea or coffee (tu).",
+          "answers": [
+            "Qu'est-ce que tu préfères, le thé ou le café ?",
+            "Tu préfères le thé ou le café ?"
+          ],
+          "why": "Tu préfères."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I quite like jazz, but I prefer rock.",
+          "answer": "J'aime bien le jazz, mais je préfère le rock.",
+          "distractors": [
+            "du",
+            "que"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Paolo adore la cuisine italienne, mais il n'aime pas trop les plats épicés. Sa femme préfère la cuisine thaïe à la cuisine italienne. Le vendredi, ils commandent donc deux plats différents !",
+        "english": "Paolo loves Italian food, but he doesn't really like spicy dishes. His wife prefers Thai food to Italian food. So on Fridays, they order two different dishes!",
+        "glosses": [
+          {
+            "text": "épicés",
+            "lemma": "épicé",
+            "gloss": "spicy"
+          },
+          {
+            "text": "commandent",
+            "lemma": "commander",
+            "gloss": "order"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 40 to 60 words about your tastes in food or music.",
+        "rubric": [
+          "Uses three degrees (adorer, aimer bien, ne pas trop aimer, détester)",
+          "Uses préférer A à B or aimer mieux A que B",
+          "Uses le, la or les after the verb"
+        ],
+        "model": "J'adore la musique latine et j'aime bien le jazz. Je n'aime pas trop le métal : c'est trop fort pour moi. Je préfère les concerts aux disques, parce que l'ambiance est meilleure. Et toi, qu'est-ce que tu préfères ?",
+        "model_translation": "I love Latin music and I quite like jazz. I don't really like metal: it's too loud for me. I prefer concerts to records, because the atmosphere is better. And you, what do you prefer?"
+      }
+    },
+    "A2-14-2": {
+      "examples": [
+        {
+          "french": "L'appartement A est plus grand, mais l'appartement B est plus près du métro.",
+          "english": "Apartment A is bigger, but apartment B is closer to the metro."
+        },
+        {
+          "french": "Le train est aussi rapide que l'avion pour aller à Québec.",
+          "english": "The train is as fast as the plane to get to Québec City."
+        },
+        {
+          "french": "Donc, je choisis le deuxième.",
+          "english": "So I'm choosing the second one."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "plus près à l'école",
+            "plus près de l'école",
+            "plus près que l'école"
+          ],
+          "answer": 1,
+          "why": "Près de."
+        },
+        {
+          "prompt": "Choose: Cet appartement a plus ___ espace.",
+          "choices": [
+            "des",
+            "d'",
+            "que"
+          ],
+          "answer": 1,
+          "why": "Plus de + noun."
+        },
+        {
+          "prompt": "Choose: Le bus est ___ cher que le taxi.",
+          "choices": [
+            "mieux",
+            "moins",
+            "autant"
+          ],
+          "answer": 1,
+          "why": "Moins… que."
+        },
+        {
+          "prompt": "Which word announces your choice?",
+          "choices": [
+            "pourtant",
+            "donc",
+            "car"
+          ],
+          "answer": 1,
+          "why": "Donc = so."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say option B is cheaper. (L'option B…)",
+          "answers": [
+            "L'option B est moins chère.",
+            "L'option B est moins coûteuse."
+          ],
+          "why": "Moins + adjective, agreeing."
+        },
+        {
+          "prompt": "Say this job pays better. (Cet emploi…)",
+          "answers": [
+            "Cet emploi paie mieux.",
+            "Cet emploi paye mieux."
+          ],
+          "why": "Mieux with a verb."
+        },
+        {
+          "prompt": "Conclude: so you're choosing the bike (le vélo). (Donc…)",
+          "answers": [
+            "Donc, je choisis le vélo."
+          ],
+          "why": "Donc + choice."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "The second apartment has more light and fewer stairs.",
+          "answer": "Le deuxième appartement a plus de lumière et moins d'escaliers.",
+          "distractors": [
+            "des",
+            "que"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Nadia hésite entre deux cours de français. Le cours du soir est moins cher, mais le cours intensif est plus rapide. Comme elle travaille le jour, elle choisit donc le cours du soir.",
+        "english": "Nadia is hesitating between two French courses. The evening course is less expensive, but the intensive course is faster. As she works during the day, she chooses the evening course.",
+        "glosses": [
+          {
+            "text": "intensif",
+            "lemma": "intensif",
+            "gloss": "intensive"
+          },
+          {
+            "text": "hésite",
+            "lemma": "hésiter",
+            "gloss": "hesitate"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Compare two options (jobs, apartments or cities) and choose one, in 50 to 70 words.",
+        "rubric": [
+          "Uses plus, moins, aussi or autant",
+          "Gives one advantage and one disadvantage",
+          "Concludes with donc + a choice"
+        ],
+        "model": "Je compare deux emplois. Le premier est plus près de chez moi, mais le salaire est moins élevé. Le deuxième paie mieux, mais il faut une heure de transport. J'ai deux enfants, alors le temps est important pour moi. Donc, je choisis le premier emploi.",
+        "model_translation": "I'm comparing two jobs. The first is closer to home, but the salary is lower. The second pays better, but it takes an hour of travel. I have two children, so time is important to me. So I'm choosing the first job."
+      }
+    },
+    "A2-14-3": {
+      "examples": [
+        {
+          "french": "À mon avis, le transport en commun est trop cher.",
+          "english": "In my opinion, public transit is too expensive."
+        },
+        {
+          "french": "Je trouve que les gens sont très accueillants ici.",
+          "english": "I find people very welcoming here."
+        },
+        {
+          "french": "Comme il fait froid, je préfère rester à l'intérieur.",
+          "english": "Since it's cold, I prefer to stay inside."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is redundant?",
+          "choices": [
+            "À mon avis, c'est utile.",
+            "À mon avis, je pense que c'est utile.",
+            "Je pense que c'est utile."
+          ],
+          "answer": 1,
+          "why": "Pick one opinion phrase."
+        },
+        {
+          "prompt": "« Je pense à toi » means:",
+          "choices": [
+            "I think you're right",
+            "I'm thinking about you",
+            "in my opinion"
+          ],
+          "answer": 1,
+          "why": "Penser à = think about."
+        },
+        {
+          "prompt": "Which starts a sentence with a cause?",
+          "choices": [
+            "Car il pleut, je reste.",
+            "Comme il pleut, je reste.",
+            "Donc il pleut, je reste."
+          ],
+          "answer": 1,
+          "why": "Comme at the start."
+        },
+        {
+          "prompt": "Which introduces an example?",
+          "choices": [
+            "donc",
+            "par exemple",
+            "pourtant"
+          ],
+          "answer": 1,
+          "why": "Par exemple."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Give an opinion with à mon avis: le télétravail est pratique.",
+          "answers": [
+            "À mon avis, le télétravail est pratique."
+          ],
+          "why": "À mon avis + opinion."
+        },
+        {
+          "prompt": "Join with car: Je reste à la maison. Je suis malade.",
+          "answers": [
+            "Je reste à la maison, car je suis malade."
+          ],
+          "why": "Car in the middle."
+        },
+        {
+          "prompt": "Start with comme: Il neige. On prend le métro.",
+          "answers": [
+            "Comme il neige, on prend le métro."
+          ],
+          "why": "Comme + cause, then the result."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I think that this neighbourhood is safe because there are many families.",
+          "answer": "Je pense que ce quartier est sûr parce qu'il y a beaucoup de familles.",
+          "distractors": [
+            "à",
+            "des"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À mon avis, il faut plus de pistes cyclables à Toronto. Comme beaucoup de gens travaillent au centre-ville, le vélo est pratique. Par exemple, à Montréal, le vélo est très populaire.",
+        "english": "In my opinion, Toronto needs more bike lanes. As many people work downtown, cycling is practical. For example, in Montréal, cycling is very popular.",
+        "glosses": [
+          {
+            "text": "pistes cyclables",
+            "lemma": "piste cyclable",
+            "gloss": "bike lane"
+          },
+          {
+            "text": "pratique",
+            "lemma": "pratique",
+            "gloss": "practical"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a 50 to 70 word opinion on working from home.",
+        "rubric": [
+          "Gives an opinion with je pense que, je trouve que or à mon avis",
+          "Justifies with parce que, car or comme",
+          "Gives an example with par exemple"
+        ],
+        "model": "À mon avis, le télétravail est une bonne idée. Je trouve qu'on travaille mieux, car il n'y a pas de bruit. Comme on ne prend pas la voiture, on économise du temps et de l'argent. Par exemple, je gagne une heure par jour.",
+        "model_translation": "In my opinion, working from home is a good idea. I find that you work better, since there's no noise. As you don't take the car, you save time and money. For example, I gain an hour a day."
+      }
+    },
+    "A2-14-4": {
+      "examples": [
+        {
+          "french": "On pourrait manger ensemble samedi soir.",
+          "english": "We could eat together on Saturday evening."
+        },
+        {
+          "french": "Si on allait au marché Atwater ?",
+          "english": "How about going to the Atwater Market?"
+        },
+        {
+          "french": "Ça te dit de voir un film ce soir ?",
+          "english": "Do you feel like seeing a film tonight?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Si on va à la plage ?",
+            "Si on allait à la plage ?",
+            "Si on irait à la plage ?"
+          ],
+          "answer": 1,
+          "why": "Si on + imparfait."
+        },
+        {
+          "prompt": "Choose: Ça vous dit ___ venir souper ?",
+          "choices": [
+            "à",
+            "de",
+            "pour"
+          ],
+          "answer": 1,
+          "why": "Ça vous dit de."
+        },
+        {
+          "prompt": "A simple way to accept is:",
+          "choices": [
+            "Pourquoi ?",
+            "Pourquoi pas ?",
+            "Pas pourquoi."
+          ],
+          "answer": 1,
+          "why": "Pourquoi pas ?"
+        },
+        {
+          "prompt": "To decline politely:",
+          "choices": [
+            "Non, jamais !",
+            "Désolé, je ne peux pas samedi. Dimanche, peut-être ?",
+            "Je ne veux pas."
+          ],
+          "answer": 1,
+          "why": "Apologise and counter-suggest."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Suggest going to the cinema, with si on.",
+          "answers": [
+            "Si on allait au cinéma ?"
+          ],
+          "why": "Si on + imparfait."
+        },
+        {
+          "prompt": "Ask a friend if she feels like going for a walk (tu, ça te dit).",
+          "answers": [
+            "Ça te dit d'aller marcher ?",
+            "Ça te dit de faire une promenade ?",
+            "Ça te dit d'aller te promener ?"
+          ],
+          "why": "Ça te dit de."
+        },
+        {
+          "prompt": "Decline and suggest Sunday instead (Désolé…).",
+          "answers": [
+            "Désolé, je ne peux pas. On pourrait se voir dimanche ?",
+            "Désolée, je ne peux pas. On pourrait se voir dimanche ?"
+          ],
+          "why": "Decline + counter-suggest."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "How about going skating on the canal? (si on)",
+          "answer": "Si on allait patiner sur le canal ?",
+          "distractors": [
+            "va",
+            "irait"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Message de Léa : « Ça te dit d'aller au Festival d'été samedi ? On pourrait souper avant. » Réponse de Tom : « Je travaille samedi, mais si on y allait dimanche ? »",
+        "english": "Message from Léa: \"Do you feel like going to the Summer Festival on Saturday? We could have supper before.\" Tom's answer: \"I'm working on Saturday, but how about going on Sunday?\"",
+        "glosses": [
+          {
+            "text": "souper",
+            "lemma": "souper",
+            "gloss": "have supper"
+          },
+          {
+            "text": "réponse",
+            "lemma": "réponse",
+            "gloss": "answer"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a 40 to 60 word message to suggest a weekend activity and fix a plan.",
+        "rubric": [
+          "Suggests with on pourrait, si on + imparfait or ça te dit de",
+          "Proposes a day and time",
+          "Asks for confirmation"
+        ],
+        "model": "Salut Karim ! Ça te dit d'aller au parc de la Gatineau samedi ? On pourrait faire une randonnée le matin et pique-niquer à midi. Si on partait à neuf heures ? Je peux conduire. Tu me confirmes ?",
+        "model_translation": "Hi Karim! Do you feel like going to Gatineau Park on Saturday? We could hike in the morning and have a picnic at noon. How about leaving at nine? I can drive. Can you confirm?"
+      }
+    }
+  }
+}

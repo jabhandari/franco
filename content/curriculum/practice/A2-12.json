@@ -1,0 +1,709 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Ça me fit bien.",
+      "right": "Ça me va bien.",
+      "why": "\"It fits me\" is ça me va."
+    },
+    {
+      "wrong": "Je voudrais faire un rendez-vous.",
+      "right": "Je voudrais prendre rendez-vous.",
+      "why": "The set phrase is prendre rendez-vous."
+    },
+    {
+      "wrong": "Je suis allergique de noix.",
+      "right": "Je suis allergique aux noix.",
+      "why": "Allergique takes à."
+    },
+    {
+      "wrong": "Pouvez-vous m'aider moi ?",
+      "right": "Pouvez-vous m'aider ?",
+      "why": "One pronoun is enough."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Cette veste ___ va très bien.",
+        "choices": [
+          "te la",
+          "vous",
+          "lui la"
+        ],
+        "answer": 1,
+        "why": "Aller à quelqu'un: ça vous va."
+      },
+      {
+        "prompt": "Choose: ___ ligne va à Longueuil ?",
+        "choices": [
+          "Quel",
+          "Quelle",
+          "Quels"
+        ],
+        "answer": 1,
+        "why": "Ligne is feminine."
+      },
+      {
+        "prompt": "Choose: Mardi à 15 h, ça vous ___ ?",
+        "choices": [
+          "convenit",
+          "convient",
+          "conviennent"
+        ],
+        "answer": 1,
+        "why": "Ça me/vous convient."
+      },
+      {
+        "prompt": "Choose: Je vais ___ le saumon. (ordering)",
+        "choices": [
+          "avoir",
+          "prendre",
+          "manger le"
+        ],
+        "answer": 1,
+        "why": "Je vais prendre is the natural order."
+      },
+      {
+        "prompt": "Choose: Qu'est-ce que ce mot ___ dire ?",
+        "choices": [
+          "veux",
+          "veut",
+          "voulez"
+        ],
+        "answer": 1,
+        "why": "Qu'est-ce que ça veut dire ?"
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Ask if they have it in medium, formally (Vous l'avez…).",
+        "answers": [
+          "Vous l'avez en moyen ?",
+          "Vous l'avez en taille moyenne ?",
+          "Est-ce que vous l'avez en moyen ?"
+        ],
+        "why": "Vous l'avez en + size."
+      },
+      {
+        "prompt": "Say you would like to cancel your appointment, formally (Je voudrais…).",
+        "answers": [
+          "Je voudrais annuler mon rendez-vous."
+        ],
+        "why": "Annuler un rendez-vous."
+      },
+      {
+        "prompt": "Ask what this word means (Qu'est-ce que…).",
+        "answers": [
+          "Qu'est-ce que ce mot veut dire ?",
+          "Qu'est-ce que ça veut dire ?",
+          "Qu'est-ce que ce mot signifie ?"
+        ],
+        "why": "Vouloir dire."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I'm allergic to peanuts. Is there any in this dish?",
+        "answer": "Je suis allergique aux arachides. Est-ce qu'il y en a dans ce plat ?",
+        "distractors": [
+          "de",
+          "les"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-12-1": {
+      "examples": [
+        {
+          "french": "Est-ce que je peux essayer ce pantalon en noir ?",
+          "english": "Can I try these trousers in black?"
+        },
+        {
+          "french": "Ce chandail vous va très bien.",
+          "english": "This sweater looks very good on you."
+        },
+        {
+          "french": "Je voudrais être remboursé ; la fermeture éclair est brisée.",
+          "english": "I'd like a refund; the zipper is broken."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je prends la.",
+            "Je la prends.",
+            "La je prends."
+          ],
+          "answer": 1,
+          "why": "Pronoun before the verb."
+        },
+        {
+          "prompt": "\"It fits me\" is:",
+          "choices": [
+            "Ça me fit.",
+            "Ça me va.",
+            "Ça me fait."
+          ],
+          "answer": 1,
+          "why": "Aller à quelqu'un."
+        },
+        {
+          "prompt": "How do you ask for a refund?",
+          "choices": [
+            "Je veux un refund.",
+            "Je voudrais un remboursement.",
+            "Je voudrais un rembourse."
+          ],
+          "answer": 1,
+          "why": "Un remboursement."
+        },
+        {
+          "prompt": "Le manteau bleu ou le rouge ? — Je préfère ___ bleu.",
+          "choices": [
+            "la",
+            "le",
+            "lequel"
+          ],
+          "answer": 1,
+          "why": "Le (manteau) bleu."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you'll take them (les bottes). (Je…)",
+          "answers": [
+            "Je les prends.",
+            "Je vais les prendre."
+          ],
+          "why": "Pronoun before the verb."
+        },
+        {
+          "prompt": "Ask to exchange this shirt, formally (Je voudrais…).",
+          "answers": [
+            "Je voudrais échanger cette chemise."
+          ],
+          "why": "Échanger."
+        },
+        {
+          "prompt": "Say it's too big for you. (C'est…)",
+          "answers": [
+            "C'est trop grand pour moi."
+          ],
+          "why": "Trop + adjective."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Can I try it on in a smaller size? (la robe)",
+          "answer": "Est-ce que je peux l'essayer dans une taille plus petite ?",
+          "distractors": [
+            "grande",
+            "moins"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Ève rapporte une robe au magasin. « Je l'ai achetée samedi, mais elle ne me va pas : elle est trop serrée. » La vendeuse lui propose une taille plus grande ou un remboursement.",
+        "english": "Ève brings a dress back to the store. \"I bought it on Saturday, but it doesn't fit me: it's too tight.\" The saleswoman offers her a larger size or a refund.",
+        "glosses": [
+          {
+            "text": "serrée",
+            "lemma": "serré",
+            "gloss": "tight"
+          },
+          {
+            "text": "rapporte",
+            "lemma": "rapporter",
+            "gloss": "bring back"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short dialogue: you return an item and explain the problem.",
+        "rubric": [
+          "States the problem in one sentence",
+          "Asks for an exchange or a refund",
+          "Uses a pronoun before the verb"
+        ],
+        "model": "— Bonjour, je voudrais rapporter ce manteau. — Quel est le problème ? — Il ne me va pas, il est trop petit. Je l'ai acheté lundi. Est-ce que je peux être remboursé ?",
+        "model_translation": "— Hello, I'd like to return this coat. — What's the problem? — It doesn't fit me; it's too small. I bought it on Monday. Can I get a refund?"
+      }
+    },
+    "A2-12-2": {
+      "examples": [
+        {
+          "french": "J'ai acheté une passe mensuelle pour le métro.",
+          "english": "I bought a monthly metro pass."
+        },
+        {
+          "french": "Prenez la ligne orange et changez à Berri-UQAM.",
+          "english": "Take the orange line and transfer at Berri-UQAM."
+        },
+        {
+          "french": "Pouvez-vous me déposer au 450, rue Sherbrooke ?",
+          "english": "Can you drop me off at 450 Sherbrooke Street?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is clear?",
+          "choices": [
+            "Je prends le bus à l'école.",
+            "Je prends le bus pour aller à l'école.",
+            "Je prends l'école en bus."
+          ],
+          "answer": 1,
+          "why": "Pour aller à = to get to."
+        },
+        {
+          "prompt": "Choose: Je vais au travail ___ pied.",
+          "choices": [
+            "en",
+            "à",
+            "par"
+          ],
+          "answer": 1,
+          "why": "À pied."
+        },
+        {
+          "prompt": "« Une correspondance » in transit is:",
+          "choices": [
+            "a letter",
+            "a transfer",
+            "a delay"
+          ],
+          "answer": 1,
+          "why": "Correspondance = transfer."
+        },
+        {
+          "prompt": "« Le service est interrompu » means:",
+          "choices": [
+            "the service is faster",
+            "the service is stopped",
+            "the service is free"
+          ],
+          "answer": 1,
+          "why": "Interrompu = interrupted."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask which line goes to the airport, formally (Quelle ligne…).",
+          "answers": [
+            "Quelle ligne va à l'aéroport ?"
+          ],
+          "why": "Quelle + ligne."
+        },
+        {
+          "prompt": "Ask the driver to drop you off at the station (vous). (Pouvez-vous…)",
+          "answers": [
+            "Pouvez-vous me déposer à la gare ?"
+          ],
+          "why": "Me déposer."
+        },
+        {
+          "prompt": "Ask why the metro is late. (Pourquoi…)",
+          "answers": [
+            "Pourquoi le métro est-il en retard ?",
+            "Pourquoi le métro est en retard ?"
+          ],
+          "why": "En retard."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I take the bus to get to work.",
+          "answer": "Je prends le bus pour aller au travail.",
+          "distractors": [
+            "à",
+            "en"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Message de la STM : le service est interrompu sur la ligne verte entre Atwater et Berri-UQAM. Des autobus remplacent le métro. Prévoyez trente minutes de plus.",
+        "english": "STM message: service is interrupted on the green line between Atwater and Berri-UQAM. Buses are replacing the metro. Allow thirty extra minutes.",
+        "glosses": [
+          {
+            "text": "prévoyez",
+            "lemma": "prévoir",
+            "gloss": "allow, plan for"
+          },
+          {
+            "text": "remplacent",
+            "lemma": "remplacer",
+            "gloss": "replace"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Explain to a new colleague how to get to the office by transit.",
+        "rubric": [
+          "Names a line or a bus number",
+          "Mentions a transfer",
+          "Uses en métro, en bus or à pied correctly"
+        ],
+        "model": "Prends la ligne orange en direction de Montmorency. Change à Jean-Talon pour la ligne bleue. Descends à Parc, puis marche cinq minutes jusqu'au bureau.",
+        "model_translation": "Take the orange line towards Montmorency. Transfer at Jean-Talon to the blue line. Get off at Parc, then walk five minutes to the office."
+      }
+    },
+    "A2-12-3": {
+      "examples": [
+        {
+          "french": "J'aimerais prendre rendez-vous avec le docteur Martin.",
+          "english": "I'd like to make an appointment with Dr. Martin."
+        },
+        {
+          "french": "Est-ce que je peux déplacer mon rendez-vous à jeudi ?",
+          "english": "Can I move my appointment to Thursday?"
+        },
+        {
+          "french": "Jeudi à dix heures, ça me convient.",
+          "english": "Thursday at ten works for me."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "faire un rendez-vous",
+            "prendre rendez-vous",
+            "donner rendez-vous moi"
+          ],
+          "answer": 1,
+          "why": "Prendre rendez-vous."
+        },
+        {
+          "prompt": "Choose: Ça vous ___ demain ?",
+          "choices": [
+            "convenit",
+            "convient",
+            "conviennes"
+          ],
+          "answer": 1,
+          "why": "Ça convient."
+        },
+        {
+          "prompt": "To move an appointment, use:",
+          "choices": [
+            "annuler",
+            "déplacer",
+            "confirmer"
+          ],
+          "answer": 1,
+          "why": "Déplacer = move."
+        },
+        {
+          "prompt": "« J'ai rendez-vous » and « J'ai un rendez-vous » are:",
+          "choices": [
+            "only the first is correct",
+            "both correct",
+            "only the second is correct"
+          ],
+          "answer": 1,
+          "why": "Both work."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask to make an appointment for Monday, formally (Je voudrais…).",
+          "answers": [
+            "Je voudrais prendre rendez-vous pour lundi.",
+            "Je voudrais prendre un rendez-vous pour lundi."
+          ],
+          "why": "Prendre rendez-vous."
+        },
+        {
+          "prompt": "Say Friday suits you. (Vendredi…)",
+          "answers": [
+            "Vendredi, ça me convient.",
+            "Vendredi me convient."
+          ],
+          "why": "Ça me convient."
+        },
+        {
+          "prompt": "Ask to move your appointment to the afternoon (Est-ce que je peux…).",
+          "answers": [
+            "Est-ce que je peux déplacer mon rendez-vous à l'après-midi ?",
+            "Est-ce que je peux déplacer mon rendez-vous en après-midi ?"
+          ],
+          "why": "Déplacer."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I have to cancel my appointment tomorrow.",
+          "answer": "Je dois annuler mon rendez-vous de demain.",
+          "distractors": [
+            "faire",
+            "déplacer"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Message vocal : « Bonjour, c'est Ana Costa. J'ai rendez-vous mercredi à quatorze heures, mais je ne peux pas venir. Est-ce que je peux le déplacer à vendredi ? Merci de me rappeler. »",
+        "english": "Voicemail: \"Hello, this is Ana Costa. I have an appointment on Wednesday at 2 p.m., but I can't come. Can I move it to Friday? Please call me back.\"",
+        "glosses": [
+          {
+            "text": "déplacer",
+            "lemma": "déplacer",
+            "gloss": "move"
+          },
+          {
+            "text": "rappeler",
+            "lemma": "rappeler",
+            "gloss": "call back"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a voicemail to move an appointment.",
+        "rubric": [
+          "Gives your name and the current appointment",
+          "Asks to move it and suggests a time",
+          "Asks for a call back"
+        ],
+        "model": "Bonjour, ici Karim Saleh. J'ai rendez-vous lundi à neuf heures. Est-ce que je peux le déplacer à mardi matin ? Merci de me rappeler au 514-555-0136.",
+        "model_translation": "Hello, this is Karim Saleh. I have an appointment on Monday at nine. Can I move it to Tuesday morning? Please call me back at 514-555-0136."
+      }
+    },
+    "A2-12-4": {
+      "examples": [
+        {
+          "french": "Une table pour quatre, s'il vous plaît, à dix-neuf heures.",
+          "english": "A table for four, please, at 7 p.m."
+        },
+        {
+          "french": "Est-ce que ce plat contient des noix ?",
+          "english": "Does this dish contain nuts?"
+        },
+        {
+          "french": "On peut payer séparément ?",
+          "english": "Can we pay separately?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je suis allergique de gluten.",
+            "Je suis allergique au gluten.",
+            "Je suis allergique avec gluten."
+          ],
+          "answer": 1,
+          "why": "Allergique à."
+        },
+        {
+          "prompt": "The natural way to order is:",
+          "choices": [
+            "Je vais avoir le poulet.",
+            "Je vais prendre le poulet.",
+            "J'aurai le poulet pour moi."
+          ],
+          "answer": 1,
+          "why": "Prendre for food."
+        },
+        {
+          "prompt": "In a restaurant in France, the bill is:",
+          "choices": [
+            "la facture",
+            "l'addition",
+            "le reçu"
+          ],
+          "answer": 1,
+          "why": "L'addition (Québec: also la facture)."
+        },
+        {
+          "prompt": "To complain politely:",
+          "choices": [
+            "C'est froid, ça !",
+            "Excusez-moi, mon plat est froid.",
+            "Rapportez ça !"
+          ],
+          "answer": 1,
+          "why": "Polite opener + the problem."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask if the soup contains milk (le lait). (Est-ce que…)",
+          "answers": [
+            "Est-ce que la soupe contient du lait ?"
+          ],
+          "why": "Contenir + du."
+        },
+        {
+          "prompt": "Say you are allergic to shellfish (les fruits de mer). (Je…)",
+          "answers": [
+            "Je suis allergique aux fruits de mer."
+          ],
+          "why": "À + les = aux."
+        },
+        {
+          "prompt": "Ask to pay separately, formally (Est-ce qu'on peut…).",
+          "answers": [
+            "Est-ce qu'on peut payer séparément ?"
+          ],
+          "why": "Séparément."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Excuse me, my steak isn't cooked enough.",
+          "answer": "Excusez-moi, mon steak n'est pas assez cuit.",
+          "distractors": [
+            "trop",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au restaurant, Julie demande si le dessert contient des arachides. Le serveur vérifie : « Non, il n'y en a pas. » À la fin du repas, les amis demandent de payer séparément.",
+        "english": "At the restaurant, Julie asks if the dessert contains peanuts. The waiter checks: \"No, there aren't any.\" At the end of the meal, the friends ask to pay separately.",
+        "glosses": [
+          {
+            "text": "arachides",
+            "lemma": "arachide",
+            "gloss": "peanut"
+          },
+          {
+            "text": "vérifie",
+            "lemma": "vérifier",
+            "gloss": "check"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write a short restaurant dialogue with an allergy question.",
+        "rubric": [
+          "Orders with je vais prendre or je voudrais",
+          "Asks about an ingredient or states an allergy with à",
+          "Asks for the bill or to split it"
+        ],
+        "model": "— Bonsoir, une table pour deux. — Voici la carte. — Je suis allergique aux noix. Est-ce que ce gâteau en contient ? — Non. — Alors je vais prendre le gâteau. L'addition, s'il vous plaît.",
+        "model_translation": "— Good evening, a table for two. — Here is the menu. — I'm allergic to nuts. Does this cake contain any? — No. — Then I'll have the cake. The bill, please."
+      }
+    },
+    "A2-12-5": {
+      "examples": [
+        {
+          "french": "Excusez-moi, pourriez-vous m'aider ?",
+          "english": "Excuse me, could you help me?"
+        },
+        {
+          "french": "Je suis perdu ; je cherche la rue Saint-Denis.",
+          "english": "I'm lost; I'm looking for Saint-Denis Street."
+        },
+        {
+          "french": "Qu'est-ce que « dépanneur » veut dire ?",
+          "english": "What does \"dépanneur\" mean?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "The most formal request is:",
+          "choices": [
+            "Tu peux m'aider ?",
+            "Pourriez-vous m'aider, s'il vous plaît ?",
+            "Aide-moi !"
+          ],
+          "answer": 1,
+          "why": "Conditional + vous + s'il vous plaît."
+        },
+        {
+          "prompt": "« Je suis perdu » means:",
+          "choices": [
+            "I got lost",
+            "I'm lost",
+            "I lost it"
+          ],
+          "answer": 1,
+          "why": "État: je suis perdu."
+        },
+        {
+          "prompt": "Which asks for an explanation of a word?",
+          "choices": [
+            "Pouvez-vous répéter ?",
+            "Qu'est-ce que ça veut dire ?",
+            "Parlez plus fort."
+          ],
+          "answer": 1,
+          "why": "Vouloir dire = mean."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Pouvez-vous m'aider moi ?",
+            "Pouvez-vous m'aider ?",
+            "Pouvez-vous aider moi ?"
+          ],
+          "answer": 1,
+          "why": "One pronoun."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask a stranger, very politely, if they could help you (Pourriez-vous…).",
+          "answers": [
+            "Pourriez-vous m'aider ?",
+            "Pourriez-vous m'aider, s'il vous plaît ?"
+          ],
+          "why": "Pourriez-vous."
+        },
+        {
+          "prompt": "Ask someone to speak more slowly, formally (Pouvez-vous…).",
+          "answers": [
+            "Pouvez-vous parler plus lentement ?",
+            "Pouvez-vous parler plus lentement, s'il vous plaît ?"
+          ],
+          "why": "Plus lentement."
+        },
+        {
+          "prompt": "Say you got lost (female speaker). (Je…)",
+          "answers": [
+            "Je me suis perdue."
+          ],
+          "why": "Se perdre in the past."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Could you explain this word to me? (vous)",
+          "answer": "Pourriez-vous m'expliquer ce mot ?",
+          "distractors": [
+            "moi",
+            "expliquez"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "À la bibliothèque, Ahmed demande à l'employée : « Excusez-moi, je ne trouve pas la section des livres en français. Pourriez-vous m'aider ? » Elle lui montre le deuxième étage.",
+        "english": "At the library, Ahmed asks the employee: \"Excuse me, I can't find the French books section. Could you help me?\" She shows him the second floor.",
+        "glosses": [
+          {
+            "text": "employée",
+            "lemma": "employé",
+            "gloss": "employee"
+          },
+          {
+            "text": "montre",
+            "lemma": "montrer",
+            "gloss": "show"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write what you say to ask a stranger for help with a problem.",
+        "rubric": [
+          "Opens politely",
+          "Explains the problem in two sentences",
+          "Asks for help or for a word to be explained"
+        ],
+        "model": "Excusez-moi, Madame. Je suis perdue. Je cherche le bureau de Service Canada, mais je ne trouve pas l'adresse. Pourriez-vous m'aider ?",
+        "model_translation": "Excuse me, Madam. I'm lost. I'm looking for the Service Canada office, but I can't find the address. Could you help me?"
+      }
+    }
+  }
+}

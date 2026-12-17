@@ -1,0 +1,595 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Je me souviens ma grand-mère.",
+      "right": "Je me souviens de ma grand-mère.",
+      "why": "Se souvenir takes de."
+    },
+    {
+      "wrong": "Quand j'ai été petit, j'habitais à Lima.",
+      "right": "Quand j'étais petit, j'habitais à Lima.",
+      "why": "A past state takes the imparfait."
+    },
+    {
+      "wrong": "J'habite ici pendant deux ans. (still true)",
+      "right": "J'habite ici depuis deux ans.",
+      "why": "For something still true, use depuis."
+    },
+    {
+      "wrong": "Je suis peur.",
+      "right": "J'ai peur.",
+      "why": "Peur takes avoir."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Je me souviens ___ cet été-là.",
+        "choices": [
+          "– (nothing)",
+          "de",
+          "à"
+        ],
+        "answer": 1,
+        "why": "Se souvenir de."
+      },
+      {
+        "prompt": "Choose: L'an dernier, je ___ à Banff. (male speaker)",
+        "choices": [
+          "ai allé",
+          "suis allé",
+          "allais"
+        ],
+        "answer": 1,
+        "why": "Aller takes être."
+      },
+      {
+        "prompt": "Choose: ___ partir, j'ai fermé la porte.",
+        "choices": [
+          "Avant",
+          "Avant de",
+          "Avant que"
+        ],
+        "answer": 1,
+        "why": "Avant de + infinitive."
+      },
+      {
+        "prompt": "Choose: J'___ froid pendant tout le voyage.",
+        "choices": [
+          "étais",
+          "avais",
+          "suis"
+        ],
+        "answer": 1,
+        "why": "Avoir froid."
+      },
+      {
+        "prompt": "\"I can't wait!\" is best said:",
+        "choices": [
+          "Je suis excitée !",
+          "J'ai hâte !",
+          "Je suis attendue !"
+        ],
+        "answer": 1,
+        "why": "J'ai hâte."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Say you remember your first winter, with se souvenir. (Je…)",
+        "answers": [
+          "Je me souviens de mon premier hiver."
+        ],
+        "why": "Se souvenir de."
+      },
+      {
+        "prompt": "Say it was magnificent (general impression). (C'…)",
+        "answers": [
+          "C'était magnifique."
+        ],
+        "why": "C'était for an impression."
+      },
+      {
+        "prompt": "Say you are proud (female speaker). (Je suis…)",
+        "answers": [
+          "Je suis fière."
+        ],
+        "why": "Feminine: fière."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "When I was little, I spent every summer at my grandparents'. (male speaker)",
+        "answer": "Quand j'étais petit, je passais tous les étés chez mes grands-parents.",
+        "distractors": [
+          "ai passé",
+          "été"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-13-1": {
+      "examples": [
+        {
+          "french": "Quand j'étais petite, je vivais à Port-au-Prince.",
+          "english": "When I was little, I lived in Port-au-Prince."
+        },
+        {
+          "french": "Je me souviens bien de notre vieille maison.",
+          "english": "I remember our old house well."
+        },
+        {
+          "french": "Je me rappelle cette journée.",
+          "english": "I remember that day."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is standard French?",
+          "choices": [
+            "Je me rappelle de mon enfance.",
+            "Je me rappelle mon enfance.",
+            "Je rappelle mon enfance."
+          ],
+          "answer": 1,
+          "why": "Se rappeler + direct object."
+        },
+        {
+          "prompt": "Choose: Quand j'___ petit, j'aimais les dessins animés.",
+          "choices": [
+            "ai été",
+            "étais",
+            "serai"
+          ],
+          "answer": 1,
+          "why": "A state: imparfait."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je me souviens ce jour.",
+            "Je me souviens de ce jour.",
+            "Je souviens de ce jour."
+          ],
+          "answer": 1,
+          "why": "Se souvenir de."
+        },
+        {
+          "prompt": "Choose: Avant, nous ___ dans un petit village.",
+          "choices": [
+            "vivrions",
+            "vivions",
+            "vivrons"
+          ],
+          "answer": 1,
+          "why": "Life as it used to be: imparfait."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you remember your teacher, with se souvenir. (Je…)",
+          "answers": [
+            "Je me souviens de mon professeur.",
+            "Je me souviens de mon enseignant.",
+            "Je me souviens de ma professeure."
+          ],
+          "why": "Se souvenir de."
+        },
+        {
+          "prompt": "Say when you were young, you lived near the sea (la mer). (Quand j'étais jeune…)",
+          "answers": [
+            "Quand j'étais jeune, j'habitais près de la mer.",
+            "Quand j'étais jeune, je vivais près de la mer."
+          ],
+          "why": "Imparfait for both."
+        },
+        {
+          "prompt": "Say you remember that song, with se rappeler. (Je…)",
+          "answers": [
+            "Je me rappelle cette chanson."
+          ],
+          "why": "Se rappeler + object."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I remember our first apartment in Montréal. (se souvenir)",
+          "answer": "Je me souviens de notre premier appartement à Montréal.",
+          "distractors": [
+            "rappelle",
+            "en"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Quand Mariam était petite, elle habitait à Alger. Elle se souvient de l'odeur du pain chaud le matin. Le vendredi, toute la famille mangeait ensemble chez sa grand-mère.",
+        "english": "When Mariam was little, she lived in Algiers. She remembers the smell of warm bread in the morning. On Fridays, the whole family ate together at her grandmother's.",
+        "glosses": [
+          {
+            "text": "odeur",
+            "lemma": "odeur",
+            "gloss": "smell"
+          },
+          {
+            "text": "ensemble",
+            "lemma": "ensemble",
+            "gloss": "together"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about a childhood memory.",
+        "rubric": [
+          "Starts with Quand j'étais petit(e)",
+          "Uses se souvenir de or se rappeler",
+          "Uses the imparfait for what life was like"
+        ],
+        "model": "Quand j'étais petit, j'habitais en Colombie. Je me souviens de notre jardin. Mon père travaillait beaucoup. Le dimanche, nous allions au marché.",
+        "model_translation": "When I was little, I lived in Colombia. I remember our garden. My father worked a lot. On Sundays, we went to the market."
+      }
+    },
+    "A2-13-2": {
+      "examples": [
+        {
+          "french": "L'été dernier, nous sommes allés en Gaspésie pendant une semaine.",
+          "english": "Last summer, we went to the Gaspé Peninsula for a week."
+        },
+        {
+          "french": "Il faisait beau et la mer était calme.",
+          "english": "The weather was nice and the sea was calm."
+        },
+        {
+          "french": "C'était un voyage inoubliable !",
+          "english": "It was an unforgettable trip!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Je ___ allée à Charlevoix avec mon copain.",
+          "choices": [
+            "ai",
+            "suis",
+            "étais"
+          ],
+          "answer": 1,
+          "why": "Aller takes être."
+        },
+        {
+          "prompt": "For a general verdict, the most natural is:",
+          "choices": [
+            "Ça a été super.",
+            "C'était super.",
+            "Ça sera super."
+          ],
+          "answer": 1,
+          "why": "C'était for an impression."
+        },
+        {
+          "prompt": "Choose: Nous sommes restés à Tofino ___ dix jours.",
+          "choices": [
+            "depuis",
+            "pendant",
+            "il y a"
+          ],
+          "answer": 1,
+          "why": "Pendant for a closed duration."
+        },
+        {
+          "prompt": "Choose (background): Quand nous sommes arrivés, il ___.",
+          "choices": [
+            "pleuvrait",
+            "pleuvait",
+            "pleuvra"
+          ],
+          "answer": 1,
+          "why": "Background: imparfait."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you went to Québec City with your sister. (Je…)",
+          "answers": [
+            "Je suis allé à Québec avec ma sœur.",
+            "Je suis allée à Québec avec ma sœur."
+          ],
+          "why": "Aller + être."
+        },
+        {
+          "prompt": "Say it was hot and sunny. (Il…)",
+          "answers": [
+            "Il faisait chaud et il faisait soleil.",
+            "Il faisait chaud et il y avait du soleil.",
+            "Il faisait beau et chaud."
+          ],
+          "why": "Background: imparfait."
+        },
+        {
+          "prompt": "Give a short verdict: it was a great trip. (C'…)",
+          "answers": [
+            "C'était un super voyage.",
+            "C'était un excellent voyage.",
+            "C'était un très beau voyage."
+          ],
+          "why": "C'était."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We spent two weeks in Nova Scotia. (nous, passer)",
+          "answer": "Nous avons passé deux semaines en Nouvelle-Écosse.",
+          "distractors": [
+            "sommes",
+            "au"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "En juillet, Hugo et sa femme sont partis à Terre-Neuve pendant dix jours. Il faisait frais, mais le paysage était magnifique. Ils ont vu des baleines et des icebergs : c'était inoubliable !",
+        "english": "In July, Hugo and his wife went to Newfoundland for ten days. It was cool, but the landscape was magnificent. They saw whales and icebergs: it was unforgettable!",
+        "glosses": [
+          {
+            "text": "paysage",
+            "lemma": "paysage",
+            "gloss": "landscape"
+          },
+          {
+            "text": "baleines",
+            "lemma": "baleine",
+            "gloss": "whale"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write 40 to 60 words about a trip: where, with whom, how long, the weather and your verdict.",
+        "rubric": [
+          "Uses être with aller, partir or rester",
+          "Uses the imparfait for the weather or the place",
+          "Ends with a verdict (c'était…)"
+        ],
+        "model": "L'été dernier, je suis allée à Vancouver avec mes parents. Nous sommes restés une semaine. Il faisait beau et les montagnes étaient superbes. Nous avons fait du vélo dans le parc Stanley. C'était un très beau voyage !",
+        "model_translation": "Last summer, I went to Vancouver with my parents. We stayed a week. The weather was nice and the mountains were superb. We cycled in Stanley Park. It was a lovely trip!"
+      }
+    },
+    "A2-13-3": {
+      "examples": [
+        {
+          "french": "D'abord, j'ai pris le train ; ensuite, j'ai marché jusqu'à l'hôtel.",
+          "english": "First, I took the train; then I walked to the hotel."
+        },
+        {
+          "french": "Avant de partir, j'ai vérifié mon passeport.",
+          "english": "Before leaving, I checked my passport."
+        },
+        {
+          "french": "Tout à coup, il a commencé à neiger.",
+          "english": "Suddenly, it started to snow."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Avant partir, j'ai mangé.",
+            "Avant de partir, j'ai mangé.",
+            "Avant que partir, j'ai mangé."
+          ],
+          "answer": 1,
+          "why": "Avant de + infinitive."
+        },
+        {
+          "prompt": "Which marks a turning point?",
+          "choices": [
+            "d'abord",
+            "tout à coup",
+            "ensuite"
+          ],
+          "answer": 1,
+          "why": "Tout à coup = suddenly."
+        },
+        {
+          "prompt": "Choose: J'étudie le français ___ un an. (still true)",
+          "choices": [
+            "pendant",
+            "depuis",
+            "il y a"
+          ],
+          "answer": 1,
+          "why": "Depuis for something still true."
+        },
+        {
+          "prompt": "Choose: Je suis arrivé au Canada ___ trois ans.",
+          "choices": [
+            "depuis",
+            "il y a",
+            "pendant"
+          ],
+          "answer": 1,
+          "why": "Il y a + time = ago."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say before eating, you washed your hands. (Avant de…)",
+          "answers": [
+            "Avant de manger, je me suis lavé les mains.",
+            "Avant de manger, j'ai lavé mes mains."
+          ],
+          "why": "Avant de + infinitive."
+        },
+        {
+          "prompt": "Say you worked there for two years (finished). (J'ai…)",
+          "answers": [
+            "J'ai travaillé là pendant deux ans.",
+            "J'ai travaillé là-bas pendant deux ans."
+          ],
+          "why": "Pendant for a closed period."
+        },
+        {
+          "prompt": "Start with \"suddenly\": le téléphone a sonné.",
+          "answers": [
+            "Tout à coup, le téléphone a sonné.",
+            "Soudain, le téléphone a sonné."
+          ],
+          "why": "Tout à coup or soudain."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "First I had breakfast, then I took the bus. (Québec: déjeuner)",
+          "answer": "D'abord, j'ai déjeuné, puis j'ai pris le bus.",
+          "distractors": [
+            "déjeunais",
+            "enfin"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Samedi, d'abord, Lina a fait l'épicerie. Ensuite, elle est allée au parc avec son chien. Tout à coup, il a commencé à pleuvoir très fort. Enfin, elle est rentrée chez elle, toute mouillée !",
+        "english": "On Saturday, first Lina did the grocery shopping. Then she went to the park with her dog. Suddenly, it started to rain very hard. Finally, she went home, soaking wet!",
+        "glosses": [
+          {
+            "text": "mouillée",
+            "lemma": "mouillé",
+            "gloss": "wet"
+          },
+          {
+            "text": "tout à coup",
+            "lemma": "tout à coup",
+            "gloss": "suddenly"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Tell what happened on a memorable day in five sentences, in order.",
+        "rubric": [
+          "Uses d'abord, ensuite or puis, and enfin",
+          "Uses avant de + infinitive or il y a",
+          "Adds a turning point (tout à coup, soudain)"
+        ],
+        "model": "Il y a deux ans, je suis arrivé à Toronto. D'abord, j'ai pris un taxi. Ensuite, je suis allé chez mon cousin. Tout à coup, j'ai vu que j'avais oublié mon sac dans le taxi ! Enfin, le chauffeur l'a rapporté.",
+        "model_translation": "Two years ago, I arrived in Toronto. First, I took a taxi. Then I went to my cousin's. Suddenly, I saw that I had forgotten my bag in the taxi! In the end, the driver brought it back."
+      }
+    },
+    "A2-13-4": {
+      "examples": [
+        {
+          "french": "J'ai hâte de commencer mon nouvel emploi.",
+          "english": "I can't wait to start my new job."
+        },
+        {
+          "french": "Elle est contente de voir sa famille.",
+          "english": "She is happy to see her family."
+        },
+        {
+          "french": "J'avais un peu peur, mais j'étais aussi fier.",
+          "english": "I was a bit scared, but I was also proud."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Je suis peur.",
+            "J'ai peur.",
+            "Je fais peur de."
+          ],
+          "answer": 1,
+          "why": "Avoir peur."
+        },
+        {
+          "prompt": "A woman says:",
+          "choices": [
+            "Je suis content.",
+            "Je suis contente.",
+            "Je suis contents."
+          ],
+          "answer": 1,
+          "why": "Feminine agreement."
+        },
+        {
+          "prompt": "Choose: Je suis heureux ___ être ici.",
+          "choices": [
+            "à",
+            "d'",
+            "pour"
+          ],
+          "answer": 1,
+          "why": "Être content/heureux de + infinitive."
+        },
+        {
+          "prompt": "\"I'm excited about the trip\" is best said:",
+          "choices": [
+            "Je suis excité du voyage.",
+            "J'ai hâte de partir en voyage.",
+            "Je suis excitant du voyage."
+          ],
+          "answer": 1,
+          "why": "J'ai hâte de + infinitive."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say you are sad because your friend is leaving (Je suis…).",
+          "answers": [
+            "Je suis triste parce que mon ami part.",
+            "Je suis triste parce que mon amie part."
+          ],
+          "why": "Parce que + reason."
+        },
+        {
+          "prompt": "Say she is happy to see you (te voir). (Elle…)",
+          "answers": [
+            "Elle est contente de te voir.",
+            "Elle est heureuse de te voir."
+          ],
+          "why": "Content de + infinitive."
+        },
+        {
+          "prompt": "Say you were tired that evening. (J'…)",
+          "answers": [
+            "J'étais fatigué ce soir-là.",
+            "J'étais fatiguée ce soir-là."
+          ],
+          "why": "Imparfait for a feeling in a story."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "We can't wait to see you again. (nous, te revoir)",
+          "answer": "Nous avons hâte de te revoir.",
+          "distractors": [
+            "sommes",
+            "excités"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Le jour de la cérémonie de citoyenneté, Yuki était très émue. Elle avait un peu peur de pleurer, mais elle était surtout fière. Après, elle a dit : « J'ai hâte de voter pour la première fois ! »",
+        "english": "On the day of the citizenship ceremony, Yuki was very moved. She was a little afraid of crying, but above all she was proud. Afterwards, she said: \"I can't wait to vote for the first time!\"",
+        "glosses": [
+          {
+            "text": "émue",
+            "lemma": "ému",
+            "gloss": "moved"
+          },
+          {
+            "text": "surtout",
+            "lemma": "surtout",
+            "gloss": "above all"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe how you felt on an important day, in four sentences.",
+        "rubric": [
+          "Uses être and avoir with emotions correctly",
+          "Gives a reason with de + infinitive or parce que",
+          "Uses the imparfait for the feelings"
+        ],
+        "model": "Le jour de mon arrivée, j'étais nerveuse. J'avais peur de ne pas comprendre le français. Mais j'étais contente de retrouver mon mari. J'avais hâte de commencer ma nouvelle vie.",
+        "model_translation": "On the day I arrived, I was nervous. I was afraid of not understanding French. But I was happy to be with my husband again. I couldn't wait to start my new life."
+      }
+    }
+  }
+}

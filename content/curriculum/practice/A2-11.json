@@ -1,0 +1,468 @@
+{
+  "common_mistakes": [
+    {
+      "wrong": "Qui avec tu travailles ?",
+      "right": "Avec qui tu travailles ?",
+      "why": "The preposition comes before the question word."
+    },
+    {
+      "wrong": "Qu'est-ce que se passe ?",
+      "right": "Qu'est-ce qui se passe ?",
+      "why": "When \"what\" is the subject, use qu'est-ce qui."
+    },
+    {
+      "wrong": "Personne n'est pas venu.",
+      "right": "Personne n'est venu.",
+      "why": "No pas with personne or rien."
+    },
+    {
+      "wrong": "Je n'ai que pas dix dollars.",
+      "right": "Je n'ai que dix dollars.",
+      "why": "Ne…que has no pas."
+    }
+  ],
+  "topic_quiz": {
+    "quick_check": [
+      {
+        "prompt": "Choose: Les deux robes ? ___ préférez-vous ?",
+        "choices": [
+          "Lequel",
+          "Laquelle",
+          "Lesquelles"
+        ],
+        "answer": 1,
+        "why": "Robe is feminine singular: laquelle."
+      },
+      {
+        "prompt": "Choose: ___ tu penses ? (about what)",
+        "choices": [
+          "Quoi à",
+          "À quoi",
+          "De quoi"
+        ],
+        "answer": 1,
+        "why": "Preposition first: à quoi."
+      },
+      {
+        "prompt": "Choose: Je ne vois ___.",
+        "choices": [
+          "pas rien",
+          "rien",
+          "pas personne"
+        ],
+        "answer": 1,
+        "why": "Ne…rien, no pas."
+      },
+      {
+        "prompt": "Choose: Elle n'a ___ un frère. (only)",
+        "choices": [
+          "pas que",
+          "qu'",
+          "pas"
+        ],
+        "answer": 1,
+        "why": "Ne…que = only."
+      },
+      {
+        "prompt": "Choose: Je n'ai ___ fini. (not yet)",
+        "choices": [
+          "encore pas",
+          "pas encore",
+          "plus encore"
+        ],
+        "answer": 1,
+        "why": "Ne…pas encore."
+      }
+    ],
+    "your_turn": [
+      {
+        "prompt": "Ask with whom she lives, with inversion (Avec qui…).",
+        "answers": [
+          "Avec qui habite-t-elle ?",
+          "Avec qui vit-elle ?"
+        ],
+        "why": "Preposition + qui + inversion."
+      },
+      {
+        "prompt": "Say nobody called. (Personne…)",
+        "answers": [
+          "Personne n'a appelé.",
+          "Personne n'a téléphoné."
+        ],
+        "why": "Personne as subject, no pas."
+      },
+      {
+        "prompt": "Say you only have one hour, with ne…que. (Je…)",
+        "answers": [
+          "Je n'ai qu'une heure."
+        ],
+        "why": "Ne…que."
+      }
+    ],
+    "master_it": [
+      {
+        "prompt": "I don't live there anymore.",
+        "answer": "Je n'habite plus là.",
+        "distractors": [
+          "pas",
+          "jamais"
+        ]
+      }
+    ]
+  },
+  "lessons": {
+    "A2-11-1": {
+      "examples": [
+        {
+          "french": "Laquelle de ces robes préférez-vous ?",
+          "english": "Which of these dresses do you prefer?"
+        },
+        {
+          "french": "De quoi parlez-vous ?",
+          "english": "What are you talking about?"
+        },
+        {
+          "french": "Votre fils parle-t-il français ?",
+          "english": "Does your son speak French?"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Choose: Il y a deux trains. ___ prenez-vous ?",
+          "choices": [
+            "Laquelle",
+            "Lequel",
+            "Lesquels"
+          ],
+          "answer": 1,
+          "why": "Train is masculine singular."
+        },
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Quoi de tu parles ?",
+            "De quoi tu parles ?",
+            "Tu parles quoi de ?"
+          ],
+          "answer": 1,
+          "why": "Preposition first."
+        },
+        {
+          "prompt": "Choose: ___ ne va pas ?",
+          "choices": [
+            "Qu'est-ce que",
+            "Qu'est-ce qui",
+            "Que"
+          ],
+          "answer": 1,
+          "why": "What as subject: qu'est-ce qui."
+        },
+        {
+          "prompt": "Which inversion with a noun is correct?",
+          "choices": [
+            "Vient-elle Marie ce soir ?",
+            "Marie vient-elle ce soir ?",
+            "Marie vient-il ce soir ?"
+          ],
+          "answer": 1,
+          "why": "Noun + verb-pronoun, matching the noun."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Ask which ones (les livres) he wants, with inversion (Lesquels…).",
+          "answers": [
+            "Lesquels veut-il ?"
+          ],
+          "why": "Lesquels for masculine plural."
+        },
+        {
+          "prompt": "Ask what happened, with qu'est-ce qui.",
+          "answers": [
+            "Qu'est-ce qui s'est passé ?",
+            "Qu'est-ce qui est arrivé ?"
+          ],
+          "why": "What as subject."
+        },
+        {
+          "prompt": "Ask formally if your daughter can come, with inversion (Votre fille…).",
+          "answers": [
+            "Votre fille peut-elle venir ?"
+          ],
+          "why": "Noun + verb-pronoun."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Who are you going to the cinema with? (tu, no inversion)",
+          "answer": "Avec qui tu vas au cinéma ?",
+          "distractors": [
+            "quoi",
+            "de"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Au magasin, la vendeuse demande : « Vous cherchez quelque chose ? Lequel de ces manteaux vous intéresse ? » Lucas répond : « Celui-là. Avec quoi je peux le porter ? »",
+        "english": "At the store, the saleswoman asks: \"Are you looking for something? Which of these coats interests you?\" Lucas answers: \"That one. What can I wear it with?\"",
+        "glosses": [
+          {
+            "text": "porter",
+            "lemma": "porter",
+            "gloss": "wear"
+          },
+          {
+            "text": "intéresse",
+            "lemma": "intéresser",
+            "gloss": "interest"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four questions to ask at a job interview or a store.",
+        "rubric": [
+          "Uses lequel, laquelle, lesquels or lesquelles",
+          "Puts a preposition before a question word",
+          "Uses qu'est-ce qui or inversion with a noun"
+        ],
+        "model": "Lequel de ces postes est à temps plein ? Avec qui je vais travailler ? Qu'est-ce qui est le plus important pour vous ? Votre équipe travaille-t-elle le soir ?",
+        "model_translation": "Which of these positions is full time? Who will I work with? What is most important for you? Does your team work in the evening?"
+      }
+    },
+    "A2-11-2": {
+      "examples": [
+        {
+          "french": "Je n'ai rien mangé ce matin.",
+          "english": "I didn't eat anything this morning."
+        },
+        {
+          "french": "Personne n'est venu à la réunion.",
+          "english": "No one came to the meeting."
+        },
+        {
+          "french": "Rien ne marche aujourd'hui !",
+          "english": "Nothing is working today!"
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "Which is correct?",
+          "choices": [
+            "Personne n'a pas répondu.",
+            "Personne n'a répondu.",
+            "Personne a pas répondu."
+          ],
+          "answer": 1,
+          "why": "No pas with personne."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je n'ai personne vu.",
+            "Je n'ai vu personne.",
+            "Je n'ai pas vu personne."
+          ],
+          "answer": 1,
+          "why": "Personne after the participle."
+        },
+        {
+          "prompt": "Which one is right?",
+          "choices": [
+            "Je ne veux pas rien.",
+            "Je ne veux rien.",
+            "Je veux ne rien."
+          ],
+          "answer": 1,
+          "why": "One negative only."
+        },
+        {
+          "prompt": "The opposite of quelqu'un is:",
+          "choices": [
+            "rien",
+            "personne",
+            "quelque chose"
+          ],
+          "answer": 1,
+          "why": "Quelqu'un ↔ personne."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Make it negative: J'ai vu quelqu'un.",
+          "answers": [
+            "Je n'ai vu personne."
+          ],
+          "why": "Personne after the participle."
+        },
+        {
+          "prompt": "Make it negative: Il a acheté quelque chose.",
+          "answers": [
+            "Il n'a rien acheté."
+          ],
+          "why": "Rien before the participle."
+        },
+        {
+          "prompt": "Say nothing is open on Sunday. (Rien…)",
+          "answers": [
+            "Rien n'est ouvert le dimanche."
+          ],
+          "why": "Rien as subject + ne."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "Nobody understands this rule.",
+          "answer": "Personne ne comprend cette règle.",
+          "distractors": [
+            "pas",
+            "rien"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Dimanche matin, Léo arrive au bureau pour finir un projet. Personne n'est là et rien ne fonctionne : ni l'ordinateur, ni la machine à café ! Il n'a rien fait et il est rentré chez lui.",
+        "english": "On Sunday morning, Léo arrives at the office to finish a project. No one is there and nothing works: not the computer, not the coffee machine! He did nothing and went home.",
+        "glosses": [
+          {
+            "text": "fonctionne",
+            "lemma": "fonctionner",
+            "gloss": "work"
+          },
+          {
+            "text": "rentré",
+            "lemma": "rentrer",
+            "gloss": "go home"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Describe a bad day with rien and personne.",
+        "rubric": [
+          "Uses rien or personne as a subject",
+          "Uses rien or personne as an object",
+          "Places them correctly in the passé composé"
+        ],
+        "model": "Hier, rien n'a marché. Je n'ai rien mangé le matin. Personne ne m'a appelé. Au bureau, je n'ai vu personne.",
+        "model_translation": "Yesterday, nothing worked. I didn't eat anything in the morning. No one called me. At the office, I didn't see anyone."
+      }
+    },
+    "A2-11-3": {
+      "examples": [
+        {
+          "french": "Je n'ai que vingt dollars sur moi.",
+          "english": "I only have twenty dollars on me."
+        },
+        {
+          "french": "Elle n'a pas encore reçu sa carte de résident permanent.",
+          "english": "She hasn't received her permanent resident card yet."
+        },
+        {
+          "french": "Il ne fume plus jamais.",
+          "english": "He never smokes anymore."
+        }
+      ],
+      "quick_check": [
+        {
+          "prompt": "How do you say \"I only have five minutes\"?",
+          "choices": [
+            "Je n'ai pas cinq minutes.",
+            "Je n'ai que cinq minutes.",
+            "Je n'ai que pas cinq minutes."
+          ],
+          "answer": 1,
+          "why": "Ne…que has no pas."
+        },
+        {
+          "prompt": "Pick the correct form:",
+          "choices": [
+            "Je n'ai pas encore pas mangé.",
+            "Je n'ai pas encore mangé.",
+            "Je n'ai encore pas mangé."
+          ],
+          "answer": 1,
+          "why": "One negative."
+        },
+        {
+          "prompt": "« Je ne bois ni café ni thé » means:",
+          "choices": [
+            "I drink coffee and tea",
+            "I drink neither coffee nor tea",
+            "I drink only coffee"
+          ],
+          "answer": 1,
+          "why": "Ne…ni…ni = neither…nor."
+        },
+        {
+          "prompt": "« Je n'ai plus rien » means:",
+          "choices": [
+            "I still have something",
+            "I have nothing left",
+            "I never had anything"
+          ],
+          "answer": 1,
+          "why": "Ne…plus rien = nothing anymore."
+        }
+      ],
+      "your_turn": [
+        {
+          "prompt": "Say she only speaks French, with ne…que. (Elle…)",
+          "answers": [
+            "Elle ne parle que français.",
+            "Elle ne parle que le français."
+          ],
+          "why": "Ne…que."
+        },
+        {
+          "prompt": "Say you haven't finished yet. (Je…)",
+          "answers": [
+            "Je n'ai pas encore fini."
+          ],
+          "why": "Ne…pas encore."
+        },
+        {
+          "prompt": "Say they don't live in Toronto anymore. (Ils…)",
+          "answers": [
+            "Ils n'habitent plus à Toronto."
+          ],
+          "why": "Ne…plus."
+        }
+      ],
+      "master_it": [
+        {
+          "prompt": "I will never go back there again. (y)",
+          "answer": "Je n'y retournerai plus jamais.",
+          "distractors": [
+            "pas",
+            "rien"
+          ]
+        }
+      ],
+      "reading": {
+        "passage": "Depuis son arrivée à Moncton, Ravi n'a qu'un objectif : trouver un emploi stable. Il n'a pas encore réussi, mais il ne perd jamais espoir. Il ne travaille plus au restaurant : il étudie le soir.",
+        "english": "Since arriving in Moncton, Ravi has only one goal: to find a stable job. He hasn't succeeded yet, but he never loses hope. He no longer works at the restaurant: he studies in the evening.",
+        "glosses": [
+          {
+            "text": "objectif",
+            "lemma": "objectif",
+            "gloss": "goal"
+          },
+          {
+            "text": "espoir",
+            "lemma": "espoir",
+            "gloss": "hope"
+          }
+        ]
+      },
+      "task": {
+        "prompt": "Write four sentences about changes in your life with different negatives.",
+        "rubric": [
+          "Uses ne…que",
+          "Uses ne…pas encore or ne…plus",
+          "Uses one combined negative or ne…ni…ni"
+        ],
+        "model": "Je n'ai qu'une sœur. Je n'habite plus en Iran. Je n'ai pas encore ma citoyenneté. Je ne mange plus jamais de viande.",
+        "model_translation": "I only have one sister. I don't live in Iran anymore. I don't have my citizenship yet. I never eat meat anymore."
+      }
+    }
+  }
+}
